@@ -30,6 +30,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-only",action="store_true")
     parser.add_argument("--with-projection-audit",action="store_true",help="Include the REHAB24 subset; total about 200 MB")
+    parser.add_argument("--with-hsipu-probe",action="store_true",help="Include two 19 KB HSiPu2 CSV format probes; no quality scoring")
     args=parser.parse_args(); data=ROOT/"data/public"; rehab=data/"rehab26"
     for name,expected in LABELS.items():
         path=rehab/name
@@ -63,9 +64,17 @@ def main():
     if args.with_projection_audit or (data/"rehab24/poses").exists():
         from fetch_rehab24 import verify_or_fetch
         verify_or_fetch(args.verify_only); sources+=" + REHAB24-6 projected GT"
-    size=sum(p.stat().st_size for p in data.rglob("*.npy"))
+    npy_files=list(data.rglob("*.npy"))
+    size=sum(p.stat().st_size for p in npy_files)
+    files=len(npy_files)
+    if args.with_hsipu_probe or (data/"hsipu2/HSiPu2").exists():
+        from audit_hsipu2_probe import verify_or_fetch
+        probe=verify_or_fetch(download=not args.verify_only)
+        size+=probe["raw_pose_bytes"]; files+=probe["raw_pose_files"]
+        sources+=" + HSiPu2 format probe"
     if size>201_000_000: raise ValueError("Raw pose subset exceeds the approximately 200 MB budget")
-    print(json.dumps({"verified":True,"raw_pose_bytes":size,"raw_pose_files":len(list(data.rglob('*.npy'))),
+    print(json.dumps({"verified":True,"raw_pose_bytes":size,"raw_pose_files":files,
+        "npy_files":len(npy_files),
         "complete_video_downloaded":False,"source":sources}))
 
 

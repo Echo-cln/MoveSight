@@ -17,16 +17,29 @@ from pathlib import Path
 
 
 class RemoteZip(io.RawIOBase):
-    def __init__(self,url,max_transfer_bytes=200_000_000):
+    def __init__(self,url,max_transfer_bytes=200_000_000,*,expected_archive_bytes=None):
         self.url=url
         self.transferred_bytes=0
         self.max_transfer_bytes=max_transfer_bytes
-        response,data=self._request("bytes=-65557")
+        if expected_archive_bytes is not None:
+            if type(expected_archive_bytes) is not int or expected_archive_bytes<=0:
+                raise ValueError("Expected archive size must be a positive integer from source metadata")
+            start=max(0,expected_archive_bytes-65557)
+            range_header=f"bytes={start}-{expected_archive_bytes-1}"
+        else:
+            range_header="bytes=-65557"
+        response,data=self._request(range_header)
         match=re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)",response)
         if not match:
             raise OSError("Server did not return a bounded Content-Range")
-        self.size=int(match[3]); self.position=0
-        self.tail_start=int(match[1]); self.tail=data
+        start,end,total=map(int,match.groups())
+        if (total<=0 or start!=max(0,total-65557) or end!=total-1
+                or len(data)!=end-start+1):
+            raise OSError("Archive tail does not match the requested ZIP bytes")
+        if expected_archive_bytes is not None and total!=expected_archive_bytes:
+            raise OSError("Archive size changed from source metadata")
+        self.size=total; self.position=0
+        self.tail_start=start; self.tail=data
 
     def _request(self,range_header):
         for attempt in range(4):
@@ -71,9 +84,9 @@ class RemoteZip(io.RawIOBase):
         return data
 
 
-def fetch(url,out,pattern,list_only=False,max_compressed_mb=16):
+def fetch(url,out,pattern,list_only=False,max_compressed_mb=16,*,expected_archive_bytes=None):
     out=out.resolve()
-    with RemoteZip(url) as remote,zipfile.ZipFile(remote) as archive:
+    with RemoteZip(url,expected_archive_bytes=expected_archive_bytes) as remote,zipfile.ZipFile(remote) as archive:
         selected=[i for i in archive.infolist() if not i.is_dir() and re.search(pattern,i.filename)]
         print(json.dumps([{"name":i.filename,"compressed_bytes":i.compress_size,"bytes":i.file_size}
                           for i in selected],ensure_ascii=False,indent=2),flush=True)
@@ -120,4 +133,7 @@ if __name__=="__main__":
     p.add_argument("--pattern",required=True)
     p.add_argument("--list-only",action="store_true")
     p.add_argument("--max-compressed-mb",type=int,default=16)
-    a=p.parse_args(); fetch(a.url,a.out,a.pattern,a.list_only,a.max_compressed_mb)
+    p.add_argument("--expected-archive-bytes",type=int,
+                   help="Published archive size; use an explicit tail range for servers that reject suffix ranges")
+    a=p.parse_args(); fetch(a.url,a.out,a.pattern,a.list_only,a.max_compressed_mb,
+                          expected_archive_bytes=a.expected_archive_bytes)
