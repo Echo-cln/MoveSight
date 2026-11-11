@@ -1,0 +1,2452 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "notice": "纯合成协议样例。坐标、时间、置信度、提示及回执均为占位数据；不来自模型、真人实验或实际TTS，不构成科学阈值或动作标准。",
+  "cases": [
+    {
+      "name": "normal_completed_pass",
+      "description": "正常完整往返，所有必检项通过。",
+      "context": {
+        "session_id": "demo-session",
+        "set_id": "demo-set-normal_completed_pass",
+        "context_rev": 1,
+        "exercise_id": "squat",
+        "selection_mode": "manual",
+        "assessment_profile_id": "squat_side_v1",
+        "required_check_ids": [
+          "squat_depth",
+          "squat_torso_control"
+        ],
+        "config_hash": "demo-config-not-a-production-hash",
+        "mode": "live"
+      },
+      "paired_frame": {
+        "pose": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 1,
+            "frame_id": 40,
+            "t_ms": 2000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1002000000000
+          },
+          "landmarks": [
+            {
+              "x": 0.2,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            }
+          ],
+          "tracking_status": "tracked",
+          "view": "left_side",
+          "view_source": "manual",
+          "view_confidence": null,
+          "reason_codes": []
+        },
+        "motion": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 1,
+            "frame_id": 40,
+            "t_ms": 2000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1002000000000
+          },
+          "set_id": "demo-set-normal_completed_pass",
+          "exercise_id": "squat",
+          "phase": "ready",
+          "phase_started_ms": 2000,
+          "active_rep_id": null,
+          "completed_reps": 1,
+          "can_count": true,
+          "reason_codes": [],
+          "candidate_exercise_id": null,
+          "candidate_confidence": null
+        }
+      },
+      "rep_events": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-start-normal_completed_pass",
+            "session_id": "demo-session",
+            "set_id": "demo-set-normal_completed_pass",
+            "context_rev": 1,
+            "source_t_ms": 1000,
+            "emitted_mono_ns": 1001000000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.started",
+          "rep_id": "demo-rep-normal_completed_pass",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 1000,
+          "start_frame_id": 10,
+          "status": "started",
+          "end_ms": null,
+          "end_frame_id": null,
+          "completed_index": null,
+          "reason_code": null
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-close-normal_completed_pass",
+            "session_id": "demo-session",
+            "set_id": "demo-set-normal_completed_pass",
+            "context_rev": 1,
+            "source_t_ms": 2000,
+            "emitted_mono_ns": 1002010000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.closed",
+          "rep_id": "demo-rep-normal_completed_pass",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 1000,
+          "start_frame_id": 10,
+          "status": "completed",
+          "end_ms": 2000,
+          "end_frame_id": 40,
+          "completed_index": 1,
+          "reason_code": null
+        }
+      ],
+      "quality": {
+        "meta": {
+          "schema_version": "1.0.0",
+          "event_id": "demo-quality-normal_completed_pass",
+          "session_id": "demo-session",
+          "set_id": "demo-set-normal_completed_pass",
+          "context_rev": 1,
+          "source_t_ms": 2000,
+          "emitted_mono_ns": 1002020000000,
+          "producer": "coaching"
+        },
+        "event_type": "quality.updated",
+        "rep_id": "demo-rep-normal_completed_pass",
+        "assessment_profile_id": "squat_side_v1",
+        "stage": "final",
+        "revision": 1,
+        "overall": "pass",
+        "checks": [
+          {
+            "check_id": "squat_depth",
+            "verdict": "pass",
+            "reason_code": null,
+            "start_ms": 1000,
+            "end_ms": 2000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          },
+          {
+            "check_id": "squat_torso_control",
+            "verdict": "pass",
+            "reason_code": null,
+            "start_ms": 1000,
+            "end_ms": 2000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          }
+        ]
+      },
+      "feedback": [],
+      "delivery": []
+    },
+    {
+      "name": "shallow_completed_fail",
+      "description": "浅但真实的完整往返；周期完成，深度检查失败。",
+      "context": {
+        "session_id": "demo-session",
+        "set_id": "demo-set-shallow_completed_fail",
+        "context_rev": 2,
+        "exercise_id": "squat",
+        "selection_mode": "manual",
+        "assessment_profile_id": "squat_side_v1",
+        "required_check_ids": [
+          "squat_depth",
+          "squat_torso_control"
+        ],
+        "config_hash": "demo-config-not-a-production-hash",
+        "mode": "live"
+      },
+      "paired_frame": {
+        "pose": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 2,
+            "frame_id": 140,
+            "t_ms": 7000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1007000000000
+          },
+          "landmarks": [
+            {
+              "x": 0.2,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            }
+          ],
+          "tracking_status": "tracked",
+          "view": "left_side",
+          "view_source": "manual",
+          "view_confidence": null,
+          "reason_codes": []
+        },
+        "motion": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 2,
+            "frame_id": 140,
+            "t_ms": 7000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1007000000000
+          },
+          "set_id": "demo-set-shallow_completed_fail",
+          "exercise_id": "squat",
+          "phase": "ready",
+          "phase_started_ms": 7000,
+          "active_rep_id": null,
+          "completed_reps": 1,
+          "can_count": true,
+          "reason_codes": [],
+          "candidate_exercise_id": null,
+          "candidate_confidence": null
+        }
+      },
+      "rep_events": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-start-shallow_completed_fail",
+            "session_id": "demo-session",
+            "set_id": "demo-set-shallow_completed_fail",
+            "context_rev": 2,
+            "source_t_ms": 6000,
+            "emitted_mono_ns": 1006000000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.started",
+          "rep_id": "demo-rep-shallow_completed_fail",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 6000,
+          "start_frame_id": 110,
+          "status": "started",
+          "end_ms": null,
+          "end_frame_id": null,
+          "completed_index": null,
+          "reason_code": null
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-close-shallow_completed_fail",
+            "session_id": "demo-session",
+            "set_id": "demo-set-shallow_completed_fail",
+            "context_rev": 2,
+            "source_t_ms": 7000,
+            "emitted_mono_ns": 1007010000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.closed",
+          "rep_id": "demo-rep-shallow_completed_fail",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 6000,
+          "start_frame_id": 110,
+          "status": "completed",
+          "end_ms": 7000,
+          "end_frame_id": 140,
+          "completed_index": 1,
+          "reason_code": null
+        }
+      ],
+      "quality": {
+        "meta": {
+          "schema_version": "1.0.0",
+          "event_id": "demo-quality-shallow_completed_fail",
+          "session_id": "demo-session",
+          "set_id": "demo-set-shallow_completed_fail",
+          "context_rev": 2,
+          "source_t_ms": 7000,
+          "emitted_mono_ns": 1007020000000,
+          "producer": "coaching"
+        },
+        "event_type": "quality.updated",
+        "rep_id": "demo-rep-shallow_completed_fail",
+        "assessment_profile_id": "squat_side_v1",
+        "stage": "final",
+        "revision": 1,
+        "overall": "fail",
+        "checks": [
+          {
+            "check_id": "squat_depth",
+            "verdict": "fail",
+            "reason_code": null,
+            "start_ms": 6000,
+            "end_ms": 7000,
+            "confidence": null,
+            "severity": "medium",
+            "metrics": []
+          },
+          {
+            "check_id": "squat_torso_control",
+            "verdict": "pass",
+            "reason_code": null,
+            "start_ms": 6000,
+            "end_ms": 7000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          }
+        ]
+      },
+      "feedback": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-feedback-event-shallow",
+            "session_id": "demo-session",
+            "set_id": "demo-set-shallow_completed_fail",
+            "context_rev": 2,
+            "source_t_ms": 7000,
+            "emitted_mono_ns": 1007030000000,
+            "producer": "coaching"
+          },
+          "event_type": "feedback.requested",
+          "feedback_id": "demo-feedback-shallow",
+          "rep_id": "demo-rep-shallow_completed_fail",
+          "source_event_ids": [
+            "demo-quality-shallow_completed_fail"
+          ],
+          "source_frame_id": 140,
+          "template_id": "demo_squat_depth_next_rep",
+          "text": "模拟提示：下一次请关注深蹲幅度。",
+          "channels": [
+            "text",
+            "voice"
+          ],
+          "priority": 50,
+          "dedupe_key": "demo-set-shallow_completed_fail:squat_depth",
+          "ttl_ms": 2000
+        }
+      ],
+      "delivery": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-delivery-0",
+            "session_id": "demo-session",
+            "set_id": "demo-set-shallow_completed_fail",
+            "context_rev": 2,
+            "source_t_ms": 7000,
+            "emitted_mono_ns": 1007040000000,
+            "producer": "application"
+          },
+          "event_type": "feedback.delivery",
+          "feedback_id": "demo-feedback-shallow",
+          "channel": "text",
+          "status": "displayed",
+          "reason_code": null,
+          "delivered_mono_ns": 1007040000000
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-delivery-1",
+            "session_id": "demo-session",
+            "set_id": "demo-set-shallow_completed_fail",
+            "context_rev": 2,
+            "source_t_ms": 7000,
+            "emitted_mono_ns": 1007080000000,
+            "producer": "application"
+          },
+          "event_type": "feedback.delivery",
+          "feedback_id": "demo-feedback-shallow",
+          "channel": "voice",
+          "status": "started",
+          "reason_code": null,
+          "delivered_mono_ns": 1007080000000
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-delivery-2",
+            "session_id": "demo-session",
+            "set_id": "demo-set-shallow_completed_fail",
+            "context_rev": 2,
+            "source_t_ms": 7000,
+            "emitted_mono_ns": 1007580000000,
+            "producer": "application"
+          },
+          "event_type": "feedback.delivery",
+          "feedback_id": "demo-feedback-shallow",
+          "channel": "voice",
+          "status": "completed",
+          "reason_code": null,
+          "delivered_mono_ns": 1007580000000
+        }
+      ]
+    },
+    {
+      "name": "low_visibility_completed_unknown",
+      "description": "膝髋踝计数点可见；肩部不足以判断躯干检查，整体未知。",
+      "context": {
+        "session_id": "demo-session",
+        "set_id": "demo-set-low_visibility_completed_unknown",
+        "context_rev": 3,
+        "exercise_id": "squat",
+        "selection_mode": "manual",
+        "assessment_profile_id": "squat_side_v1",
+        "required_check_ids": [
+          "squat_depth",
+          "squat_torso_control"
+        ],
+        "config_hash": "demo-config-not-a-production-hash",
+        "mode": "live"
+      },
+      "paired_frame": {
+        "pose": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 3,
+            "frame_id": 240,
+            "t_ms": 12000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1012000000000
+          },
+          "landmarks": [
+            {
+              "x": 0.2,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            null,
+            null,
+            {
+              "x": 0.28,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            }
+          ],
+          "tracking_status": "low_quality",
+          "view": "left_side",
+          "view_source": "manual",
+          "view_confidence": null,
+          "reason_codes": [
+            "LOW_VISIBILITY"
+          ]
+        },
+        "motion": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 3,
+            "frame_id": 240,
+            "t_ms": 12000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1012000000000
+          },
+          "set_id": "demo-set-low_visibility_completed_unknown",
+          "exercise_id": "squat",
+          "phase": "ready",
+          "phase_started_ms": 12000,
+          "active_rep_id": null,
+          "completed_reps": 1,
+          "can_count": true,
+          "reason_codes": [],
+          "candidate_exercise_id": null,
+          "candidate_confidence": null
+        }
+      },
+      "rep_events": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-start-low_visibility_completed_unknown",
+            "session_id": "demo-session",
+            "set_id": "demo-set-low_visibility_completed_unknown",
+            "context_rev": 3,
+            "source_t_ms": 11000,
+            "emitted_mono_ns": 1011000000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.started",
+          "rep_id": "demo-rep-low_visibility_completed_unknown",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 11000,
+          "start_frame_id": 210,
+          "status": "started",
+          "end_ms": null,
+          "end_frame_id": null,
+          "completed_index": null,
+          "reason_code": null
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-close-low_visibility_completed_unknown",
+            "session_id": "demo-session",
+            "set_id": "demo-set-low_visibility_completed_unknown",
+            "context_rev": 3,
+            "source_t_ms": 12000,
+            "emitted_mono_ns": 1012010000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.closed",
+          "rep_id": "demo-rep-low_visibility_completed_unknown",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 11000,
+          "start_frame_id": 210,
+          "status": "completed",
+          "end_ms": 12000,
+          "end_frame_id": 240,
+          "completed_index": 1,
+          "reason_code": null
+        }
+      ],
+      "quality": {
+        "meta": {
+          "schema_version": "1.0.0",
+          "event_id": "demo-quality-low_visibility_completed_unknown",
+          "session_id": "demo-session",
+          "set_id": "demo-set-low_visibility_completed_unknown",
+          "context_rev": 3,
+          "source_t_ms": 12000,
+          "emitted_mono_ns": 1012020000000,
+          "producer": "coaching"
+        },
+        "event_type": "quality.updated",
+        "rep_id": "demo-rep-low_visibility_completed_unknown",
+        "assessment_profile_id": "squat_side_v1",
+        "stage": "final",
+        "revision": 1,
+        "overall": "unknown",
+        "checks": [
+          {
+            "check_id": "squat_depth",
+            "verdict": "pass",
+            "reason_code": null,
+            "start_ms": 11000,
+            "end_ms": 12000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          },
+          {
+            "check_id": "squat_torso_control",
+            "verdict": "unknown",
+            "reason_code": "LOW_VISIBILITY",
+            "start_ms": 11000,
+            "end_ms": 12000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          }
+        ]
+      },
+      "feedback": [],
+      "delivery": []
+    },
+    {
+      "name": "paused_aborted_not_scored",
+      "description": "动作中暂停，活动尝试中止；不计完成，不作逐次评分。",
+      "context": {
+        "session_id": "demo-session",
+        "set_id": "demo-set-paused_aborted_not_scored",
+        "context_rev": 4,
+        "exercise_id": "squat",
+        "selection_mode": "manual",
+        "assessment_profile_id": "squat_side_v1",
+        "required_check_ids": [
+          "squat_depth",
+          "squat_torso_control"
+        ],
+        "config_hash": "demo-config-not-a-production-hash",
+        "mode": "live"
+      },
+      "paired_frame": {
+        "pose": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 4,
+            "frame_id": 340,
+            "t_ms": 17000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1017000000000
+          },
+          "landmarks": [
+            {
+              "x": 0.2,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            }
+          ],
+          "tracking_status": "tracked",
+          "view": "left_side",
+          "view_source": "manual",
+          "view_confidence": null,
+          "reason_codes": []
+        },
+        "motion": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 4,
+            "frame_id": 340,
+            "t_ms": 17000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1017000000000
+          },
+          "set_id": "demo-set-paused_aborted_not_scored",
+          "exercise_id": "squat",
+          "phase": "unknown",
+          "phase_started_ms": null,
+          "active_rep_id": null,
+          "completed_reps": 0,
+          "can_count": false,
+          "reason_codes": [
+            "PAUSED"
+          ],
+          "candidate_exercise_id": null,
+          "candidate_confidence": null
+        }
+      },
+      "rep_events": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-start-paused_aborted_not_scored",
+            "session_id": "demo-session",
+            "set_id": "demo-set-paused_aborted_not_scored",
+            "context_rev": 4,
+            "source_t_ms": 16000,
+            "emitted_mono_ns": 1016000000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.started",
+          "rep_id": "demo-rep-paused_aborted_not_scored",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 16000,
+          "start_frame_id": 310,
+          "status": "started",
+          "end_ms": null,
+          "end_frame_id": null,
+          "completed_index": null,
+          "reason_code": null
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-close-paused_aborted_not_scored",
+            "session_id": "demo-session",
+            "set_id": "demo-set-paused_aborted_not_scored",
+            "context_rev": 4,
+            "source_t_ms": 17000,
+            "emitted_mono_ns": 1017010000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.closed",
+          "rep_id": "demo-rep-paused_aborted_not_scored",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 16000,
+          "start_frame_id": 310,
+          "status": "aborted",
+          "end_ms": 17000,
+          "end_frame_id": 340,
+          "completed_index": null,
+          "reason_code": "PAUSED"
+        }
+      ],
+      "quality": {
+        "meta": {
+          "schema_version": "1.0.0",
+          "event_id": "demo-quality-paused_aborted_not_scored",
+          "session_id": "demo-session",
+          "set_id": "demo-set-paused_aborted_not_scored",
+          "context_rev": 4,
+          "source_t_ms": 17000,
+          "emitted_mono_ns": 1017020000000,
+          "producer": "coaching"
+        },
+        "event_type": "quality.updated",
+        "rep_id": "demo-rep-paused_aborted_not_scored",
+        "assessment_profile_id": "squat_side_v1",
+        "stage": "final",
+        "revision": 1,
+        "overall": "not_scored",
+        "checks": [
+          {
+            "check_id": "squat_depth",
+            "verdict": "unknown",
+            "reason_code": "EVALUATION_INCOMPLETE",
+            "start_ms": 16000,
+            "end_ms": 17000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          },
+          {
+            "check_id": "squat_torso_control",
+            "verdict": "unknown",
+            "reason_code": "EVALUATION_INCOMPLETE",
+            "start_ms": 16000,
+            "end_ms": 17000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          }
+        ]
+      },
+      "feedback": [],
+      "delivery": []
+    },
+    {
+      "name": "mixed_fail_unknown",
+      "description": "深度已失败且躯干未知；整体失败，保留未知详情。",
+      "context": {
+        "session_id": "demo-session",
+        "set_id": "demo-set-mixed_fail_unknown",
+        "context_rev": 5,
+        "exercise_id": "squat",
+        "selection_mode": "manual",
+        "assessment_profile_id": "squat_side_v1",
+        "required_check_ids": [
+          "squat_depth",
+          "squat_torso_control"
+        ],
+        "config_hash": "demo-config-not-a-production-hash",
+        "mode": "live"
+      },
+      "paired_frame": {
+        "pose": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 5,
+            "frame_id": 440,
+            "t_ms": 22000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1022000000000
+          },
+          "landmarks": [
+            {
+              "x": 0.2,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            null,
+            null,
+            {
+              "x": 0.28,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            }
+          ],
+          "tracking_status": "low_quality",
+          "view": "left_side",
+          "view_source": "manual",
+          "view_confidence": null,
+          "reason_codes": [
+            "LOW_VISIBILITY"
+          ]
+        },
+        "motion": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 5,
+            "frame_id": 440,
+            "t_ms": 22000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1022000000000
+          },
+          "set_id": "demo-set-mixed_fail_unknown",
+          "exercise_id": "squat",
+          "phase": "ready",
+          "phase_started_ms": 22000,
+          "active_rep_id": null,
+          "completed_reps": 1,
+          "can_count": true,
+          "reason_codes": [],
+          "candidate_exercise_id": null,
+          "candidate_confidence": null
+        }
+      },
+      "rep_events": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-start-mixed_fail_unknown",
+            "session_id": "demo-session",
+            "set_id": "demo-set-mixed_fail_unknown",
+            "context_rev": 5,
+            "source_t_ms": 21000,
+            "emitted_mono_ns": 1021000000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.started",
+          "rep_id": "demo-rep-mixed_fail_unknown",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 21000,
+          "start_frame_id": 410,
+          "status": "started",
+          "end_ms": null,
+          "end_frame_id": null,
+          "completed_index": null,
+          "reason_code": null
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-close-mixed_fail_unknown",
+            "session_id": "demo-session",
+            "set_id": "demo-set-mixed_fail_unknown",
+            "context_rev": 5,
+            "source_t_ms": 22000,
+            "emitted_mono_ns": 1022010000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.closed",
+          "rep_id": "demo-rep-mixed_fail_unknown",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 21000,
+          "start_frame_id": 410,
+          "status": "completed",
+          "end_ms": 22000,
+          "end_frame_id": 440,
+          "completed_index": 1,
+          "reason_code": null
+        }
+      ],
+      "quality": {
+        "meta": {
+          "schema_version": "1.0.0",
+          "event_id": "demo-quality-mixed_fail_unknown",
+          "session_id": "demo-session",
+          "set_id": "demo-set-mixed_fail_unknown",
+          "context_rev": 5,
+          "source_t_ms": 22000,
+          "emitted_mono_ns": 1022020000000,
+          "producer": "coaching"
+        },
+        "event_type": "quality.updated",
+        "rep_id": "demo-rep-mixed_fail_unknown",
+        "assessment_profile_id": "squat_side_v1",
+        "stage": "final",
+        "revision": 1,
+        "overall": "fail",
+        "checks": [
+          {
+            "check_id": "squat_depth",
+            "verdict": "fail",
+            "reason_code": null,
+            "start_ms": 21000,
+            "end_ms": 22000,
+            "confidence": null,
+            "severity": "medium",
+            "metrics": []
+          },
+          {
+            "check_id": "squat_torso_control",
+            "verdict": "unknown",
+            "reason_code": "LOW_VISIBILITY",
+            "start_ms": 21000,
+            "end_ms": 22000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          }
+        ]
+      },
+      "feedback": [],
+      "delivery": []
+    },
+    {
+      "name": "incomplete_not_scored",
+      "description": "观测连续但候选未形成完整周期；不计完成，不作逐次评分。",
+      "context": {
+        "session_id": "demo-session",
+        "set_id": "demo-set-incomplete_not_scored",
+        "context_rev": 6,
+        "exercise_id": "squat",
+        "selection_mode": "manual",
+        "assessment_profile_id": "squat_side_v1",
+        "required_check_ids": [
+          "squat_depth",
+          "squat_torso_control"
+        ],
+        "config_hash": "demo-config-not-a-production-hash",
+        "mode": "live"
+      },
+      "paired_frame": {
+        "pose": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 6,
+            "frame_id": 540,
+            "t_ms": 27000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1027000000000
+          },
+          "landmarks": [
+            {
+              "x": 0.2,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.1,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.23,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.36,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.49,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.44,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.52,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.6,
+              "y": 0.62,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.2,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.28,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            },
+            {
+              "x": 0.36,
+              "y": 0.75,
+              "z": 0.0,
+              "visibility": 0.9,
+              "presence": null
+            }
+          ],
+          "tracking_status": "tracked",
+          "view": "left_side",
+          "view_source": "manual",
+          "view_confidence": null,
+          "reason_codes": []
+        },
+        "motion": {
+          "meta": {
+            "schema_version": "1.0.0",
+            "session_id": "demo-session",
+            "context_rev": 6,
+            "frame_id": 540,
+            "t_ms": 27000,
+            "width": 1280,
+            "height": 720,
+            "captured_mono_ns": 1027000000000
+          },
+          "set_id": "demo-set-incomplete_not_scored",
+          "exercise_id": "squat",
+          "phase": "ready",
+          "phase_started_ms": 27000,
+          "active_rep_id": null,
+          "completed_reps": 0,
+          "can_count": true,
+          "reason_codes": [],
+          "candidate_exercise_id": null,
+          "candidate_confidence": null
+        }
+      },
+      "rep_events": [
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-start-incomplete_not_scored",
+            "session_id": "demo-session",
+            "set_id": "demo-set-incomplete_not_scored",
+            "context_rev": 6,
+            "source_t_ms": 26000,
+            "emitted_mono_ns": 1026000000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.started",
+          "rep_id": "demo-rep-incomplete_not_scored",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 26000,
+          "start_frame_id": 510,
+          "status": "started",
+          "end_ms": null,
+          "end_frame_id": null,
+          "completed_index": null,
+          "reason_code": null
+        },
+        {
+          "meta": {
+            "schema_version": "1.0.0",
+            "event_id": "demo-close-incomplete_not_scored",
+            "session_id": "demo-session",
+            "set_id": "demo-set-incomplete_not_scored",
+            "context_rev": 6,
+            "source_t_ms": 27000,
+            "emitted_mono_ns": 1027010000000,
+            "producer": "motion"
+          },
+          "event_type": "rep.closed",
+          "rep_id": "demo-rep-incomplete_not_scored",
+          "exercise_id": "squat",
+          "attempt_index": 1,
+          "start_ms": 26000,
+          "start_frame_id": 510,
+          "status": "incomplete",
+          "end_ms": 27000,
+          "end_frame_id": 540,
+          "completed_index": null,
+          "reason_code": "CYCLE_INCOMPLETE"
+        }
+      ],
+      "quality": {
+        "meta": {
+          "schema_version": "1.0.0",
+          "event_id": "demo-quality-incomplete_not_scored",
+          "session_id": "demo-session",
+          "set_id": "demo-set-incomplete_not_scored",
+          "context_rev": 6,
+          "source_t_ms": 27000,
+          "emitted_mono_ns": 1027020000000,
+          "producer": "coaching"
+        },
+        "event_type": "quality.updated",
+        "rep_id": "demo-rep-incomplete_not_scored",
+        "assessment_profile_id": "squat_side_v1",
+        "stage": "final",
+        "revision": 1,
+        "overall": "not_scored",
+        "checks": [
+          {
+            "check_id": "squat_depth",
+            "verdict": "unknown",
+            "reason_code": "EVALUATION_INCOMPLETE",
+            "start_ms": 26000,
+            "end_ms": 27000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          },
+          {
+            "check_id": "squat_torso_control",
+            "verdict": "unknown",
+            "reason_code": "EVALUATION_INCOMPLETE",
+            "start_ms": 26000,
+            "end_ms": 27000,
+            "confidence": null,
+            "severity": null,
+            "metrics": []
+          }
+        ]
+      },
+      "feedback": [],
+      "delivery": []
+    }
+  ],
+  "no_person_pair": {
+    "pose": {
+      "meta": {
+        "schema_version": "1.0.0",
+        "session_id": "demo-session",
+        "context_rev": 7,
+        "frame_id": 700,
+        "t_ms": 35000,
+        "width": 1280,
+        "height": 720,
+        "captured_mono_ns": 1035000000000
+      },
+      "landmarks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "tracking_status": "no_person",
+      "view": "unknown",
+      "view_source": "unknown",
+      "view_confidence": null,
+      "reason_codes": [
+        "NO_PERSON"
+      ]
+    },
+    "motion": {
+      "meta": {
+        "schema_version": "1.0.0",
+        "session_id": "demo-session",
+        "context_rev": 7,
+        "frame_id": 700,
+        "t_ms": 35000,
+        "width": 1280,
+        "height": 720,
+        "captured_mono_ns": 1035000000000
+      },
+      "set_id": "demo-set-no-person",
+      "exercise_id": "squat",
+      "phase": "unknown",
+      "phase_started_ms": null,
+      "active_rep_id": null,
+      "completed_reps": 0,
+      "can_count": false,
+      "reason_codes": [
+        "NO_PERSON"
+      ],
+      "candidate_exercise_id": null,
+      "candidate_confidence": null
+    }
+  },
+  "empty_stop_boundary": {
+    "context_rev": 8,
+    "set_id": "demo-empty-set",
+    "at_t_ms": 0,
+    "last_frame_id": null,
+    "reason": "stop"
+  }
+}
