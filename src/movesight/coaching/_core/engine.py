@@ -106,6 +106,8 @@ class RuleBasedCoachingEngine:
             integer(meta.source_t_ms, "source_t_ms")
             integer(meta.emitted_mono_ns, "emitted_mono_ns")
             require(meta.source_t_ms <= at_ms, "FUTURE_EVENT")
+            require(meta.emitted_mono_ns <= self.clock.now_ns(), "FUTURE_EVENT",
+                    "Motion emission is ahead of the shared monotonic clock")
             if meta.event_id in self._seen or meta.event_id in local_seen:
                 previous = self._seen.get(meta.event_id, local_seen.get(meta.event_id))
                 require(previous == event, "EVENT_ID_CONFLICT")
@@ -212,6 +214,8 @@ class RuleBasedCoachingEngine:
         self._check_context(context)
         require(self._accepting, "CONTEXT_STOPPED", "reset a new revision before resuming")
         pair_valid(pose, motion, context)
+        require(pose.meta.captured_mono_ns <= self.clock.now_ns(), "FUTURE_CAPTURE",
+                "Capture is ahead of the shared monotonic clock")
         incoming = (pose, motion, context)
         if self._last_frame and pose.meta.frame_id == self._last_frame[0].meta.frame_id:
             require(incoming == self._last_frame, "FRAME_PAYLOAD_CONFLICT")

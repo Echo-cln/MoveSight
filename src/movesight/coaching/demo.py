@@ -8,6 +8,7 @@ import csv
 import math
 from dataclasses import asdict, replace
 from pathlib import Path
+from .version import VERSION
 
 from movesight.contracts.models import (
     AnalysisContext, Boundary, EventMeta, FeedbackAck, FrameMeta, Landmark, MotionFrame,
@@ -39,7 +40,7 @@ SCENARIOS = {
 
 def experimental_config() -> CoachingConfig:
     base = CoachingConfig()
-    return replace(base, config_version="c-coaching-0.4.0-experimental-demo",
+    return replace(base, config_version=f"c-coaching-{VERSION}-experimental-demo",
                    rules=replace(base.rules, experimental_rules_enabled=True),
                    feedback=replace(base.feedback, voice_enabled=True))
 
@@ -210,7 +211,7 @@ def export_result(result: dict, output_dir: str | Path, *, origin: str) -> dict:
     write_json(out / "manifest.json", {
         "schema_version": "2.0.0", "source_synthetic": result["header"]["synthetic"],
         "config_hash": result["header"].get("session_config_hash", result["config"].digest()),
-        "coaching_config_hash": result["config"].digest(), "coaching_version": "0.4.0",
+        "coaching_config_hash": result["config"].digest(), "coaching_version": VERSION,
         "source_origin": origin, "notes": "Harness output. Reanalysis must get new IDs before DB import.",
     })
     columns = ["session_id", "set_id", "rep_id", "check_id", "verdict", "start_ms", "end_ms",

@@ -90,6 +90,25 @@ class EngineTests(unittest.TestCase):
         h.send((pose, motion))
         self.assertEqual(h.engine.open_rep_ids, ("r1",))
 
+    def test_future_capture_is_rejected_before_start_is_consumed(self):
+        h=Harness()
+        pose,motion=h.frame(0,0,active="r1",events=(h.start(),))
+        future=replace(pose.meta,captured_mono_ns=10_000_000_000)
+        self.assertCode("FUTURE_CAPTURE",lambda:h.send((replace(pose,meta=future),
+            replace(motion,state=replace(motion.state,meta=future)))))
+        self.assertEqual(h.engine.open_rep_ids,())
+        h.send((pose,motion))
+        self.assertEqual(h.engine.open_rep_ids,("r1",))
+
+    def test_future_motion_emission_is_rejected_before_start_is_consumed(self):
+        h=Harness()
+        start=h.start()
+        future=replace(start,meta=replace(start.meta,emitted_mono_ns=10_000_000_000))
+        self.assertCode("FUTURE_EVENT",lambda:h.send(h.frame(0,0,active="r1",events=(future,))))
+        self.assertEqual(h.engine.open_rep_ids,())
+        h.send(h.frame(0,0,active="r1",events=(start,)))
+        self.assertEqual(h.engine.open_rep_ids,("r1",))
+
     def test_close_requires_start(self):
         h = Harness()
         close = h.close(h.start())
@@ -170,6 +189,7 @@ class EngineTests(unittest.TestCase):
         self.assertCode("MISSING_REP_CLOSE", lambda: h.engine.flush((), boundary, h.context))
         self.assertEqual(h.engine.open_rep_ids, ("r1",))
         closed = h.close(start, at=100, frame=0, status="aborted")
+        h.clock.set_ns(closed.meta.emitted_mono_ns)
         result = h.engine.flush((closed,), boundary, h.context)
         self.assertEqual(result.quality_events[0].overall, "not_scored")
         self.assertEqual(h.engine.open_rep_ids, ())
@@ -189,10 +209,24 @@ class EngineTests(unittest.TestCase):
         for i in range(1, 4):
             h.send(h.frame(i, i*100, active="r1", angle=145))
         close = h.close(start, at=400, frame=3)
+        h.clock.set_ns(close.meta.emitted_mono_ns)
         result = h.engine.flush((close,), Boundary(1, "set", 400, 3, "stop"), h.context)
         self.assertEqual(result.quality_events[0].overall, "fail")
         self.assertEqual(result.feedback_events, ())
         self.assertCode("CONTEXT_STOPPED", lambda: h.send(h.frame(4, 500, count=1)))
+
+    def test_future_flush_close_does_not_stop_the_context_or_consume_evidence(self):
+        h=Harness()
+        start=h.start()
+        h.send(h.frame(0,0,active="r1",events=(start,)))
+        close=h.close(start,at=100,frame=0,status="aborted")
+        boundary=Boundary(1,"set",100,0,"pause")
+        self.assertCode("FUTURE_EVENT",lambda:h.engine.flush((close,),boundary,h.context))
+        self.assertEqual(h.engine.open_rep_ids,("r1",))
+        h.clock.set_ns(close.meta.emitted_mono_ns)
+        result=h.engine.flush((close,),boundary,h.context)
+        self.assertEqual(result.quality_events[0].overall,"not_scored")
+        self.assertEqual(h.engine.open_rep_ids,())
 
     def test_same_set_resume_preserves_b_attempt_and_completed_sequences(self):
         h = Harness()

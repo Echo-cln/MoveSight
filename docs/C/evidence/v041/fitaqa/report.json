@@ -1,0 +1,60 @@
+{
+  "source": "https://huggingface.co/datasets/Kelly0510/FitAQA",
+  "revision": "97d3fd21ae5044ddfdf3278efa7a35a5e938eb4e",
+  "annotation_url": "https://huggingface.co/datasets/Kelly0510/FitAQA/resolve/97d3fd21ae5044ddfdf3278efa7a35a5e938eb4e/data/multiple_choice/test-00000-of-00001.parquet",
+  "annotation_sha256": "26fe661c5054dc64d9bb3b7ec267fc533ed3952907b8ffa763339b8328db461f",
+  "annotation_bytes": 179533,
+  "annotation_license": "Apache-2.0",
+  "annotation_rows": 5124,
+  "exact_pushup_judgement_rows": 83,
+  "counts_by_source": {
+    "EgoExo-Fitness": 30,
+    "QEVD-FIT-300k": 40,
+    "UCF101": 13
+  },
+  "candidate_rows": 21,
+  "candidate_counts": {
+    "EgoExo-Fitness": {
+      "rows": 5,
+      "author_error_rows": 5
+    },
+    "QEVD-FIT-300k": {
+      "rows": 13,
+      "author_error_rows": 8
+    },
+    "UCF101": {
+      "rows": 3,
+      "author_error_rows": 2
+    }
+  },
+  "source_access_checked_on": "2026-11-11",
+  "source_limits": {
+    "QEVD-FIT-300k": {
+      "reason": "source_media_not_acquired_under_provider_terms",
+      "url": "https://www.qualcomm.com/developer/software/qevd-dataset/downloads"
+    },
+    "EgoExo-Fitness": {
+      "reason": "provider_account_access_required",
+      "url": "https://huggingface.co/datasets/Lymann/EgoExo-Fitness"
+    },
+    "UCF101": {
+      "reason": "unhashed_frame_directory_without_exact_source_clip_mapping",
+      "url": "https://huggingface.co/datasets/Kelly0510/FitAQA/blob/97d3fd21ae5044ddfdf3278efa7a35a5e938eb4e/README.md#video-sources-and-preprocessing"
+    }
+  },
+  "label_rule": "gold != correct_form_option; form_error alone is not a positive label",
+  "excluded_exercises": [
+    "Knee Push-up"
+  ],
+  "runnable_quality_benchmark_rows": 0,
+  "videos_downloaded": 0,
+  "rep_boundaries_available": false,
+  "metrics_computed": false,
+  "next_steps": [
+    "Obtain authorized source media and match file-backed SHA-256 exactly.",
+    "Obtain the exact UCF101 directory-to-original-clip mapping before using its labels.",
+    "Retain clip-level label scope; never copy a clip label to every repetition.",
+    "Review label/check equivalence, both classes, viewpoints and observation confidence.",
+    "Freeze the evaluation plan before pose inference; keep these labels out of tuning."
+  ]
+}

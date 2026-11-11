@@ -21,6 +21,7 @@ from .evaluation import evaluate_csv
 from .io import write_json, write_jsonl, loads
 from .runtime import FakeClock, SequentialIds
 from .registry import definitions, snapshot
+from .version import VERSION
 
 MAPPING={"squat_depth":("ERR_SHALLOW_SQUAT",90,"squat_side_v1"),
          "squat_knee_alignment":("ERR_KNEES_INSIDE",0,"squat_front_v1")}
@@ -228,7 +229,7 @@ def assess_reps(reps,config,output_dir,*,provenance=(),export_trace=True):
 
 def run_sample(pose_file,labels_file,metadata_file,output_dir,*,limit_per_class=3,config=None,coordinate_mode="normalized"):
     if type(limit_per_class) is not int or not 1<=limit_per_class<=10: raise ValueError("limit_per_class must be in [1,10]")
-    cfg=config or replace(CoachingConfig(),config_version="c-0.4.0-public-smoke",
+    cfg=config or replace(CoachingConfig(),config_version=f"c-{VERSION}-public-smoke",
         rules=replace(CoachingConfig().rules,experimental_rules_enabled=True))
     cfg=replace(cfg,feedback=replace(cfg.feedback,voice_enabled=False))
     reps,provenance=prepare_recording(pose_file,labels_file,metadata_file,
