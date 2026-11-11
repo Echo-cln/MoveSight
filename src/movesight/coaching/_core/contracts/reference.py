@@ -166,7 +166,7 @@ class CheckResult:
     confidence: float | None
     severity: Severity | None
     metrics: tuple[Metric, ...]
-    check_version: str = "1.0.0"
+    check_version: str = "1.1.0"
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,7 +189,7 @@ class QualityEvent:
     revision: int
     overall: Literal["pass", "fail", "unknown", "not_scored"]
     checks: tuple[CheckResult, ...]
-    assessment_profile_version: str = "1.0.0"
+    assessment_profile_version: str = "1.1.0"
     config_hash: str = ""
     coaching_config_hash: str = ""
 

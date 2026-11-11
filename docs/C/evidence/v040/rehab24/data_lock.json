@@ -1,0 +1,91 @@
+{
+  "source": "https://zenodo.org/records/13305826",
+  "metadata": [
+    {
+      "path": "Segmentation.txt",
+      "url": "https://zenodo.org/records/13305826/files/Segmentation.txt?download=1",
+      "bytes": 1729,
+      "sha256": "e7c2c75469b7becf32e8deb115c0f0a5032d1ed571e1c7f6006ba2344f9a1895",
+      "published_md5": "5f2a5b886c6f794f03e1a8f642738c86"
+    },
+    {
+      "path": "Segmentation.csv",
+      "url": "https://zenodo.org/records/13305826/files/Segmentation.csv?download=1",
+      "bytes": 53290,
+      "sha256": "72c70bc7e56eafb132452a850f7a56d21c3cb4a602bab1e98370f9b606567100",
+      "published_md5": "90b8fbd7445dd050bf27b17126c78fbe"
+    },
+    {
+      "path": "joints_names.txt",
+      "url": "https://zenodo.org/records/13305826/files/joints_names.txt?download=1",
+      "bytes": 395,
+      "sha256": "f3aa2491e9fedaeb5af74606135c54bc3b1027ce6daf7f2a21c5c094853b5f5b",
+      "published_md5": "3f04a37cce43086b1ea1fa49f1e4514f"
+    }
+  ],
+  "poses": {
+    "source_url": "https://zenodo.org/records/13305826/files/2d_joints.zip?download=1",
+    "archive_bytes": 693401748,
+    "whole_archive_checksum_verified": false,
+    "member_integrity": "ZIP CRC checked by zipfile; SHA-256 recorded after extraction",
+    "files": [
+      {
+        "path": "Ex3/PM_010-c17-30fps.npy",
+        "bytes": 1693664,
+        "zip_crc32": "3a165aa8",
+        "sha256": "e5f50d67727b50fcd5b9e70d71ff0d6cc2e91aec2dce907bb8b72b29def87554"
+      },
+      {
+        "path": "Ex3/PM_011-c17-30fps.npy",
+        "bytes": 679872,
+        "zip_crc32": "16076070",
+        "sha256": "a06cfbb932e7c4b56ff0141f6b78aea5993f946826cc20edd285afa7ce280638"
+      },
+      {
+        "path": "Ex3/PM_030-c17-30fps.npy",
+        "bytes": 909504,
+        "zip_crc32": "c62ec5eb",
+        "sha256": "95184b28d071a6db0c8aed61a79e4dc79b181655f75a47dcd9ba81b51c4f97a5"
+      },
+      {
+        "path": "Ex3/PM_031-c17-30fps.npy",
+        "bytes": 679456,
+        "zip_crc32": "3e034090",
+        "sha256": "0de9f1575bb77ef0f4610ff9eee04fa18292caf1aa9f91bfaeb032740fc66365"
+      },
+      {
+        "path": "Ex3/PM_044-c17-30fps.npy",
+        "bytes": 671968,
+        "zip_crc32": "ff29a6ec",
+        "sha256": "ad8fd9353d334013143b14ae75332442c4f318ba40429042bd181b51996fcd2f"
+      },
+      {
+        "path": "Ex3/PM_045-c17-30fps.npy",
+        "bytes": 456064,
+        "zip_crc32": "4bb6a0c4",
+        "sha256": "e5144bc3b4e8c22dcfbdec2daa8eec904b3c8a387264a331a8becd81cf3d9a42"
+      },
+      {
+        "path": "Ex3/PM_107-c17-30fps.npy",
+        "bytes": 566720,
+        "zip_crc32": "d1ff4448",
+        "sha256": "1e67529cfe18d866ecd5699ce797534f95f435277e4065e6bba405d9dc649c20"
+      },
+      {
+        "path": "Ex3/PM_108-c17-30fps.npy",
+        "bytes": 1177408,
+        "zip_crc32": "cefc8528",
+        "sha256": "0b0218cf922bb22f86bd39a247f7f13f80bfc9ded628f0b77d0c77e496194a5c"
+      },
+      {
+        "path": "Ex3/PM_119-c17-30fps.npy",
+        "bytes": 631200,
+        "zip_crc32": "1bb7d71a",
+        "sha256": "52f322f5612c10533a21d95639314e8b4f67de7a23d2566107ee2c9d0bdc3fbf"
+      }
+    ],
+    "total_verified_bytes": 7465856,
+    "last_run_transferred_bytes": 6952390
+  },
+  "raw_pose_bytes": 7465856
+}

@@ -26,8 +26,11 @@ _SIDE = ("left_side", "right_side")
 
 
 def _definition(key, exercise, views, joints, metric, unit, passing, failing, keys):
-    return CheckDefinition(key, "1.0.0", exercise, views, joints, metric, unit,
-                           passing, failing, _UNKNOWN, keys)
+    range_rule=key in ("squat_depth","pushup_range")
+    unknown=_UNKNOWN+(("turning blind interval can hide a stable target window",) if range_rule else
+                     ("unobserved interval can hide a stable deviation",))
+    return CheckDefinition(key, "1.1.0", exercise, views, joints, metric, unit,
+                           passing, failing, unknown, keys)
 
 
 CHECKS = {d.check_id: d for d in (
@@ -70,4 +73,4 @@ PROFILES = {
     "pushup_side_v1": ("pushup", ("pushup_range", "pushup_trunk_control")),
     "pushup_range_demo_v1": ("pushup", ("pushup_range",)),
 }
-PROFILE_VERSIONS = {key: "1.0.0" for key in PROFILES}
+PROFILE_VERSIONS = {key: "1.1.0" for key in PROFILES}

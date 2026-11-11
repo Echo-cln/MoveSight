@@ -8,7 +8,9 @@ import zipfile
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-archive=root/"dist/MoveSight_C_V0.3.0.zip"
+sys.path.insert(0,str(root/"src"))
+from movesight.coaching.version import VERSION
+archive=root/f"dist/MoveSight_C_V{VERSION}.zip"
 dest=(root/"outputs"/("release_check_"+uuid.uuid4().hex)).resolve()
 dest.relative_to(root.resolve()); dest.mkdir(parents=True)
 with zipfile.ZipFile(archive) as package:
@@ -16,7 +18,7 @@ with zipfile.ZipFile(archive) as package:
     if bad: raise ValueError("Archive CRC failure: "+bad)
     for member in package.infolist(): (dest/member.filename).resolve().relative_to(dest)
     package.extractall(dest)
-project=dest/"MoveSight_C_V0.3.0"
+project=dest/f"MoveSight_C_V{VERSION}"
 manifest=json.loads((project/"RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
 for name,expected in manifest["files"].items():
     if hashlib.sha256((project/name).read_bytes()).hexdigest()!=expected: raise ValueError("Content hash mismatch: "+name)
@@ -30,5 +32,5 @@ for args in commands:
 report={"archive":archive.name,"archive_sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),
     "verified_files":len(manifest["files"]),"source_commit":manifest["source_commit"],
     "isolated_tests_demo_replay_passed":True,"raw_data_required_for_smoke":False,"commands":logs}
-(root/"dist/release_verification.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+(root/f"dist/release_verification_{VERSION}.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({k:v for k,v in report.items() if k!="commands"},indent=2))

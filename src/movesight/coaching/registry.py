@@ -8,6 +8,7 @@ from movesight.contracts.models import AssessmentProfile, CheckDefinition, SetCo
 from movesight.contracts.validation import validate
 from ._core.contracts.checks import CHECKS as _CHECKS, PROFILES, PROFILE_VERSIONS
 from .config import CoachingConfig
+from .version import VERSION
 
 
 def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
@@ -39,7 +40,7 @@ def profile(context: SetContext, config: CoachingConfig, items=None) -> Assessme
 
 
 def snapshot(config: CoachingConfig, context: SetContext | None = None) -> dict:
-    return {"coaching_version": "0.3.0", "wire_schema": "2.0.0",
+    return {"coaching_version": VERSION, "wire_schema": "2.0.0",
         "coaching_config_hash": config.digest(), "coaching_config": config.to_dict(),
         "checks": {key: asdict(item) for key, item in definitions(config).items()},
         "profile": asdict(profile(context, config)) if context is not None else None,

@@ -1,4 +1,4 @@
-"""Fetch/verify only the frozen ~193 MB real-pose subset, never whole videos."""
+"""Fetch/verify ~193 MB poses, optionally ~7.47 MB more projected GT; no whole videos."""
 import argparse
 import hashlib
 import json
@@ -29,6 +29,7 @@ def verified(folder,expected):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify-only",action="store_true")
+    parser.add_argument("--with-projection-audit",action="store_true",help="Include the REHAB24 subset; total about 200 MB")
     args=parser.parse_args(); data=ROOT/"data/public"; rehab=data/"rehab26"
     for name,expected in LABELS.items():
         path=rehab/name
@@ -58,10 +59,14 @@ def main():
     for path in metadata:
         row=json.loads(path.read_text(encoding="utf-8"))
         if row["video_payload_downloaded"] or row["width"]<=0 or row["height"]<=0: raise ValueError("Invalid metadata")
+    sources="REHAB26 + MM-Fit"
+    if args.with_projection_audit or (data/"rehab24/poses").exists():
+        from fetch_rehab24 import verify_or_fetch
+        verify_or_fetch(args.verify_only); sources+=" + REHAB24-6 projected GT"
     size=sum(p.stat().st_size for p in data.rglob("*.npy"))
-    if size>200_000_000: raise ValueError("Raw pose subset exceeds 200 MB")
+    if size>201_000_000: raise ValueError("Raw pose subset exceeds the approximately 200 MB budget")
     print(json.dumps({"verified":True,"raw_pose_bytes":size,"raw_pose_files":len(list(data.rglob('*.npy'))),
-        "complete_video_downloaded":False,"source":"REHAB26 + MM-Fit"}))
+        "complete_video_downloaded":False,"source":sources}))
 
 
 if __name__=="__main__": main()

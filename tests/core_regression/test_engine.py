@@ -124,6 +124,19 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(pair[1].state.completed_reps, 1)
         self.assertEqual(result.quality_events[-1].checks[1].verdict, "unknown")
 
+    def test_late_close_does_not_claim_the_delivery_frame_is_the_source(self):
+        h=Harness()
+        start=h.start()
+        h.send(h.frame(0,0,active="r1",angle=145,events=(start,)))
+        for i in range(1,4): h.send(h.frame(i,i*100,active="r1",angle=145))
+        close=h.close(start,at=400,frame=4)
+        result=h.send(h.frame(5,500,count=1,phase="ready",events=(close,)))
+        self.assertEqual(len(result.feedback_events),1)
+        feedback=result.feedback_events[0]
+        self.assertEqual(feedback.meta.source_t_ms,400)
+        self.assertIsNone(feedback.source_frame_id)
+        self.assertEqual(feedback.source_event_ids,(result.quality_events[0].meta.event_id,))
+
     def test_default_safe_rules_return_unknown_and_no_error_instruction(self):
         h = Harness(experimental=False)
         result, *_ = h.complete(angle=145)

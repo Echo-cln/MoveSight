@@ -267,7 +267,8 @@ class RuleBasedCoachingEngine:
         for quality in quality_events:
             validate(quality, context=context)
         feedback = tuple(f for quality in quality_events for f in
-                         self.feedback.propose(quality, context, source_frame_id=pose.meta.frame_id))
+                         self.feedback.propose(quality, context, source_frame_id=(pose.meta.frame_id
+                             if quality.meta.source_t_ms==pose.meta.t_ms else None)))
         self.feedback.expire()
         result = CoachingResult(tuple(quality_events), feedback)
         self._last_global_frame = (pose.meta.frame_id, pose.meta.t_ms)

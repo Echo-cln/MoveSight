@@ -219,6 +219,49 @@ class SideViewRuleTests(unittest.TestCase):
             samples[index] = replace(pose, landmarks=tuple(points)), motion
         self.assertEqual(self.evaluate(samples).reason_code, "TRACKING_GAP")
 
+    def test_missing_turning_window_cannot_be_evidence_of_insufficient_range(self):
+        for check in ("squat_depth","pushup_range"):
+            with self.subTest(check=check):
+                samples=make_samples([145]*20,check,times=[round(i*1000/30) for i in range(20)])
+                for i in range(8,12):
+                    pose,motion=samples[i]
+                    points=list(pose.landmarks); points[JOINTS[check][1]]=None
+                    samples[i]=replace(pose,landmarks=tuple(points)),motion
+                result=self.evaluate(samples,check)
+                self.assertEqual((result.verdict,result.reason_code),("unknown","TURNING_WINDOW_UNOBSERVED"))
+
+    def test_observed_good_range_survives_a_short_turning_occlusion(self):
+        samples=make_samples([100]*20,times=[round(i*1000/30) for i in range(20)])
+        for i in range(8,12):
+            pose,motion=samples[i]
+            points=list(pose.landmarks); points[25]=None
+            samples[i]=replace(pose,landmarks=tuple(points)),motion
+        self.assertEqual(self.evaluate(samples).verdict,"pass")
+
+    def test_reported_turning_onset_before_first_visible_frame_is_preserved(self):
+        samples=make_samples([145]*10,times=[0]+[300+round(i*1000/30) for i in range(9)])
+        samples=[(p,replace(m,phase="lowering" if i==0 else "turning",phase_started_ms=0 if i==0 else 100))
+                 for i,(p,m) in enumerate(samples)]
+        result=self.evaluate(samples)
+        self.assertEqual((result.verdict,result.reason_code),("unknown","TURNING_WINDOW_UNOBSERVED"))
+
+    def test_unobserved_trunk_interval_cannot_establish_a_whole_rep_pass(self):
+        samples=make_samples([175]*20,"pushup_trunk_control",times=[round(i*1000/30) for i in range(20)])
+        for i in range(8,12):
+            pose,motion=samples[i]
+            points=list(pose.landmarks); points[23]=None
+            samples[i]=replace(pose,landmarks=tuple(points)),motion
+        result=self.evaluate(samples,"pushup_trunk_control")
+        self.assertEqual((result.verdict,result.reason_code),("unknown","OBSERVATION_WINDOW_UNOBSERVED"))
+
+    def test_observed_trunk_failure_survives_an_unrelated_short_occlusion(self):
+        samples=make_samples([135]*20,"pushup_trunk_control",times=[round(i*1000/30) for i in range(20)])
+        for i in range(8,12):
+            pose,motion=samples[i]
+            points=list(pose.landmarks); points[23]=None
+            samples[i]=replace(pose,landmarks=tuple(points)),motion
+        self.assertEqual(self.evaluate(samples,"pushup_trunk_control").verdict,"fail")
+
 
 if __name__ == "__main__":
     unittest.main()

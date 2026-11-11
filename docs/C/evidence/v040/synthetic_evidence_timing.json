@@ -1,0 +1,190 @@
+{
+  "channels": {
+    "text": {
+      "actually_started_or_displayed": 6,
+      "cancelled_after_start": 0,
+      "matching": null,
+      "request_to_execution_ms": {
+        "max": 10.0,
+        "n": 6,
+        "p50": 10.0,
+        "p95": 10.0
+      },
+      "requests": 6,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    },
+    "voice": {
+      "actually_started_or_displayed": 6,
+      "cancelled_after_start": 0,
+      "matching": null,
+      "request_to_execution_ms": {
+        "max": 20.0,
+        "n": 6,
+        "p50": 20.0,
+        "p95": 20.0
+      },
+      "requests": 6,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    }
+  },
+  "evidence_timing_definition": "source-quality check windows on media time; end_ms is exclusive; end_ms-1 is the last evidence millisecond. All decided checks are listed, not an inferred template-to-check mapping. Waiting includes remaining phase/rep time; it is not wall-clock latency.",
+  "executed_after_ttl": 0,
+  "labeled_exposure_ms": null,
+  "latency_definition": "same-machine monotonic clocks; displayed/started only, completed is not onset",
+  "limitations": [
+    "request matching measures source association, not physical speech timing",
+    "camera latency requires genuine capture timestamps; offline/synthetic times are not real camera latency",
+    "targets and labeled exposure must cover the entire evaluated request population"
+  ],
+  "matches": [],
+  "matching_definition": "one-to-one maximum cardinality; scope+template+channel; source_t_ms in expanded half-open desired-request interval",
+  "source_evidence": [
+    {
+      "feedback_id": "c-demo-feedback-000004",
+      "quality_event_id": "c-demo-event-000002",
+      "quality_to_request_monotonic_ms": 0.0,
+      "source_quality_check_windows": [
+        {
+          "check_id": "squat_depth",
+          "end_ms": 3501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 3300,
+          "verdict": "fail"
+        }
+      ]
+    },
+    {
+      "feedback_id": "c-demo-feedback-000010",
+      "quality_event_id": "c-demo-event-000008",
+      "quality_to_request_monotonic_ms": 0.0,
+      "source_quality_check_windows": [
+        {
+          "check_id": "pushup_range",
+          "end_ms": 15501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 15300,
+          "verdict": "fail"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "end_ms": 15201,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 700,
+          "start_ms": 15000,
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "feedback_id": "c-demo-feedback-000013",
+      "quality_event_id": "c-demo-event-000011",
+      "quality_to_request_monotonic_ms": 0.0,
+      "source_quality_check_windows": [
+        {
+          "check_id": "pushup_trunk_control",
+          "end_ms": 18201,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 0,
+          "start_ms": 18000,
+          "verdict": "fail"
+        }
+      ]
+    },
+    {
+      "feedback_id": "c-demo-feedback-000020",
+      "quality_event_id": "c-demo-event-000018",
+      "quality_to_request_monotonic_ms": 0.0,
+      "source_quality_check_windows": [
+        {
+          "check_id": "squat_depth",
+          "end_ms": 27501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 27300,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "squat_torso_control",
+          "end_ms": 27501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 27300,
+          "verdict": "fail"
+        }
+      ]
+    },
+    {
+      "feedback_id": "c-demo-feedback-000025",
+      "quality_event_id": "c-demo-event-000023",
+      "quality_to_request_monotonic_ms": 0.0,
+      "source_quality_check_windows": [
+        {
+          "check_id": "squat_knee_alignment",
+          "end_ms": 33501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 33300,
+          "verdict": "fail"
+        },
+        {
+          "check_id": "squat_symmetry",
+          "end_ms": 33201,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 700,
+          "start_ms": 33000,
+          "verdict": "pass"
+        }
+      ]
+    },
+    {
+      "feedback_id": "c-demo-feedback-000029",
+      "quality_event_id": "c-demo-event-000027",
+      "quality_to_request_monotonic_ms": 0.0,
+      "source_quality_check_windows": [
+        {
+          "check_id": "squat_knee_alignment",
+          "end_ms": 36501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 36300,
+          "verdict": "fail"
+        },
+        {
+          "check_id": "squat_symmetry",
+          "end_ms": 36501,
+          "evidence_span_ms": 200,
+          "last_evidence_to_quality_source_ms": 400,
+          "start_ms": 36300,
+          "verdict": "fail"
+        }
+      ]
+    }
+  ],
+  "tolerance_ms": 500
+}

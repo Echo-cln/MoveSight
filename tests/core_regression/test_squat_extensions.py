@@ -58,6 +58,14 @@ class ExtensionTests(unittest.TestCase):
                                RuleSettings(experimental_rules_enabled=True))[0]
         self.assertEqual(result.reason_code,"INSUFFICIENT_BASELINE")
 
+    def test_late_first_observation_cannot_define_the_initial_torso_baseline(self):
+        rows=samples("squat_torso_control",[0]*8)
+        rows=[(replace(p,meta=replace(p.meta,t_ms=p.meta.t_ms+200)),
+               replace(m,meta=replace(m.meta,t_ms=m.meta.t_ms+200))) for p,m in rows]
+        result=evaluate_checks(rows,rep(rows),context(("squat_torso_control",)),
+                               RuleSettings(experimental_rules_enabled=True))[0]
+        self.assertEqual((result.verdict,result.reason_code),("unknown","INSUFFICIENT_BASELINE"))
+
     def test_unstable_initial_torso_has_no_invented_baseline(self):
         result=self.assess("squat_torso_control",[0,15,30,55,55,55])
         self.assertEqual((result.verdict,result.reason_code),("unknown","UNSTABLE_BASELINE"))

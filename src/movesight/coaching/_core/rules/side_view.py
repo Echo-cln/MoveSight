@@ -204,6 +204,8 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         # A minimum sample count is not a time window: three 30 FPS samples
         # span only 67 ms. Grow the initial contiguous run until both gates
         # hold, without searching later for a more convenient baseline.
+        if rows[0].t_ms-start>settings.stable_window_ms:
+            return _unknown(check_id,start,end,"INSUFFICIENT_BASELINE",_metrics(check_id,rows))
         baseline=[]
         for row in rows:
             if row.t_ms > start+settings.baseline_window_ms:
@@ -227,6 +229,25 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         rows=[replace(r,angle=abs((r.angle-center+180)%360-180)) if r.angle is not None else r for r in rows]
         valid=[r for r in rows if r.angle is not None]
     if depth_rule:
+        # Retain the bounds of every turning run, including missing joints and
+        # dropped frames. A blind interval long enough to hide a stable good
+        # window cannot establish that the target was never reached.
+        turning_blind_gap=0
+        run=[]
+        for i,row in enumerate(rows):
+            if row.phase=="turning": run.append(row)
+            if run and (i+1==len(rows) or rows[i+1].phase!="turning"):
+                run_end=rows[i+1].t_ms if i+1<len(rows) else end
+                observed=[r.t_ms for r in run if r.angle is not None]
+                first_index=run[0].index
+                declared_start=selected[first_index][1].phase_started_ms
+                # B may report an onset earlier than the first observed frame
+                # after a drop. Do not erase this unobserved phase prefix.
+                run_start=max(start,declared_start if declared_start is not None else
+                              rows[first_index-1].t_ms if first_index else start)
+                boundaries=[run_start,*observed,run_end]
+                turning_blind_gap=max(turning_blind_gap,max(b-a for a,b in zip(boundaries,boundaries[1:])))
+                run=[]
         rows = [row for row in rows if row.phase == "turning"]
         if not rows:
             return _unknown(check_id, start, end, "INSUFFICIENT_PHASE_EVIDENCE")
@@ -261,8 +282,14 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
     if depth_rule and good_window:
         verdict, window = "pass", good_window
     elif bad_window and (not depth_rule or bad_fraction >= settings.min_valid_coverage):
+        if depth_rule and turning_blind_gap>settings.stable_window_ms:
+            return _unknown(check_id,start,end,"TURNING_WINDOW_UNOBSERVED",_metrics(check_id,rows)+(
+                Metric("maximum_turning_blind_gap",float(turning_blind_gap),"ms",()),))
         verdict, window = "fail", bad_window
     elif not depth_rule and final and good_window and good_fraction >= settings.min_valid_coverage:
+        if max(valid_gaps)>settings.stable_window_ms:
+            return _unknown(check_id,start,end,"OBSERVATION_WINDOW_UNOBSERVED",_metrics(check_id,rows)+(
+                Metric("maximum_observation_blind_gap",float(max(valid_gaps)),"ms",()),))
         verdict, window = "pass", good_window
     if verdict == "unknown":
         return _unknown(check_id, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", _metrics(check_id, rows))

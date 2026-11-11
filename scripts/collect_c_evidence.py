@@ -2,9 +2,14 @@
 import hashlib
 import json
 import shutil
+import sys
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/"src"))
+from movesight.coaching.version import VERSION
+if VERSION!="0.3.0":
+    raise SystemExit("Historical V0.3 collector: use its baseline commit, or collect_c_revision_evidence.py for current evidence")
 destination=root/"docs/C/evidence"
 destination.mkdir(parents=True,exist_ok=True)
 study=root/"outputs/research_v03_final"

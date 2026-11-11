@@ -9,6 +9,8 @@
 
 增加限量公开姿态研究、分人阈值校准/保留测试、失败样例、反馈策略对照和实际 Windows 显示/语音探针。保留真实负面结果：当前深度代理跨人错误召回不足，默认安全配置不启用正式质量评分。
 
+V0.4 补上观测缺口的反例：转折遮挡不能用作幅度不足证据，可能隐藏稳定偏差的缺口不能支持整次通过。修复晚到起始基线、迟到动作关联错误帧、1,100 个重叠反馈目标递归溢出和损坏 CSV 表头；增加证据媒体等待与实际执行延迟的分开统计。六项注册版本升至 1.1.0。
+
 ## 公共合同影响
 
 - [x] 没有改动公共数据合同。
@@ -22,11 +24,14 @@
 py -3.13 scripts/run_c_tests.py
 py -3.13 run_c.py demo --scenario all --out outputs/review_demo
 py -3.13 run_c.py replay --input outputs/review_demo/input_stream.jsonl --out outputs/review_replay
-py -3.13 scripts/fetch_c_data.py --verify-only
-py -3.13 scripts/run_c_research.py --out outputs/review_research
+py -3.13 scripts/fetch_c_data.py --verify-only --with-projection-audit
+py -3.13 scripts/verify_rule_revision.py outputs/review_revision
+py -3.13 scripts/audit_rehab24.py --out outputs/review_projection
 ```
 
-完整结果见 `docs/C/evidence/verification.json`、研究报告和 `01_交付与验收.md`。真实姿态 192,562,576 字节留在本地；Git/ZIP 只带派生指标与哈希。20 分钟 C 持续运行通过，真实冷/热反馈均测量；不是全应用端到端验收。
+当前 167 项测试及完整结果见 `docs/C/evidence/v040/verification.json` 和 `05_V0.4审计记录.md`。原始姿态累计 200,028,432 字节留在本地；Git/ZIP 只带派生指标与哈希。V0.3 的 20 分钟和真实冷/热反馈测量保留；V0.4 另测 180 秒、5,400 帧、60/60 final、零异常，P95 1.7318ms。
+
+新增 9 人 96 次桌边俯卧撑动捕投影研究：固定阈值检出 18/50 次作者标注错误，0/46 次误报，但覆盖率仅 50%。没有细粒度检查标签和姿态可见性，因此这只是整体正确性关联筛查，未运行正式 C 输入链，也不能推广为地面俯卧撑有效性。
 
 ## 单元测试、异常与失败案例
 

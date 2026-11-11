@@ -43,6 +43,7 @@ def main(argv=None) -> int:
     timing.add_argument("--acks",type=Path,required=True)
     timing.add_argument("--labels",type=Path)
     timing.add_argument("--frames",type=Path)
+    timing.add_argument("--quality-events",type=Path,help="来源质量事件，用于单列证据时长和媒体阶段等待")
     timing.add_argument("--tolerance-ms",type=int,default=500)
     timing.add_argument("--exposure-ms",type=int)
     timing.add_argument("--out",type=Path,required=True)
@@ -70,7 +71,7 @@ def main(argv=None) -> int:
         elif args.command == "evaluate-feedback":
             from .feedback_evaluation import evaluate_feedback_files
             result=evaluate_feedback_files(args.requests,args.acks,args.out,labels_path=args.labels,
-                frames_path=args.frames,tolerance_ms=args.tolerance_ms,exposure_ms=args.exposure_ms)
+                frames_path=args.frames,quality_path=args.quality_events,tolerance_ms=args.tolerance_ms,exposure_ms=args.exposure_ms)
             print(dumps(result,pretty=True))
         elif args.command == "sample-real":
             from .public_sample import run_sample

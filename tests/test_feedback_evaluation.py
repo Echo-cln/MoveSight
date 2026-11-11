@@ -1,7 +1,9 @@
 import unittest
+import tempfile
+from pathlib import Path
 from dataclasses import replace
-from movesight.contracts.models import EventMeta, FeedbackAck, FeedbackEvent, FrameMeta
-from movesight.coaching.feedback_evaluation import FeedbackTarget, evaluate_feedback
+from movesight.contracts.models import EventMeta, FeedbackAck, FeedbackEvent, FrameMeta, QualityEvent, CheckResult
+from movesight.coaching.feedback_evaluation import FeedbackTarget, evaluate_feedback, evaluate_feedback_files
 
 
 def request(n,t=10):
@@ -45,6 +47,47 @@ class FeedbackEvaluationTests(unittest.TestCase):
             for i,(a,b) in enumerate(((0,15),(10,25),(20,35)))]
         result=evaluate_feedback([request(1,10),request(2,20),request(3,0)],[],targets,tolerance_ms=0)
         self.assertEqual(result["channels"]["voice"]["matching"]["tp"],3)
+
+    def test_long_overlap_chain_does_not_overflow_the_python_stack(self):
+        n=1100
+        targets=[FeedbackTarget(f"{i:04d}","session","set",1,"template","voice",max(0,10*i-11),10*i+1)
+            for i in range(n)]
+        result=evaluate_feedback([request(i,10*i) for i in range(n)],[],targets,tolerance_ms=0)
+        self.assertEqual(result["channels"]["voice"]["matching"]["tp"],n)
+
+    def test_invalid_target_csv_header_is_not_an_empty_negative_label_set(self):
+        for header in ("", "wrong\n", "label_id,label_id\n"):
+            with self.subTest(header=header), tempfile.TemporaryDirectory() as directory:
+                root=Path(directory)
+                (root/"events.jsonl").write_text("",encoding="utf-8")
+                (root/"labels.csv").write_text(header,encoding="utf-8")
+                with self.assertRaisesRegex(ValueError,"header"):
+                    evaluate_feedback_files(root/"events.jsonl",root/"events.jsonl",root/"result",labels_path=root/"labels.csv")
+
+    def test_source_frame_identity_also_requires_matching_media_time(self):
+        frame=FrameMeta("2.0.0","session",1,11,640,480,900_000_000)
+        with self.assertRaisesRegex(ValueError,"media time"):
+            evaluate_feedback([request(1,10)],[],frames=[frame])
+
+    def test_evidence_wait_uses_media_time_and_keeps_processing_latency_separate(self):
+        req=replace(request(1,300),rep_id="rep",source_event_ids=("quality",))
+        check=CheckResult("squat_depth","fail","DEVIATION",0,101,None,"medium",())
+        quality=QualityEvent(replace(req.meta,event_id="quality",emitted_mono_ns=990_000_000),"rep","profile","final",1,"fail",(check,))
+        result=evaluate_feedback([req],[],quality_events=[quality])
+        source=result["source_evidence"][0]
+        self.assertEqual(source["quality_to_request_monotonic_ms"],10)
+        self.assertEqual(source["source_quality_check_windows"][0]["evidence_span_ms"],100)
+        self.assertEqual(source["source_quality_check_windows"][0]["last_evidence_to_quality_source_ms"],200)
+        self.assertIsNone(result["channels"]["voice"]["request_to_execution_ms"]["p95"])
+
+    def test_missing_or_wrong_scope_quality_is_not_correlated(self):
+        req=replace(request(1,300),rep_id="rep",source_event_ids=("quality",))
+        with self.assertRaisesRegex(ValueError,"Missing source"):
+            evaluate_feedback([req],[],quality_events=[])
+        check=CheckResult("squat_depth","fail","DEVIATION",0,101,None,"medium",())
+        quality=QualityEvent(replace(req.meta,event_id="quality",set_id="other"),"rep","profile","final",1,"fail",(check,))
+        with self.assertRaisesRegex(ValueError,"scope/rep"):
+            evaluate_feedback([req],[],quality_events=[quality])
 
     def test_tolerance_and_exclusive_end_are_explicit(self):
         target=FeedbackTarget("label","session","set",1,"template","voice",0,10)

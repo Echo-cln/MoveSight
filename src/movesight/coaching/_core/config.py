@@ -11,6 +11,7 @@ from pathlib import Path
 
 
 from movesight.coaching._core.contracts.checks import PROFILES
+from movesight.coaching.version import VERSION
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,7 +115,7 @@ class EngineSettings:
 @dataclass(frozen=True, slots=True)
 class CoachingConfig:
     schema_version: str = "1.0.0"
-    config_version: str = "c-coaching-0.3.0"
+    config_version: str = "c-coaching-"+VERSION
     rules: RuleSettings = field(default_factory=RuleSettings)
     feedback: FeedbackSettings = field(default_factory=FeedbackSettings)
     engine: EngineSettings = field(default_factory=EngineSettings)
@@ -167,7 +168,7 @@ def config_from_dict(data: dict) -> CoachingConfig:
         raise ValueError(f"unknown config keys: {sorted(set(data)-allowed)}")
     return CoachingConfig(
         schema_version=data.get("schema_version", "1.0.0"),
-        config_version=data.get("config_version", "c-coaching-0.3.0"),
+        config_version=data.get("config_version", "c-coaching-"+VERSION),
         rules=_settings(RuleSettings, data.get("rules", {})),
         feedback=_settings(FeedbackSettings, data.get("feedback", {})),
         engine=_settings(EngineSettings, data.get("engine", {})),

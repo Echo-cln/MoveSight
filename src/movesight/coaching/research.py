@@ -65,7 +65,7 @@ def calibrate(reps,baseline,plan):
         if not candidates or not candidates[0][1]["n"]: raise ValueError("Missing calibration samples")
         winner=max(candidates,key=lambda item:item[0])[1]
         choices[lo]=winner[lo]; choices[hi]=winner[hi]
-    return replace(baseline,config_version="c-0.3.0-rehab-calibrated-experimental",rules=replace(baseline.rules,**choices)),grid
+    return replace(baseline,config_version="c-0.4.0-rehab-calibrated-experimental",rules=replace(baseline.rules,**choices)),grid
 
 
 def run_study(data_root,plan_file,output_dir):
@@ -76,7 +76,7 @@ def run_study(data_root,plan_file,output_dir):
     if set(calibration)&set(heldout): raise ValueError("Participant leakage between splits")
     out.mkdir(parents=True,exist_ok=True)
     write_json(out/"frozen_plan.json",plan)
-    baseline=replace(CoachingConfig(),config_version="c-0.3.0-rehab-baseline-experimental",
+    baseline=replace(CoachingConfig(),config_version="c-0.4.0-rehab-baseline-experimental",
                      rules=replace(CoachingConfig().rules,experimental_rules_enabled=True))
     train,train_sources=_prepare(root,calibration,"calibration")
     selected,grid=calibrate(train,baseline,protocol["calibration"])
@@ -103,10 +103,11 @@ def run_study(data_root,plan_file,output_dir):
             squat_depth_fail_min_deg=selected.rules.squat_depth_pass_max_deg+1e-6,
             squat_knee_fail_min_ratio=selected.rules.squat_knee_pass_max_ratio+1e-6)}
     for name,rules in ablations.items():
-        cfg=replace(selected,config_version="c-0.3.0-ablation-"+name,rules=rules)
+        cfg=replace(selected,config_version="c-0.4.0-ablation-"+name,rules=rules)
         results[name+"_test"]=assess_reps(test,cfg,out/(name+"_test"),provenance=test_sources,export_trace=False)
         print(name,flush=True)
     report={"plan_sha256":sha256(plan_file),"selected_config_hash":selected.digest(),"conditions":results,
+        "known_data_reuse":"V0.4 reruns the previously examined V0.3 participants; this is not a new independent test",
         "splits":{"calibration":calibration,"test":heldout},"unit":"per original repetition and target check",
         "ablations":"diagnostic only; minimal gate still requires two samples and 1 ms; unknown band epsilon 1e-6",
         "proxies_without_matching_truth":["squat_torso_control","squat_symmetry"],
