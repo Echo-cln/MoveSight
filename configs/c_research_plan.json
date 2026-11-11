@@ -1,0 +1,39 @@
+{
+  "plan_version": "c-research-0.3.0-v1",
+  "upstream_commit": "4ca2957e8fcb30792ee4483dfd29d035be01aecb",
+  "purpose": "Bounded, conditional C quality study; not end-to-end A/B validation",
+  "rehab26": {
+    "source": "https://zenodo.org/records/23018128",
+    "calibration_participants": ["Petra", "Terka"],
+    "held_out_participants": ["Honza", "Mima", "Vasil"],
+    "cameras": [1, 3],
+    "camera_angles_deg": {"1": 0, "3": 90},
+    "view_selection": "front at relative 0 degrees, side at absolute relative 90 degrees only",
+    "matched_labels": {"squat_depth": "ERR_SHALLOW_SQUAT", "squat_knee_alignment": "ERR_KNEES_INSIDE"},
+    "positive": "author target error code present",
+    "negative": "author correctness_score=1 and no listed error",
+    "other_errors": "exclude, do not relabel as negative",
+    "frame_interval": "inclusive annotation first_frame/last_frame; 30 FPS",
+    "phase_adapter": "7-frame median knee angle; turning within +/-3 frames of minimum; no truth labels used",
+    "calibration": {
+      "squat_depth_pass_max_deg": [100, 110, 115, 120],
+      "squat_depth_fail_min_deg": [125, 130, 140, 150],
+      "squat_knee_pass_max_ratio": [0.04, 0.08, 0.12],
+      "squat_knee_fail_min_ratio": [0.14, 0.18, 0.24, 0.30],
+      "selection": "lexicographic: minimize FP; maximize operational error recall; maximize coverage; prefer wider unknown band; deterministic order",
+      "other_parameters": "fixed experimental defaults; no test-subject tuning"
+    },
+    "ablations": ["baseline", "calibrated", "no_stable_window", "no_visibility_gate", "no_unknown_band"],
+    "ablation_use": "diagnostic only, never used to choose held-out thresholds"
+  },
+  "mmfit": {
+    "source": "https://mmfit.github.io/",
+    "workouts": ["w00", "w01"],
+    "files": ["pose_2d.npy", "labels.csv"],
+    "purpose": "real pushup input/geometry/unknown-path smoke test only",
+    "quality_labels": "absent; no quality precision/recall claims",
+    "confidence_policy": "absent source visibility/presence stays unobservable, never synthesize confidence=1"
+  },
+  "budget": {"raw_selected_bytes_limit": 200000000, "whole_video_download": false},
+  "not_supported": ["forward torso-control labels", "left-right symmetry labels", "pushup quality labels", "human corrective benefit", "live camera-to-speaker latency"]
+}

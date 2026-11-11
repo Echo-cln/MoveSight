@@ -1,0 +1,71 @@
+{
+  "all_delivered": true,
+  "channels": {
+    "text": {
+      "actually_started_or_displayed": 10,
+      "cancelled_after_start": 0,
+      "matching": null,
+      "request_to_execution_ms": {
+        "max": 103.8877,
+        "n": 10,
+        "p50": 26.183349999999997,
+        "p95": 73.19265999999992
+      },
+      "requests": 10,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    },
+    "voice": {
+      "actually_started_or_displayed": 10,
+      "cancelled_after_start": 0,
+      "matching": null,
+      "request_to_execution_ms": {
+        "max": 304.3445,
+        "n": 10,
+        "p50": 69.82995,
+        "p95": 202.71717499999977
+      },
+      "requests": 10,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    }
+  },
+  "executed_after_ttl": 0,
+  "executor_warmup_ms": 953.2240000007732,
+  "labeled_exposure_ms": null,
+  "latency_definition": "same-machine monotonic clocks; displayed/started only, completed is not onset",
+  "limitations": [
+    "request matching measures source association, not physical speech timing",
+    "camera latency requires genuine capture timestamps; offline/synthetic times are not real camera latency",
+    "targets and labeled exposure must cover the entire evaluated request population"
+  ],
+  "matches": [],
+  "matching_definition": "one-to-one maximum cardinality; scope+template+channel; source_t_ms in expanded half-open desired-request interval",
+  "measurement_boundary": "request emitted after helper ready; file IPC + render / speaking-state observation",
+  "production_owner": "D must implement and validate the persistent executor and cancellation protocol",
+  "repeats": 10,
+  "source": "synthetic requests with actual Forms/SAPI execution",
+  "tolerance_ms": 500
+}

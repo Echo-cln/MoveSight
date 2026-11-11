@@ -1,0 +1,270 @@
+{
+  "all_cases_passed": true,
+  "cases": [
+    {
+      "case": "success",
+      "directory": "01-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "02-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "03-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "04-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "05-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "06-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "07-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "08-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "09-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "success",
+      "directory": "10-success",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "completed"
+        ]
+      },
+      "voice_cooldown_suppressed": true
+    },
+    {
+      "case": "interrupted",
+      "directory": "11-interrupted",
+      "fault_injection": true,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "started",
+          "cancelled"
+        ]
+      },
+      "voice_cooldown_suppressed": null
+    },
+    {
+      "case": "expired",
+      "directory": "12-expired",
+      "fault_injection": false,
+      "passed": true,
+      "reservation_duplicate_suppressed": null,
+      "statuses": {
+        "text": [
+          "cancelled"
+        ],
+        "voice": [
+          "cancelled"
+        ]
+      },
+      "voice_cooldown_suppressed": null
+    },
+    {
+      "case": "injected_failure",
+      "directory": "13-injected_failure",
+      "fault_injection": true,
+      "passed": true,
+      "reservation_duplicate_suppressed": true,
+      "statuses": {
+        "text": [
+          "displayed"
+        ],
+        "voice": [
+          "failed"
+        ]
+      },
+      "voice_cooldown_suppressed": null
+    }
+  ],
+  "latency_ms": {
+    "text": {
+      "n": 10,
+      "p50": 655.9934499999999,
+      "p95": 899.6568550000002,
+      "raw": [
+        998.9971,
+        778.241,
+        618.9538,
+        670.1897,
+        598.7293,
+        669.7277,
+        625.439,
+        637.5256,
+        699.803,
+        642.2592
+      ]
+    },
+    "voice": {
+      "n": 10,
+      "p50": 948.2698499999999,
+      "p95": 1381.0562300000004,
+      "raw": [
+        1615.7801,
+        1094.1715,
+        905.1011,
+        963.9325,
+        872.1268,
+        933.0559,
+        916.7108,
+        988.7275,
+        963.4838,
+        921.0754
+      ]
+    }
+  },
+  "measurement_boundary": "request emitted to Forms refreshed / SAPI speaking state observed; includes helper process startup",
+  "not_measured": [
+    "physical audio onset at speaker/microphone",
+    "camera-to-feedback delay",
+    "human corrective benefit"
+  ],
+  "platform": "Windows Forms + SAPI",
+  "production_owner": "D owns persistent executor, queue cancellation and acknowledgements",
+  "source": "synthetic requests with actual device execution",
+  "voice_polling_interval_ms": 10
+}

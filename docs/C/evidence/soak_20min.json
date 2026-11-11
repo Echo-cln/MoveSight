@@ -1,0 +1,195 @@
+{
+  "source": "synthetic pose/motion, simulated receipts, actual paced wall-clock execution",
+  "wire_schema": "2.0.0",
+  "requested_seconds": 1200,
+  "wall_seconds": 1200.0007370999992,
+  "fps": 30,
+  "frames": 36000,
+  "completed_reps": 400,
+  "final_quality_events": 400,
+  "feedback_requests": 200,
+  "open_reps": [],
+  "exceptions": 0,
+  "process_latency_ms": {
+    "n": 36000,
+    "p50": 0.4482,
+    "p95": 1.3758,
+    "p99": 2.6309,
+    "max": 14.0997
+  },
+  "max_scheduler_lag_ms": 57.168600000295555,
+  "cpu_seconds": 21.359375,
+  "memory_samples": [
+    {
+      "elapsed_seconds": 0.0018517999997129664,
+      "working_set_bytes": 26951680
+    },
+    {
+      "elapsed_seconds": 30.00066660000084,
+      "working_set_bytes": 28860416
+    },
+    {
+      "elapsed_seconds": 60.001173700002255,
+      "working_set_bytes": 29065216
+    },
+    {
+      "elapsed_seconds": 90.0009108000013,
+      "working_set_bytes": 29200384
+    },
+    {
+      "elapsed_seconds": 120.00076230000195,
+      "working_set_bytes": 29274112
+    },
+    {
+      "elapsed_seconds": 150.00060310000117,
+      "working_set_bytes": 29360128
+    },
+    {
+      "elapsed_seconds": 180.0010825999998,
+      "working_set_bytes": 29446144
+    },
+    {
+      "elapsed_seconds": 210.00098330000037,
+      "working_set_bytes": 29577216
+    },
+    {
+      "elapsed_seconds": 240.00085089999993,
+      "working_set_bytes": 29724672
+    },
+    {
+      "elapsed_seconds": 270.0023868999997,
+      "working_set_bytes": 29958144
+    },
+    {
+      "elapsed_seconds": 300.0008044000024,
+      "working_set_bytes": 29650944
+    },
+    {
+      "elapsed_seconds": 330.0020484000015,
+      "working_set_bytes": 29814784
+    },
+    {
+      "elapsed_seconds": 360.00065440000253,
+      "working_set_bytes": 29995008
+    },
+    {
+      "elapsed_seconds": 390.0010399999992,
+      "working_set_bytes": 30081024
+    },
+    {
+      "elapsed_seconds": 420.00134869999965,
+      "working_set_bytes": 30322688
+    },
+    {
+      "elapsed_seconds": 450.000849,
+      "working_set_bytes": 30404608
+    },
+    {
+      "elapsed_seconds": 480.0015912000017,
+      "working_set_bytes": 30482432
+    },
+    {
+      "elapsed_seconds": 510.0016637000008,
+      "working_set_bytes": 30556160
+    },
+    {
+      "elapsed_seconds": 540.0009331000001,
+      "working_set_bytes": 30646272
+    },
+    {
+      "elapsed_seconds": 570.0007292000009,
+      "working_set_bytes": 30720000
+    },
+    {
+      "elapsed_seconds": 600.0010194999995,
+      "working_set_bytes": 30814208
+    },
+    {
+      "elapsed_seconds": 630.0010146999994,
+      "working_set_bytes": 30912512
+    },
+    {
+      "elapsed_seconds": 660.0015897000012,
+      "working_set_bytes": 30990336
+    },
+    {
+      "elapsed_seconds": 690.0012943000002,
+      "working_set_bytes": 31051776
+    },
+    {
+      "elapsed_seconds": 720.0006362999993,
+      "working_set_bytes": 31129600
+    },
+    {
+      "elapsed_seconds": 750.0007751000012,
+      "working_set_bytes": 31207424
+    },
+    {
+      "elapsed_seconds": 780.000906600002,
+      "working_set_bytes": 31293440
+    },
+    {
+      "elapsed_seconds": 810.0012602000024,
+      "working_set_bytes": 31367168
+    },
+    {
+      "elapsed_seconds": 840.0010929000018,
+      "working_set_bytes": 31469568
+    },
+    {
+      "elapsed_seconds": 870.0006897999992,
+      "working_set_bytes": 31547392
+    },
+    {
+      "elapsed_seconds": 900.001192300002,
+      "working_set_bytes": 31629312
+    },
+    {
+      "elapsed_seconds": 930.0009621999998,
+      "working_set_bytes": 31711232
+    },
+    {
+      "elapsed_seconds": 960.0010211000008,
+      "working_set_bytes": 31760384
+    },
+    {
+      "elapsed_seconds": 990.0012050000005,
+      "working_set_bytes": 31850496
+    },
+    {
+      "elapsed_seconds": 1020.000790500002,
+      "working_set_bytes": 31924224
+    },
+    {
+      "elapsed_seconds": 1050.0014260000025,
+      "working_set_bytes": 32174080
+    },
+    {
+      "elapsed_seconds": 1080.0010813000008,
+      "working_set_bytes": 32251904
+    },
+    {
+      "elapsed_seconds": 1110.0024391000006,
+      "working_set_bytes": 32329728
+    },
+    {
+      "elapsed_seconds": 1140.002074600001,
+      "working_set_bytes": 32403456
+    },
+    {
+      "elapsed_seconds": 1170.0007122999996,
+      "working_set_bytes": 32493568
+    },
+    {
+      "elapsed_seconds": 1200.000663900002,
+      "working_set_bytes": 32571392
+    }
+  ],
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "limitations": [
+    "C only, no camera/MediaPipe/Qt/SQLite pipeline",
+    "memory includes bounded event ledger growth",
+    "receipts are simulated"
+  ]
+}

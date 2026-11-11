@@ -1,0 +1,299 @@
+"""Six versioned experimental projection rules with shared observation gates.
+
+Thresholds in RuleSettings are synthetic development settings, not established
+fitness standards. The default safe configuration therefore refuses to grade
+them. Depth/range needs B's turning-phase evidence and a closed, completed rep;
+trunk alignment may yield a stable local failure before the rep closes.
+"""
+from collections import Counter
+from dataclasses import dataclass, replace
+from math import isfinite, atan2, degrees, hypot
+from statistics import median
+from typing import Callable, Sequence
+
+from movesight.coaching._core.contracts.reference import (
+    CheckResult, Metric, MotionFrame, PoseFrame, RepEvent, SetContext,
+)
+from movesight.coaching._core.config import RuleSettings
+from movesight.coaching._core.geometry import landmark_angle_degrees
+from movesight.coaching._core.contracts.checks import CHECKS
+
+Sample = tuple[PoseFrame, MotionFrame]
+_JOINTS = {
+    "squat_depth": {"left_side": (23, 25, 27), "right_side": (24, 26, 28)},
+    "pushup_range": {"left_side": (11, 13, 15), "right_side": (12, 14, 16)},
+    "pushup_trunk_control": {"left_side": (11, 23, 27), "right_side": (12, 24, 28)},
+    "squat_torso_control": {"left_side": (11, 23), "right_side": (12, 24)},
+    "squat_knee_alignment": {"front": (23,24,25,26,27,28)},
+    "squat_symmetry": {"front": (23,24,25,26,27,28)},
+}
+_EXERCISES = {key: value.exercise_id for key,value in CHECKS.items()}
+
+
+@dataclass(frozen=True, slots=True)
+class _Observation:
+    index: int
+    t_ms: int
+    phase: str
+    angle: float | None
+    reason: str | None
+    joints: tuple[int, ...]
+    confidence: float | None
+
+
+def _bounds(rep: RepEvent, samples: Sequence[Sample]) -> tuple[int, int]:
+    if rep.end_ms is not None:
+        return rep.start_ms, max(rep.start_ms, rep.end_ms)
+    end = max((pose.meta.t_ms + 1 for pose, _ in samples), default=rep.start_ms)
+    return rep.start_ms, max(rep.start_ms, end)
+
+
+def _unknown(check_id: str, start: int, end: int, reason: str,
+             metrics: tuple[Metric, ...] = ()) -> CheckResult:
+    return CheckResult(check_id, "unknown", reason, start, end, None, None, metrics)
+
+
+def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
+             settings: RuleSettings) -> _Observation:
+    def invalid(reason: str, joints: tuple[int, ...] = ()) -> _Observation:
+        return _Observation(index, pose.meta.t_ms, motion.phase, None, reason, joints, None)
+
+    if pose.tracking_status == "no_person":
+        return invalid("NO_PERSON")
+    if pose.view not in _JOINTS[check_id] or pose.view_source == "unknown":
+        return invalid("UNSUPPORTED_VIEW")
+    if pose.view_source == "estimated":
+        score = pose.view_confidence
+        if score is None or not isfinite(score) or not settings.min_view_confidence <= score <= 1:
+            return invalid("UNCERTAIN_VIEW")
+    joints = _JOINTS[check_id][pose.view]
+    points = tuple(pose.landmarks[i] for i in joints)
+    if any(p is None for p in points):
+        return invalid("LOW_VISIBILITY", joints)
+    for point in points:
+        if not all(isfinite(v) for v in (point.x, point.y, point.z, point.visibility)):
+            return invalid("NONFINITE_LANDMARK", joints)
+        if not (0 <= point.x <= 1 and 0 <= point.y <= 1):
+            return invalid("JOINT_OUT_OF_FRAME", joints)
+        if not settings.min_visibility <= point.visibility <= 1:
+            return invalid("LOW_VISIBILITY", joints)
+        if point.presence is not None and (
+            not isfinite(point.presence) or not settings.min_presence <= point.presence <= 1
+        ):
+            return invalid("LOW_PRESENCE", joints)
+    width,height=pose.meta.width,pose.meta.height
+    if check_id == "squat_torso_control":
+        shoulder,hip=points
+        dx,dy=(shoulder.x-hip.x)*width,(shoulder.y-hip.y)*height
+        value=degrees(atan2(dx,-dy)) if hypot(dx,dy) >= settings.min_reference_length_px else None
+    elif check_id in ("squat_knee_alignment","squat_symmetry"):
+        lh,rh,lk,rk,la,ra=points
+        hip_width=abs(rh.x-lh.x)*width
+        # Frontal projection must have a usable lateral reference and legs
+        # ordered consistently. A crossed/occluded reference is unobservable.
+        if hip_width < max(settings.min_reference_length_px, settings.min_hip_width_ratio*width) or (rh.x-lh.x)*(ra.x-la.x) <= 0:
+            return invalid("DEGENERATE_FRONTAL_REFERENCE", joints)
+        if check_id == "squat_symmetry":
+            left=landmark_angle_degrees(lh,lk,la,width,height)
+            right=landmark_angle_degrees(rh,rk,ra,width,height)
+            value=None if left is None or right is None else abs(left-right)
+        else:
+            inward=[]
+            sign=1 if rh.x>lh.x else -1
+            for hip,knee,ankle,direction in ((lh,lk,la,sign),(rh,rk,ra,-sign)):
+                span=ankle.y-hip.y
+                if span*height < settings.min_reference_length_px or not hip.y <= knee.y <= ankle.y:
+                    return invalid("DEGENERATE_FRONTAL_REFERENCE",joints)
+                alpha=(knee.y-hip.y)/span
+                expected=hip.x+alpha*(ankle.x-hip.x)
+                inward.append(direction*(knee.x-expected)*width/hip_width)
+            value=max(0.0,*inward)
+    else:
+        value = landmark_angle_degrees(*points, width, height)
+    if value is None:
+        return invalid("DEGENERATE_GEOMETRY", joints)
+    # Unknown presence is not replaced with confidence=1. Visibility can still
+    # provide a usable measurement, but there is no combined confidence claim.
+    confidence = None if any(p.presence is None for p in points) else min(
+        min(p.visibility, p.presence) for p in points
+    )
+    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence)
+
+
+def _stable(rows: Sequence[_Observation], predicate: Callable[[float], bool],
+            settings: RuleSettings) -> tuple[_Observation, ...]:
+    run: list[_Observation] = []
+    for row in rows:
+        if row.angle is None or not predicate(row.angle):
+            run = []
+            continue
+        if run and (row.index != run[-1].index + 1 or
+                    row.t_ms - run[-1].t_ms > settings.max_gap_ms):
+            run = []
+        run.append(row)
+        if len(run) >= settings.min_valid_samples and (
+            run[-1].t_ms - run[0].t_ms >= settings.stable_window_ms
+        ):
+            return tuple(run)
+    return ()
+
+
+def _reason(rows: Sequence[_Observation]) -> str:
+    reasons = Counter(row.reason for row in rows if row.reason)
+    return reasons.most_common(1)[0][0] if reasons else "INSUFFICIENT_WINDOW"
+
+
+def _metrics(check_id: str, rows: Sequence[_Observation],
+             window: Sequence[_Observation] = ()) -> tuple[Metric, ...]:
+    valid = [row for row in rows if row.angle is not None]
+    joints = valid[0].joints if valid else ()
+    unit = CHECKS[check_id].unit
+    feature = "angle_2d" if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else "feature_2d"
+    return (
+        Metric(f"{check_id}_minimum_{feature}", min((r.angle for r in valid), default=None), unit, joints),
+        Metric(f"{check_id}_maximum_{feature}", max((r.angle for r in valid), default=None), unit, joints),
+        Metric("valid_sample_coverage", len(valid) / len(rows) if rows else 0.0, "ratio", ()),
+        Metric("valid_sample_count", float(len(valid)), "count", ()),
+        Metric("stable_evidence_duration", float(window[-1].t_ms - window[0].t_ms)
+               if window else None, "ms", joints),
+    )
+
+
+def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
+              context: SetContext, settings: RuleSettings, final: bool) -> CheckResult:
+    start, end = _bounds(rep, samples)
+    if check_id not in _JOINTS:
+        return _unknown(check_id, start, end, "RULE_NOT_IMPLEMENTED")
+    if context.exercise_id != _EXERCISES[check_id]:
+        return _unknown(check_id, start, end, "CHECK_EXERCISE_MISMATCH")
+    if not settings.experimental_rules_enabled:
+        return _unknown(check_id, start, end, "RULE_NOT_VALIDATED")
+    depth_rule = check_id in ("squat_depth", "pushup_range")
+    if depth_rule and not final:
+        return _unknown(check_id, start, end, "WAITING_FOR_REP_END")
+    if depth_rule and rep.status != "completed":
+        return _unknown(check_id, start, end, "EVALUATION_INCOMPLETE")
+    selected = [(p, m) for p, m in samples if start <= p.meta.t_ms < end]
+    if not selected:
+        return _unknown(check_id, start, end, "INSUFFICIENT_WINDOW")
+    times = [p.meta.t_ms for p, _ in selected]
+    if any(b <= a for a, b in zip(times, times[1:])):
+        raise ValueError("Rule samples must have strictly increasing media times")
+    gaps = [times[0] - start, end - times[-1]] + [b - a for a, b in zip(times, times[1:])]
+    if max(gaps) > settings.max_gap_ms:
+        return _unknown(check_id, start, end, "TRACKING_GAP")
+    known_views = {p.view for p, _ in selected if p.view != "unknown"}
+    if len(known_views) > 1:
+        return _unknown(check_id, start, end, "VIEW_CHANGED")
+    rows = [_observe(i, p, m, check_id, settings) for i, (p, m) in enumerate(selected)]
+    valid = [row for row in rows if row.angle is not None]
+    if len({row.joints for row in valid}) > 1:
+        return _unknown(check_id, start, end, "VIEW_CHANGED")
+    if len(valid) < settings.min_valid_samples or len(valid) / len(rows) < settings.min_valid_coverage:
+        return _unknown(check_id, start, end, _reason(rows), _metrics(check_id, rows))
+    # A regular frame stream can hide a long missing-joint interval. Measure
+    # gaps between usable observations too; frame-count coverage alone is not
+    # enough to claim that a whole repetition was observable.
+    valid_times = [row.t_ms for row in valid]
+    valid_gaps = [valid_times[0] - start, end - valid_times[-1]] + [
+        b-a for a, b in zip(valid_times, valid_times[1:])
+    ]
+    if max(valid_gaps) > settings.max_gap_ms:
+        return _unknown(check_id, start, end, "TRACKING_GAP", _metrics(check_id, rows))
+    if check_id == "squat_torso_control":
+        # A minimum sample count is not a time window: three 30 FPS samples
+        # span only 67 ms. Grow the initial contiguous run until both gates
+        # hold, without searching later for a more convenient baseline.
+        baseline=[]
+        for row in rows:
+            if row.t_ms > start+settings.baseline_window_ms:
+                break
+            if row.angle is None or (baseline and (
+                row.index != baseline[-1].index+1 or
+                row.t_ms-baseline[-1].t_ms > settings.max_gap_ms
+            )):
+                break
+            baseline.append(row)
+            if len(baseline)>=settings.min_valid_samples and row.t_ms-baseline[0].t_ms>=settings.stable_window_ms:
+                break
+        if len(baseline)<settings.min_valid_samples or baseline[-1].t_ms-baseline[0].t_ms<settings.stable_window_ms:
+            return _unknown(check_id,start,end,"INSUFFICIENT_BASELINE",_metrics(check_id,rows))
+        # Circular differences avoid falsely treating -179 and +179 as a 358 degree change.
+        anchor=baseline[0].angle
+        deltas=[(r.angle-anchor+180)%360-180 for r in baseline]
+        if max(deltas)-min(deltas)>settings.baseline_max_spread_deg:
+            return _unknown(check_id,start,end,"UNSTABLE_BASELINE",_metrics(check_id,rows))
+        center=anchor+median(deltas)
+        rows=[replace(r,angle=abs((r.angle-center+180)%360-180)) if r.angle is not None else r for r in rows]
+        valid=[r for r in rows if r.angle is not None]
+    if depth_rule:
+        rows = [row for row in rows if row.phase == "turning"]
+        if not rows:
+            return _unknown(check_id, start, end, "INSUFFICIENT_PHASE_EVIDENCE")
+        valid = [row for row in rows if row.angle is not None]
+        if len(valid) < settings.min_valid_samples or len(valid) / len(rows) < settings.min_valid_coverage:
+            return _unknown(check_id, start, end, _reason(rows), _metrics(check_id, rows))
+        prefix = "squat_depth" if check_id == "squat_depth" else "pushup_range"
+        pass_bound = getattr(settings, prefix + "_pass_max_deg")
+        fail_bound = getattr(settings, prefix + "_fail_min_deg")
+        good = lambda value: value <= pass_bound
+        bad = lambda value: value >= fail_bound
+    elif check_id == "pushup_trunk_control":
+        good = lambda value: value >= settings.pushup_trunk_pass_min_deg
+        bad = lambda value: value <= settings.pushup_trunk_fail_max_deg
+    else:
+        names = {
+            "squat_torso_control": ("squat_torso_pass_max_deg","squat_torso_fail_min_deg"),
+            "squat_knee_alignment": ("squat_knee_pass_max_ratio","squat_knee_fail_min_ratio"),
+            "squat_symmetry": ("squat_symmetry_pass_max_deg","squat_symmetry_fail_min_deg"),
+        }
+        low,high=(getattr(settings,name) for name in names[check_id])
+        good=lambda value: value<=low
+        bad=lambda value: value>=high
+    good_window = _stable(rows, good, settings)
+    bad_window = _stable(rows, bad, settings)
+    good_fraction = sum(good(row.angle) for row in valid) / len(valid)
+    bad_fraction = sum(bad(row.angle) for row in valid) / len(valid)
+    verdict = "unknown"
+    window: tuple[_Observation, ...] = ()
+    # Range needs sustained evidence of reaching the development target. Trunk
+    # alignment flags a sustained deviation even if another part was straight.
+    if depth_rule and good_window:
+        verdict, window = "pass", good_window
+    elif bad_window and (not depth_rule or bad_fraction >= settings.min_valid_coverage):
+        verdict, window = "fail", bad_window
+    elif not depth_rule and final and good_window and good_fraction >= settings.min_valid_coverage:
+        verdict, window = "pass", good_window
+    if verdict == "unknown":
+        return _unknown(check_id, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", _metrics(check_id, rows))
+    confidence = None if any(row.confidence is None for row in window) else min(
+        row.confidence for row in window
+    )
+    return CheckResult(
+        check_id, verdict, "EXPERIMENTAL_PROJECTION_DEVIATION" if verdict == "fail" else None,
+        max(start, window[0].t_ms), min(end, window[-1].t_ms + 1), confidence,
+        "medium" if verdict == "fail" else None, _metrics(check_id, rows, window),
+    )
+
+
+def evaluate_checks(
+    samples: Sequence[Sample], rep: RepEvent, context: SetContext, settings: RuleSettings,
+    *, final: bool = True,
+) -> tuple[CheckResult, ...]:
+    """Evaluate exactly the profile's required checks without inventing a count.
+
+    Frame pairing is a hard contract error. Missing observations, unsupported
+    views, unimplemented rules and uncertain measurements are explicit unknown.
+    The caller owns final/provisional event creation and overall aggregation.
+    """
+    for pose, motion in samples:
+        if pose.meta != motion.meta:
+            raise ValueError("FRAME_MISMATCH")
+        if pose.analysis != motion.analysis:
+            raise ValueError("CONTEXT_MISMATCH")
+        if (pose.meta.session_id, pose.analysis.context_rev, motion.set_id, motion.exercise_id) != (
+            context.session_id, context.context_rev, context.set_id, context.exercise_id
+        ):
+            raise ValueError("CONTEXT_MISMATCH")
+    return tuple(_evaluate(check_id, samples, rep, context, settings, final)
+                 for check_id in context.required_check_ids)

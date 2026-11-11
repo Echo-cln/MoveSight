@@ -1,0 +1,178 @@
+"""Versioned C-only settings. Numerical thresholds below are development examples.
+
+The safe default abstains from experimental judgments. A config hash records
+parameters; it is not evidence that those parameters have been validated.
+"""
+import hashlib
+import json
+import math
+from dataclasses import asdict, dataclass, field, fields
+from pathlib import Path
+
+
+from movesight.coaching._core.contracts.checks import PROFILES
+
+
+@dataclass(frozen=True, slots=True)
+class RuleSettings:
+    experimental_rules_enabled: bool = False
+    min_visibility: float = 0.6
+    min_presence: float = 0.5
+    min_view_confidence: float = 0.6
+    min_valid_samples: int = 3
+    min_valid_coverage: float = 0.75
+    max_gap_ms: int = 300
+    stable_window_ms: int = 100
+    squat_depth_pass_max_deg: float = 115.0
+    squat_depth_fail_min_deg: float = 130.0
+    pushup_range_pass_max_deg: float = 100.0
+    pushup_range_fail_min_deg: float = 120.0
+    pushup_trunk_pass_min_deg: float = 165.0
+    pushup_trunk_fail_max_deg: float = 150.0
+    squat_torso_pass_max_deg: float = 25.0
+    squat_torso_fail_min_deg: float = 40.0
+    baseline_max_spread_deg: float = 5.0
+    squat_knee_pass_max_ratio: float = 0.08
+    squat_knee_fail_min_ratio: float = 0.18
+    squat_symmetry_pass_max_deg: float = 8.0
+    squat_symmetry_fail_min_deg: float = 15.0
+    baseline_window_ms: int = 500
+    min_reference_length_px: float = 5.0
+    min_hip_width_ratio: float = 0.02
+
+    def __post_init__(self) -> None:
+        _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
+        for name in ("min_visibility", "min_presence", "min_view_confidence",
+                     "min_valid_coverage"):
+            _number(getattr(self, name), name, 0, 1)
+        if self.min_valid_coverage <= 0:
+            raise ValueError("min_valid_coverage must be positive")
+        for name in ("min_valid_samples", "max_gap_ms", "stable_window_ms"):
+            _positive_int(getattr(self, name), name)
+        if self.min_valid_samples < 2:
+            raise ValueError("min_valid_samples must be at least two")
+        for name in ("squat_depth_pass_max_deg", "squat_depth_fail_min_deg",
+                     "pushup_range_pass_max_deg", "pushup_range_fail_min_deg",
+                     "pushup_trunk_pass_min_deg", "pushup_trunk_fail_max_deg"):
+            _number(getattr(self, name), name, 0, 180)
+        if not self.squat_depth_pass_max_deg < self.squat_depth_fail_min_deg:
+            raise ValueError("squat pass/fail thresholds need an unknown band")
+        if not self.pushup_range_pass_max_deg < self.pushup_range_fail_min_deg:
+            raise ValueError("pushup range thresholds need an unknown band")
+        if not self.pushup_trunk_fail_max_deg < self.pushup_trunk_pass_min_deg:
+            raise ValueError("trunk thresholds need an unknown band")
+        for prefix in ("squat_torso", "squat_symmetry"):
+            low, high = getattr(self, prefix+"_pass_max_deg"), getattr(self, prefix+"_fail_min_deg")
+            _number(low, prefix, 0, 180)
+            _number(high, prefix, 0, 180)
+            if low >= high:
+                raise ValueError(prefix+" thresholds need an unknown band")
+        _number(self.baseline_max_spread_deg, "baseline_max_spread_deg", 0, 45)
+        _number(self.squat_knee_pass_max_ratio, "squat_knee_pass_max_ratio", 0, 2)
+        _number(self.squat_knee_fail_min_ratio, "squat_knee_fail_min_ratio", 0, 2)
+        if self.squat_knee_pass_max_ratio >= self.squat_knee_fail_min_ratio:
+            raise ValueError("knee thresholds need an unknown band")
+        _positive_int(self.baseline_window_ms,"baseline_window_ms")
+        if self.baseline_window_ms < self.stable_window_ms:
+            raise ValueError("baseline window must contain the stability window")
+        _number(self.min_reference_length_px,"min_reference_length_px",0.1,100)
+        _number(self.min_hip_width_ratio,"min_hip_width_ratio",0.001,0.5)
+
+
+@dataclass(frozen=True, slots=True)
+class FeedbackSettings:
+    enabled: bool = True
+    text_enabled: bool = True
+    voice_enabled: bool = False
+    text_cooldown_ms: int = 1500
+    voice_cooldown_ms: int = 6000
+    retry_backoff_ms: int = 1000
+    ttl_ms: int = 2500
+    delivery_timeout_ms: int = 15000
+    max_history: int = 1024
+
+    def __post_init__(self) -> None:
+        for name in ("enabled", "text_enabled", "voice_enabled"):
+            _bool(getattr(self, name), name)
+        for name in ("text_cooldown_ms", "voice_cooldown_ms", "retry_backoff_ms",
+                     "ttl_ms", "delivery_timeout_ms", "max_history"):
+            _positive_int(getattr(self, name), name)
+
+
+@dataclass(frozen=True, slots=True)
+class EngineSettings:
+    provisional_interval_ms: int = 200
+    max_samples_per_rep: int = 2048
+    max_rep_duration_ms: int = 60000
+    max_seen_events: int = 20000
+
+    def __post_init__(self) -> None:
+        for item in fields(self):
+            _positive_int(getattr(self, item.name), item.name)
+
+
+@dataclass(frozen=True, slots=True)
+class CoachingConfig:
+    schema_version: str = "1.0.0"
+    config_version: str = "c-coaching-0.3.0"
+    rules: RuleSettings = field(default_factory=RuleSettings)
+    feedback: FeedbackSettings = field(default_factory=FeedbackSettings)
+    engine: EngineSettings = field(default_factory=EngineSettings)
+
+    def __post_init__(self) -> None:
+        if self.schema_version != "1.0.0":
+            raise ValueError("unsupported coaching config schema")
+        if not isinstance(self.config_version, str) or not self.config_version:
+            raise ValueError("config_version is required")
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    def digest(self) -> str:
+        data = json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+        return hashlib.sha256(data).hexdigest()
+
+
+def _bool(value, name: str) -> None:
+    if type(value) is not bool:
+        raise ValueError(f"{name} must be boolean")
+
+
+def _positive_int(value, name: str) -> None:
+    if type(value) is not int or value <= 0:
+        raise ValueError(f"{name} must be a positive integer")
+
+
+def _number(value, name: str, low: float, high: float) -> None:
+    if (type(value) not in (int, float) or not math.isfinite(value)
+            or not low <= value <= high):
+        raise ValueError(f"{name} must be finite in [{low}, {high}]")
+
+
+def _settings(cls, data):
+    if type(data) is not dict:
+        raise ValueError(f"{cls.__name__} must be a JSON object")
+    unknown = set(data) - {f.name for f in fields(cls)}
+    if unknown:
+        raise ValueError(f"unknown {cls.__name__} keys: {sorted(unknown)}")
+    return cls(**data)
+
+
+def config_from_dict(data: dict) -> CoachingConfig:
+    if type(data) is not dict:
+        raise ValueError("config must be a JSON object")
+    allowed = {f.name for f in fields(CoachingConfig)}
+    if set(data) - allowed:
+        raise ValueError(f"unknown config keys: {sorted(set(data)-allowed)}")
+    return CoachingConfig(
+        schema_version=data.get("schema_version", "1.0.0"),
+        config_version=data.get("config_version", "c-coaching-0.3.0"),
+        rules=_settings(RuleSettings, data.get("rules", {})),
+        feedback=_settings(FeedbackSettings, data.get("feedback", {})),
+        engine=_settings(EngineSettings, data.get("engine", {})),
+    )
+
+
+def load_config(path: str | Path) -> CoachingConfig:
+    return config_from_dict(json.loads(Path(path).read_text(encoding="utf-8")))

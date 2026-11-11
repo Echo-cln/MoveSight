@@ -1,0 +1,76 @@
+{
+  "conditions": {
+    "always_request": {
+      "actually_started_or_displayed": 600,
+      "cancelled_after_start": 0,
+      "matching": {
+        "f1": 0.03278688524590164,
+        "false_requests_per_labeled_minute": 590.0,
+        "fn": 0,
+        "fp": 590,
+        "precision": 0.016666666666666666,
+        "recall": 1.0,
+        "tp": 10
+      },
+      "request_to_execution_ms": {
+        "max": 100.0,
+        "n": 600,
+        "p50": 100.0,
+        "p95": 100.0
+      },
+      "requests": 600,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    },
+    "speak_gate": {
+      "actually_started_or_displayed": 10,
+      "cancelled_after_start": 0,
+      "matching": {
+        "f1": 1.0,
+        "false_requests_per_labeled_minute": 0.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 10
+      },
+      "request_to_execution_ms": {
+        "max": 100.0,
+        "n": 10,
+        "p50": 100.0,
+        "p95": 100.0
+      },
+      "requests": 10,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    }
+  },
+  "delivery": "simulated started at +100 ms, completed at +500 ms; no actual audio",
+  "duration_ms": 60000,
+  "interpretation": "policy regression/ablation only, not human preference or correction-benefit evidence",
+  "quality_candidates": 600,
+  "synthetic": true,
+  "target_policy": "at most one reminder around each 6-second planned point while evidence persists, tolerance +/-1 second"
+}

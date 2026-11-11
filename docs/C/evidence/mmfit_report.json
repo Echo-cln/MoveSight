@@ -1,0 +1,117 @@
+{
+  "all_probes_unknown": true,
+  "author_pushup_sets": 6,
+  "author_repetition_count": 61,
+  "code_reference": "https://github.com/KDMStromback/mm-fit",
+  "limitations": [
+    "no form-quality ground truth",
+    "no per-rep segmentation evaluation",
+    "no physical camera metadata verification",
+    "do not interpret probe completed_count as true pushup count",
+    "raw angle statistics are not fitness judgments"
+  ],
+  "pixel_canvas": {
+    "height": 720,
+    "note": "used to normalize then recover original pixel angles; not independently verified video metadata",
+    "source": "paper section 3.1 body text; table contains conflicting 1080x720",
+    "width": 1280
+  },
+  "protocol_probes": 6,
+  "quality_metrics": null,
+  "real_pose_frames_inspected": 2529,
+  "reason_counts": {
+    "UNSUPPORTED_VIEW": 12
+  },
+  "recordings": [
+    {
+      "first_source_frame": 4050,
+      "labels_sha256": "7a5622d8895d154ad4e9c1b3f4116f581470bb484e5ea8bd38cd6e796be4133a",
+      "last_source_frame": 67967,
+      "pose_sha256": "3aad3dbe1d62e58ee467082a730ef889327cc5b2321f95fff1413e1f412d9410",
+      "shape": [
+        2,
+        63918,
+        19
+      ],
+      "workout": "w00"
+    },
+    {
+      "first_source_frame": 1995,
+      "labels_sha256": "51ecfdbcb6df623aa36178f72436f16c0556c39198a21c297969ff95d27690c5",
+      "last_source_frame": 75177,
+      "pose_sha256": "11c87d1cc741379ffaf8e93e9e827853ad10be536bf0e5ad2eb6b82e1e791455",
+      "shape": [
+        2,
+        73183,
+        19
+      ],
+      "workout": "w01"
+    }
+  ],
+  "rep_bounds": "only set bounds/counts exist; synthetic three-second windows are protocol probes only",
+  "segments": [
+    {
+      "annotated_first": 8770,
+      "annotated_last": 9197,
+      "author_repetition_count": 11,
+      "available_frames": 428,
+      "probe_frames": 90,
+      "probe_is_true_repetition": false,
+      "set_index": 1,
+      "workout": "w00"
+    },
+    {
+      "annotated_first": 11160,
+      "annotated_last": 11586,
+      "author_repetition_count": 10,
+      "available_frames": 427,
+      "probe_frames": 90,
+      "probe_is_true_repetition": false,
+      "set_index": 2,
+      "workout": "w00"
+    },
+    {
+      "annotated_first": 13620,
+      "annotated_last": 14000,
+      "author_repetition_count": 10,
+      "available_frames": 381,
+      "probe_frames": 90,
+      "probe_is_true_repetition": false,
+      "set_index": 3,
+      "workout": "w00"
+    },
+    {
+      "annotated_first": 11960,
+      "annotated_last": 12316,
+      "author_repetition_count": 10,
+      "available_frames": 357,
+      "probe_frames": 90,
+      "probe_is_true_repetition": false,
+      "set_index": 1,
+      "workout": "w01"
+    },
+    {
+      "annotated_first": 15150,
+      "annotated_last": 15604,
+      "author_repetition_count": 10,
+      "available_frames": 455,
+      "probe_frames": 90,
+      "probe_is_true_repetition": false,
+      "set_index": 2,
+      "workout": "w01"
+    },
+    {
+      "annotated_first": 18065,
+      "annotated_last": 18545,
+      "author_repetition_count": 10,
+      "available_frames": 481,
+      "probe_frames": 90,
+      "probe_is_true_repetition": false,
+      "set_index": 3,
+      "workout": "w01"
+    }
+  ],
+  "source": "https://mmfit.github.io/",
+  "source_confidence": "not in 2D array; zero marker and None presence, no invented confidence",
+  "source_view": "not labeled; unknown"
+}
