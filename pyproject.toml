@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "movesight"
+version = "0.1.0"
+description = "MoveSight (动见): desktop exercise vision and coaching project - starter skeleton"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "PySide6>=6.11,<6.13",
+  "mediapipe>=1.2,<1.3",
+  "opencv-python>=4.10,<5",
+  "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+research = ["pandas>=2,<3", "scipy>=1.13,<2", "scikit-learn>=1.5,<2", "matplotlib>=3.8,<4"]
+dev = ["pytest>=8,<10", "ruff>=0.13,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
