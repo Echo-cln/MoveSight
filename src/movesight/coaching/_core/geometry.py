@@ -40,3 +40,18 @@ def landmark_angle_degrees(
     if any(p is None for p in points):
         return None
     return angle_degrees(*points)
+
+
+def projected_angle_observable(first, vertex, last, *, min_length=5.0, min_ratio=.25):
+    """Reject unresolved image segments; this does not prove correct 3D viewing.
+
+    The shorter/longer projected segment ratio is invariant to translation,
+    reflection and uniform image scale. The pixel floor separately rejects
+    insufficient image resolution. It is an experimental quality gate, not an
+    anatomical proportion or a reconstructed 3D limb length.
+    """
+    if not all(isfinite(v) for point in (first, vertex, last) for v in point):
+        return False
+    lengths=(hypot(first[0]-vertex[0],first[1]-vertex[1]),
+             hypot(last[0]-vertex[0],last[1]-vertex[1]))
+    return min(lengths)>=min_length and max(lengths)>0 and min(lengths)/max(lengths)>=min_ratio

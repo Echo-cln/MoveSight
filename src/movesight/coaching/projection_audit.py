@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from .geometry import angle_degrees
+from .geometry import angle_degrees, projected_angle_observable
 from .config import RuleSettings
 from ._core.rules.side_view import _Observation, _stable
 from .evaluation import evaluate_csv
@@ -17,12 +17,15 @@ from .io import write_json, write_jsonl
 from .public_sample import sha256, write_csv
 
 
-def _decision(values, first, *, range_rule, settings):
+def _decision(values, first, *, range_rule, settings, phase_values=None):
     rows=[_Observation(i,round((first+i)*1000/30),"turning",value,None,(),None)
           for i,value in enumerate(values)]
     if range_rule:
-        smoothed=[median(v for v in values[max(0,i-3):i+4] if v is not None)
-                  if any(v is not None for v in values[max(0,i-3):i+4]) else None for i in range(len(values))]
+        # A reliability gate must not move the inferred bottom to an easier
+        # observable frame. Retain the raw-angle locator, then censor scoring.
+        locator=values if phase_values is None else phase_values
+        smoothed=[median(v for v in locator[max(0,i-3):i+4] if v is not None)
+                  if any(v is not None for v in locator[max(0,i-3):i+4]) else None for i in range(len(locator))]
         candidates=[i for i,v in enumerate(smoothed) if v is not None]
         if not candidates: return {"verdict":"unknown","reason":"NO_GEOMETRY"}
         bottom=min(candidates,key=lambda i:smoothed[i])
@@ -45,6 +48,9 @@ def _decision(values, first, *, range_rule, settings):
             return {"verdict":"unknown","reason":"TURNING_WINDOW_UNOBSERVED"}
         verdict,evidence="fail",bad_window
     elif not range_rule and good_window and sum(good(r.angle) for r in valid)/len(valid)>=settings.min_valid_coverage:
+        boundaries=[rows[0].t_ms,*[r.t_ms for r in valid],rows[-1].t_ms+round(1000/30)]
+        if settings.projection_observability_enabled and max(b-a for a,b in zip(boundaries,boundaries[1:]))>settings.stable_window_ms:
+            return {"verdict":"unknown","reason":"OBSERVATION_WINDOW_UNOBSERVED"}
         verdict,evidence="pass",good_window
     return {"verdict":verdict,"reason":"BORDERLINE_OR_UNSTABLE" if verdict=="unknown" else None,
         "minimum_deg":min(r.angle for r in valid),"maximum_deg":max(r.angle for r in valid),
@@ -58,8 +64,20 @@ def assess_projection(frames,first,settings=None):
     for side,(shoulder,elbow,wrist,hip,ankle) in {"left":(7,8,9,16,18),"right":(12,13,14,21,23)}.items():
         ranges=[angle_degrees(tuple(f[shoulder]),tuple(f[elbow]),tuple(f[wrist])) for f in frames]
         trunks=[angle_degrees(tuple(f[shoulder]),tuple(f[hip]),tuple(f[ankle])) for f in frames]
-        checks={"range":_decision(ranges,first,range_rule=True,settings=settings),
+        raw_ranges=ranges[:];rejected={"range":0,"trunk":0}
+        if settings.projection_observability_enabled:
+            for name,joints,values in (("range",(shoulder,elbow,wrist),ranges),("trunk",(shoulder,hip,ankle),trunks)):
+                for i,f in enumerate(frames):
+                    if not projected_angle_observable(*(tuple(f[j]) for j in joints),
+                            min_length=settings.min_reference_length_px,min_ratio=settings.min_angle_segment_ratio):
+                        values[i]=None;rejected[name]+=1
+        checks={"range":_decision(ranges,first,range_rule=True,settings=settings,phase_values=raw_ranges),
                 "trunk":_decision(trunks,first,range_rule=False,settings=settings)}
+        if settings.projection_observability_enabled:
+            for name,result in checks.items():
+                result['unresolved_segment_frames']=rejected[name]
+                if result['verdict']=='unknown' and rejected[name] and result['reason'] in ('NO_GEOMETRY','INSUFFICIENT_GEOMETRY'):
+                    result['reason']='UNRESOLVED_PROJECTED_SEGMENT'
         results=[v["verdict"] for v in checks.values()]
         overall="fail" if "fail" in results else "pass" if all(v=="pass" for v in results) else "unknown"
         sides[side]={"checks":checks,"screening_verdict":overall}

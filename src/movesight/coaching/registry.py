@@ -38,6 +38,13 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
             item = replace(item, check_version="1.2.0",
                 pass_semantics="Small inward displacement without a sustained unresolved deviation.")
             thresholds['squat_knee_conservative_pass'] = 1.0
+        if config.rules.projection_observability_enabled and key in (
+                "squat_depth","pushup_range","pushup_trunk_control","squat_symmetry") and not (
+                key=="squat_depth" and config.rules.squat_depth_mode=="personal_excursion"):
+            item=replace(item,check_version="1.3.0",
+                unknown_conditions=item.unknown_conditions+("unresolved projected angle segments",))
+            thresholds['min_angle_segment_ratio']=config.rules.min_angle_segment_ratio
+            thresholds['projection_observability_enabled']=1.0
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,
             item.fail_semantics, item.unknown_conditions,
@@ -50,8 +57,9 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
 def profile(context: SetContext, config: CoachingConfig, items=None) -> AssessmentProfile:
     items = definitions(config) if items is None else items
     result = AssessmentProfile(context.assessment_profile_id,
-        ("1.2.0" if any(items[key].check_version=="1.2.0" for key in context.required_check_ids)
-         else PROFILE_VERSIONS[context.assessment_profile_id]), context.exercise_id,
+        max((PROFILE_VERSIONS[context.assessment_profile_id],
+             *(items[key].check_version for key in context.required_check_ids)),
+            key=lambda v:tuple(map(int,v.split('.')))), context.exercise_id,
         {key: items[key].check_version for key in context.required_check_ids}, context.config_hash)
     validate(result)
     return result

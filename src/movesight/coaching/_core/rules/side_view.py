@@ -15,7 +15,7 @@ from movesight.coaching._core.contracts.reference import (
     CheckResult, Metric, MotionFrame, PoseFrame, RepEvent, SetContext,
 )
 from movesight.coaching._core.config import RuleSettings
-from movesight.coaching._core.geometry import landmark_angle_degrees
+from movesight.coaching._core.geometry import landmark_angle_degrees, pixel_point, projected_angle_observable
 from movesight.coaching._core.contracts.checks import CHECKS
 
 Sample = tuple[PoseFrame, MotionFrame]
@@ -82,6 +82,15 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
         ):
             return invalid("LOW_PRESENCE", joints)
     width,height=pose.meta.width,pose.meta.height
+    if settings.projection_observability_enabled and not (
+            check_id=="squat_depth" and settings.squat_depth_mode=="personal_excursion"):
+        groups=(points[:],) if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else (
+            ((points[0],points[2],points[4]),(points[1],points[3],points[5]))
+            if check_id=="squat_symmetry" else ())
+        if any(not projected_angle_observable(*(pixel_point(p,width,height) for p in group),
+                min_length=settings.min_reference_length_px,min_ratio=settings.min_angle_segment_ratio)
+               for group in groups):
+            return invalid("UNRESOLVED_PROJECTED_SEGMENT",joints)
     if check_id == "squat_torso_control":
         shoulder,hip=points
         dx,dy=(shoulder.x-hip.x)*width,(shoulder.y-hip.y)*height

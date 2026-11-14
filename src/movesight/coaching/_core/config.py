@@ -48,10 +48,14 @@ class RuleSettings:
     baseline_window_ms: int = 500
     min_reference_length_px: float = 5.0
     min_hip_width_ratio: float = 0.02
+    projection_observability_enabled: bool = False
+    min_angle_segment_ratio: float = 0.25
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
         _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
+        _bool(self.projection_observability_enabled, "projection_observability_enabled")
+        _number(self.min_angle_segment_ratio, "min_angle_segment_ratio", .001, 1)
         if self.squat_depth_mode not in ("knee_angle", "personal_excursion"):
             raise ValueError("unsupported squat_depth_mode")
         if self.squat_depth_reference_ratio is not None:
