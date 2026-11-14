@@ -26,6 +26,13 @@ class RuleSettings:
     stable_window_ms: int = 100
     squat_depth_pass_max_deg: float = 115.0
     squat_depth_fail_min_deg: float = 130.0
+    squat_depth_mode: str = "knee_angle"
+    squat_depth_reference_ratio: float | None = None
+    squat_depth_reference_id: str | None = None
+    squat_depth_reference_view: str | None = None
+    squat_depth_reference_aspect_ratio: float | None = None
+    squat_depth_deficit_pass_max: float = 0.1
+    squat_depth_deficit_fail_min: float = 0.4
     pushup_range_pass_max_deg: float = 100.0
     pushup_range_fail_min_deg: float = 120.0
     pushup_trunk_pass_min_deg: float = 165.0
@@ -35,6 +42,7 @@ class RuleSettings:
     baseline_max_spread_deg: float = 5.0
     squat_knee_pass_max_ratio: float = 0.08
     squat_knee_fail_min_ratio: float = 0.18
+    squat_knee_conservative_pass: bool = False
     squat_symmetry_pass_max_deg: float = 8.0
     squat_symmetry_fail_min_deg: float = 15.0
     baseline_window_ms: int = 500
@@ -43,6 +51,23 @@ class RuleSettings:
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
+        _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
+        if self.squat_depth_mode not in ("knee_angle", "personal_excursion"):
+            raise ValueError("unsupported squat_depth_mode")
+        if self.squat_depth_reference_ratio is not None:
+            _number(self.squat_depth_reference_ratio, "squat_depth_reference_ratio", .03, 1)
+        if self.squat_depth_reference_id is not None and (
+            not isinstance(self.squat_depth_reference_id, str) or not self.squat_depth_reference_id.strip()
+        ):
+            raise ValueError("squat_depth_reference_id must identify the confirmed calibration source")
+        if self.squat_depth_reference_view not in (None, "left_side", "right_side"):
+            raise ValueError("personal depth reference needs a side view")
+        if self.squat_depth_reference_aspect_ratio is not None:
+            _number(self.squat_depth_reference_aspect_ratio, "squat_depth_reference_aspect_ratio", .01, 100)
+        for name in ("squat_depth_deficit_pass_max", "squat_depth_deficit_fail_min"):
+            _number(getattr(self, name), name, -1, 1)
+        if self.squat_depth_deficit_pass_max >= self.squat_depth_deficit_fail_min:
+            raise ValueError("personal depth thresholds need an unknown band")
         for name in ("min_visibility", "min_presence", "min_view_confidence",
                      "min_valid_coverage"):
             _number(getattr(self, name), name, 0, 1)

@@ -1,0 +1,466 @@
+{
+  "date": "2026-11-14",
+  "generated_at_utc": "2026-11-14T09:34:11.352570+00:00",
+  "project_root": "D:\\dongjian\\MoveSight_C_Integration",
+  "trace_path": "D:\\dongjian\\MoveSight_C_Integration\\.aris\\traces\\experiment-audit\\2026-11-14_run01",
+  "request_path": "004-remediation.request.md",
+  "request_sha256": "7211cf862289eb8e3bcf18c41f19130e48a98205a8e79b94f6ea98f3e390009e",
+  "agent_id": "/root/experiment_audit",
+  "agent_id_kind": "tool-visible canonical task name",
+  "reviewer_requested_model": "gpt-6-astra",
+  "reviewer_requested_reasoning": "ultra",
+  "reviewer_backend_attestation": "unavailable",
+  "reviewer_model_verified": false,
+  "review_independence": "same-family/provisional; continuation of original auditor; no new auxiliary agents",
+  "review_mode": "read-only focused remediation review",
+  "remediation_verdict": "PASS",
+  "overall_research_verdict": "WARN",
+  "integrity_status": "No evidence of result alteration or retrospective relabeling in the inspected delta.",
+  "scope": "Close the two reported freeze-boundary engineering defects for future reproduction. Preserve historical freeze limitations and all other original research/engineering findings.",
+  "checks": [
+    {
+      "id": "R1",
+      "original_finding": "ENG-02",
+      "verdict": "PASS",
+      "status": "closed_for_verified_branch",
+      "claim": "Dimension metadata is bound and enforced before scoring.",
+      "evidence": [
+        "scripts/prepare_c_pose_review.py:107-111",
+        "scripts/review_c_annotations.py:35-45",
+        "scripts/review_c_annotations.py:76-90",
+        "scripts/review_c_annotations.py:192-203",
+        "docs/C/evidence/v050/model_annotations_verified/review_manifest.json:4488-4493",
+        "docs/C/evidence/v050/model_annotations_verified/review_manifest.json:5914-5920"
+      ],
+      "verification": {
+        "metadata_bound_clips": 20,
+        "unique_metadata_files": 10,
+        "all_dimensions": {
+          "width": 1080,
+          "height": 1920
+        },
+        "matches_prior_candidate_source_records": true,
+        "old_manifest_rejected_before_output_directory": true,
+        "changed_values_and_changed_bytes_rejected_by_focused_tests": true,
+        "no_annotations_changed": true
+      },
+      "qualification": "Revision explicitly dates binding after the first comparison; this is not retroactive proof of historical enforcement."
+    },
+    {
+      "id": "R2",
+      "original_finding": "ENG-01",
+      "verdict": "PASS",
+      "status": "closed_for_current_historical_lock_enforcement",
+      "claim": "Transfer scoring enforces all five declared historical hashes and compares working files modulo CRLF/LF.",
+      "evidence": [
+        "scripts/c_research_integrity.py:14-31",
+        "scripts/run_c_transfer_probe.py:99-116",
+        "docs/C/evidence/v050/transfer_pre_download_lock.json:4-9"
+      ],
+      "verification": {
+        "declared_entries": 5,
+        "exact_snapshot_hashes_match": true,
+        "current_sources_match_normalized_snapshots": true,
+        "lock_error_precedes_pose_load_and_output_directory": true,
+        "packaged_candidate_report_fallback_tested": true
+      },
+      "qualification": "The original lock did not freeze the complete transfer adapter before inspection. That historical limitation remains."
+    },
+    {
+      "id": "R3",
+      "original_finding": "ENG-01",
+      "verdict": "PASS",
+      "status": "prospective_execution_guard_verified",
+      "claim": "A separate post-audit lock binds the 12 declared source/plan paths and effective RuleSettings.",
+      "evidence": [
+        "scripts/c_research_integrity.py:34-42",
+        "scripts/run_c_transfer_probe.py:102-104",
+        "docs/C/evidence/v050/transfer_execution_lock.json:2-50",
+        "scripts/run_c_transfer_probe.py:162-169"
+      ],
+      "verification": {
+        "declared_paths": 12,
+        "effective_rule_settings_equal_to_runtime_asdict": true,
+        "effective_rule_settings_count": 32,
+        "changed_settings_rejected": true,
+        "changed_executable_rejected": true,
+        "lock_error_precedes_pose_load_and_output_directory": true
+      },
+      "qualification": "This is a declared-source reproducibility guard, not a hermetic environment lock or backend/chronology attestation."
+    },
+    {
+      "id": "R4",
+      "verdict": "PASS",
+      "status": "line_ending_portability_verified_within_scope",
+      "claim": "Exact-byte evidence and plan/rubric inputs have Git text conversion disabled; source locks tolerate CRLF/LF only.",
+      "evidence": [
+        ".gitattributes:1-9",
+        "scripts/c_research_integrity.py:9-11",
+        "scripts/c_research_integrity.py:21-30",
+        "tests/test_c_visual_annotations.py:93-118"
+      ],
+      "verification": {
+        "actual_declared_execution_files_copied_and_checked_under": [
+          "LF",
+          "CRLF"
+        ],
+        "actual_declared_historical_files_copied_and_checked_under": [
+          "LF",
+          "CRLF"
+        ],
+        "snapshot_bytes_preserved": true,
+        "semantic_change_rejected_in_both_variants": true,
+        "git_check_attr_text_unset": [
+          "docs/C/evidence/v050/transfer_frozen_inputs/config.py",
+          "docs/C/evidence/v050/transfer_frozen_inputs/Segmentation.csv",
+          "docs/C/09_投影标注规范.md",
+          "configs/c_rehab24_frozen_transfer_plan.json",
+          "configs/c_rule_research_v2_plan.json"
+        ]
+      },
+      "qualification": "No real Git checkout, different OS, or PNG re-render was performed. Source-data packages must retain their declared bytes."
+    },
+    {
+      "id": "R5",
+      "verdict": "PASS",
+      "status": "preservation_and_replay_verified",
+      "claim": "Original evidence is preserved; verified labels, predictions and metrics are unchanged.",
+      "evidence": [
+        "docs/C/evidence/v050/model_agreement_verified/report.json:2",
+        "docs/C/evidence/v050/model_agreement_verified/report.json:111",
+        "docs/C/evidence/v050/transfer_results_verified/report.json:408-410",
+        "docs/C/evidence/v050/transfer_results_verified/report.json:460-473",
+        "docs/C/evidence/v050/audit_fix_verification.json:4-10"
+      ],
+      "verification": {
+        "original_audit_inputs_rehashed": 430,
+        "unchanged": 423,
+        "changed": 7,
+        "missing": 0,
+        "unchanged_original_v050_evidence_files": 244,
+        "unchanged_audited_source_files": 8,
+        "unchanged_data_files": 36,
+        "unchanged_review_pngs": 123,
+        "model_annotation_bytes_identical": true,
+        "model_original_verified_equal_files": [
+          "config.json",
+          "diagnostics.jsonl",
+          "labels.csv",
+          "predictions.csv"
+        ],
+        "model_report_only_changed_key": "freeze_sha256",
+        "transfer_report_only_added_keys": [
+          "execution_lock_files_verified",
+          "execution_lock_scope",
+          "execution_lock_sha256",
+          "pre_download_lock_entries_verified"
+        ],
+        "full_model_replay_56_rows_byte_identical_files": [
+          "config.json",
+          "diagnostics.jsonl",
+          "labels.csv",
+          "predictions.csv",
+          "report.json"
+        ],
+        "full_transfer_replay_report_byte_identical": true,
+        "published_original_audit_copy_byte_identical": true
+      }
+    },
+    {
+      "id": "R6",
+      "verdict": "PASS",
+      "status": "historical_scope_honestly_disclosed",
+      "claim": "The documentation distinguishes post-audit safeguards from historical freeze coverage and preserves exposure limitations.",
+      "evidence": [
+        "docs/C/evidence/v050/transfer_execution_lock.json:2-3",
+        "docs/C/evidence/v050/model_annotations_verified/review_manifest.json:5914-5920",
+        "docs/C/evidence/v050/model_annotations_verified/freeze.json:5-11",
+        "scripts/review_c_annotations.py:112-113",
+        "scripts/run_c_transfer_probe.py:60-61",
+        "docs/C/10_V0.5规则复盘与模型标注.md:84-94"
+      ],
+      "verification": {
+        "initial_transfer_annotations_and_manifest_unchanged_from_later_version": true,
+        "initial_transfer_freeze_retained": true,
+        "later_original_transfer_freeze_only_timestamp_and_segmentation_binding_differ": true,
+        "new_freeze_command_does_not_infer_prior_prediction_exposure": true
+      },
+      "qualification": "Preserved old freeze records are historical artifacts, not proof that a later revision had never previously been compared."
+    }
+  ],
+  "original_report_sha256_preserved": {
+    "reviewer_response.md": "7f0e07e98df0a5c93a296de6520e666c2ea10a1a61452f324bb1f604e4daea4f",
+    "reviewer_response.json": "e2f60879843b1bb973ccbbcc7850cfdb4226ff0dff86cec49cb355aa429c9ed8"
+  },
+  "original_input_hash_differences": [
+    {
+      "path": "docs/C/10_V0.5规则复盘与模型标注.md",
+      "original_sha256": "a321a3972be01626b669083a77f580f4b1fcc9ce4e0507e45dd61c64c7a9d1a8",
+      "current_sha256": "6620d4722b8776ad2e899c106ea7c2e75652b0f7d50e45476aa61c33d7799c8e"
+    },
+    {
+      "path": "docs/C/PR_DRAFT.md",
+      "original_sha256": "866efbc09d038326ac175e0acd4e8c8c40580e15f1ebb658f3f5065f2fe206c1",
+      "current_sha256": "b3527b5080641320740fcfdf6c44ad6e1c82b02e3a170fbeb869161298a1fd79"
+    },
+    {
+      "path": "README_C.md",
+      "original_sha256": "1f73464121c08ee21a423422b6046eb83122360153435fda748a1caa0652754b",
+      "current_sha256": "7d0486ee9d2593e7cb89a684605278b34446816bfc99bc68b7057f22f5d6d992"
+    },
+    {
+      "path": "scripts/prepare_c_pose_review.py",
+      "original_sha256": "d47da3c6ef4010d12d71a77f1fc9df5a3bc43ecdc77dd3eea99f45a7baf9761f",
+      "current_sha256": "eb80dc52fc2b6e587fa3901338a34375fa14cb56db6b69f997809f4bc5d2595b"
+    },
+    {
+      "path": "scripts/review_c_annotations.py",
+      "original_sha256": "723e3e148c9cd6771ed9073ca52a4002cd319f7007a4bc40bf01cb6b7f07d5b0",
+      "current_sha256": "e43d314f37a2f81c588a350581d8e6f183dfbd60d6d6b8ff65d16072d1eb37dc"
+    },
+    {
+      "path": "scripts/run_c_transfer_probe.py",
+      "original_sha256": "9f13fcbaac9dcc7261e0fbff21372602dd2c10ccdac743b0cded7bb59a098e85",
+      "current_sha256": "883f61cca9ce0d7b09642d7020062283689d8b394c2bdbb15e3ab201ba88531b"
+    },
+    {
+      "path": "tests/test_c_visual_annotations.py",
+      "original_sha256": "07a859d4264883616243a172a6721bea65628446fd7aa67ef25f9307bdc1faaf",
+      "current_sha256": "6701bc381ac58a9e838e14af92c2eaa26540a9368148e4379e00f7bb1e50cd99"
+    }
+  ],
+  "tests": {
+    "independently_executed": {
+      "module": "tests/test_c_visual_annotations.py",
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 0,
+      "elapsed_seconds_reported": 0.041
+    },
+    "additional_integration_probes": [
+      "Full model compare through current code: all five emitted files byte-identical to verified evidence.",
+      "Full transfer compare through current code: report byte-identical to verified evidence.",
+      "Historical verifier sentinel failure: no np.load and no output directory.",
+      "Execution verifier sentinel failure: no np.load and no output directory.",
+      "Original unbound model manifest rejected before output directory.",
+      "All 12 actual execution lock paths with LF and CRLF accepted; subsequent executable mutation rejected.",
+      "All five actual historical input paths with LF and CRLF accepted while snapshot bytes remained fixed.",
+      "Packaged candidate-report fallback accepted in both newline simulations."
+    ],
+    "saved_full_suite_log_only": {
+      "file": "docs/C/evidence/v050/tests_verified.txt",
+      "ok_test_lines": 210,
+      "declared_total": 210,
+      "outcome": "OK",
+      "lines": "1-216",
+      "independently_reran_full_210": false
+    }
+  },
+  "mutations_by_reviewer": {
+    "source": false,
+    "frozen_labels": false,
+    "production_results": false,
+    "git_state": false,
+    "external_services": false,
+    "temporary_replay_artifacts": "Created only within an automatically removed temporary directory under this trace; Python bytecode disabled.",
+    "persistent_outputs": [
+      "remediation_review.md",
+      "remediation_review.json"
+    ]
+  },
+  "visual_review": {
+    "new_images_viewed": [],
+    "new_image_count": 0,
+    "new_annotations": 0,
+    "original_review_images_reinspected": false,
+    "original_actual_image_count": 34,
+    "original_actual_images_preserved_from_initial_audit": [
+      "outputs/c_pose_review_v1/pose-001_01.png",
+      "outputs/c_pose_review_v1/pose-001_02.png",
+      "outputs/c_pose_review_v1/pose-001_03.png",
+      "outputs/c_pose_review_v1/pose-002_01.png",
+      "outputs/c_pose_review_v1/pose-002_02.png",
+      "outputs/c_pose_review_v1/pose-002_03.png",
+      "outputs/c_pose_review_v1/pose-018_01.png",
+      "outputs/c_pose_review_v1/pose-028_01.png",
+      "outputs/c_pose_review_v1/pose-028_02.png",
+      "outputs/c_pose_review_v1/pose-028_03.png",
+      "outputs/c_pose_review_v1/pose-036_01.png",
+      "outputs/c_pose_review_v1/pose-036_02.png",
+      "outputs/c_pose_review_v1/pose-036_03.png",
+      "outputs/c_pose_review_v1/pose-036_04.png",
+      "outputs/c_pose_review_v1/pose-036_05.png",
+      "outputs/c_pose_review_v1/pose-038_01.png",
+      "outputs/c_pose_review_v1/pose-038_02.png",
+      "outputs/c_pose_review_v1/pose-011_01.png",
+      "outputs/c_pose_review_v1/pose-011_02.png",
+      "outputs/c_pose_review_v1/pose-003_01.png",
+      "outputs/c_pose_review_v1/pose-003_02.png",
+      "outputs/c_pose_review_v1/pose-003_03.png",
+      "outputs/c_transfer_review_v1/pose-101_01.png",
+      "outputs/c_transfer_review_v1/pose-101_02.png",
+      "outputs/c_transfer_review_v1/pose-101_03.png",
+      "outputs/c_transfer_review_v1/pose-102_01.png",
+      "outputs/c_transfer_review_v1/pose-102_02.png",
+      "outputs/c_transfer_review_v1/pose-102_03.png",
+      "outputs/c_transfer_review_v1/pose-103_01.png",
+      "outputs/c_transfer_review_v1/pose-103_02.png",
+      "outputs/c_transfer_review_v1/pose-103_03.png",
+      "outputs/c_transfer_review_v1/pose-110_01.png",
+      "outputs/c_transfer_review_v1/pose-110_02.png",
+      "outputs/c_transfer_review_v1/pose-110_03.png"
+    ],
+    "note": "The original 34-page inspection is retained for traceability only. This delta verified hashes and numerical replay, not new visual truth."
+  },
+  "remaining_findings": [
+    {
+      "id": "ENG-03",
+      "kind": "repairable_engineering",
+      "priority": 2,
+      "status": "WARN",
+      "title": "Finite angle is treated as observable despite severe projection foreshortening",
+      "evidence": [
+        "src/movesight/coaching/_core/geometry.py:25-33",
+        "src/movesight/coaching/projection_audit.py:55-62",
+        "docs/C/evidence/v050/model_annotations/annotations.json:668-685",
+        "docs/C/evidence/v050/model_annotations/annotations.json:993-1012",
+        "docs/C/evidence/v050/model_agreement/report.json:5-9"
+      ],
+      "observed_effect": "pose-028 and pose-036 range references are unknown while both projection predictions are pass. Actual PNGs show the right upper arm becoming extremely short.",
+      "action": "Develop a scale-aware observability criterion before scoring; preserve unknown when the required segment is unreliable. Treat changed criterion as new development, not retroactive improvement to frozen results."
+    },
+    {
+      "id": "INT-01",
+      "kind": "integration_contract",
+      "priority": 2,
+      "status": "WARN",
+      "title": "Same-person and camera provenance requires external binding",
+      "evidence": [
+        "src/movesight/coaching/_core/rules/side_view.py:178-186",
+        "src/movesight/coaching/_core/config.py:29-35",
+        "scripts/verify_c_candidate_engine.py:39-62",
+        "docs/C/10_V0.5规则复盘与模型标注.md:15"
+      ],
+      "observed_effect": "Changing the free-form reference ID to another-person/camera text leaves PASS and metrics unchanged. Saved study uses correct person/camera keys; documentation already states caller responsibility.",
+      "action": "Implement binding and invalidation at the caller/integration boundary; do not describe side/aspect checks as identity verification."
+    },
+    {
+      "id": "RES-01",
+      "kind": "research_data_limitation",
+      "priority": 2,
+      "status": "WARN",
+      "title": "Reused people and labeled support preclude untouched or zero-shot claims",
+      "evidence": [
+        "configs/c_rule_research_v2_plan.json:3-10",
+        "scripts/run_c_candidate_study.py:171-175",
+        "docs/C/10_V0.5规则复盘与模型标注.md:30"
+      ],
+      "action": "Run a prospective independently scoped cohort with prespecified support protocol."
+    },
+    {
+      "id": "RES-02",
+      "kind": "research_data_limitation",
+      "priority": 2,
+      "status": "WARN",
+      "title": "Missing negative labels prevent sensitivity estimates",
+      "evidence": [
+        "docs/C/evidence/v050/model_agreement/report.json:66",
+        "docs/C/evidence/v050/model_agreement/report.json:92",
+        "docs/C/10_V0.5规则复盘与模型标注.md:55-57"
+      ],
+      "action": "Obtain per-check negatives for torso/symmetry and independent shallow-squat transfer errors."
+    },
+    {
+      "id": "RES-03",
+      "kind": "annotation_uncertainty",
+      "priority": 2,
+      "status": "WARN",
+      "title": "Single exposed model annotator and qualitative boundaries leave disagreement unresolved",
+      "evidence": [
+        "docs/C/evidence/v050/model_annotations/annotations.json:1114-1120",
+        "docs/C/evidence/v050/transfer_annotations/annotations.json:201-207",
+        "docs/C/09_投影标注规范.md:18-25"
+      ],
+      "action": "Use independent annotation and adjudication; do not resolve disagreements merely by changing thresholds or relabeling to match predictions."
+    }
+  ],
+  "remaining_historical_limit": "ENG-01 original complete-adapter pre-inspection freeze omission cannot be repaired retrospectively. Current enforcement and prospective lock do not erase it.",
+  "research_limitations": [
+    "Five reused REHAB26 people and labeled personal supports do not establish untouched or zero-shot performance.",
+    "Single new REHAB24 recording has eight depth-pass queries and no shallow-depth negatives; error recall remains unmeasured.",
+    "Torso and symmetry reference sets lack fail examples; sensitivity remains unmeasured.",
+    "Model annotations are nonblind synthetic proxies, not author/human ground truth.",
+    "Cross-dataset participant identity disjointness remains unverified.",
+    "Mocap projection transfer does not validate canonical camera C, actual A/B segmentation, D feedback execution, or benefit."
+  ],
+  "not_executed": [
+    "No new data download, image viewing, visual relabeling, or adjudication.",
+    "No actual alternate-OS Git checkout or image re-render.",
+    "No independent rerun of the entire saved 210-test suite in this delta; twelve focused tests and two complete comparisons were rerun.",
+    "No repeat of initial full candidate-family search, canonical 202-row engine rerun, or demo/replay checks.",
+    "No backend/model identity attestation or independent cross-family review."
+  ],
+  "complete_source_read_paths": [
+    "scripts/c_research_integrity.py",
+    "scripts/prepare_c_pose_review.py",
+    "scripts/review_c_annotations.py",
+    "scripts/run_c_transfer_probe.py",
+    "tests/test_c_visual_annotations.py",
+    ".gitattributes"
+  ],
+  "remediation_input_sha256": {
+    ".gitattributes": "6fb75e660393329d299e289206a28fe6e70b430badd07aeeea804e5b25071558",
+    "configs/c_rehab24_frozen_transfer_plan.json": "e29000ae9d1a276833a6ab677cb7f13a3f1d2f8e0b5a8e394b156eed6b4f476e",
+    "configs/c_rule_research_v2_plan.json": "9a5e2d82ba440ecf1507f8eb225c1c1b025c3bbcfb3274f87ab96b0bc9a0f0c8",
+    "data/public/rehab26/metadata/ex6_Honza_cam1.json": "3de4046d395d391e1def11fbb0e621eec9cfdc006dfc490a3c86fe2e0041f5c4",
+    "data/public/rehab26/metadata/ex6_Honza_cam3.json": "0c546cf2524e1792f4127240906d5718f2f757f2e2c06f5cad77a266716b28b2",
+    "data/public/rehab26/metadata/ex6_Mima_cam1.json": "7df2349af85e9cf469fb2126ffc07bddcceb27ec3d668ec540aa062fb97872e2",
+    "data/public/rehab26/metadata/ex6_Mima_cam3.json": "112697cd35b95ad745b5fc98ce4315f1c1369743dbd08858b9a17779b86625c6",
+    "data/public/rehab26/metadata/ex6_Petra_cam1.json": "2ffacb9eacccd30973a174b23c32585050f70c911e950b9fb52c75105bd4eea4",
+    "data/public/rehab26/metadata/ex6_Petra_cam3.json": "55fa5c8e13d0c8203c796094d9713999775271c4027dffdb8309ea571e4c03f1",
+    "data/public/rehab26/metadata/ex6_Terka_cam1.json": "74b79619f8b8d1c07d361881e047df85884bbb63d8d4424cecbca81573305012",
+    "data/public/rehab26/metadata/ex6_Terka_cam3.json": "9e3723c19d9588d84c969ec23e2776a5e9c2d682c0f296c629dc8dad91e22f9a",
+    "data/public/rehab26/metadata/ex6_Vasil_cam1.json": "0eebd814161bce78ce7f3f97790dd84bb581b405ac71a9f35cdafa445d0f423a",
+    "data/public/rehab26/metadata/ex6_Vasil_cam3.json": "0ea1c0a1b3888d7e136918e18e224465484dfabeec5635af4424b180491dd338",
+    "docs/C/09_投影标注规范.md": "e1e14a3cb2c4107d95b658246258c1798d8d4e4bca83a90b7d2b8ba491e2df02",
+    "docs/C/10_V0.5规则复盘与模型标注.md": "6620d4722b8776ad2e899c106ea7c2e75652b0f7d50e45476aa61c33d7799c8e",
+    "docs/C/evidence/v050/audit_fix_verification.json": "9a6503886e5cf2526d2f8269326b1d93888c88063033c816caae8b1dbc049bd3",
+    "docs/C/evidence/v050/candidate_study/sources.json": "6aa9edf5fcfaefe37b87e71b84fc6aa42e0f2fb2db03a0ce7bc439b9674d7fc8",
+    "docs/C/evidence/v050/model_agreement_verified/config.json": "682564478e812c4bfde880b9b888df627bbd8aeff3a7136cff50531841008540",
+    "docs/C/evidence/v050/model_agreement_verified/diagnostics.jsonl": "83adda62d6a9ec52d24982bdecc7cb7c791a5a1f7b0dda49d3de2826127b9d08",
+    "docs/C/evidence/v050/model_agreement_verified/labels.csv": "5724bb2772d9ed34bee284e4f84d1f8364745ec0181dbdf9f89c7cc867f21542",
+    "docs/C/evidence/v050/model_agreement_verified/predictions.csv": "f65725560ca607b981b1fd8488c3da6e5079deed6f8d81fd3138c4469ad4da8a",
+    "docs/C/evidence/v050/model_agreement_verified/report.json": "d6ffd041fd137d1283ff4f7449c32af1271a59baa34410022e1f480f273be48c",
+    "docs/C/evidence/v050/model_annotations_verified/annotations.json": "1e1bde4f97c8056bc8652fcaaa1cf4ae02e272df8d726c75bea5d43e516f338e",
+    "docs/C/evidence/v050/model_annotations_verified/freeze.json": "6105d1bc41a8a70aed949fa52fa15ac8eb77d2c28a4438acab2aa6f28f7ffb31",
+    "docs/C/evidence/v050/model_annotations_verified/review_manifest.json": "3c57a7f9231a50715283dd582b9ec5c4c5310f76b4b309eb25eb4af8be90255f",
+    "docs/C/evidence/v050/tests_verified.txt": "40a14d014d7c01b79fa29613b6614f7899a6b50eac70944e4c007e172765833c",
+    "docs/C/evidence/v050/transfer_annotations/annotations.json": "e998e6c0678f36b617bb9ae06e5a5c40293660f54f7171bb70898ea1ec6ad861",
+    "docs/C/evidence/v050/transfer_annotations/freeze.json": "6b8c0447a8e36734c7cc835a80adf9c1df1a03f3c3386db0ec367084231b0c30",
+    "docs/C/evidence/v050/transfer_annotations/review_manifest.json": "cadc460ffaf96db7c7388cbd8ab139a13b2026e766a0fab19eba7d7931f0ba40",
+    "docs/C/evidence/v050/transfer_annotations_initial/annotations.json": "e998e6c0678f36b617bb9ae06e5a5c40293660f54f7171bb70898ea1ec6ad861",
+    "docs/C/evidence/v050/transfer_annotations_initial/freeze.json": "e08df9fcf3cb8f46d93f451ef511fd90994e231d04de9af7b6eac14683780edb",
+    "docs/C/evidence/v050/transfer_annotations_initial/review_manifest.json": "cadc460ffaf96db7c7388cbd8ab139a13b2026e766a0fab19eba7d7931f0ba40",
+    "docs/C/evidence/v050/transfer_execution_lock.json": "62b373e52845be8d1f46c960bc15966cd9b6765577954801128426680194570b",
+    "docs/C/evidence/v050/transfer_frozen_inputs/Segmentation.csv": "72c70bc7e56eafb132452a850f7a56d21c3cb4a602bab1e98370f9b606567100",
+    "docs/C/evidence/v050/transfer_frozen_inputs/c_rehab24_frozen_transfer_plan.json": "e29000ae9d1a276833a6ab677cb7f13a3f1d2f8e0b5a8e394b156eed6b4f476e",
+    "docs/C/evidence/v050/transfer_frozen_inputs/config.py": "f7dfe6e41dbdd96b2f0c80a0a44837502dba09f3b10f90f864567488b2f7e333",
+    "docs/C/evidence/v050/transfer_frozen_inputs/report.json": "e510f9e9415db6e06c60992afdd0450de4cf0b62ffb9623f194a7721fa47efab",
+    "docs/C/evidence/v050/transfer_frozen_inputs/side_view.py": "a2211cd1e3a6973ddfc81f5c96aed384e8ecdffc90cfd4e5b688e43125ec5c1e",
+    "docs/C/evidence/v050/transfer_pre_download_lock.json": "152523c2dfcbfdf226eb93b6d68010d2d0a4a50b3fe4309bab0addc702909866",
+    "docs/C/evidence/v050/transfer_results_verified/report.json": "a6b69b4c3712cc4ff392a11286c51427111f82d9b31f17e9a54baf87bb2464e0",
+    "scripts/c_research_integrity.py": "3697d83b35cea52e354a70205f523a81ea32153cc69ef5f272df74619ce0f25c",
+    "scripts/prepare_c_pose_review.py": "eb80dc52fc2b6e587fa3901338a34375fa14cb56db6b69f997809f4bc5d2595b",
+    "scripts/review_c_annotations.py": "e43d314f37a2f81c588a350581d8e6f183dfbd60d6d6b8ff65d16072d1eb37dc",
+    "scripts/run_c_transfer_probe.py": "883f61cca9ce0d7b09642d7020062283689d8b394c2bdbb15e3ab201ba88531b",
+    "src/movesight/coaching/_core/config.py": "f7dfe6e41dbdd96b2f0c80a0a44837502dba09f3b10f90f864567488b2f7e333",
+    "src/movesight/coaching/_core/geometry.py": "bc90268110338428c4df4e56e2b1288b9153487717597674379b367d2c2da73b",
+    "src/movesight/coaching/_core/rules/side_view.py": "a2211cd1e3a6973ddfc81f5c96aed384e8ecdffc90cfd4e5b688e43125ec5c1e",
+    "src/movesight/coaching/geometry.py": "38145056b1c4d6eae4e3b8b8fcc102c0cdab8739d42163f33231667d0b2fcb9c",
+    "src/movesight/coaching/io.py": "59bb22e7e58fa71790f64a5d1461e1d7ec47152d7fd306daa4e1a4a8ddeb10e9",
+    "src/movesight/coaching/public_sample.py": "b0659afc56bc9065fd25054534cea6802b629d78a36e1495e629463f06a67a4e",
+    "src/movesight/coaching/version.py": "f8ec99647a15385e367a94f1f522a23848f4943d00b5368f6f3b499aa69e123e",
+    "tests/test_c_visual_annotations.py": "6701bc381ac58a9e838e14af92c2eaa26540a9368148e4379e00f7bb1e50cd99"
+  },
+  "hash_inventory_note": "Hashing records bytes and preservation; it does not by itself imply semantic reading or image viewing."
+}

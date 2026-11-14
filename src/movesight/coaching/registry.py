@@ -3,7 +3,7 @@
 The public profile stores definition versions; parameter snapshots are archived
 separately rather than adding private fields to QualityEvent or CheckResult.
 """
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from movesight.contracts.models import AssessmentProfile, CheckDefinition, SetContext
 from movesight.contracts.validation import validate
 from ._core.contracts.checks import CHECKS as _CHECKS, PROFILES, PROFILE_VERSIONS
@@ -21,10 +21,27 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
         # side-view check uses the corresponding side only, not both at once.
         joints = tuple(sorted({j for group in item.required_landmarks for j in group}))
         side_note = " For side views use the matching-side joint group only." if len(item.required_landmarks) > 1 else ""
+        thresholds = {name: float(getattr(config.rules,name)) for name in (*common,*item.threshold_keys)}
+        if key == "squat_depth" and config.rules.squat_depth_mode == "personal_excursion":
+            for name in item.threshold_keys:
+                thresholds.pop(name, None)
+            item = replace(item, check_version="1.2.0", unit="ratio",
+                metric_definition="Relative deficit of sustained hip-to-ankle excursion against confirmed same-person/camera references; extension measured at the completed cycle edges.",
+                pass_semantics="Sustained excursion reaches the configured fraction of the personal reference.",
+                fail_semantics="Observed turning excursion stays below the personal reference fraction; requires complete evidence.",
+                unknown_conditions=item.unknown_conditions+("missing personal calibration or extension reference",))
+            thresholds.update({name:float(getattr(config.rules,name)) for name in
+                ("squat_depth_deficit_pass_max","squat_depth_deficit_fail_min")})
+            if config.rules.squat_depth_reference_ratio is not None:
+                thresholds['squat_depth_reference_ratio'] = config.rules.squat_depth_reference_ratio
+        if key == "squat_knee_alignment" and config.rules.squat_knee_conservative_pass:
+            item = replace(item, check_version="1.2.0",
+                pass_semantics="Small inward displacement without a sustained unresolved deviation.")
+            thresholds['squat_knee_conservative_pass'] = 1.0
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,
             item.fail_semantics, item.unknown_conditions,
-            {name: float(getattr(config.rules, name)) for name in (*common, *item.threshold_keys)})
+            thresholds)
         validate(item)
         result[key] = item
     return result
@@ -33,7 +50,8 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
 def profile(context: SetContext, config: CoachingConfig, items=None) -> AssessmentProfile:
     items = definitions(config) if items is None else items
     result = AssessmentProfile(context.assessment_profile_id,
-        PROFILE_VERSIONS[context.assessment_profile_id], context.exercise_id,
+        ("1.2.0" if any(items[key].check_version=="1.2.0" for key in context.required_check_ids)
+         else PROFILE_VERSIONS[context.assessment_profile_id]), context.exercise_id,
         {key: items[key].check_version for key in context.required_check_ids}, context.config_hash)
     validate(result)
     return result

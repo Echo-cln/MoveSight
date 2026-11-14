@@ -1,0 +1,1907 @@
+[
+  {
+    "rep_id": "rehab-Honza-cam1-squat_depth-16522",
+    "person": "Honza",
+    "camera": 1,
+    "check_id": "squat_depth",
+    "first": 16522,
+    "last": 16599,
+    "truth": "fail",
+    "baseline": "unknown",
+    "candidate": "fail",
+    "baseline_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_depth_minimum_angle_2d",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "degree",
+        "value": 126.62507165958199
+      },
+      {
+        "code": "squat_depth_maximum_angle_2d",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "degree",
+        "value": 127.24024784914104
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ms",
+        "value": null
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_depth_minimum_relative_excursion_deficit",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.6687794329082422
+      },
+      {
+        "code": "squat_depth_maximum_relative_excursion_deficit",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.7016010613896682
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ms",
+        "value": 100.0
+      },
+      {
+        "code": "personal_depth_reference_excursion",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 0.37951073997424173
+      },
+      {
+        "code": "observed_extension_reference_image_height",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.21338936680899706
+      }
+    ],
+    "candidate_features": {
+      "excursion_all": 0.11933694052953425,
+      "excursion_turn": 0.11933694052953425,
+      "hip_ankle_span_all_max": 409.7075842732744,
+      "hip_ankle_span_all_min": 360.8143346543555,
+      "hip_ankle_span_turn_max": 358.2066188157207,
+      "hip_ankle_span_turn_min": 360.8143346543555,
+      "hip_drop_all_max": 0.18582591976784443,
+      "hip_drop_all_min": -0.12044861844688526,
+      "hip_drop_turn_max": 0.1853147879417534,
+      "hip_drop_turn_min": 0.1853147879417534,
+      "knee_angle_all_max": 168.6057429278438,
+      "knee_angle_all_min": 126.66589173073378,
+      "knee_angle_fraction_all_max": 1.102946050754538,
+      "knee_angle_fraction_all_min": 0.8285936328367112,
+      "knee_angle_fraction_turn_max": 0.8285936328367112,
+      "knee_angle_fraction_turn_min": 0.8285936328367112,
+      "knee_angle_turn_max": 126.66589173073378,
+      "knee_angle_turn_min": 126.66589173073378,
+      "leg_shortening_all_max": 0.1111063411750568,
+      "leg_shortening_all_min": -0.0166693514615619,
+      "leg_shortening_turn_max": 0.1111063411750568,
+      "leg_shortening_turn_min": 0.11768898237371928,
+      "thigh_down_ratio_all_max": 0.9997710212694266,
+      "thigh_down_ratio_all_min": 0.8275079024379922,
+      "thigh_down_ratio_turn_max": 0.8264595927841731,
+      "thigh_down_ratio_turn_min": 0.8275079024379922
+    },
+    "interpretation": "Person-specific absolute-angle shift; relative excursion uses separately author-confirmed supports"
+  },
+  {
+    "rep_id": "rehab-Honza-cam1-squat_knee_alignment-502",
+    "person": "Honza",
+    "camera": 1,
+    "check_id": "squat_knee_alignment",
+    "first": 502,
+    "last": 614,
+    "truth": "fail",
+    "baseline": "fail",
+    "candidate": "fail",
+    "baseline_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.009196115313931363
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.43582157592211324
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 113.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.009196115313931363
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.43582157592211324
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 113.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 1.612440631224146,
+      "ankle_hip_ratio_all_min": 1.396773862575146,
+      "ankle_hip_ratio_contraction_all_max": 0.039174976030141084,
+      "ankle_hip_ratio_contraction_all_min": -0.10917976750339142,
+      "ankle_hip_ratio_contraction_turn_max": -0.10361047515777444,
+      "ankle_hip_ratio_contraction_turn_min": -0.10361047515777444,
+      "ankle_hip_ratio_turn_max": 1.6043444203768713,
+      "ankle_hip_ratio_turn_min": 1.6043444203768713,
+      "ankle_spacing_contraction_all_max": 0.06445430206950675,
+      "ankle_spacing_contraction_all_min": -0.023883671680068552,
+      "ankle_spacing_contraction_turn_max": 0.01704766267584612,
+      "ankle_spacing_contraction_turn_min": 0.01704766267584612,
+      "knee_ankle_ratio_all_max": 0.8696811815766705,
+      "knee_ankle_ratio_all_min": 0.4147781253079046,
+      "knee_ankle_ratio_contraction_all_max": 0.51378000608044,
+      "knee_ankle_ratio_contraction_all_min": -0.019476083759873086,
+      "knee_ankle_ratio_contraction_turn_max": 0.51378000608044,
+      "knee_ankle_ratio_contraction_turn_min": 0.5181034154250004,
+      "knee_ankle_ratio_turn_max": 0.41108996841328693,
+      "knee_ankle_ratio_turn_min": 0.4147781253079046,
+      "knee_spacing_contraction_all_max": 0.5300933882916903,
+      "knee_spacing_contraction_all_min": -0.025304255713231694,
+      "knee_spacing_contraction_turn_max": 0.5238303483188154,
+      "knee_spacing_contraction_turn_min": 0.5277469156103732,
+      "line_all_max": 0.42973661120965545
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  },
+  {
+    "rep_id": "rehab-Honza-cam3-squat_depth-777",
+    "person": "Honza",
+    "camera": 3,
+    "check_id": "squat_depth",
+    "first": 777,
+    "last": 873,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "fail",
+    "baseline_reason": null,
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_depth_minimum_angle_2d",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "degree",
+        "value": 103.46261100656682
+      },
+      {
+        "code": "squat_depth_maximum_angle_2d",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "degree",
+        "value": 104.24313914644536
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_depth_minimum_relative_excursion_deficit",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.51543322640625
+      },
+      {
+        "code": "squat_depth_maximum_relative_excursion_deficit",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.5198684737472963
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      },
+      {
+        "code": "personal_depth_reference_excursion",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 0.4376078982723685
+      },
+      {
+        "code": "observed_extension_reference_image_height",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.21908172730619627
+      }
+    ],
+    "candidate_features": {
+      "excursion_all": 0.21079873504406377,
+      "excursion_turn": 0.21079873504406377,
+      "hip_ankle_span_all_max": 420.63691642789684,
+      "hip_ankle_span_all_min": 331.9671865320606,
+      "hip_ankle_span_turn_max": 331.68904618614715,
+      "hip_ankle_span_turn_min": 331.9671865320606,
+      "hip_drop_all_max": 0.4202912851088116,
+      "hip_drop_all_min": -0.04569901407226565,
+      "hip_drop_turn_max": 0.4202912851088116,
+      "hip_drop_turn_min": 0.4218878869258897,
+      "knee_angle_all_max": 171.58829390445712,
+      "knee_angle_all_min": 103.7411989318707,
+      "knee_angle_fraction_all_max": 1.0934115403550666,
+      "knee_angle_fraction_all_min": 0.6610697125151127,
+      "knee_angle_fraction_turn_max": 0.6599126852105193,
+      "knee_angle_fraction_turn_min": 0.6610697125151127,
+      "knee_angle_turn_max": 103.55962746141448,
+      "knee_angle_turn_min": 103.7411989318707,
+      "leg_shortening_all_max": 0.20558144209139406,
+      "leg_shortening_all_min": -0.023542247317848597,
+      "leg_shortening_turn_max": 0.20558144209139406,
+      "leg_shortening_turn_min": 0.2064002250784902,
+      "thigh_down_ratio_all_max": 0.9999947754448173,
+      "thigh_down_ratio_all_min": 0.694592626252315,
+      "thigh_down_ratio_turn_max": 0.6927312559329989,
+      "thigh_down_ratio_turn_min": 0.694592626252315
+    },
+    "interpretation": "Person-specific absolute-angle shift; relative excursion uses separately author-confirmed supports"
+  },
+  {
+    "rep_id": "rehab-Honza-cam3-squat_knee_alignment-16231",
+    "person": "Honza",
+    "camera": 3,
+    "check_id": "squat_knee_alignment",
+    "first": 16231,
+    "last": 16333,
+    "truth": "fail",
+    "baseline": "fail",
+    "candidate": "fail",
+    "baseline_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.5789714404358103
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 103.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.5789714404358103
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 103.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 2.153086104070935,
+      "ankle_hip_ratio_all_min": 1.9621977045891823,
+      "ankle_hip_ratio_contraction_all_max": 0.05839673031168835,
+      "ankle_hip_ratio_contraction_all_min": -0.03320522227301237,
+      "ankle_hip_ratio_contraction_turn_max": 0.0414435601742128,
+      "ankle_hip_ratio_contraction_turn_min": 0.04191254378867326,
+      "ankle_hip_ratio_turn_max": 1.996548937214136,
+      "ankle_hip_ratio_turn_min": 1.997526247511804,
+      "ankle_spacing_contraction_all_max": 0.11321365980874332,
+      "ankle_spacing_contraction_all_min": -0.0005873216650300606,
+      "ankle_spacing_contraction_turn_max": 0.10342889434002422,
+      "ankle_spacing_contraction_turn_min": 0.10355652903672508,
+      "knee_ankle_ratio_all_max": 0.8011484418859192,
+      "knee_ankle_ratio_all_min": 0.3660386714802529,
+      "knee_ankle_ratio_contraction_all_max": 0.4661791398566498,
+      "knee_ankle_ratio_contraction_all_min": -0.1683731356049305,
+      "knee_ankle_ratio_contraction_turn_max": 0.4661791398566498,
+      "knee_ankle_ratio_contraction_turn_min": 0.4668094964517101,
+      "knee_ankle_ratio_turn_max": 0.36560643866988146,
+      "knee_ankle_ratio_turn_min": 0.3660386714802529,
+      "knee_spacing_contraction_all_max": 0.5223996369390034,
+      "knee_spacing_contraction_all_min": -0.16784800500435426,
+      "knee_spacing_contraction_turn_max": 0.5223996369390034,
+      "knee_spacing_contraction_turn_min": 0.5224521335966343,
+      "line_all_max": 0.5776851934618468
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  },
+  {
+    "rep_id": "rehab-Mima-cam1-squat_depth-14792",
+    "person": "Mima",
+    "camera": 1,
+    "check_id": "squat_depth",
+    "first": 14792,
+    "last": 14851,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "fail",
+    "baseline_reason": null,
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_depth_minimum_angle_2d",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "degree",
+        "value": 107.10679670643945
+      },
+      {
+        "code": "squat_depth_maximum_angle_2d",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "degree",
+        "value": 111.04414974112773
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_depth_minimum_relative_excursion_deficit",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.5099290502874981
+      },
+      {
+        "code": "squat_depth_maximum_relative_excursion_deficit",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.5855014307326571
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ms",
+        "value": 100.0
+      },
+      {
+        "code": "personal_depth_reference_excursion",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 0.3710545254989642
+      },
+      {
+        "code": "observed_extension_reference_image_height",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.18316696717139044
+      }
+    ],
+    "candidate_features": {
+      "excursion_all": 0.17612601082130375,
+      "excursion_turn": 0.1759230301936201,
+      "hip_ankle_span_all_max": 351.6805769690697,
+      "hip_ankle_span_all_min": 289.740479864173,
+      "hip_ankle_span_turn_max": 289.81186420843034,
+      "hip_ankle_span_turn_min": 289.81186420843034,
+      "hip_drop_all_max": 0.3479339814897763,
+      "hip_drop_all_min": -0.048693854470962944,
+      "hip_drop_turn_max": 0.3479339814897763,
+      "hip_drop_turn_min": 0.3479339814897763,
+      "knee_angle_all_max": 176.74738606449299,
+      "knee_angle_all_min": 107.752649276243,
+      "knee_angle_fraction_all_max": 1.2254196791267147,
+      "knee_angle_fraction_all_min": 0.7470674381173961,
+      "knee_angle_fraction_turn_max": 0.7470674381173961,
+      "knee_angle_fraction_turn_min": 0.7470674381173961,
+      "knee_angle_turn_max": 107.752649276243,
+      "knee_angle_turn_min": 107.752649276243,
+      "leg_shortening_all_max": 0.15307608626560198,
+      "leg_shortening_all_min": -0.02644803933822426,
+      "leg_shortening_turn_max": 0.15307608626560198,
+      "leg_shortening_turn_min": 0.15307608626560198,
+      "thigh_down_ratio_all_max": 0.9991265709110682,
+      "thigh_down_ratio_all_min": 0.7339710104972448,
+      "thigh_down_ratio_turn_max": 0.7327165273936733,
+      "thigh_down_ratio_turn_min": 0.7339710104972448
+    },
+    "interpretation": "Person-specific absolute-angle shift; relative excursion uses separately author-confirmed supports"
+  },
+  {
+    "rep_id": "rehab-Mima-cam1-squat_knee_alignment-356",
+    "person": "Mima",
+    "camera": 1,
+    "check_id": "squat_knee_alignment",
+    "first": 356,
+    "last": 434,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "unknown",
+    "baseline_reason": null,
+    "candidate_reason": "UNRESOLVED_ALIGNMENT_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.17747700312473266
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 79.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.17747700312473266
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 79.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": null
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 1.7486925480582087,
+      "ankle_hip_ratio_all_min": 1.651953666386607,
+      "ankle_hip_ratio_contraction_all_max": 0.009748771082431884,
+      "ankle_hip_ratio_contraction_all_min": -0.048240625598985565,
+      "ankle_hip_ratio_contraction_turn_max": 0.009748771082431884,
+      "ankle_hip_ratio_contraction_turn_min": 0.010830543218765087,
+      "ankle_hip_ratio_turn_max": 1.65014903601138,
+      "ankle_hip_ratio_turn_min": 1.651953666386607,
+      "ankle_spacing_contraction_all_max": 0.08300161186798538,
+      "ankle_spacing_contraction_all_min": 0.00011102369386273292,
+      "ankle_spacing_contraction_turn_max": 0.08300161186798538,
+      "ankle_spacing_contraction_turn_min": 0.08300161186798538,
+      "knee_ankle_ratio_all_max": 0.8614466780981103,
+      "knee_ankle_ratio_all_min": 0.6144199239339985,
+      "knee_ankle_ratio_contraction_all_max": 0.15276094143375385,
+      "knee_ankle_ratio_contraction_all_min": -0.18787045166729377,
+      "knee_ankle_ratio_contraction_turn_max": 0.14743624102488972,
+      "knee_ankle_ratio_contraction_turn_min": 0.14743624102488972,
+      "knee_ankle_ratio_turn_max": 0.6182814102371937,
+      "knee_ankle_ratio_turn_min": 0.6182814102371937,
+      "knee_spacing_contraction_all_max": 0.22649365336999927,
+      "knee_spacing_contraction_all_min": -0.13604735672935186,
+      "knee_spacing_contraction_turn_max": 0.21966191194905094,
+      "knee_spacing_contraction_turn_min": 0.21966191194905094,
+      "line_all_max": 0.1663779042747018
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  },
+  {
+    "rep_id": "rehab-Mima-cam3-squat_depth-552",
+    "person": "Mima",
+    "camera": 3,
+    "check_id": "squat_depth",
+    "first": 552,
+    "last": 607,
+    "truth": "fail",
+    "baseline": "unknown",
+    "candidate": "fail",
+    "baseline_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_depth_minimum_angle_2d",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "degree",
+        "value": 122.09618619311303
+      },
+      {
+        "code": "squat_depth_maximum_angle_2d",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "degree",
+        "value": 124.19076650708264
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ms",
+        "value": null
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_depth_minimum_relative_excursion_deficit",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.6136363259306619
+      },
+      {
+        "code": "squat_depth_maximum_relative_excursion_deficit",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.6355794339627041
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      },
+      {
+        "code": "personal_depth_reference_excursion",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 0.2971611171830156
+      },
+      {
+        "code": "observed_extension_reference_image_height",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.19163390560973542
+      }
+    ],
+    "candidate_features": {
+      "excursion_all": 0.11219566379168455,
+      "excursion_turn": 0.11219566379168455,
+      "hip_ankle_span_all_max": 367.93709877069205,
+      "hip_ankle_span_all_min": 326.65615174052766,
+      "hip_ankle_span_turn_max": 326.41085433297457,
+      "hip_ankle_span_turn_min": 326.65615174052766,
+      "hip_drop_all_max": 0.21309335347726102,
+      "hip_drop_all_min": -0.0812590085402377,
+      "hip_drop_turn_max": 0.21309335347726102,
+      "hip_drop_turn_min": 0.21690467039367822,
+      "knee_angle_all_max": 165.78056256645465,
+      "knee_angle_all_min": 122.32871735072939,
+      "knee_angle_fraction_all_max": 1.1155190850584014,
+      "knee_angle_fraction_all_min": 0.8231364204760264,
+      "knee_angle_fraction_turn_max": 0.8225191687843861,
+      "knee_angle_fraction_turn_min": 0.8231364204760264,
+      "knee_angle_turn_max": 122.23698576670196,
+      "knee_angle_turn_min": 122.32871735072939,
+      "leg_shortening_all_max": 0.08726021306500309,
+      "leg_shortening_all_min": -0.028667260789445814,
+      "leg_shortening_turn_max": 0.08726021306500309,
+      "leg_shortening_turn_min": 0.08803715818618196,
+      "thigh_down_ratio_all_max": 0.9994917736034687,
+      "thigh_down_ratio_all_min": 0.8149388877582054,
+      "thigh_down_ratio_turn_max": 0.8130617047423728,
+      "thigh_down_ratio_turn_min": 0.8149388877582054
+    },
+    "interpretation": "Person-specific absolute-angle shift; relative excursion uses separately author-confirmed supports"
+  },
+  {
+    "rep_id": "rehab-Mima-cam3-squat_knee_alignment-14636",
+    "person": "Mima",
+    "camera": 3,
+    "check_id": "squat_knee_alignment",
+    "first": 14636,
+    "last": 14703,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "unknown",
+    "baseline_reason": null,
+    "candidate_reason": "UNRESOLVED_ALIGNMENT_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.13019730362783752
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 68.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.13019730362783752
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 68.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": null
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 1.959145211356013,
+      "ankle_hip_ratio_all_min": 1.8604656863132691,
+      "ankle_hip_ratio_contraction_all_max": 0.03433669501437353,
+      "ankle_hip_ratio_contraction_all_min": -0.016882307296826715,
+      "ankle_hip_ratio_contraction_turn_max": 0.017980759057903195,
+      "ankle_hip_ratio_contraction_turn_min": 0.02528596535617178,
+      "ankle_hip_ratio_turn_max": 1.877902997929281,
+      "ankle_hip_ratio_turn_min": 1.891977350324364,
+      "ankle_spacing_contraction_all_max": 0.06825440869521249,
+      "ankle_spacing_contraction_all_min": 0.002230174556343778,
+      "ankle_spacing_contraction_turn_max": 0.06825440869521249,
+      "ankle_spacing_contraction_turn_min": 0.06860951681807193,
+      "knee_ankle_ratio_all_max": 0.8222551262993445,
+      "knee_ankle_ratio_all_min": 0.6795198295871822,
+      "knee_ankle_ratio_contraction_all_max": 0.01592041462761118,
+      "knee_ankle_ratio_contraction_all_min": -0.19078862533056462,
+      "knee_ankle_ratio_contraction_turn_max": -0.0010048281643928458,
+      "knee_ankle_ratio_contraction_turn_min": -0.0010048281643928458,
+      "knee_ankle_ratio_turn_max": 0.6912069311882097,
+      "knee_ankle_ratio_turn_min": 0.6912069311882097,
+      "knee_spacing_contraction_all_max": 0.08281698924508485,
+      "knee_spacing_contraction_all_min": -0.1364045882421978,
+      "knee_spacing_contraction_turn_max": 0.06964460568571074,
+      "knee_spacing_contraction_turn_min": 0.06964460568571074,
+      "line_all_max": 0.12337408284874705
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  },
+  {
+    "rep_id": "rehab-Vasil-cam1-squat_depth-10779",
+    "person": "Vasil",
+    "camera": 1,
+    "check_id": "squat_depth",
+    "first": 10779,
+    "last": 10812,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "fail",
+    "baseline_reason": null,
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_depth_minimum_angle_2d",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "degree",
+        "value": 109.58136081206858
+      },
+      {
+        "code": "squat_depth_maximum_angle_2d",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "degree",
+        "value": 117.57366607064259
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_depth_minimum_relative_excursion_deficit",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.5757853793251464
+      },
+      {
+        "code": "squat_depth_maximum_relative_excursion_deficit",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.6334184251362016
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ms",
+        "value": 100.0
+      },
+      {
+        "code": "personal_depth_reference_excursion",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 0.5183631744563986
+      },
+      {
+        "code": "observed_extension_reference_image_height",
+        "landmark_ids": [
+          23,
+          25,
+          27
+        ],
+        "unit": "ratio",
+        "value": 0.20418887855153
+      }
+    ],
+    "candidate_features": {
+      "excursion_all": 0.2130332117934003,
+      "excursion_turn": 0.2130332117934003,
+      "hip_ankle_span_all_max": 392.1720242386046,
+      "hip_ankle_span_all_min": 308.52454260711363,
+      "hip_ankle_span_turn_max": 307.4395203846236,
+      "hip_ankle_span_turn_min": 308.52454260711363,
+      "hip_drop_all_max": 0.3137325934356359,
+      "hip_drop_all_min": -0.19183858121306024,
+      "hip_drop_turn_max": 0.30555358293373086,
+      "hip_drop_turn_min": 0.30555358293373086,
+      "knee_angle_all_max": 173.08492208870314,
+      "knee_angle_all_min": 111.19462987697605,
+      "knee_angle_fraction_all_max": 1.2430972565330565,
+      "knee_angle_fraction_all_min": 0.798600696543857,
+      "knee_angle_fraction_turn_max": 0.798600696543857,
+      "knee_angle_fraction_turn_min": 0.798600696543857,
+      "knee_angle_turn_max": 111.19462987697605,
+      "knee_angle_turn_min": 111.19462987697605,
+      "leg_shortening_all_max": 0.16477929138493896,
+      "leg_shortening_all_min": -0.06764428357447283,
+      "leg_shortening_turn_max": 0.16477929138493896,
+      "leg_shortening_turn_min": 0.1673688807626783,
+      "thigh_down_ratio_all_max": 0.998849262845636,
+      "thigh_down_ratio_all_min": 0.7543424663501931,
+      "thigh_down_ratio_turn_max": 0.7543424663501931,
+      "thigh_down_ratio_turn_min": 0.7543424663501931
+    },
+    "interpretation": "Person-specific absolute-angle shift; relative excursion uses separately author-confirmed supports"
+  },
+  {
+    "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-440",
+    "person": "Vasil",
+    "camera": 1,
+    "check_id": "squat_knee_alignment",
+    "first": 440,
+    "last": 508,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "pass",
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.01031223330337763
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 69.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.01031223330337763
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 69.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 1.7137595493767175,
+      "ankle_hip_ratio_all_min": 1.6106228012285582,
+      "ankle_hip_ratio_contraction_all_max": -0.0034291080391113393,
+      "ankle_hip_ratio_contraction_all_min": -0.06768401311149774,
+      "ankle_hip_ratio_contraction_turn_max": -0.06768401311149774,
+      "ankle_hip_ratio_contraction_turn_min": -0.06768401311149774,
+      "ankle_hip_ratio_turn_max": 1.7137595493767175,
+      "ankle_hip_ratio_turn_min": 1.7137595493767175,
+      "ankle_spacing_contraction_all_max": 0.08047041308283542,
+      "ankle_spacing_contraction_all_min": -0.05950914498683635,
+      "ankle_spacing_contraction_turn_max": 0.06658631368830115,
+      "ankle_spacing_contraction_turn_min": 0.06681945614186335,
+      "knee_ankle_ratio_all_max": 1.2318137502911866,
+      "knee_ankle_ratio_all_min": 0.8464069033021897,
+      "knee_ankle_ratio_contraction_all_max": 0.045091264733739145,
+      "knee_ankle_ratio_contraction_all_min": -0.38972130991019016,
+      "knee_ankle_ratio_contraction_turn_max": -0.3237410144598427,
+      "knee_ankle_ratio_contraction_turn_min": -0.3237410144598427,
+      "knee_ankle_ratio_turn_max": 1.1733304885001838,
+      "knee_ankle_ratio_turn_min": 1.1733304885001838,
+      "knee_spacing_contraction_all_max": 0.015611077716139343,
+      "knee_spacing_contraction_all_min": -0.3489843914941253,
+      "knee_spacing_contraction_turn_max": -0.2355979800289496,
+      "knee_spacing_contraction_turn_min": -0.2355979800289496,
+      "line_all_max": 0.0
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  },
+  {
+    "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-531",
+    "person": "Vasil",
+    "camera": 1,
+    "check_id": "squat_knee_alignment",
+    "first": 531,
+    "last": 607,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "pass",
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.011929706896238944
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 77.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.011929706896238944
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 77.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 1.7153326754886515,
+      "ankle_hip_ratio_all_min": 1.6097013101316588,
+      "ankle_hip_ratio_contraction_all_max": 0.033512826747691404,
+      "ankle_hip_ratio_contraction_all_min": -0.029909721937636746,
+      "ankle_hip_ratio_contraction_turn_max": -0.009959973446560966,
+      "ankle_hip_ratio_contraction_turn_min": -0.009959973446560966,
+      "ankle_hip_ratio_turn_max": 1.682106020058949,
+      "ankle_hip_ratio_turn_min": 1.682106020058949,
+      "ankle_spacing_contraction_all_max": 0.1135516966122232,
+      "ankle_spacing_contraction_all_min": -0.03005037667147259,
+      "ankle_spacing_contraction_turn_max": 0.09271315869230834,
+      "ankle_spacing_contraction_turn_min": 0.09548923181623314,
+      "knee_ankle_ratio_all_max": 1.2785857908264788,
+      "knee_ankle_ratio_all_min": 0.8262556972340453,
+      "knee_ankle_ratio_contraction_all_max": 0.17877245578179535,
+      "knee_ankle_ratio_contraction_all_min": -0.270804997275915,
+      "knee_ankle_ratio_contraction_turn_max": -0.1817668637272889,
+      "knee_ankle_ratio_contraction_turn_min": -0.1817668637272889,
+      "knee_ankle_ratio_turn_max": 1.189002500989709,
+      "knee_ankle_ratio_turn_min": 1.189002500989709,
+      "knee_spacing_contraction_all_max": 0.16288007661132275,
+      "knee_spacing_contraction_all_min": -0.2020528682778211,
+      "knee_spacing_contraction_turn_max": -0.07220152495322907,
+      "knee_spacing_contraction_turn_min": -0.07220152495322907,
+      "line_all_max": 0.0021694131335544863
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  },
+  {
+    "rep_id": "rehab-Vasil-cam3-squat_depth-801",
+    "person": "Vasil",
+    "camera": 3,
+    "check_id": "squat_depth",
+    "first": 801,
+    "last": 855,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "fail",
+    "baseline_reason": null,
+    "candidate_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "baseline_metrics": [
+      {
+        "code": "squat_depth_minimum_angle_2d",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "degree",
+        "value": 104.54401758046308
+      },
+      {
+        "code": "squat_depth_maximum_angle_2d",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "degree",
+        "value": 108.47589625282299
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_depth_minimum_relative_excursion_deficit",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.5079056329918309
+      },
+      {
+        "code": "squat_depth_maximum_relative_excursion_deficit",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.5394425085714388
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 7.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      },
+      {
+        "code": "personal_depth_reference_excursion",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 0.5218387090274952
+      },
+      {
+        "code": "observed_extension_reference_image_height",
+        "landmark_ids": [
+          24,
+          26,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.21260948188481585
+      }
+    ],
+    "candidate_features": {
+      "excursion_all": 0.24776596828404585,
+      "excursion_turn": 0.24776596828404585,
+      "hip_ankle_span_all_max": 408.2102052188464,
+      "hip_ankle_span_all_min": 307.0696084593699,
+      "hip_ankle_span_turn_max": 305.0068065854971,
+      "hip_ankle_span_turn_min": 307.0696084593699,
+      "hip_drop_all_max": 0.5022098075717069,
+      "hip_drop_all_min": -0.05271724232512603,
+      "hip_drop_turn_max": 0.5022098075717069,
+      "hip_drop_turn_min": 0.5098842092508006,
+      "knee_angle_all_max": 179.115590039477,
+      "knee_angle_all_min": 105.02245410316112,
+      "knee_angle_fraction_all_max": 1.1431988843817744,
+      "knee_angle_fraction_all_min": 0.6703020788939053,
+      "knee_angle_fraction_turn_max": 0.6690092860189256,
+      "knee_angle_fraction_turn_min": 0.6703020788939053,
+      "knee_angle_turn_max": 104.81990023282032,
+      "knee_angle_turn_min": 105.02245410316112,
+      "leg_shortening_all_max": 0.25142450391168114,
+      "leg_shortening_all_min": -0.01835589451531283,
+      "leg_shortening_turn_max": 0.25142450391168114,
+      "leg_shortening_turn_min": 0.2555238957161484,
+      "thigh_down_ratio_all_max": 0.9968224339068806,
+      "thigh_down_ratio_all_min": 0.6377258667201483,
+      "thigh_down_ratio_turn_max": 0.6351732536812819,
+      "thigh_down_ratio_turn_min": 0.6377258667201483
+    },
+    "interpretation": "Person-specific absolute-angle shift; relative excursion uses separately author-confirmed supports"
+  },
+  {
+    "rep_id": "rehab-Vasil-cam3-squat_knee_alignment-10656",
+    "person": "Vasil",
+    "camera": 3,
+    "check_id": "squat_knee_alignment",
+    "first": 10656,
+    "last": 10701,
+    "truth": "fail",
+    "baseline": "pass",
+    "candidate": "pass",
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "baseline_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.044918919136326375
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 46.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_metrics": [
+      {
+        "code": "squat_knee_alignment_minimum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.0
+      },
+      {
+        "code": "squat_knee_alignment_maximum_feature_2d",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ratio",
+        "value": 0.044918919136326375
+      },
+      {
+        "code": "valid_sample_coverage",
+        "landmark_ids": [],
+        "unit": "ratio",
+        "value": 1.0
+      },
+      {
+        "code": "valid_sample_count",
+        "landmark_ids": [],
+        "unit": "count",
+        "value": 46.0
+      },
+      {
+        "code": "stable_evidence_duration",
+        "landmark_ids": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "unit": "ms",
+        "value": 100.0
+      }
+    ],
+    "candidate_features": {
+      "ankle_hip_ratio_all_max": 2.418784952389178,
+      "ankle_hip_ratio_all_min": 2.2319736165928683,
+      "ankle_hip_ratio_contraction_all_max": 0.017390331105653578,
+      "ankle_hip_ratio_contraction_all_min": -0.06485196040168617,
+      "ankle_hip_ratio_contraction_turn_max": -0.035906602523478215,
+      "ankle_hip_ratio_contraction_turn_min": -0.03495221675943094,
+      "ankle_hip_ratio_turn_max": 2.3508684224943557,
+      "ankle_hip_ratio_turn_min": 2.3530362862075247,
+      "ankle_spacing_contraction_all_max": 0.04710092661485976,
+      "ankle_spacing_contraction_all_min": -0.05179021336787648,
+      "ankle_spacing_contraction_turn_max": 0.046744817065692335,
+      "ankle_spacing_contraction_turn_min": 0.04769079237075813,
+      "knee_ankle_ratio_all_max": 1.1015097893199013,
+      "knee_ankle_ratio_all_min": 0.703243276874825,
+      "knee_ankle_ratio_contraction_all_max": 0.17500954387275658,
+      "knee_ankle_ratio_contraction_all_min": -0.2922058317542948,
+      "knee_ankle_ratio_contraction_turn_max": -0.21860245160160763,
+      "knee_ankle_ratio_contraction_turn_min": -0.21860245160160763,
+      "knee_ankle_ratio_turn_max": 1.0387683577515634,
+      "knee_ankle_ratio_turn_min": 1.0387683577515634,
+      "knee_spacing_contraction_all_max": 0.14816712253730935,
+      "knee_spacing_contraction_all_min": -0.3209742117497296,
+      "knee_spacing_contraction_turn_max": -0.1604863350997785,
+      "knee_spacing_contraction_turn_min": -0.1604863350997785,
+      "line_all_max": 0.032146049305526295
+    },
+    "interpretation": "Author category includes knee OR ankle inward motion; line-to-hip-ankle proxy has incomplete scope. No unverified ankle-motion failure trigger added."
+  }
+]

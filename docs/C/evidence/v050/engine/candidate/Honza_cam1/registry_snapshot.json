@@ -1,0 +1,341 @@
+{
+  "checks": {
+    "pushup_range": {
+      "applicable_views": [
+        "left_side",
+        "right_side"
+      ],
+      "check_id": "pushup_range",
+      "check_version": "1.1.0",
+      "exercise_id": "pushup",
+      "fail_semantics": "Sustained large angle with sufficient turning-phase coverage after rep completion.",
+      "metric_definition": "Image-aspect-corrected shoulder-elbow-wrist angle during B turning phase; elbow-angle range proxy. For side views use the matching-side joint group only.",
+      "pass_semantics": "A sustained turning window reaches the configured small angle.",
+      "required_landmarks": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "threshold_config": {
+        "baseline_window_ms": 500.0,
+        "max_gap_ms": 300.0,
+        "min_hip_width_ratio": 0.02,
+        "min_presence": 0.5,
+        "min_reference_length_px": 5.0,
+        "min_valid_coverage": 0.75,
+        "min_valid_samples": 3.0,
+        "min_view_confidence": 0.6,
+        "min_visibility": 0.6,
+        "pushup_range_fail_min_deg": 120.0,
+        "pushup_range_pass_max_deg": 100.0,
+        "stable_window_ms": 100.0
+      },
+      "unit": "degree",
+      "unknown_conditions": [
+        "unsupported/uncertain/changing view",
+        "missing/out-of-image joints",
+        "low visibility/presence",
+        "degenerate geometry",
+        "tracking gap",
+        "insufficient coverage or stable duration",
+        "borderline feature",
+        "rule not enabled/validated",
+        "turning blind interval can hide a stable target window"
+      ]
+    },
+    "pushup_trunk_control": {
+      "applicable_views": [
+        "left_side",
+        "right_side"
+      ],
+      "check_id": "pushup_trunk_control",
+      "check_version": "1.1.0",
+      "exercise_id": "pushup",
+      "fail_semantics": "A sustained deviation from a straight projection.",
+      "metric_definition": "Projected shoulder-hip-ankle angle; this does not distinguish all anatomical causes of deviation. For side views use the matching-side joint group only.",
+      "pass_semantics": "Near-straight projection for the configured fraction of the completed rep.",
+      "required_landmarks": [
+        11,
+        12,
+        23,
+        24,
+        27,
+        28
+      ],
+      "threshold_config": {
+        "baseline_window_ms": 500.0,
+        "max_gap_ms": 300.0,
+        "min_hip_width_ratio": 0.02,
+        "min_presence": 0.5,
+        "min_reference_length_px": 5.0,
+        "min_valid_coverage": 0.75,
+        "min_valid_samples": 3.0,
+        "min_view_confidence": 0.6,
+        "min_visibility": 0.6,
+        "pushup_trunk_fail_max_deg": 150.0,
+        "pushup_trunk_pass_min_deg": 165.0,
+        "stable_window_ms": 100.0
+      },
+      "unit": "degree",
+      "unknown_conditions": [
+        "unsupported/uncertain/changing view",
+        "missing/out-of-image joints",
+        "low visibility/presence",
+        "degenerate geometry",
+        "tracking gap",
+        "insufficient coverage or stable duration",
+        "borderline feature",
+        "rule not enabled/validated",
+        "unobserved interval can hide a stable deviation"
+      ]
+    },
+    "squat_depth": {
+      "applicable_views": [
+        "left_side",
+        "right_side"
+      ],
+      "check_id": "squat_depth",
+      "check_version": "1.2.0",
+      "exercise_id": "squat",
+      "fail_semantics": "Observed turning excursion stays below the personal reference fraction; requires complete evidence.",
+      "metric_definition": "Relative deficit of sustained hip-to-ankle excursion against confirmed same-person/camera references; extension measured at the completed cycle edges. For side views use the matching-side joint group only.",
+      "pass_semantics": "Sustained excursion reaches the configured fraction of the personal reference.",
+      "required_landmarks": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "threshold_config": {
+        "baseline_window_ms": 500.0,
+        "max_gap_ms": 300.0,
+        "min_hip_width_ratio": 0.02,
+        "min_presence": 0.5,
+        "min_reference_length_px": 5.0,
+        "min_valid_coverage": 0.75,
+        "min_valid_samples": 3.0,
+        "min_view_confidence": 0.6,
+        "min_visibility": 0.6,
+        "squat_depth_deficit_fail_min": 0.4,
+        "squat_depth_deficit_pass_max": 0.1,
+        "squat_depth_reference_ratio": 0.37951073997424173,
+        "stable_window_ms": 100.0
+      },
+      "unit": "ratio",
+      "unknown_conditions": [
+        "unsupported/uncertain/changing view",
+        "missing/out-of-image joints",
+        "low visibility/presence",
+        "degenerate geometry",
+        "tracking gap",
+        "insufficient coverage or stable duration",
+        "borderline feature",
+        "rule not enabled/validated",
+        "turning blind interval can hide a stable target window",
+        "missing personal calibration or extension reference"
+      ]
+    },
+    "squat_knee_alignment": {
+      "applicable_views": [
+        "front"
+      ],
+      "check_id": "squat_knee_alignment",
+      "check_version": "1.2.0",
+      "exercise_id": "squat",
+      "fail_semantics": "Sustained inward displacement; a 2D alignment proxy, not a 3D joint diagnosis.",
+      "metric_definition": "Maximum inward knee x displacement from its projected hip-ankle line at knee y, divided by hip width; clipped at zero.",
+      "pass_semantics": "Small inward displacement without a sustained unresolved deviation.",
+      "required_landmarks": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "threshold_config": {
+        "baseline_window_ms": 500.0,
+        "max_gap_ms": 300.0,
+        "min_hip_width_ratio": 0.02,
+        "min_presence": 0.5,
+        "min_reference_length_px": 5.0,
+        "min_valid_coverage": 0.75,
+        "min_valid_samples": 3.0,
+        "min_view_confidence": 0.6,
+        "min_visibility": 0.6,
+        "squat_knee_conservative_pass": 1.0,
+        "squat_knee_fail_min_ratio": 0.18,
+        "squat_knee_pass_max_ratio": 0.12,
+        "stable_window_ms": 100.0
+      },
+      "unit": "ratio",
+      "unknown_conditions": [
+        "unsupported/uncertain/changing view",
+        "missing/out-of-image joints",
+        "low visibility/presence",
+        "degenerate geometry",
+        "tracking gap",
+        "insufficient coverage or stable duration",
+        "borderline feature",
+        "rule not enabled/validated",
+        "unobserved interval can hide a stable deviation"
+      ]
+    },
+    "squat_symmetry": {
+      "applicable_views": [
+        "front"
+      ],
+      "check_id": "squat_symmetry",
+      "check_version": "1.1.0",
+      "exercise_id": "squat",
+      "fail_semantics": "Sustained left/right projected knee-angle difference; does not measure out-of-plane symmetry.",
+      "metric_definition": "Absolute difference between left and right projected hip-knee-ankle angles.",
+      "pass_semantics": "Small projected knee-angle difference across the completed rep.",
+      "required_landmarks": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "threshold_config": {
+        "baseline_window_ms": 500.0,
+        "max_gap_ms": 300.0,
+        "min_hip_width_ratio": 0.02,
+        "min_presence": 0.5,
+        "min_reference_length_px": 5.0,
+        "min_valid_coverage": 0.75,
+        "min_valid_samples": 3.0,
+        "min_view_confidence": 0.6,
+        "min_visibility": 0.6,
+        "squat_symmetry_fail_min_deg": 15.0,
+        "squat_symmetry_pass_max_deg": 8.0,
+        "stable_window_ms": 100.0
+      },
+      "unit": "degree",
+      "unknown_conditions": [
+        "unsupported/uncertain/changing view",
+        "missing/out-of-image joints",
+        "low visibility/presence",
+        "degenerate geometry",
+        "tracking gap",
+        "insufficient coverage or stable duration",
+        "borderline feature",
+        "rule not enabled/validated",
+        "unobserved interval can hide a stable deviation"
+      ]
+    },
+    "squat_torso_control": {
+      "applicable_views": [
+        "left_side",
+        "right_side"
+      ],
+      "check_id": "squat_torso_control",
+      "check_version": "1.1.0",
+      "exercise_id": "squat",
+      "fail_semantics": "Sustained relative torso rotation exceeds the experimental threshold; not a universal squat-form standard.",
+      "metric_definition": "Absolute rotation of projected hip-to-shoulder vector relative to the configured initial stable window. For side views use the matching-side joint group only.",
+      "pass_semantics": "Small relative torso rotation for the configured fraction of a completed rep.",
+      "required_landmarks": [
+        11,
+        12,
+        23,
+        24
+      ],
+      "threshold_config": {
+        "baseline_max_spread_deg": 5.0,
+        "baseline_window_ms": 500.0,
+        "max_gap_ms": 300.0,
+        "min_hip_width_ratio": 0.02,
+        "min_presence": 0.5,
+        "min_reference_length_px": 5.0,
+        "min_valid_coverage": 0.75,
+        "min_valid_samples": 3.0,
+        "min_view_confidence": 0.6,
+        "min_visibility": 0.6,
+        "squat_torso_fail_min_deg": 40.0,
+        "squat_torso_pass_max_deg": 25.0,
+        "stable_window_ms": 100.0
+      },
+      "unit": "degree",
+      "unknown_conditions": [
+        "unsupported/uncertain/changing view",
+        "missing/out-of-image joints",
+        "low visibility/presence",
+        "degenerate geometry",
+        "tracking gap",
+        "insufficient coverage or stable duration",
+        "borderline feature",
+        "rule not enabled/validated",
+        "unobserved interval can hide a stable deviation"
+      ]
+    }
+  },
+  "coaching_config": {
+    "config_version": "c-v2-personal-Honza-cam1",
+    "engine": {
+      "max_rep_duration_ms": 60000,
+      "max_samples_per_rep": 2048,
+      "max_seen_events": 20000,
+      "provisional_interval_ms": 200
+    },
+    "feedback": {
+      "delivery_timeout_ms": 15000,
+      "enabled": true,
+      "max_history": 1024,
+      "retry_backoff_ms": 1000,
+      "text_cooldown_ms": 1500,
+      "text_enabled": true,
+      "ttl_ms": 2500,
+      "voice_cooldown_ms": 6000,
+      "voice_enabled": false
+    },
+    "rules": {
+      "baseline_max_spread_deg": 5.0,
+      "baseline_window_ms": 500,
+      "experimental_rules_enabled": true,
+      "max_gap_ms": 300,
+      "min_hip_width_ratio": 0.02,
+      "min_presence": 0.5,
+      "min_reference_length_px": 5.0,
+      "min_valid_coverage": 0.75,
+      "min_valid_samples": 3,
+      "min_view_confidence": 0.6,
+      "min_visibility": 0.6,
+      "pushup_range_fail_min_deg": 120.0,
+      "pushup_range_pass_max_deg": 100.0,
+      "pushup_trunk_fail_max_deg": 150.0,
+      "pushup_trunk_pass_min_deg": 165.0,
+      "squat_depth_deficit_fail_min": 0.4,
+      "squat_depth_deficit_pass_max": 0.1,
+      "squat_depth_fail_min_deg": 130,
+      "squat_depth_mode": "personal_excursion",
+      "squat_depth_pass_max_deg": 120,
+      "squat_depth_reference_aspect_ratio": 0.5625,
+      "squat_depth_reference_id": "rehab-Honza-cam1-squat_depth-15830;rehab-Honza-cam1-squat_depth-15967",
+      "squat_depth_reference_ratio": 0.37951073997424173,
+      "squat_depth_reference_view": "left_side",
+      "squat_knee_conservative_pass": true,
+      "squat_knee_fail_min_ratio": 0.18,
+      "squat_knee_pass_max_ratio": 0.12,
+      "squat_symmetry_fail_min_deg": 15.0,
+      "squat_symmetry_pass_max_deg": 8.0,
+      "squat_torso_fail_min_deg": 40.0,
+      "squat_torso_pass_max_deg": 25.0,
+      "stable_window_ms": 100
+    },
+    "schema_version": "1.0.0"
+  },
+  "coaching_config_hash": "97bc30967b809b7d8ac5d63ecb05846d64d2dcffdb46c48eec361a6088f47ff7",
+  "coaching_version": "0.5.0",
+  "profile": null,
+  "session_config_hash": null,
+  "validation_status": "experimental; see per-check real-data evidence before production use",
+  "wire_schema": "2.0.0"
+}

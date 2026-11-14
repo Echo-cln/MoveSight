@@ -144,11 +144,11 @@ def _reason(rows: Sequence[_Observation]) -> str:
 
 
 def _metrics(check_id: str, rows: Sequence[_Observation],
-             window: Sequence[_Observation] = ()) -> tuple[Metric, ...]:
+             window: Sequence[_Observation] = (), *, unit=None, feature=None) -> tuple[Metric, ...]:
     valid = [row for row in rows if row.angle is not None]
     joints = valid[0].joints if valid else ()
-    unit = CHECKS[check_id].unit
-    feature = "angle_2d" if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else "feature_2d"
+    unit = unit or CHECKS[check_id].unit
+    feature = feature or ("angle_2d" if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else "feature_2d")
     return (
         Metric(f"{check_id}_minimum_{feature}", min((r.angle for r in valid), default=None), unit, joints),
         Metric(f"{check_id}_maximum_{feature}", max((r.angle for r in valid), default=None), unit, joints),
@@ -157,6 +157,58 @@ def _metrics(check_id: str, rows: Sequence[_Observation],
         Metric("stable_evidence_duration", float(window[-1].t_ms - window[0].t_ms)
                if window else None, "ms", joints),
     )
+
+
+def _sustained_extreme(rows, settings, *, mode):
+    """Best threshold supported by a complete contiguous stability window."""
+    values = []
+    for first in range(len(rows)):
+        window = []
+        for row in rows[first:]:
+            if row.angle is None or (window and (row.index != window[-1].index+1
+                    or row.t_ms-window[-1].t_ms > settings.max_gap_ms)):
+                break
+            window.append(row)
+            if len(window) >= settings.min_valid_samples and row.t_ms-window[0].t_ms >= settings.stable_window_ms:
+                values.append(min(r.angle for r in window) if mode == "max" else max(r.angle for r in window))
+                break
+    return (max(values) if mode == "max" else min(values)) if values else None
+
+
+def _relative_depth_rows(rows, selected, settings):
+    if any(value is None for value in (settings.squat_depth_reference_ratio,
+            settings.squat_depth_reference_id, settings.squat_depth_reference_view,
+            settings.squat_depth_reference_aspect_ratio)):
+        return (), (), "PERSONAL_DEPTH_REFERENCE_REQUIRED"
+    if any(pose.view != settings.squat_depth_reference_view or
+           abs(pose.meta.width/pose.meta.height-settings.squat_depth_reference_aspect_ratio) > 1e-6
+           for pose, _ in selected):
+        return (), (), "PERSONAL_DEPTH_REFERENCE_MISMATCH"
+    spans = []
+    for row, (pose, _) in zip(rows, selected):
+        value = None
+        if row.angle is not None:
+            hip, _, ankle = (pose.landmarks[j] for j in row.joints)
+            # Image-height units keep a mid-stream resolution change from
+            # masquerading as body excursion. Aspect ratio is checked above.
+            value = hypot((hip.x-ankle.x)*pose.meta.width/pose.meta.height, hip.y-ankle.y)
+        spans.append(replace(row, angle=value))
+    # Only the beginning/end of a completed cycle may establish extension.
+    # It need not be the first frame; neither a missing interval nor a single
+    # tracking spike supplies a reference.
+    edge = max(settings.min_valid_samples+1, int(len(spans)*.2))
+    edge_spans = [replace(row,angle=None) if row.phase in ("turning","unknown") else row for row in spans]
+    candidates = [_sustained_extreme(edge_spans[:edge],settings,mode="max"),
+                  _sustained_extreme(edge_spans[-edge:],settings,mode="max")]
+    extension = max((v for v in candidates if v is not None),default=None)
+    if extension is None or extension*min(p.meta.height for p,_ in selected) < settings.min_reference_length_px:
+        return (), (), "INSUFFICIENT_EXTENSION_REFERENCE"
+    reference = settings.squat_depth_reference_ratio
+    transformed = [replace(row, angle=1-max(0,1-row.angle/extension)/reference)
+                   if row.angle is not None else row for row in spans]
+    extra = (Metric("personal_depth_reference_excursion",reference,"ratio",()),
+             Metric("observed_extension_reference_image_height",extension,"ratio",spans[0].joints))
+    return transformed, extra, None
 
 
 def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
@@ -200,6 +252,19 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
     ]
     if max(valid_gaps) > settings.max_gap_ms:
         return _unknown(check_id, start, end, "TRACKING_GAP", _metrics(check_id, rows))
+    metric_options = {}
+    extra_metrics = ()
+    if check_id == "squat_depth" and settings.squat_depth_mode == "personal_excursion":
+        transformed, extra_metrics, reason = _relative_depth_rows(rows, selected, settings)
+        if reason:
+            return _unknown(check_id, start, end, reason, _metrics(check_id, rows))
+        rows = transformed
+        metric_options = {"unit":"ratio", "feature":"relative_excursion_deficit"}
+        valid = [r for r in rows if r.angle is not None]
+
+    def report_metrics(selected_rows, window=()):
+        return _metrics(check_id, selected_rows, window, **metric_options) + extra_metrics
+
     if check_id == "squat_torso_control":
         # A minimum sample count is not a time window: three 30 FPS samples
         # span only 67 ms. Grow the initial contiguous run until both gates
@@ -253,10 +318,13 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
             return _unknown(check_id, start, end, "INSUFFICIENT_PHASE_EVIDENCE")
         valid = [row for row in rows if row.angle is not None]
         if len(valid) < settings.min_valid_samples or len(valid) / len(rows) < settings.min_valid_coverage:
-            return _unknown(check_id, start, end, _reason(rows), _metrics(check_id, rows))
+            return _unknown(check_id, start, end, _reason(rows), report_metrics(rows))
         prefix = "squat_depth" if check_id == "squat_depth" else "pushup_range"
         pass_bound = getattr(settings, prefix + "_pass_max_deg")
         fail_bound = getattr(settings, prefix + "_fail_min_deg")
+        if check_id == "squat_depth" and settings.squat_depth_mode == "personal_excursion":
+            pass_bound = settings.squat_depth_deficit_pass_max
+            fail_bound = settings.squat_depth_deficit_fail_min
         good = lambda value: value <= pass_bound
         bad = lambda value: value >= fail_bound
     elif check_id == "pushup_trunk_control":
@@ -283,23 +351,26 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         verdict, window = "pass", good_window
     elif bad_window and (not depth_rule or bad_fraction >= settings.min_valid_coverage):
         if depth_rule and turning_blind_gap>settings.stable_window_ms:
-            return _unknown(check_id,start,end,"TURNING_WINDOW_UNOBSERVED",_metrics(check_id,rows)+(
+            return _unknown(check_id,start,end,"TURNING_WINDOW_UNOBSERVED",report_metrics(rows)+(
                 Metric("maximum_turning_blind_gap",float(turning_blind_gap),"ms",()),))
         verdict, window = "fail", bad_window
     elif not depth_rule and final and good_window and good_fraction >= settings.min_valid_coverage:
+        if (check_id == "squat_knee_alignment" and settings.squat_knee_conservative_pass
+                and _stable(rows,lambda v:not good(v),settings)):
+            return _unknown(check_id,start,end,"UNRESOLVED_ALIGNMENT_DEVIATION",report_metrics(rows))
         if max(valid_gaps)>settings.stable_window_ms:
             return _unknown(check_id,start,end,"OBSERVATION_WINDOW_UNOBSERVED",_metrics(check_id,rows)+(
                 Metric("maximum_observation_blind_gap",float(max(valid_gaps)),"ms",()),))
         verdict, window = "pass", good_window
     if verdict == "unknown":
-        return _unknown(check_id, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", _metrics(check_id, rows))
+        return _unknown(check_id, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", report_metrics(rows))
     confidence = None if any(row.confidence is None for row in window) else min(
         row.confidence for row in window
     )
     return CheckResult(
         check_id, verdict, "EXPERIMENTAL_PROJECTION_DEVIATION" if verdict == "fail" else None,
         max(start, window[0].t_ms), min(end, window[-1].t_ms + 1), confidence,
-        "medium" if verdict == "fail" else None, _metrics(check_id, rows, window),
+        "medium" if verdict == "fail" else None, report_metrics(rows, window),
     )
 
 
