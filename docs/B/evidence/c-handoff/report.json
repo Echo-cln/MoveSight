@@ -1,0 +1,306 @@
+[
+  {
+    "exercise": "squat",
+    "scenario": "complete",
+    "status": "completed",
+    "quality": {
+      "meta": {
+        "schema_version": "2.0.0",
+        "event_id": "b-44ad67e8ae3f-event-000001",
+        "session_id": "synthetic-session",
+        "set_id": "synthetic-set",
+        "context_rev": 1,
+        "source_t_ms": 1300,
+        "emitted_mono_ns": 2300002000,
+        "producer": "coaching"
+      },
+      "rep_id": "bc1a322e-3090-56c0-996c-768ccb234954",
+      "assessment_profile_id": "squat_side_v1",
+      "stage": "final",
+      "revision": 1,
+      "overall": "unknown",
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        },
+        {
+          "check_id": "squat_torso_control",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        }
+      ],
+      "event_type": "quality.updated"
+    },
+    "actual_audio_played": false,
+    "synthetic": true
+  },
+  {
+    "exercise": "squat",
+    "scenario": "shallow",
+    "status": "completed",
+    "quality": {
+      "meta": {
+        "schema_version": "2.0.0",
+        "event_id": "b-44ad67e8ae3f-event-000001",
+        "session_id": "synthetic-session",
+        "set_id": "synthetic-set",
+        "context_rev": 1,
+        "source_t_ms": 1300,
+        "emitted_mono_ns": 2300002000,
+        "producer": "coaching"
+      },
+      "rep_id": "bc1a322e-3090-56c0-996c-768ccb234954",
+      "assessment_profile_id": "squat_side_v1",
+      "stage": "final",
+      "revision": 1,
+      "overall": "unknown",
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        },
+        {
+          "check_id": "squat_torso_control",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        }
+      ],
+      "event_type": "quality.updated"
+    },
+    "actual_audio_played": false,
+    "synthetic": true
+  },
+  {
+    "exercise": "squat",
+    "scenario": "stop_midway",
+    "status": "aborted",
+    "quality": {
+      "meta": {
+        "schema_version": "2.0.0",
+        "event_id": "b-44ad67e8ae3f-event-000001",
+        "session_id": "synthetic-session",
+        "set_id": "synthetic-set",
+        "context_rev": 1,
+        "source_t_ms": 800,
+        "emitted_mono_ns": 1800005000,
+        "producer": "coaching"
+      },
+      "rep_id": "bc1a322e-3090-56c0-996c-768ccb234954",
+      "assessment_profile_id": "squat_side_v1",
+      "stage": "final",
+      "revision": 1,
+      "overall": "not_scored",
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 800,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        },
+        {
+          "check_id": "squat_torso_control",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 800,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        }
+      ],
+      "event_type": "quality.updated"
+    },
+    "actual_audio_played": false,
+    "synthetic": true
+  },
+  {
+    "exercise": "pushup",
+    "scenario": "complete",
+    "status": "completed",
+    "quality": {
+      "meta": {
+        "schema_version": "2.0.0",
+        "event_id": "b-3e4cfaf23d51-event-000001",
+        "session_id": "synthetic-session",
+        "set_id": "synthetic-set",
+        "context_rev": 1,
+        "source_t_ms": 1300,
+        "emitted_mono_ns": 2300002000,
+        "producer": "coaching"
+      },
+      "rep_id": "f615790e-c915-5a71-a5b5-5ba41785fa29",
+      "assessment_profile_id": "pushup_side_v1",
+      "stage": "final",
+      "revision": 1,
+      "overall": "unknown",
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        }
+      ],
+      "event_type": "quality.updated"
+    },
+    "actual_audio_played": false,
+    "synthetic": true
+  },
+  {
+    "exercise": "pushup",
+    "scenario": "shallow",
+    "status": "completed",
+    "quality": {
+      "meta": {
+        "schema_version": "2.0.0",
+        "event_id": "b-3e4cfaf23d51-event-000001",
+        "session_id": "synthetic-session",
+        "set_id": "synthetic-set",
+        "context_rev": 1,
+        "source_t_ms": 1300,
+        "emitted_mono_ns": 2300002000,
+        "producer": "coaching"
+      },
+      "rep_id": "f615790e-c915-5a71-a5b5-5ba41785fa29",
+      "assessment_profile_id": "pushup_side_v1",
+      "stage": "final",
+      "revision": 1,
+      "overall": "unknown",
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 1300,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        }
+      ],
+      "event_type": "quality.updated"
+    },
+    "actual_audio_played": false,
+    "synthetic": true
+  },
+  {
+    "exercise": "pushup",
+    "scenario": "stop_midway",
+    "status": "aborted",
+    "quality": {
+      "meta": {
+        "schema_version": "2.0.0",
+        "event_id": "b-3e4cfaf23d51-event-000001",
+        "session_id": "synthetic-session",
+        "set_id": "synthetic-set",
+        "context_rev": 1,
+        "source_t_ms": 800,
+        "emitted_mono_ns": 1800005000,
+        "producer": "coaching"
+      },
+      "rep_id": "f615790e-c915-5a71-a5b5-5ba41785fa29",
+      "assessment_profile_id": "pushup_side_v1",
+      "stage": "final",
+      "revision": 1,
+      "overall": "not_scored",
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 800,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "verdict": "unknown",
+          "reason_code": "RULE_NOT_VALIDATED",
+          "start_ms": 500,
+          "end_ms": 800,
+          "confidence": null,
+          "severity": null,
+          "metrics": []
+        }
+      ],
+      "event_type": "quality.updated"
+    },
+    "actual_audio_played": false,
+    "synthetic": true
+  },
+  {
+    "scenario": "pause_resume",
+    "closed_statuses": [
+      "completed",
+      "aborted",
+      "completed"
+    ],
+    "final_count": 3,
+    "synthetic": true,
+    "actual_audio_played": false
+  },
+  {
+    "scenario": "switch_set",
+    "closed_statuses": [
+      "completed",
+      "aborted",
+      "completed"
+    ],
+    "final_count": 3,
+    "synthetic": true,
+    "actual_audio_played": false
+  }
+]
