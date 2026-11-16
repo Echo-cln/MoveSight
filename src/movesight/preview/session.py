@@ -31,7 +31,8 @@ class PreviewSession:
     No GUI thread may call these methods.
     """
     def __init__(self, session_id: str, options: Options, *, mode="live",
-                 clock_ns=None, coaching_clock=None):
+                 clock_ns=None, coaching_clock=None, context_rev=1, set_id=None,
+                 config_hash=None, event_sink=None):
         self.options = options
         config = CoachingConfig()
         config = replace(config,
@@ -40,12 +41,14 @@ class PreviewSession:
                                           text_enabled=False, voice_enabled=False))
         checks = (("squat_depth", "squat_torso_control") if options.exercise == "squat"
                   else ("pushup_range", "pushup_trunk_control"))
-        self.context = SetContext(session_id, str(uuid4()), 1, options.exercise,
+        self.event_sink = event_sink
+        digest = config_hash or config.digest()
+        self.context = SetContext(session_id, set_id or str(uuid4()), context_rev, options.exercise,
                                   "manual", f"{options.exercise}_side_v1", checks,
-                                  config.digest(), mode)
+                                  digest, mode)
         self.motion = BaselineMotionEngine(clock_ns=clock_ns)
         self.coaching = RuleBasedCoachingEngine(config, clock=coaching_clock,
-                                                expected_config_hash=config.digest())
+                                                expected_config_hash=digest)
         self.motion.reset(self.context)
         self.coaching.reset(self.context)
         self.last_meta = None
@@ -57,6 +60,8 @@ class PreviewSession:
         self.paused = self.closed = False
 
     def _collect(self, reps, result):
+        if self.event_sink:
+            self.event_sink((*reps, *result.quality_events))
         for rep in reps:
             self.attempts = max(self.attempts, rep.attempt_index)
             if rep.status != "started":

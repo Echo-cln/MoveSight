@@ -1,4 +1,4 @@
-"""Bootstrap CLI for the *documentation / project skeleton*, not the final trainer."""
+"""Environment checks, the legacy placeholder and the integrated workbench."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,11 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="检查基础 Python 依赖")
     mode.add_argument("--demo", action="store_true", help="启动明确标记的占位桌面窗口")
+    mode.add_argument("--web", action="store_true", help="启动 D 前端与 A/B/C 本地训练工作台")
     args = parser.parse_args()
+    if args.web:
+        from movesight.application.__main__ import main as web_main
+        return web_main([])
     if args.check:
         print("MoveSight V0.1 | environment check")
         print("Python:", sys.version.split()[0], "| OS:", platform.platform())

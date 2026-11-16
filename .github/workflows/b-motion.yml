@@ -1,9 +1,9 @@
 name: B motion contracts and A integration
 on:
   push:
-    paths: ['src/movesight/motion/**', 'src/movesight/vision/**', 'src/movesight/preview/**', 'scripts/*preview*', 'pyproject.toml', 'tests/**', '.github/workflows/b-motion.yml']
+    paths: ['src/movesight/motion/**', 'src/movesight/vision/**', 'src/movesight/preview/**', 'src/movesight/application/**', 'web/**', 'scripts/*preview*', 'scripts/run-web.py', 'pyproject.toml', 'tests/**', '.github/workflows/b-motion.yml']
   pull_request:
-    paths: ['src/movesight/motion/**', 'src/movesight/vision/**', 'src/movesight/preview/**', 'scripts/*preview*', 'pyproject.toml', 'tests/**', '.github/workflows/b-motion.yml']
+    paths: ['src/movesight/motion/**', 'src/movesight/vision/**', 'src/movesight/preview/**', 'src/movesight/application/**', 'web/**', 'scripts/*preview*', 'scripts/run-web.py', 'pyproject.toml', 'tests/**', '.github/workflows/b-motion.yml']
 permissions:
   contents: read
 jobs:

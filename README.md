@@ -2,14 +2,16 @@
 
 > **基于普通 RGB 摄像头的智能健身动作监测、计数、纠错与逐次训练复盘桌面系统。**
 
-**当前状态：A 视觉、B 动作时序与 C 质量/反馈代码已整合；公共接口 V1.0.1（schema 2.0.0）；D 桌面整机及真人效果仍待验收。**
+**当前状态：A 视觉、B 动作时序、C 质量判断已接入 D 的本地 Web 训练工作台，支持结果保存、可选录像和实际回放；公共接口 V1.0.1（schema 2.0.0）。真人准确率、语音投递、安装包及跨机器验收仍待完成。**
 **首期目标：Windows 桌面端；深蹲（Squat）与俯卧撑（Push-up）；普通内置/USB 摄像头。**  
 **正式初赛完整作品截止：2026-12-03。** 截止具体时刻请按竞赛平台核实，不得假设当天 23:59。  
 **统一开发环境：CPython 3.13.x 64 位（标准构建），PySide6 + MediaPipe + OpenCV + SQLite。**
 
 **C 模块交付：** [运行入口、真实研究与限制](README_C.md)。默认保留安全配置；合并代码不代表已验证真人规范性判断。当前整合与运行方式见 [ABC 主线整合](docs/15-ABC主线整合.md)。
 
-**A/B/C 摄像头验收预览：** [启动、按钮说明与限制](docs/16-摄像头验收预览.md)。支持骨架、双动作阶段/计数、规范性和明确拒判；默认不打开摄像头，不录像或播放音频。D 正式前端集成仍需其实际源码。
+**D 训练工作台：** 双击 `workbench.cmd` 或运行 `python -m movesight --web`；打开 `http://127.0.0.1:8877/`。[启动与使用](web/README.md) · [接线、本地数据与验收边界](docs/17-D前端联调与本地数据.md)。无摄像头可导入本地视频。
+
+**A/B/C 独立验收预览：** [启动、按钮说明与限制](docs/16-摄像头验收预览.md)。支持骨架、双动作阶段/计数、规范性和明确拒判；默认不打开摄像头，不录像或播放音频。
 
 ## 一、所有信息从这里进入
 
@@ -65,20 +67,20 @@
 
 **公共数据合同**：`src/movesight/contracts/` 为唯一导入位置。文档修订号为 V1.0.1；原始 `FrameMeta` 拆出分析上下文，属于不兼容变更，因此公共数据 `schema_version` 为 **`2.0.0`**。旧 V1.0 合成数据已归档，不可混用。
 
-## 五、Windows 首次运行（仅工程骨架）
+## 五、Windows 首次运行
 
 ```powershell
 cd E:\Programs\github
 git clone https://github.com/Echo-cln/MoveSight.git
 cd MoveSight
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip install -e ".[vision,web]"
 .\.venv\Scripts\python.exe -m movesight --check
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m movesight --demo
+.\.venv\Scripts\python.exe -m movesight --web
 ```
 
-目前 `--demo` 只展示**工程占位窗口**，并非摄像头分析已经实现。依赖组合及 Windows 打包还需首次实机验证。
+真实训练需准备 A 的姿态模型，见 [A 视觉运行说明](docs/14-A视觉基线与联调.md)。旧 `--demo` 保留工程占位窗口；真实入口为 `--web` 或 `workbench.cmd`。Windows 安装包与跨机器依赖组合仍需另外验收。
 
 ## 六、范围与真实性
 
