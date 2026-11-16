@@ -14,11 +14,16 @@ from movesight.application.storage import Store
 from movesight.application.server import LocalServer
 from playwright.sync_api import sync_playwright
 
+class LongFixtureSource(SyntheticSource):
+    def open(self,spec,sid,origin):
+        super().open(spec,sid,origin)
+        self.angles += [170]*600  # leave ample time for browser interactions
+
 def main():
     with TemporaryDirectory() as d:
         store=Store(d)
         server=LocalServer(("127.0.0.1",0),store,"unused",ROOT/"web",
-            source_factory=SyntheticSource,pose_factory=SyntheticPose,realtime=False,synthetic=True)
+            source_factory=LongFixtureSource,pose_factory=SyntheticPose,realtime=False,synthetic=True)
         server.asr=SimpleNamespace(status=lambda:{"available":True},
              decode=lambda pcm:{"text":"动见下一组","offline":True})
         thread=Thread(target=server.serve_forever,daemon=True)
@@ -70,7 +75,7 @@ def main():
                 }""")
                 page.locator("#qaMic").click()
                 page.wait_for_function("window.qaVoice.node!==null",timeout=10000)
-                page.evaluate("""()=>{const v=window.qaVoice;v.node.port.onmessage=null;v.reset();const rate=v.context.sampleRate;const loud=new Float32Array(Math.floor(rate*.3)).fill(.1);const quiet=new Float32Array(Math.floor(rate*.5));v.consume(loud,rate);v.consume(quiet,rate);}""")
+                page.evaluate("""()=>{const v=window.qaVoice;v.node.port.onmessage=null;v.reset();const rate=v.context.sampleRate;const loud=new Float32Array(Math.floor(rate*.1)).fill(.1);const quiet=new Float32Array(Math.floor(rate*.1));for(let i=0;i<4;i++)v.consume(loud,rate);for(let i=0;i<6;i++)v.consume(quiet,rate);}""")
                 page.wait_for_function("window.qaResult==='动见下一组'",timeout=10000)
                 page.evaluate("()=>{window.qaTracks=window.qaVoice.stream.getTracks();window.qaVoice.stop();}")
                 assert page.evaluate("window.qaTracks.every(t=>t.readyState==='ended')")

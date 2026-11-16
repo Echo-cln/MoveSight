@@ -178,12 +178,22 @@ class TrainingRun:
         reasons = list(self.last_pose.reason_codes) if self.last_pose else []
         if motion:
             reasons.extend(motion["reason_codes"])
+        observation=None
+        if self.last_pose:
+            pose=self.last_pose
+            joints=(11,23,25,27) if p['exercise']=='squat' else (11,13,15,23,27)
+            if p['view']=='right_side': joints=tuple(i+1 for i in joints)
+            observation=dict(tracking_status=pose.tracking_status,view=pose.view,view_source=pose.view_source,
+                frame_id=pose.meta.frame_id,source_t_ms=pose.meta.t_ms,
+                joints=[dict(id=i,visibility=pose.landmarks[i].visibility if pose.landmarks[i] else None,
+                             presence=pose.landmarks[i].presence if pose.landmarks[i] else None) for i in joints]
+                if p['view'] in ('left_side','right_side') else [])
         with self.lock:
             changes=dict(status="paused" if self.paused else {"active":"running","completed":"finishing"}.get(self.state,self.state),
                 context_rev=a.context.context_rev if a else self.rev, mode=self.progression_mode,
                 plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=p["view"],
                 set_count=a.completed if a else 0,total_completed=self.closed_completed+(a.completed if a else 0),
-                attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,last_quality=quality,last_attempt=asdict(a.last_closed) if a and a.last_closed else None,
+                attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,observation=observation,last_quality=quality,last_attempt=asdict(a.last_closed) if a and a.last_closed else None,
                 reasons=list(dict.fromkeys(reasons)),rest_left=max(0,round(self.rest_left)),
                 elapsed=self.data["seconds"],completed_sets=self.data["completedSets"],group_outcomes=dict(self.data["groupOutcomes"]),
                 recording_status="failed" if self.recorder.error else "recording" if self.config["recording"] else "disabled")

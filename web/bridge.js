@@ -168,12 +168,12 @@
     $('prepVoice').disabled=live;
     $('view').disabled=live;
     document.querySelector('.camera-note').textContent=live?'仅本地处理，是否录像以下方开关为准；机位需自行确认。':'预览不录制；机位需自行确认。';
-    if(live)$('viewAdvice').textContent=$('liveView').value==='front'?'正面目前仅预览骨架，不计数。':'真实识别请在下方确认身体左侧面或右侧面；未确认时不计数。';
+    if(live)$('viewAdvice').textContent=$('liveView').value==='front'?'正面目前仅预览骨架，不计数。':'先开启机位预览，确认身体左侧面或右侧面；开始时释放预览设备，再由本地服务采集。未确认时不计数。';
     $('modeAuto').textContent=live?'自动推进':'自动匹配';$('modeManual').textContent=live?'手动推进':'手动选择';
     document.querySelector('.demo-indicator').innerHTML=live?'<i></i> 真实识别 · 本地服务':'<i></i> 演示模式';
     if(live){$('prepVoice').checked=false;$('modeDesc').textContent='动作由计划指定；B 候选辅助提示动作变化，需用户确认切换。自动方式推进组间流程。';}
-    $('cameraBtn').disabled=live;
-    if(live)$('cameraBtn').textContent='开始训练后由本地服务采集';
+    $('cameraBtn').disabled=realCurrent();
+    if(live)$('cameraBtn').textContent=$('cameraVideo').srcObject?'关闭机位预览':'开启机位预览';
     const locked=realCurrent();
     for(const id of ['sessionInput','modeAuto','modeManual','restSeconds'])$(id).disabled=locked;
     document.querySelectorAll('#liveBridge input,#liveBridge select').forEach(e=>e.disabled=locked);
@@ -267,6 +267,7 @@
   }
   function afterTraining() {
     if(!realCurrent()){
+      if(ui?.lastRoute==='prepare'&&$('sessionInput')?.value==='live'&&$('livePrepMirror')){$('cameraVideo').style.transform=$('livePrepMirror').checked?'scaleX(-1)':'none';}
       if($('liveFrame')){$('liveFrame').hidden=true;$('liveFrame').removeAttribute('src');}
       if($('liveStale'))$('liveStale').hidden=true;
       if($('liveCoachControls'))$('liveCoachControls').hidden=true;
@@ -303,7 +304,7 @@
     if(s.jpeg){const value='data:image/jpeg;base64,'+s.jpeg;if(image.src!==value)image.src=value;image.hidden=false;$('selfPlaceholder').hidden=true;}
     else{$('selfPlaceholder').hidden=false;$('selfPlaceholder').querySelector('span').textContent='正在等待真实输入画面';$('selfOpen').hidden=true;}
     $('trainVideo').hidden=true;image.style.transform=$('mirrorView').checked?'scaleX(-1)':'none';$('liveMirror').hidden=false;$('liveMirror').textContent=$('mirrorView').checked?'镜像：开':'镜像：关';$('liveMirror').setAttribute('aria-pressed',String($('mirrorView').checked));
-    const diag=$('liveDiagnostics');diag.hidden=false;const m=s.motion;diag.querySelector('strong').textContent=lost?'连接中断':!m?'等待分析':m.can_count?'计数已就绪':'计数暂未就绪';diag.querySelector('p').textContent='机位：'+({left_side:'左侧面',right_side:'右侧面',front:'正面',unknown:'未确认'}[s.view]||s.view)+' · '+(s.reasons||[]).map(reason).join('；')+(m?.candidate_exercise_id?' · 动作候选：'+(m.candidate_exercise_id==='squat'?'深蹲':'俯卧撑'):' · 暂无稳定候选');diag.querySelector('small').textContent='候选仅供匹配参考，计数仍使用已选动作；镜像仅影响画面。'+(s.last_attempt?.reason_code?' 最近一次尝试：'+reason(s.last_attempt.reason_code):'');
+    const diag=$('liveDiagnostics');diag.hidden=false;const m=s.motion;diag.querySelector('strong').textContent=lost?'连接中断':!m?'等待分析':m.can_count?'计数已就绪':'计数暂未就绪';diag.querySelector('p').textContent='机位：'+({left_side:'左侧面',right_side:'右侧面',front:'正面',unknown:'未确认'}[s.view]||s.view)+' · '+(s.reasons||[]).map(reason).join('；')+(m?.candidate_exercise_id?' · 动作候选：'+(m.candidate_exercise_id==='squat'?'深蹲':'俯卧撑'):' · 暂无稳定候选');const obs=s.observation;const jointNames={11:'左肩',12:'右肩',13:'左肘',14:'右肘',15:'左腕',16:'右腕',23:'左髋',24:'右髋',25:'左膝',26:'右膝',27:'左踝',28:'右踝'};const weak=(obs?.joints||[]).filter(j=>j.visibility==null||j.visibility<.5||j.presence!=null&&j.presence<.5).map(j=>jointNames[j.id]||j.id);diag.querySelector('small').textContent=(obs?'A 观测：'+({tracked:'稳定跟踪',low_quality:'质量不足',no_person:'未检测到人'}[obs.tracking_status]||obs.tracking_status)+(weak.length?' · 需改善 '+weak.join('、'):'')+'。':'')+'候选仅供匹配参考，计数仍使用已选动作；镜像仅影响画面。'+(s.last_attempt?.reason_code?' 最近一次尝试：'+reason(s.last_attempt.reason_code):'');
     const match=$('liveCandidate');const candidate=m?.candidate_exercise_id;const key=[s.session_id,s.context_rev,candidate].join('|');const conflict=!lost&&s.status==='running'&&candidate&&candidate!==s.exercise&&key!==ignoredCandidate;match.hidden=!conflict; if(conflict){const next=c.plan[s.plan_index+1];match.querySelector('strong').textContent='动作候选：'+(candidate==='squat'?'深蹲':'俯卧撑')+' · 与当前计划不同';match.querySelector('p').textContent=next?.exercise===candidate?'候选与下一项计划一致；可切换，也可继续当前训练。':'候选不匹配下一项计划，先保持当前计划；如有误识别可忽略。';$('liveMatchNext').hidden=next?.exercise!==candidate;$('liveMatchNext').disabled=!!pending;$('liveMatchKeep').onclick=()=>{ignoredCandidate=key;match.hidden=true;};}
     image.alt=c.synthetic?'合成骨架输入（仅联调）':'A 实际输出的画面与骨架';
     $('liveStale').hidden=s.status==='running'&&lost<3;
@@ -445,7 +446,7 @@
     ui=apiUI;
     $('sessionInput').add(new Option('真实识别（A/B/C 本地服务）','live'),0);
     const panel=document.createElement('div');panel.id='liveBridge';panel.className='live-bridge';panel.hidden=true;
-    panel.innerHTML=`<h3>真实检测设置</h3><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">机位未确认（不计数）</option><option value="left_side">身体左侧面朝镜头</option><option value="right_side">身体右侧面朝镜头</option><option value="front">正面（暂不计数）</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="liveExperimental" type="checkbox">启用实验规范性规则（尚未完成真人验证）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像，用于真实逐次回放（默认关闭）</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音（仅摄像头，本地中文语音）</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音（本地中文语音，默认关闭）</label><p>深蹲/俯卧撑使用确认的侧面机位。未确认或正面可以看骨架，但不计数。计划中的其他动作只支持手动记录。流程语音与动作纠错可分别设置。纠错依据实验规则，未验证或不可观察时不强行判断；本地视频仅文字。</p>`;
+    panel.innerHTML=`<h3>真实检测设置</h3><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">机位未确认（不计数）</option><option value="left_side">身体左侧面朝镜头</option><option value="right_side">身体右侧面朝镜头</option><option value="front">正面（暂不计数）</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像机位预览（不改变实际身体朝向）</label><label class="check-option"><input id="liveExperimental" type="checkbox">启用实验规范性规则（尚未完成真人验证）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像，用于真实逐次回放（默认关闭）</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音（仅摄像头，本地中文语音）</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音（本地中文语音，默认关闭）</label><p>深蹲/俯卧撑使用确认的侧面机位。未确认或正面可以看骨架，但不计数。计划中的其他动作只支持手动记录。流程语音与动作纠错可分别设置。纠错依据实验规则，未验证或不可观察时不强行判断；本地视频仅文字。</p>`;
     document.querySelector('.studio-camera').append(panel);
     const mirror=document.createElement('button');mirror.id='liveMirror';mirror.className='btn outline small';mirror.hidden=true;mirror.type='button';mirror.textContent='镜像：开';$('trainCamera').after(mirror);mirror.onclick=()=>{$('mirrorView').checked=!$('mirrorView').checked;$('mirrorView').dispatchEvent(new Event('change'));afterTraining();};
     const diag=document.createElement('div');diag.id='liveDiagnostics';diag.className='live-disclosure';diag.hidden=true;diag.innerHTML='<strong></strong><p></p><small></small>';document.querySelector('#page-training .visual-options').after(diag);
@@ -477,6 +478,8 @@
     $('liveReturn').onclick=()=>ui.route('training');$('liveEnd').onclick=()=>command('stop',true);
     $('liveInput').onchange=()=>{$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';$('liveFeedbackVoice').disabled=$('liveInput').value==='video'||syntheticService;};
     $('liveView').onchange=modeChanged;
+    $('livePrepMirror').onchange=()=>{$('mirrorView').checked=$('livePrepMirror').checked;$('cameraVideo').style.transform=$('livePrepMirror').checked?'scaleX(-1)':'none';};
+    $('cameraVideo').style.transform=$('livePrepMirror').checked?'scaleX(-1)':'none';
     $('liveVideoFile').onchange=()=>importVideo().catch(e=>ui.toast(e.message));
     $('liveUploaded').onchange=()=>{uploadId=$('liveUploaded').value;uploadFile=null;$('liveVideoFile').value='';};
     const oldInput=$('sessionInput').onchange;$('sessionInput').onchange=()=>{oldInput?.();modeChanged();};
