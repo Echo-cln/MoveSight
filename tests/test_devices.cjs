@@ -2,6 +2,8 @@ const assert=require('node:assert/strict');
 const {normalize,capability}=require('../web/js/devices.js');
 assert.equal(normalize({camera:99,view:'wrong',mirror:'false'}).camera,0);
 assert.equal(normalize({view:'front'}).view,'front');
+assert.equal(normalize({micId:'mic-1'}).micId,'mic-1');
+assert.equal(normalize({micId:123}).micId,'');
 assert.equal(normalize({mirror:false,camera:'2'}).mirror,false);
 assert.equal(normalize({camera:'2'}).camera,2);
 assert.equal(capability('front').count,false);

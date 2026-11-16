@@ -45,7 +45,7 @@ class VoiceInput {
    this.opts.message('正在加载本地中文语音模型…');
    if(this.opts.prepare){const abort=new AbortController();this.abort=abort;const timer=setTimeout(()=>abort.abort(),30000);try{await this.opts.prepare(abort.signal);}finally{clearTimeout(timer);if(this.abort===abort)this.abort=null;}}
    if(g!==this.generation)return;
-   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false});
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,...(this.opts.device?.()?{deviceId:{exact:this.opts.device()}}:{})},video:false});
    if(g!==this.generation){stream.getTracks().forEach(t=>t.stop());return;}this.stream=stream;
    const ctx=new AudioContext();this.context=ctx;await ctx.audioWorklet.addModule('/js/voice-worklet.js');await ctx.resume();
    if(g!==this.generation)return;

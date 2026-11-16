@@ -23,3 +23,5 @@
 @media(max-width:800px){.device-center,.preflight-grid{grid-template-columns:1fr}.device-video-wrap{min-height:200px}.device-preview-panel,.device-preferences,.help-center{padding:18px}.help-topic-grid{grid-template-columns:1fr}.device-dialog{padding:18px}.preflight-footer{justify-content:flex-end}.device-actions .btn{white-space:normal}}
 
 .exact-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}.studio-preview .frame-guide{z-index:2}.studio-preview .preview-corner{z-index:3}
+
+.device-advanced{border-bottom:1px solid var(--line);padding:8px 0;color:var(--ink)}.device-advanced summary{font-weight:650;cursor:pointer}.device-preferences .device-field{margin:14px 0}.device-center .device-saved{font-size:13px}.live-feedback-audit .help-link{margin-left:6px}
