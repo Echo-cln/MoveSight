@@ -15,6 +15,7 @@ class FeedbackDelivery:
         self.timeout_ms = timeout_ms
         self.lock = RLock()
         self.rows = {}
+        self.retired = {}
         self.callbacks = deque()
         self.context = None
 
@@ -35,9 +36,9 @@ class FeedbackDelivery:
                 self.rows[e.feedback_id] = dict(event=e, engine=engine, owner=None,
                     states={c:"pending" for c in e.channels}, started={})
 
-    def _ack(self, row, channel, status, reason=None):
+    def _ack(self, row, channel, status, reason=None, now=None):
         e = row["event"]
-        now = self.clock()
+        now = self.clock() if now is None else now
         ack = FeedbackAck(EventMeta(e.meta.schema_version, str(uuid4()), self.sid,
             e.meta.set_id, e.meta.context_rev, e.meta.source_t_ms, now, "application"),
             e.feedback_id, channel, status, reason, now)
@@ -85,6 +86,10 @@ class FeedbackDelivery:
         with self.lock:
             self._expire()
             row = self.rows.get(fid)
+            if row is None:
+                retired = self.retired.get(fid)
+                if retired and retired[0]==owner and retired[1].get(channel)==status:
+                    return {"accepted":True,"duplicate":True}
             if not row or row["owner"]!=owner or channel not in row["states"]:
                 raise ValueError("Unknown feedback delivery")
             state = row["states"][channel]
@@ -99,7 +104,11 @@ class FeedbackDelivery:
                 raise ValueError("Invalid feedback transition")
             else:
                 reason=None
-            self._ack(row,channel,status,reason)
+            now=self.clock()
+            if status in ("started","displayed","completed") and now>=self._deadline(row,channel):
+                self._ack(row,channel,"cancelled","EXPIRED" if state=="pending" else "DELIVERY_TIMEOUT",now)
+                raise ValueError("Feedback expired")
+            self._ack(row,channel,status,reason,now)
             return {"accepted":True}
 
     def active_ids(self):
@@ -121,7 +130,10 @@ class FeedbackDelivery:
             # Durable history lives in SQLite; retire finished requests.
             for fid in tuple(self.rows):
                 if all(s in TERMINAL for s in self.rows[fid]["states"].values()):
-                    del self.rows[fid]
+                    row=self.rows.pop(fid)
+                    self.retired[fid]=(row["owner"],dict(row["states"]))
+                    if len(self.retired)>128:
+                        del self.retired[next(iter(self.retired))]
 
     def cancel(self, reason):
         with self.lock:

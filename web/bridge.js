@@ -163,6 +163,7 @@
     const locked=realCurrent();
     for(const id of ['sessionInput','modeAuto','modeManual','restSeconds'])$(id).disabled=locked;
     document.querySelectorAll('#liveBridge input,#liveBridge select').forEach(e=>e.disabled=locked);
+    $('liveFeedbackVoice').disabled=locked||$('liveInput').value==='video'||syntheticService;
     if(locked)document.querySelectorAll('#planRows input,#planRows select,#planRows button').forEach(e=>e.disabled=true);
     $('liveServiceStatus').textContent=connected?(syntheticService?'仅合成联调服务（非真人效果）':'已连接本机 A/B/C 服务'):'尚未连接本地服务，请使用训练工作台启动入口';
     document.querySelector('.plan-footer .small-print').textContent=live?'真实检测：仅本地处理，结果和约 10Hz 骨架保存到本机，录像需单独勾选。':'示例和手动模式不会自动识别动作。';

@@ -425,6 +425,8 @@ class TrainingController:
             if not isinstance(owner,str) or not 1<=len(owner)<=100 or not isinstance(fid,str) or not 1<=len(fid)<=100:
                 raise ValueError("Invalid feedback identity")
             if data.get("action")=="claim":
+                if run.stop_event.is_set() or not run.commands.empty():
+                    raise ValueError("Training control pending")
                 return run.feedback.claim(fid,owner,data.get("context_rev"))
             if data.get("action")=="ack":
                 return run.feedback.receive(fid,owner,data.get("channel"),data.get("status"),data.get("reason_code"))
