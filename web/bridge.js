@@ -19,6 +19,7 @@
   function flowVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^zh(?:-|_|$)/i.test(v.lang));}
   function flowStatus(text){const el=$('liveFlowStatus');if(el)el.textContent=text;}
   function speakFlow(text){
+    if(correctionVoice)return; // C correction takes precedence over routine flow
     if(!flowEnabled||!text||syntheticService||document.hidden)return;
     const voice=flowVoice();
     if(!voice||!window.SpeechSynthesisUtterance){flowStatus('未找到本地中文语音，继续使用屏幕提示');return;}
@@ -42,6 +43,86 @@
     flowStatus(flowEnabled?(flowVoice()?'流程语音已开启':'等待本地中文语音；无语音时保留屏幕提示'):'流程语音已关闭');
   }
 
+  // Browser receipts report observed DOM/audio callbacks, not estimated playback.
+  const feedbackClient=crypto.randomUUID();
+  let correctionVoice=null, correctionText=null, correctionEnabled=false, correctionGeneration=0;
+  const feedbackPost=(sid,payload)=>api('/api/sessions/'+encodeURIComponent(sid)+'/feedback',{method:'POST',json:{...payload,client_id:feedbackClient}});
+  function receipt(item,channel,status,reason_code=null){
+    return feedbackPost(item.sid,{action:'ack',feedback_id:item.event.feedback_id,channel,status,reason_code});
+  }
+  function hideCorrection(){
+    correctionText=null;
+    if($('liveCorrection'))$('liveCorrection').hidden=true;
+  }
+  function stopCorrectionVoice(reason='USER_CANCELLED'){
+    const v=correctionVoice;if(!v)return;
+    correctionVoice=null;clearTimeout(v.timer);window.speechSynthesis?.cancel();
+    v.chain=v.chain.catch(()=>{}).then(()=>receipt(v,'voice','cancelled',reason)).catch(()=>{});
+  }
+  function cancelCorrection(reason='CONTEXT_CHANGED'){
+    correctionGeneration++;hideCorrection();stopCorrectionVoice(reason);
+  }
+  function showCorrection(item){
+    const el=$('liveCorrection');
+    if(!el||document.hidden||ui.lastRoute!=='training')return false;
+    el.querySelector('strong').textContent=item.event.text;
+    el.querySelector('small').textContent=ui.current?.synthetic?'合成验收 · 非真人':'动作提示 · 实验规则';
+    el.hidden=false;correctionText={fid:item.event.feedback_id,rev:item.event.meta.context_rev,until:performance.now()+5000};
+    return el.getClientRects().length>0;
+  }
+  function playCorrection(item){
+    const voice=flowVoice();
+    if(!voice||!window.SpeechSynthesisUtterance||!correctionEnabled||document.hidden||syntheticService)
+      return receipt(item,'voice','failed','LOCAL_VOICE_UNAVAILABLE').catch(()=>{});
+    if(correctionVoice)return receipt(item,'voice','cancelled','VOICE_BUSY').catch(()=>{});
+    if(performance.now()>=item.deadline)return receipt(item,'voice','cancelled','EXPIRED').catch(()=>{});
+    cancelFlow();
+    const u=new SpeechSynthesisUtterance(item.event.text);u.voice=voice;u.lang=voice.lang;
+    const v={...item,utterance:u,chain:Promise.resolve(),started:false,timer:null};
+    correctionVoice=v;
+    function finish(status,reason){
+      if(correctionVoice!==v)return;
+      correctionVoice=null;clearTimeout(v.timer);
+      v.chain=v.chain.then(()=>receipt(v,'voice',status,reason)).catch(()=>{});
+    }
+    u.onstart=()=>{
+      if(correctionVoice!==v)return;
+      if(performance.now()>=v.deadline){stopCorrectionVoice('EXPIRED');return;}
+      v.started=true;clearTimeout(v.timer);
+      v.timer=setTimeout(()=>stopCorrectionVoice('DELIVERY_TIMEOUT'),15000);
+      v.chain=v.chain.then(()=>receipt(v,'voice','started'));
+      v.chain.catch(()=>{if(correctionVoice===v)stopCorrectionVoice('ACK_REJECTED');});
+    };
+    u.onend=()=>finish(v.started?'completed':'failed',v.started?null:'NO_START_CALLBACK');
+    u.onerror=()=>finish('failed','TTS_FAILED');
+    v.timer=setTimeout(()=>stopCorrectionVoice('EXPIRED'),Math.max(0,v.deadline-performance.now()));
+    try{window.speechSynthesis.speak(u);}catch(e){finish('failed','TTS_FAILED');}
+  }
+  async function deliverCorrection(s){
+    const active=s.feedback_active||[];
+    if(correctionText&&(correctionText.rev!==s.context_rev||performance.now()>=correctionText.until))hideCorrection();
+    if(correctionVoice&&(!active.includes(correctionVoice.event.feedback_id)||correctionVoice.event.meta.context_rev!==s.context_rev))stopCorrectionVoice('CONTEXT_CHANGED');
+    if(s.status!=='running'||pending||document.hidden||ui.lastRoute!=='training'){cancelCorrection();return;}
+    const offer=(s.feedback_offers||[]).filter(e=>e.context_rev===s.context_rev).sort((a,b)=>b.priority-a.priority)[0];
+    if(!offer)return;
+    const sid=s.session_id, generation=correctionGeneration, sent=performance.now();
+    let claim;
+    try{claim=await feedbackPost(sid,{action:'claim',feedback_id:offer.feedback_id,context_rev:s.context_rev});}catch(e){return;}
+    const item={sid,event:claim.event,deadline:sent+claim.remaining_ms};
+    if(generation!==correctionGeneration||snapshot?.context_rev!==s.context_rev||activeSid!==sid||pending||document.hidden||ui.lastRoute!=='training'||performance.now()>=item.deadline){
+      for(const channel of item.event.channels)await receipt(item,channel,'cancelled','CONTEXT_CHANGED').catch(()=>{});
+      return;
+    }
+    if(item.event.channels.includes('text')){
+      const shown=showCorrection(item);
+      await receipt(item,'text',shown?'displayed':'cancelled',shown?null:'NOT_VISIBLE').catch(()=>{hideCorrection();});
+    }
+    if(item.event.channels.includes('voice')){
+      if(generation!==correctionGeneration||pending||document.hidden||ui.lastRoute!=='training'||!correctionEnabled)
+        await receipt(item,'voice','cancelled','USER_CANCELLED').catch(()=>{});
+      else playCorrection(item);
+    }
+  }
   async function api(path,options={}) {
     const headers = {...(options.headers||{})};
     if (options.method && options.method!=='GET') headers['X-MoveSight-Token']=token;
@@ -113,9 +194,9 @@
       const chosenView=$('liveView').value;
       const conf={plan:ui.plan.map(p=>({exercise:p.exercise,sets:+p.sets,target:+p.target,view:p.view==='front'?'front':p.view==='oblique'?'unknown':chosenView})),
         input_kind:input,upload_id:selectedUpload,camera:+$('liveCamera').value,mode:ui.mode,
-        rest_seconds:+$('restSeconds').value,experimental:$('liveExperimental').checked,recording:$('liveRecording').checked};
+        rest_seconds:+$('restSeconds').value,experimental:$('liveExperimental').checked,recording:$('liveRecording').checked,feedback_text:$('liveFeedbackText').checked,feedback_voice:input==='camera'&&$('liveFeedbackVoice').checked};
       ui.stopCamera();
-      snapshot=await api('/api/sessions/start',{method:'POST',json:conf});activeSid=snapshot.session_id;setFlow($('liveFlowVoice').checked);
+      snapshot=await api('/api/sessions/start',{method:'POST',json:conf});activeSid=snapshot.session_id;setFlow($('liveFlowVoice').checked);correctionEnabled=!!snapshot.feedback_voice;$('liveCorrectionVoice').checked=correctionEnabled;
       const rec=await api(`/api/sessions/${activeSid}`);
       ui.begin(makeCurrent(rec,snapshot));
       await poll();
@@ -124,7 +205,7 @@
   async function command(action,ask=false) {
     if(!realCurrent()||pending)return;
     if(ask&&!confirm(action==='stop'?'结束真实训练并保存实际结果？进行中的半次动作不会算作完成。':'继续将关闭当前尝试，并保留已完成次数。确认切换？'))return;
-    const sid=activeSid,id=crypto.randomUUID();pending=id;cancelFlow();
+    const sid=activeSid,id=crypto.randomUUID();pending=id;cancelFlow();cancelCorrection('USER_CONTROL');
     try{
       const result=await api(`/api/sessions/${sid}/control`,{method:'POST',json:{action,command_id:id,expected_context_rev:snapshot.context_rev}});
       if(result.result==='accepted')pending=null;
@@ -143,7 +224,7 @@
       }
       if(!activeSid||s.session_id!==activeSid)return;
       const completionCue=terminal.has(s.status)&&ui.lastRoute==='training'&&flowEnabled?window.MoveSightFlowCue(flowPrevious,s):null;
-      snapshot=s;if(!terminal.has(s.status))observeFlow(s);else cancelFlow();
+      snapshot=s;if(!terminal.has(s.status))observeFlow(s);else {cancelFlow();cancelCorrection('SESSION_ENDED');}
       if(pending){const ack=s.control_acks?.find(a=>a.command_id===pending&&a.result!=='pending');if(ack){pending=null;if(ack.result==='rejected')ui.toast(ack.reason);}}
       if(terminal.has(s.status)){
         const sid=activeSid;
@@ -161,10 +242,11 @@
           completedSets:s.completed_sets||0,groupOutcomes:s.group_outcomes||{},restLeft:s.rest_left||0,_snapshot:s});
         if(s.total_completed!==c.reps.length){const rec=await api(`/api/sessions/${activeSid}`);c.reps=rec.reps;}
         ui.renderTraining();
+        await deliverCorrection(s);
       }
       $('liveRunningBar').hidden=ui.lastRoute==='training';
     }catch(e){
-      lost++;cancelFlow();flowPrevious=null;
+      lost++;cancelFlow();cancelCorrection('CONNECTION_LOST');flowPrevious=null;
       if(lost===3&&realCurrent()){ui.toast('本地连接中断；不再更新判断。15 秒无连接后服务会结束训练并释放设备。');afterTraining();}
     }finally{polling=false;}
   }
@@ -193,7 +275,7 @@
     document.querySelector('.feedback-box').hidden=false;
     $('stageSource').textContent=`A/B/C 真实链路 · 尝试 ${s.attempts||0} 次 · ${s.recording_status==='recording'?'正在录制到本机':s.recording_status==='failed'?'录像失败，分析继续':'未开启录像'} · 不上传`;
     if(c.synthetic)$('stageSource').textContent='合成 A 输入 → 实际 B/C 逻辑 · 非真人效果';
-    $('manualTakeover').hidden=false;$('manualTakeover').textContent=(s.mode||c.mode)==='auto'?'切换手动推进':'恢复自动推进';$('manualTakeover').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);$('liveCoachControls').hidden=false;$('liveFlowToggle').disabled=!!c.synthetic;$('matchConsole').hidden=true;$('demoError').disabled=true;$('demoUnknown').disabled=true;
+    $('manualTakeover').hidden=false;$('manualTakeover').textContent=(s.mode||c.mode)==='auto'?'切换手动推进':'恢复自动推进';$('manualTakeover').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);$('liveCoachControls').hidden=false;$('liveFlowToggle').disabled=!!c.synthetic;$('liveCorrectionVoice').disabled=!s.feedback_voice;$('liveCorrectionVoice').checked=correctionEnabled;$('matchConsole').hidden=true;$('demoError').disabled=true;$('demoUnknown').disabled=true;
     $('trainCamera').disabled=true;$('trainCamera').textContent='输入由本地服务控制';$('trainDevice').disabled=true;
     $('pauseBtn').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);
     $('nextSet').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);
@@ -226,12 +308,34 @@
     let section=$('liveResultDetails');if(section)section.remove();section=document.createElement('section');section.id='liveResultDetails';section.className='live-result-details';
     section.innerHTML=`<h2>真实尝试与检查证据</h2><div class="live-disclosure">${escape(detailText(r.detail))}<br>${r.recording.status==='ready'?'已保存本地录像；支持按原始动作区间定位。':'未生成可用录像；回放仅显示已保存的实际骨架，不展示模拟动作。'} 骨架约 10Hz 保存。${r.summary.open?'尚有 '+r.summary.open+' 次尝试未完成收尾，不能算作完整动作。':''}</div><div class="live-actions"><a class="btn outline small" href="/api/sessions/${encodeURIComponent(r.id)}/export" download>导出训练结果 JSON</a><button class="btn outline small" id="liveWholeReplay">回看整场${r.recording.status==='ready'?'录像':'骨架'}</button><button class="btn outline small" id="liveDeleteRecord">删除此本地训练记录</button></div>${r.attempts.map((a,i)=>`<details><summary>尝试 ${i+1} · ${escape(a.exercise_id==='squat'?'深蹲':'俯卧撑')} · ${a.audit_status==='unclosed'?'未完成收尾':a.status==='completed'?'完整完成':a.status==='aborted'?'中止':'未完成'} · ${escape(quality(a.quality_event?.overall||'unknown',r.experimental))}</summary><p>${(a.start_ms/1000).toFixed(2)}–${a.end_ms===null?'结束时间缺失':(a.end_ms/1000).toFixed(2)+' 秒'}${a.reason_code?' · '+escape(reason(a.reason_code)):''}</p>${(a.quality_event?.checks||[]).map(c=>checkHTML(c,r.experimental)).join('')}</details>`).join('')||'<p>没有已结束的动作尝试。输入失败或未满足计数条件不会生成虚假动作。</p>'}`;
     $('analysisContent').append(section);
+    renderFeedbackAudit(section,r);
     if(r.synthetic)section.querySelector('h2').textContent='合成尝试与检查证据（非真人）';
     const observed=Object.entries(r.observation_reasons||{});
     if(observed.length){const p=document.createElement('p');p.className='live-disclosure';p.textContent='观察与计数门控：'+observed.map(([code,n])=>`${reason(code)}（${n} 帧）`).join('；');section.prepend(p);}
     $('liveWholeReplay').onclick=()=>ui.route('replay');
     $('liveDeleteRecord').onclick=async()=>{if(!confirm('永久删除这次本地训练记录、骨架和录像？原始导入视频不会删除。'))return;try{await api(`/api/sessions/${r.id}`,{method:'DELETE'});await records();ui.deletedRecord();ui.toast('本地训练记录已删除');}catch(e){ui.toast(e.message);}};
     if(ui.reportFilter!=='all'){const view=r.plan[+ui.reportFilter]?.view;document.querySelectorAll('#analysisContent .report-summary-meta span').forEach(e=>{if(e.textContent.startsWith('机位：'))e.textContent='机位：'+({left_side:'身体左侧面',right_side:'身体右侧面',front:'正面',unknown:'未确认'}[view]||'未确认');});}
+  }
+  function renderFeedbackAudit(section,r){
+    const label={displayed:'已显示',started:'已开始播放',completed:'浏览器报告播放完成',cancelled:'已取消',failed:'执行失败'};
+    const rows=r.feedback_events||[],acks=r.feedback_acks||[];
+    const audit=document.createElement('section');audit.className='live-feedback-audit';
+    const heading=document.createElement('h3');heading.textContent='纠错反馈记录';audit.append(heading);
+    const note=document.createElement('p');note.textContent=rows.length?'按真实 C 请求及 D 回执记录；未收到执行回执不代表已播报。语音完成为浏览器回调，不是听觉验证。':'本次没有 C 纠错请求。未启用实验规则或证据不足时，系统保留判断。';audit.append(note);
+    for(const event of rows){
+      if(ui.reportFilter!=='all'&&!event.meta.set_id?.startsWith('set-'+ui.reportFilter+'-'))continue;
+      const entry=document.createElement('details');
+      const title=document.createElement('summary');title.textContent=ui.duration(event.meta.source_t_ms/1000)+' · '+event.text;entry.append(title);
+      const evidence=document.createElement('p');evidence.textContent='动作证据：'+(event.rep_id||'无单次关联')+' · '+event.template_id;entry.append(evidence);
+      for(const ch of event.channels){
+        const line=document.createElement('p');const history=acks.filter(a=>a.feedback_id===event.feedback_id&&a.channel===ch);
+        line.textContent=(ch==='text'?'文字':'语音')+'：'+(history.length?history.map(a=>label[a.status]+(a.reason_code?'（'+a.reason_code+'）':'')).join(' → '):'无执行回执');entry.append(line);
+      }
+      const idx=r.reps.findIndex(rep=>rep.rep_id===event.rep_id);
+      if(idx>=0){const btn=document.createElement('button');btn.className='btn outline small';btn.textContent='回看对应动作';btn.onclick=()=>ui.openRep(idx);entry.append(btn);}
+      audit.append(entry);
+    }
+    section.append(audit);
   }
   function afterHistory() {
     const rows=$('historyRows');
@@ -322,18 +426,20 @@
     ui=apiUI;
     $('sessionInput').add(new Option('真实识别（A/B/C 本地服务）','live'),0);
     const panel=document.createElement('div');panel.id='liveBridge';panel.className='live-bridge';panel.hidden=true;
-    panel.innerHTML=`<h3>真实检测设置</h3><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">机位未确认（不计数）</option><option value="left_side">身体左侧面朝镜头</option><option value="right_side">身体右侧面朝镜头</option><option value="front">正面（暂不计数）</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="liveExperimental" type="checkbox">启用实验规范性规则（尚未完成真人验证）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像，用于真实逐次回放（默认关闭）</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音（本地中文语音，默认关闭）</label><p>深蹲/俯卧撑使用确认的侧面机位。未确认或正面可以看骨架，但不计数。计划中的其他动作只支持手动记录。流程语音可选；C 动作纠错语音尚未接通。</p>`;
+    panel.innerHTML=`<h3>真实检测设置</h3><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">机位未确认（不计数）</option><option value="left_side">身体左侧面朝镜头</option><option value="right_side">身体右侧面朝镜头</option><option value="front">正面（暂不计数）</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="liveExperimental" type="checkbox">启用实验规范性规则（尚未完成真人验证）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像，用于真实逐次回放（默认关闭）</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音（仅摄像头，本地中文语音）</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音（本地中文语音，默认关闭）</label><p>深蹲/俯卧撑使用确认的侧面机位。未确认或正面可以看骨架，但不计数。计划中的其他动作只支持手动记录。流程语音与动作纠错可分别设置。纠错依据实验规则，未验证或不可观察时不强行判断；本地视频仅文字。</p>`;
     document.querySelector('.studio-camera').append(panel);
     const coach=document.createElement('div');coach.id='liveCoachControls';coach.className='visual-options';coach.hidden=true;
-    coach.innerHTML='<label class="check-option"><input type="checkbox" id="liveFlowToggle">流程语音</label><span id="liveFlowStatus" class="small-print" role="status">流程语音已关闭</span>';
+    coach.innerHTML='<label class="check-option"><input type="checkbox" id="liveFlowToggle">流程语音</label><label class="check-option"><input type="checkbox" id="liveCorrectionVoice">动作纠错语音</label><span id="liveFlowStatus" class="small-print" role="status">流程语音已关闭</span>';
     document.querySelector('#page-training .visual-options').after(coach);
     $('liveFlowToggle').onchange=()=>setFlow($('liveFlowToggle').checked);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelFlow();flowPrevious=null;}});
+    $('liveCorrectionVoice').onchange=()=>{correctionEnabled=$('liveCorrectionVoice').checked;if(!correctionEnabled)stopCorrectionVoice('USER_CANCELLED');};
+    const correction=document.createElement('div');correction.id='liveCorrection';correction.className='live-correction';correction.hidden=true;correction.setAttribute('role','status');correction.innerHTML='<small>动作提示</small><strong></strong><button type="button" aria-label="收起动作提示">×</button>';coach.after(correction);correction.querySelector('button').onclick=hideCorrection;
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelFlow();cancelCorrection('PAGE_HIDDEN');flowPrevious=null;}});
 
     const bar=document.createElement('div');bar.id='liveRunningBar';bar.className='live-running-bar';bar.hidden=true;
     bar.innerHTML='<span id="liveRunningText">真实训练进行中</span><button id="liveReturn">返回训练</button><button id="liveEnd">结束并保存</button>';document.body.append(bar);
     $('liveReturn').onclick=()=>ui.route('training');$('liveEnd').onclick=()=>command('stop',true);
-    $('liveInput').onchange=()=>{$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';};
+    $('liveInput').onchange=()=>{$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';$('liveFeedbackVoice').disabled=$('liveInput').value==='video'||syntheticService;};
     $('liveView').onchange=modeChanged;
     $('liveVideoFile').onchange=()=>importVideo().catch(e=>ui.toast(e.message));
     $('liveUploaded').onchange=()=>{uploadId=$('liveUploaded').value;uploadFile=null;$('liveVideoFile').value='';};
@@ -345,7 +451,7 @@
       playReplay:()=>ui.activeRecord?.source==='live'?playReplay():false,trainingAdvice:()=>realCurrent()?showAdvice():false};
     for(const [id,handler] of Object.entries(handlers)){const old=$(id).onclick;$(id).onclick=e=>{const result=handler();if(result===false)old?.call($(id),e);};}
     $('filterSource').add(new Option('真实检测','live'));
-    window.addEventListener('pagehide',()=>{cancelFlow();if(activeSid&&snapshot)fetch(`/api/sessions/${activeSid}/control`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MoveSight-Token':token},body:JSON.stringify({action:'stop',command_id:crypto.randomUUID(),expected_context_rev:snapshot.context_rev})}).catch(()=>{});});
+    window.addEventListener('pagehide',()=>{cancelFlow();cancelCorrection('PAGE_HIDDEN');if(activeSid&&snapshot)fetch(`/api/sessions/${activeSid}/control`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MoveSight-Token':token},body:JSON.stringify({action:'stop',command_id:crypto.randomUUID(),expected_context_rev:snapshot.context_rev})}).catch(()=>{});});
     try{
       const boot=await api('/api/bootstrap');token=boot.token;connected=boot.service==='MoveSightLocal';
       if(!connected)throw Error('本地服务版本不匹配');
@@ -358,5 +464,5 @@
     afterHome();
   }
   window.MoveSightBridge={attach,modeChanged,afterTraining,afterAnalysis,afterHistory,afterHome,afterReplay,updateReplay,resetReplay,
-    end:()=>command('stop',true),quality,realCurrent,onRoute:(from,to)=>{if(to!=='training'){cancelFlow();flowPrevious=null;}if(realCurrent()&&from==='training'&&to!=='training'&&snapshot?.status==='running')command('pause');if(to==='prepare')modeChanged();if(to!=='replay')resetReplay();if($('liveRunningBar'))$('liveRunningBar').hidden=!realCurrent()||to==='training';}};
+    end:()=>command('stop',true),quality,realCurrent,onRoute:(from,to)=>{if(to!=='training'){cancelFlow();cancelCorrection('PAGE_CHANGED');flowPrevious=null;}if(realCurrent()&&from==='training'&&to!=='training'&&snapshot?.status==='running')command('pause');if(to==='prepare')modeChanged();if(to!=='replay')resetReplay();if($('liveRunningBar'))$('liveRunningBar').hidden=!realCurrent()||to==='training';}};
 })();

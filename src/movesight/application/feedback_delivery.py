@@ -102,6 +102,11 @@ class FeedbackDelivery:
             self._ack(row,channel,status,reason)
             return {"accepted":True}
 
+    def active_ids(self):
+        with self.lock:
+            now=self.clock()
+            return [fid for fid,row in self.rows.items() if any(s not in TERMINAL and now<self._deadline(row,c) for c,s in row['states'].items())]
+
     def active(self, fid, owner):
         with self.lock:
             row=self.rows.get(fid)

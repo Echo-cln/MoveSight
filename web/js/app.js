@@ -30,7 +30,7 @@ if(window.MoveSightBridge){
   const ui={
     get current(){return current},get activeRecord(){return activeRecord},get plan(){return plan},get mode(){return mode},
     get lastRoute(){return lastRoute},get replayIndex(){return replayIndex},get replayPos(){return replayPos},get reportFilter(){return reportFilter},
-    setReplayPos(t){replayPos=t},duration,toast,allRecords,deletedRecord(){activeRecord=null;try{sessionStorage.removeItem('movesight-live-report')}catch{};route('history')},
+    setReplayPos(t){replayPos=t},openRep(i){replayIndex=i;route('replay')},duration,toast,allRecords,deletedRecord(){activeRecord=null;try{sessionStorage.removeItem('movesight-live-report')}catch{};route('history')},
     route(r){route(r)},stopCamera(){stopCamera()},renderTraining(){renderTraining()},
     begin(c){clearInterval(timer);timer=null;stopCamera();current=c;setView('both');route('training')},
     finish(rec){clearInterval(timer);timer=null;current=null;activeRecord=rec;reportFilter='all';try{sessionStorage.setItem('movesight-live-report',rec.id)}catch{};route('analysis')},

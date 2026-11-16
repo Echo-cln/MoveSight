@@ -137,7 +137,7 @@ class TrainingRun:
         with self.lock:
             self.last_client_seen=monotonic()
             return dict(deepcopy(self.snapshot),control_acks=deepcopy(list(self.command_results.values())[-8:]),
-                        feedback_offers=self.feedback.offers(), feedback_voice=self.coaching_config.feedback.voice_enabled,
+                        feedback_offers=self.feedback.offers(), feedback_active=self.feedback.active_ids(), feedback_voice=self.coaching_config.feedback.voice_enabled,
                         feedback_text=self.coaching_config.feedback.text_enabled)
 
     def command(self, action, command_id, expected_rev):
