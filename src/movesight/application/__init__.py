@@ -1,1 +1,1 @@
-"""Module placeholder: see docs/01-任务看板.md."""
+"""D's loopback web application: serialized A/B/C training and local records."""

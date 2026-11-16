@@ -1,0 +1,265 @@
+"""Loopback-only, same-origin bridge. No cloud service or external bind."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+import re
+import secrets
+from urllib.parse import parse_qs, unquote, urlsplit
+from uuid import uuid4
+
+from .runtime import TrainingController
+from .storage import Store, dumps
+
+MAX_UPLOAD = 1024 * 1024 * 1024
+STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css",
+    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js",
+    "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
+
+
+class LocalServer(ThreadingHTTPServer):
+    daemon_threads=True
+    allow_reuse_address=True
+    def __init__(self, address, store, model, web_root, **runtime_options):
+        if address[0]!="127.0.0.1":
+            raise ValueError("MoveSight must bind only to 127.0.0.1")
+        self.store=store
+        self.controller=TrainingController(store,model,**runtime_options)
+        self.web_root=Path(web_root).resolve()
+        self.token=secrets.token_urlsafe(32)
+        super().__init__(address,Handler)
+
+    def close(self):
+        self.controller.close()
+        self.server_close()
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version="MoveSightLocal/1.0"
+    def log_message(self,*args):
+        pass  # no camera frames, tokens, local paths or query text in logs
+
+    def _trusted(self, mutation=False):
+        port=self.server.server_port
+        hosts={f"127.0.0.1:{port}",f"localhost:{port}"}
+        if self.headers.get("Host") not in hosts:
+            self._reject("Invalid local host")
+            return False
+        origin=self.headers.get("Origin")
+        if origin and origin not in {"http://"+host for host in hosts}:
+            self._reject("Cross-origin requests are not allowed")
+            return False
+        if mutation and not secrets.compare_digest(self.headers.get("X-MoveSight-Token", ""),self.server.token):
+            self._reject("Local control token required")
+            return False
+        return True
+
+    def _reject(self,message):
+        # Drain only small, bounded bodies before closing. On Windows an unread
+        # request body can reset the socket before the client receives the 403.
+        try:
+            size=int(self.headers.get("Content-Length","0"))
+            if 0<size<=65536:
+                previous=self.connection.gettimeout()
+                self.connection.settimeout(.5)
+                try:
+                    self.rfile.read(size)
+                finally:
+                    self.connection.settimeout(previous)
+        except (ValueError,OSError):
+            pass
+        self.send_error(403,message)
+
+    def _headers(self,status,ctype,size):
+        self.send_response(status)
+        self.send_header("Content-Type",ctype)
+        self.send_header("Content-Length",str(size))
+        self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy","same-origin")
+        self.send_header("Content-Security-Policy","default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'")
+
+    def _json(self,value,status=200):
+        data=dumps(value).encode("utf-8")
+        self._headers(status,"application/json; charset=utf-8",len(data))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if not self._trusted():
+            return
+        try:
+            url=urlsplit(self.path)
+            path=unquote(url.path)
+            if path=="/api/bootstrap":
+                self._json(dict(service="MoveSightLocal",version="1.0",token=self.server.token,
+                    active=self.server.controller.snapshot(),uploads=self.server.store.uploads(),
+                    synthetic_fixture=self.server.controller.run_options.get("synthetic",False),
+                    supported_exercises=["squat","pushup"],recording_available=True))
+            elif path=="/api/state":
+                self._json(self.server.controller.snapshot())
+            elif path=="/api/v1/capabilities":
+                self._json(dict(service="movesight-d",schema_version="2.0.0",live=True,recording=True,persistence=True,
+                    voice_delivery=False,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
+            elif path=="/api/sessions":
+                self._json(self.server.store.records())
+            elif path.startswith("/api/sessions/"):
+                parts=path.split("/")
+                sid=parts[3]
+                record=self.server.store.record(sid)
+                if not record:
+                    self._json({"error":"训练记录不存在"},404)
+                elif len(parts)==4:
+                    self._json(record)
+                elif len(parts)==5 and parts[4]=="pose":
+                    time=int(parse_qs(url.query).get("t",["0"])[0])
+                    self._json({"pose":self.server.store.nearest_pose(sid,max(0,time))})
+                elif len(parts)==5 and parts[4]=="index":
+                    self._json(self.server.store.recording_index(sid))
+                elif len(parts)==5 and parts[4]=="export":
+                    data=dumps(record).encode("utf-8")
+                    self._headers(200,"application/json; charset=utf-8",len(data))
+                    self.send_header("Content-Disposition",f'attachment; filename="movesight-{sid}.json"')
+                    self.end_headers()
+                    self.wfile.write(data)
+                elif len(parts)==5 and parts[4]=="media.mp4" and record.get("recording",{}).get("status")=="ready":
+                    self._file(self.server.store.safe_path(record["recording"]["video_relative_path"]),"video/mp4",ranges=True)
+                else:
+                    self._json({"error":"此训练未生成可用录像"},404)
+            elif path in STATIC_FILES:
+                self._file(self.server.web_root/STATIC_FILES[path],mimetypes.guess_type(STATIC_FILES[path])[0] or "text/plain")
+            elif path=="/favicon.ico":
+                self.send_response(204)
+                self.end_headers()
+            else:
+                self._json({"error":"Not found"},404)
+        except (ValueError,KeyError,TypeError) as exc:
+            self._json({"error":str(exc)},400)
+        except (BrokenPipeError,ConnectionResetError):
+            pass
+
+    def _file(self,path,ctype,ranges=False):
+        if not path.is_file():
+            self._json({"error":"本地文件不存在"},404)
+            return
+        size=path.stat().st_size
+        start,end=0,size-1
+        range_header=self.headers.get("Range") if ranges else None
+        if range_header:
+            match=re.fullmatch(r"bytes=(\d*)-(\d*)",range_header)
+            if not match or not any(match.groups()):
+                self._range_error(size)
+                return
+            if not match[1]:
+                start=max(0,size-int(match[2]))
+            else:
+                start=int(match[1])
+                end=min(end,int(match[2])) if match[2] else end
+            if start>end or start>=size:
+                self._range_error(size)
+                return
+        self._headers(206 if range_header else 200,ctype,end-start+1)
+        if ranges:
+            self.send_header("Accept-Ranges","bytes")
+        if range_header:
+            self.send_header("Content-Range",f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with path.open("rb") as source:
+            source.seek(start)
+            remaining=end-start+1
+            while remaining:
+                chunk=source.read(min(65536,remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining-=len(chunk)
+
+    def _range_error(self,size):
+        self.send_response(416)
+        self.send_header("Content-Range",f"bytes */{size}")
+        self.send_header("Content-Length","0")
+        self.end_headers()
+
+    def _body(self):
+        if self.headers.get("Content-Type","").split(";")[0]!="application/json":
+            raise ValueError("Expected JSON")
+        length=int(self.headers.get("Content-Length","0"))
+        if not 0<length<=65536:
+            raise ValueError("Invalid request size")
+        return json.loads(self.rfile.read(length))
+
+    def do_POST(self):
+        if not self._trusted(mutation=True):
+            return
+        try:
+            path=urlsplit(self.path).path
+            if path=="/api/uploads":
+                self._upload()
+            elif path=="/api/sessions/start":
+                self._json(self.server.controller.start(self._body()),201)
+            elif path=="/api/v1/diagnostics/bc":
+                from .web_api import DiagnosticRequest,run_bc_diagnostic
+                self._json(run_bc_diagnostic(DiagnosticRequest(**self._body())))
+            elif re.fullmatch(r"/api/sessions/[^/]+/control",path):
+                self._json(self.server.controller.command(path.split("/")[3],self._body()),202)
+            else:
+                self._json({"error":"Not found"},404)
+        except (ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
+            self._json({"error":str(exc)},400)
+        except (BrokenPipeError,ConnectionResetError):
+            pass
+
+    def do_DELETE(self):
+        if not self._trusted(mutation=True):
+            return
+        try:
+            parts=urlsplit(self.path).path.split("/")
+            active=self.server.controller.current
+            if len(parts)!=4 or parts[1]!="api":
+                self._json({"error":"Not found"},404)
+                return
+            if parts[2]=="sessions":
+                if active and active.sid==parts[3] and active.thread.is_alive():
+                    raise ValueError("请先结束当前训练")
+                self.server.store.delete_session(parts[3])
+            elif parts[2]=="uploads":
+                if active and active.thread.is_alive() and active.config["upload_id"]==parts[3]:
+                    raise ValueError("此视频正在使用，请先结束训练")
+                self.server.store.delete_upload(parts[3])
+            else:
+                raise ValueError("Not found")
+            self._json({"deleted":True})
+        except (ValueError,OSError) as exc:
+            self._json({"error":str(exc)},400)
+
+    def _upload(self):
+        length=int(self.headers.get("Content-Length","0"))
+        if not 0<length<=MAX_UPLOAD:
+            raise ValueError("请选择不超过 1GB 的本地视频")
+        name=unquote(self.headers.get("X-File-Name","video.mp4")).replace("\\","/").split("/")[-1][:120]
+        ext=Path(name).suffix.lower()
+        if ext not in (".mp4",".mov",".mkv",".avi",".webm"):
+            raise ValueError("不支持的视频类型")
+        uid=str(uuid4())
+        relative=f"uploads/{uid}{ext}"
+        path=self.server.store.safe_path(relative)
+        try:
+            with path.open("xb") as out:
+                remaining=length
+                while remaining:
+                    chunk=self.rfile.read(min(65536,remaining))
+                    if not chunk:
+                        raise ValueError("视频导入未完成")
+                    out.write(chunk)
+                    remaining-=len(chunk)
+            import av
+            with av.open(str(path)) as media:
+                if not media.streams.video:
+                    raise ValueError("文件没有视频轨道")
+                next(media.decode(video=0))  # validate actual media, not filename
+            self.server.store.add_upload(uid,name,relative)
+        except Exception as exc:
+            path.unlink(missing_ok=True)  # only this request's new, server-owned file
+            raise ValueError("无法读取此视频："+str(exc)) from exc
+        self._json({"id":uid,"name":name},201)

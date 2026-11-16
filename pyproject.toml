@@ -17,6 +17,7 @@ dependencies = [
 [project.optional-dependencies]
 vision = ["av>=17,<20"]
 preview = ["Pillow>=11,<14", "av>=17,<20"]
+web = ["Pillow>=11,<14", "av>=17,<20", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1"]
 research = ["pandas>=2,<3", "scipy>=1.13,<2", "scikit-learn>=1.5,<2", "matplotlib>=3.8,<4"]
 dev = ["pytest>=8,<10", "ruff>=0.13,<1"]
 
