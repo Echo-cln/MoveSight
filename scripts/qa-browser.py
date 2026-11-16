@@ -12,7 +12,16 @@ sys.path[:0]=[str(ROOT/"src"),str(ROOT/"tests"/"support")]
 from web_fixture_server import SyntheticSource, SyntheticPose
 from movesight.application.storage import Store
 from movesight.application.server import LocalServer
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
+from time import monotonic
+import re
+
+def wait_check(page,expression,timeout=10):
+    deadline=monotonic()+timeout
+    while monotonic()<deadline:
+        if page.evaluate(expression): return
+        page.wait_for_timeout(100)
+    raise AssertionError('Browser condition timed out: '+expression)
 
 class LongFixtureSource(SyntheticSource):
     def open(self,spec,sid,origin):
@@ -41,7 +50,7 @@ def main():
                 page.on("dialog",lambda d:d.accept())
                 page.goto(url)
                 page.locator(".nav button[data-route=prepare]").click()
-                page.wait_for_function("document.querySelector('#liveServiceStatus')?.textContent.includes('合成联调服务')",timeout=10000)
+                expect(page.locator('#liveServiceStatus')).to_contain_text('合成联调服务',timeout=10000)
                 page.locator("#sessionInput").select_option("live")
                 page.locator("#liveUploaded").select_option('synthetic')
                 page.locator("#liveView").select_option("left_side")
@@ -53,12 +62,12 @@ def main():
                     print('Startup state:',page.evaluate("async()=>{const s=await (await fetch('/api/state')).json();return {status:s.status,detail:s.detail,active:document.querySelector('.page.active')?.id,toast:document.querySelector('#toast')?.textContent}}"))
                     print('Browser errors:',errors)
                     raise
-                page.wait_for_function("document.querySelector('#liveFrame')?.src.startsWith('data:image/jpeg')")
+                expect(page.locator('#liveFrame')).to_have_attribute('src',re.compile(r'^data:image/jpeg'),timeout=10000)
                 page.locator("#liveMirror").wait_for()
                 assert page.locator("#liveMicToggle").is_disabled(), "Synthetic service must not pretend physical ASR"
                 before=page.locator("#liveFrame").evaluate("e=>e.style.transform")
                 page.locator("#liveMirror").click()
-                page.wait_for_function("(before)=>document.querySelector('#liveFrame').style.transform!==before",arg=before)
+                expect(page.locator('#liveFrame')).to_have_attribute('style',re.compile(r'scaleX\(-1\)' if before=='none' else 'none'),timeout=5000)
                 assert page.locator("#liveDiagnostics").is_visible()
                 assert "左侧面" in page.locator("#liveDiagnostics").inner_text()
                 page.screenshot(path=str(out/"training.png"))
@@ -83,9 +92,9 @@ def main():
                     button.onclick=()=>window.qaVoice.start();
                 }""")
                 page.locator("#qaMic").click()
-                page.wait_for_function("window.qaVoice.node!==null",timeout=10000)
+                wait_check(page,'()=>window.qaVoice.node!==null')
                 page.evaluate("""()=>{const v=window.qaVoice;v.node.port.onmessage=null;v.reset();const rate=v.context.sampleRate;const loud=new Float32Array(Math.floor(rate*.1)).fill(.1);const quiet=new Float32Array(Math.floor(rate*.1));for(let i=0;i<4;i++)v.consume(loud,rate);for(let i=0;i<6;i++)v.consume(quiet,rate);}""")
-                page.wait_for_function("window.qaResult==='动见下一组'",timeout=10000)
+                wait_check(page,"()=>window.qaResult==='动见下一组'")
                 page.evaluate("()=>{window.qaTracks=window.qaVoice.stream.getTracks();window.qaVoice.stop();}")
                 assert page.evaluate("window.qaTracks.every(t=>t.readyState==='ended')")
                 assert not errors, errors
