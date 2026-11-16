@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-11-14T10:18:50.322785+00:00",
+  "source_base_commit": "96b8e562c5d20ebc3b3a67b3ec68991be2a89639",
+  "timing": "This decision log is written after candidate results were examined; it is not a preregistration.",
+  "original_plan": "configs/c_rule_research_v3_plan.json",
+  "exploratory_extension": {
+    "pushup_trunk_fail_max_deg": [
+      155,
+      160
+    ],
+    "squat_torso_pass_max_deg": [
+      10,
+      15,
+      20
+    ]
+  },
+  "selected_research_candidate": {
+    "projection_observability_enabled": true,
+    "min_angle_segment_ratio": 0.25,
+    "pushup_trunk_fail_max_deg": 155
+  },
+  "selection_basis": "0.10 through 0.30 produced identical range verdicts in the 18 exposed rows; 0.25 is the pre-study implementation default, not uniquely identified by these data. 155 detects 6/7 model-reference trunk errors without deciding the remaining ambiguous reference; 160 decides that unknown reference as fail. This is exposed model-reference calibration, not independent validation.",
+  "rejected_candidates": "All five ankle-spacing families retained 2/7 reused-test knee failures detected. Torso pass bounds 10/15/20 rejected both known-pass model references and did not improve failure detection.",
+  "safe_default_changed": false,
+  "author_labels_changed": false,
+  "new_download_bytes": 0,
+  "historical_transfer_lock": "Preserved; reproduce V0.5 transfer with its original committed source, not V0.6."
+}

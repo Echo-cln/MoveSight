@@ -1,0 +1,27 @@
+{
+  "plan_version": "c-rule-research-v2-20261114",
+  "status": "post_hoc_existing_data_development",
+  "source_head": "64f324f4d080c4d437bf60a718715b23772c36ab",
+  "objectives": ["audit missed squat errors", "compare phase and geometry candidates", "create traceable visual pose annotations for missing checks"],
+  "new_downloads_planned": false,
+  "integration_scope": "A/B/D integration deferred by user; original author boundaries and research phase adapter retained",
+  "data_reuse": "All five REHAB26 participants have already been examined. Reused split and leave-one-person-out estimates are exploratory, not a new independent test.",
+  "original_calibration": ["Petra", "Terka"],
+  "reused_comparison": ["Honza", "Mima", "Vasil"],
+  "feature_hypotheses": {
+    "squat_depth": ["absolute knee angle cannot represent the same depth across these participants", "relative hip-to-ankle shortening and normalized hip drop within a repetition", "projected thigh orientation relative to the initial leg axis", "turning-window versus complete-repetition sustained evidence"],
+    "squat_knee_alignment": ["author label includes inward ankle movement as well as knee movement", "baseline-relative knee spacing and ankle spacing", "preserve existing knee-to-hip-ankle-line evidence"]
+  },
+  "selection": "Choose thresholds only on the declared calibration participants; separately report leave-one-person-out selection. Prefer zero calibration false alerts, then error recall, coverage and a nonzero abstention interval. Report every tried family and false-pass counts.",
+  "gates": "Keep source visibility, aspect ratio, frame bounds, required view, minimum duration and missing-data abstention. Do not infer source confidence or a standing reference when unavailable.",
+  "annotations": {
+    "input": "Existing original pose coordinates rendered with source timing and correct aspect ratio; no RGB videos available in this local subset",
+    "target_checks": ["squat_torso_control", "squat_symmetry", "pushup_range", "pushup_trunk_control"],
+    "origin": "model_visual_annotation",
+    "scope": "Visible 2D projection properties only; preserve inclined push-up exercise identity and missing observability",
+    "display": "Hide author labels, algorithm predictions, threshold lines and numeric candidate features from review sheets",
+    "provenance": "Record source hash, frames, review image hash, annotator, rationale, uncertainty and exposure limitations",
+    "evaluation": "Keep model-reference agreement separate from author-ground-truth performance; no automatic promotion to validated production rules"
+  },
+  "promotion": "An improved candidate may be added behind an explicit experimental configuration after regression checks. Default safety behavior is retained until matching independent validation is available."
+}

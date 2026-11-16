@@ -1,0 +1,150 @@
+{
+  "origin": "model_visual_annotation",
+  "evaluation_type": "synthetic_proxy",
+  "annotator": "Codex executor; backend identity unattested",
+  "exposure": "Original references, rule predictions and candidate results were known before this second look. It is not an independent adjudication.",
+  "original_annotations_overwritten": false,
+  "used_for_metric_recalculation": false,
+  "full_clip_rechecks": [
+    {
+      "clip_id": "pose-001",
+      "check_id": "squat_symmetry",
+      "original_model_reference": "pass",
+      "secondary_model_opinion": "unknown",
+      "rationale": "A modest persistent projected left/right difference is visible, but a decisive pass/fail is not justified by the qualitative rubric.",
+      "evidence_frames": [
+        972,
+        982,
+        994
+      ],
+      "reviewed_pages": [
+        {
+          "first_frame": 930,
+          "last_frame": 977,
+          "path": "pose-001_01.png",
+          "sha256": "601cec5a83bef3031752ba32d6be9fdf31d0cc6fc77cbbc0f79778e8584ad2d5"
+        },
+        {
+          "first_frame": 978,
+          "last_frame": 1025,
+          "path": "pose-001_02.png",
+          "sha256": "c17ad197eb906f7f0f5f8d0fe7ecd69ef76d18b91c2fa87cd23c49dbde61e9ad"
+        },
+        {
+          "first_frame": 1026,
+          "last_frame": 1059,
+          "path": "pose-001_03.png",
+          "sha256": "3c47d7bc51a2caf48291c971f18c761f9cb6ba618db3ead06eafe0a92ed71d3b"
+        }
+      ],
+      "pose_sha256": "aa12a54e16f0ce7b1416a20bfc6e39f38da6b8540309b009e016a2cefc7e8411"
+    },
+    {
+      "clip_id": "pose-002",
+      "check_id": "squat_symmetry",
+      "original_model_reference": "pass",
+      "secondary_model_opinion": "fail",
+      "rationale": "The orange knee chain bends visibly more than the blue chain during a sustained interval. This exposed second opinion conflicts with the original pass reference.",
+      "evidence_frames": [
+        16275,
+        16283,
+        16290
+      ],
+      "reviewed_pages": [
+        {
+          "first_frame": 16231,
+          "last_frame": 16278,
+          "path": "pose-002_01.png",
+          "sha256": "845028226c89b19160aad62825d0d5fdb510d1765a7270ed33bf959a8f7a7f3e"
+        },
+        {
+          "first_frame": 16279,
+          "last_frame": 16326,
+          "path": "pose-002_02.png",
+          "sha256": "e4d5cd94ccbdaf44289272eb8c0c5d2b2fe7ef01cd2139fdb84b8fee17803ad4"
+        },
+        {
+          "first_frame": 16327,
+          "last_frame": 16333,
+          "path": "pose-002_03.png",
+          "sha256": "2f7e966b23bd46a0953a107b30d4cb19233923b201b55364f907b52400f4eb8f"
+        }
+      ],
+      "pose_sha256": "db427282d4bd35ca6ede73be682426c3bdd4dcb57bb87c375a645f7f0c8b20af"
+    },
+    {
+      "clip_id": "pose-018",
+      "check_id": "squat_symmetry",
+      "original_model_reference": "pass",
+      "secondary_model_opinion": "unknown",
+      "rationale": "Moderate projected side differences are visible near the bottom; the qualitative boundary remains ambiguous.",
+      "evidence_frames": [
+        10668,
+        10678,
+        10686
+      ],
+      "reviewed_pages": [
+        {
+          "first_frame": 10656,
+          "last_frame": 10701,
+          "path": "pose-018_01.png",
+          "sha256": "252c0eb84477727b94633cf6f9029fb4d428549f8883003be2d90ebcd8ee5aca"
+        }
+      ],
+      "pose_sha256": "38265aa5f34db5f378b9d9b17ec74a000b78c2f6f6dbc034b2a599685c3a1699"
+    }
+  ],
+  "targeted_page_checks": [
+    {
+      "clip_id": "pose-028",
+      "page": {
+        "first_frame": 1119,
+        "last_frame": 1166,
+        "path": "pose-028_02.png",
+        "sha256": "f0425fdaaefbc40e427da9d1ddfd93141e18f3063cd9aba09281cefc4ac112d2"
+      },
+      "note": "Both projected arms are short/overlapping around the bottom; an inter-segment length ratio alone does not resolve the viewing ambiguity. Keep the original unknown reference."
+    },
+    {
+      "clip_id": "pose-026",
+      "page": {
+        "first_frame": 1389,
+        "last_frame": 1436,
+        "path": "pose-026_02.png",
+        "sha256": "86a602f43498c3689bf70c0148958e403476f25706ceb907e06251768d19856e"
+      },
+      "note": "Visible torso/leg kink supports revisiting the borderline trunk interval, without creating a new label."
+    },
+    {
+      "clip_id": "pose-032",
+      "page": {
+        "first_frame": 848,
+        "last_frame": 895,
+        "path": "pose-032_02.png",
+        "sha256": "369b3b31f1310031230cfd599afda03842ae59820405908dc148b4d97b084172"
+      },
+      "note": "Visible torso/leg kink persists through descent; the old frozen failure reference is retained."
+    },
+    {
+      "clip_id": "pose-034",
+      "page": {
+        "first_frame": 969,
+        "last_frame": 1016,
+        "path": "pose-034_02.png",
+        "sha256": "4f894c450ab522a496707b4f31b0aa3d4e85c26b3410e848c213a30d6d8f79b2"
+      },
+      "note": "Visible forward torso/leg kink at the bottom; no new whole-clip annotation claimed."
+    },
+    {
+      "clip_id": "pose-036",
+      "page": {
+        "first_frame": 2096,
+        "last_frame": 2143,
+        "path": "pose-036_03.png",
+        "sha256": "ca591732426b7ccf76f0cc6dfa3e0229d82cb827c05af6a80e7f41466f550f0e"
+      },
+      "note": "Visible torso/leg kink and nearly collapsed right upper-arm projection. Keep frozen labels; this is a targeted frame-page check."
+    }
+  ],
+  "actual_pages_opened_this_secondary_review": 12
+}

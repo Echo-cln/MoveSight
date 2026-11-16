@@ -1,0 +1,95 @@
+{
+  "budget": {
+    "raw_selected_bytes_limit": 200000000,
+    "whole_video_download": false
+  },
+  "mmfit": {
+    "confidence_policy": "absent source visibility/presence stays unobservable, never synthesize confidence=1",
+    "files": [
+      "pose_2d.npy",
+      "labels.csv"
+    ],
+    "purpose": "real pushup input/geometry/unknown-path smoke test only",
+    "quality_labels": "absent; no quality precision/recall claims",
+    "source": "https://mmfit.github.io/",
+    "workouts": [
+      "w00",
+      "w01"
+    ]
+  },
+  "not_supported": [
+    "forward torso-control labels",
+    "left-right symmetry labels",
+    "pushup quality labels",
+    "human corrective benefit",
+    "live camera-to-speaker latency"
+  ],
+  "plan_version": "c-research-0.3.0-v1",
+  "purpose": "Bounded, conditional C quality study; not end-to-end A/B validation",
+  "rehab26": {
+    "ablation_use": "diagnostic only, never used to choose held-out thresholds",
+    "ablations": [
+      "baseline",
+      "calibrated",
+      "no_stable_window",
+      "no_visibility_gate",
+      "no_unknown_band"
+    ],
+    "calibration": {
+      "other_parameters": "fixed experimental defaults; no test-subject tuning",
+      "selection": "lexicographic: minimize FP; maximize operational error recall; maximize coverage; prefer wider unknown band; deterministic order",
+      "squat_depth_fail_min_deg": [
+        125,
+        130,
+        140,
+        150
+      ],
+      "squat_depth_pass_max_deg": [
+        100,
+        110,
+        115,
+        120
+      ],
+      "squat_knee_fail_min_ratio": [
+        0.14,
+        0.18,
+        0.24,
+        0.3
+      ],
+      "squat_knee_pass_max_ratio": [
+        0.04,
+        0.08,
+        0.12
+      ]
+    },
+    "calibration_participants": [
+      "Petra",
+      "Terka"
+    ],
+    "camera_angles_deg": {
+      "1": 0,
+      "3": 90
+    },
+    "cameras": [
+      1,
+      3
+    ],
+    "frame_interval": "inclusive annotation first_frame/last_frame; 30 FPS",
+    "held_out_participants": [
+      "Honza",
+      "Mima",
+      "Vasil"
+    ],
+    "matched_labels": {
+      "squat_depth": "ERR_SHALLOW_SQUAT",
+      "squat_knee_alignment": "ERR_KNEES_INSIDE"
+    },
+    "negative": "author correctness_score=1 and no listed error",
+    "other_errors": "exclude, do not relabel as negative",
+    "phase_adapter": "7-frame median knee angle; turning within +/-3 frames of minimum; no truth labels used",
+    "positive": "author target error code present",
+    "source": "https://zenodo.org/records/23018128",
+    "view_selection": "front at relative 0 degrees, side at absolute relative 90 degrees only"
+  },
+  "upstream_commit": "4ca2957e8fcb30792ee4483dfd29d035be01aecb"
+}

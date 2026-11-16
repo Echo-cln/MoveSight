@@ -1,0 +1,78 @@
+{
+  "template": true,
+  "schema_version": "1.0.0",
+  "experiment_id": "TODO",
+  "purpose": "TODO: 本次验证的具体规则或工程变化",
+  "status": "planned",
+  "data": {
+    "dataset_version": "TODO",
+    "source_kind": "TODO: synthetic 或 authorized_real_video",
+    "source_manifest_path": null,
+    "source_manifest_sha256": null,
+    "labels_path": null,
+    "labels_sha256": null,
+    "calibration_participant_ids": [],
+    "validation_participant_ids": [],
+    "test_participant_ids": [],
+    "split_overlap_checked": false,
+    "sample_counts_by_split_and_check": {},
+    "annotation_protocol_version": "TODO",
+    "annotation_review_status": "not_started",
+    "consent_or_license_record": null
+  },
+  "implementation": {
+    "movesight_commit": null,
+    "contract_version": "1.0.0",
+    "vision_version": null,
+    "motion_version": null,
+    "coaching_version": null,
+    "model_id": null,
+    "model_asset_sha256": null,
+    "config_snapshot_path": null,
+    "config_hash": null,
+    "experimental_rules_enabled": null,
+    "assessment_profile_ids": [],
+    "required_check_ids_by_profile": {}
+  },
+  "runtime": {
+    "started_at_utc": null,
+    "python_version": null,
+    "os": null,
+    "cpu": null,
+    "gpu": null,
+    "input_width": null,
+    "input_height": null,
+    "timestamp_source": null,
+    "source_frame_count": null,
+    "analyzed_frame_count": null,
+    "command": null
+  },
+  "outputs": {
+    "input_stream_path": null,
+    "quality_events_path": null,
+    "feedback_events_path": null,
+    "feedback_delivery_path": null,
+    "predictions_path": null,
+    "evaluation_report_path": null,
+    "failure_cases_path": null
+  },
+  "evaluation": {
+    "positive_class": "fail",
+    "join_keys": ["session_id", "set_id", "rep_id", "check_id"],
+    "ground_truth_unknown_policy": "exclude_from_known_binary_metrics_and_report_separately",
+    "missing_prediction_policy": "report_missing_and_treat_as_no_decision_in_full_denominator",
+    "duplicate_key_policy": "error",
+    "extra_prediction_policy": "error",
+    "decided_subset_metrics": ["precision", "recall", "f1"],
+    "full_denominator_metrics": ["decision_coverage", "overall_error_recall"],
+    "real_feedback_delivery_measured": false,
+    "metrics": null
+  },
+  "conclusions": {
+    "supported_scenarios": [],
+    "unsupported_or_unknown_scenarios": [],
+    "known_failures": [],
+    "next_change": null,
+    "notes": "模板没有真实数据或成绩。真实运行后填写来源、版本、分母与证据，保留原始结果。"
+  }
+}

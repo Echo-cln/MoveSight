@@ -1,0 +1,315 @@
+{
+  "clock": "deterministic replay; not camera-to-feedback latency",
+  "config_hash": "b1649f3ee8f123c82486d33ab81f8e660e2dce44b2cadc0b5392f58ad9b1c9f6",
+  "false_alerts": {
+    "squat_depth": {
+      "false_final_quality_alerts_per_minute": 0.0,
+      "final_false_quality_alerts": 0,
+      "labeled_rep_exposure_minutes": 0.1878
+    },
+    "squat_knee_alignment": {
+      "false_final_quality_alerts_per_minute": 0.0,
+      "final_false_quality_alerts": 0,
+      "labeled_rep_exposure_minutes": 0.30946666666666667
+    }
+  },
+  "label_scope": "target error or explicit correct; other errors and outside-recording intervals excluded",
+  "labeled_check_rows": 10,
+  "labeled_rep_exposure_minutes": 0.4972666666666667,
+  "license": "original noncommercial research terms; raw samples not included in release",
+  "participant_count": 1,
+  "phase_adapter": "7-frame median knee angle, turning +/-3 frames; fixed visibility=0.6, no labels",
+  "purpose": "conditional C study using original rep bounds and a fixed phase adapter",
+  "recordings": [
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Petra_cam1.mp4",
+        "metadata_bytes": 569772,
+        "metadata_sha256": "68868f5fe4a094280c202cd6f4228b4efb3db0849e1cd129e5bbcdc302b44c03",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 100,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 100
+      },
+      "frames": 15488,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "2ffacb9eacccd30973a174b23c32585050f70c911e950b9fb52c75105bd4eea4",
+      "pose_file": "ex6_Petra_cam1_2d.npy",
+      "pose_sha256": "06d478fbaa0cd8d3e1a29a39480abf990d7684f62d78f0ed3537157e0ea27647",
+      "xy_abs_99th_percentile": [
+        0.5291100299358367,
+        0.7805965524911881
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Petra_cam3.mp4",
+        "metadata_bytes": 564120,
+        "metadata_sha256": "5e3723e8aaca909ebaf93dc7203c3453d3ab46cea15d385f5da9e57c9d8e453b",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 100,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 100
+      },
+      "frames": 15526,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "55fa5c8e13d0c8203c796094d9713999775271c4027dffdb8309ea571e4c03f1",
+      "pose_file": "ex6_Petra_cam3_2d.npy",
+      "pose_sha256": "37e417bdc71df7693a3424a6a990cc0aa7fbc0522602571e8ceeb6cd4631dfd7",
+      "xy_abs_99th_percentile": [
+        0.7941348439455032,
+        0.8081032997369766
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Terka_cam1.mp4",
+        "metadata_bytes": 451144,
+        "metadata_sha256": "84dd9c1cbbada783a6cb05175cb476c8ae0fbbd43deca996a06105c9b545cbc1",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 100,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 100
+      },
+      "frames": 12243,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "74b79619f8b8d1c07d361881e047df85884bbb63d8d4424cecbca81573305012",
+      "pose_file": "ex6_Terka_cam1_2d.npy",
+      "pose_sha256": "f3adfdfd22b9365de7c7b23097d22106531f9016e6ed51367fdec36ea1024bca",
+      "xy_abs_99th_percentile": [
+        0.535955344438553,
+        0.7784553134441375
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Terka_cam3.mp4",
+        "metadata_bytes": 434056,
+        "metadata_sha256": "f5f0bfa2673243b405600c1547e4f43ab4a82f8aeb605f8c522e7286f7310e8d",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 100,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 100
+      },
+      "frames": 12019,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "9e3723c19d9588d84c969ec23e2776a5e9c2d682c0f296c629dc8dad91e22f9a",
+      "pose_file": "ex6_Terka_cam3_2d.npy",
+      "pose_sha256": "ce74694cfa4c1150bb24a180da01fbf01ae6ad065cbf037d902e27515d2b4d38",
+      "xy_abs_99th_percentile": [
+        0.7771208417415619,
+        0.8037246215343475
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Honza_cam1.mp4",
+        "metadata_bytes": 646284,
+        "metadata_sha256": "830e1b3b6a873253a2b29ac4865c434e451544e920dfb8a9fce07f5da15475a8",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 100,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 100
+      },
+      "frames": 17378,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "3de4046d395d391e1def11fbb0e621eec9cfdc006dfc490a3c86fe2e0041f5c4",
+      "pose_file": "ex6_Honza_cam1_2d.npy",
+      "pose_sha256": "aa12a54e16f0ce7b1416a20bfc6e39f38da6b8540309b009e016a2cefc7e8411",
+      "xy_abs_99th_percentile": [
+        0.576297258734703,
+        0.7760333836078643
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Honza_cam3.mp4",
+        "metadata_bytes": 627704,
+        "metadata_sha256": "b23a14511141a833c940b7c5bcf9b8c45360ab783c25e29518639464a7884dcd",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 100,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 100
+      },
+      "frames": 17354,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "0c546cf2524e1792f4127240906d5718f2f757f2e2c06f5cad77a266716b28b2",
+      "pose_file": "ex6_Honza_cam3_2d.npy",
+      "pose_sha256": "db427282d4bd35ca6ede73be682426c3bdd4dcb57bb87c375a645f7f0c8b20af",
+      "xy_abs_99th_percentile": [
+        0.7656880068778991,
+        0.8037775868177414
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Mima_cam1.mp4",
+        "metadata_bytes": 576048,
+        "metadata_sha256": "1175cfaaa01b72211f51da13eba566e236b7da907a1d44443a91b40fb19652e9",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 101,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 101
+      },
+      "frames": 15264,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "7df2349af85e9cf469fb2126ffc07bddcceb27ec3d668ec540aa062fb97872e2",
+      "pose_file": "ex6_Mima_cam1_2d.npy",
+      "pose_sha256": "b701f60ab123731a9c40d9b9fcebd41fe72f272fc3962d699a3fd39ec823f468",
+      "xy_abs_99th_percentile": [
+        0.5507388335466386,
+        0.7737864530086518
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Mima_cam3.mp4",
+        "metadata_bytes": 550920,
+        "metadata_sha256": "fcd87b0328307974c560be515c3325c2700be417b030e277ca95367b66270e5e",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 101,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 101
+      },
+      "frames": 15302,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "112697cd35b95ad745b5fc98ce4315f1c1369743dbd08858b9a17779b86625c6",
+      "pose_file": "ex6_Mima_cam3_2d.npy",
+      "pose_sha256": "87d6dde6fd23531a199ced1ffb8a202c604ec04d3b5f6c53c4fe62479f75fd73",
+      "xy_abs_99th_percentile": [
+        0.7457048445940017,
+        0.8031271696090698
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Vasil_cam1.mp4",
+        "metadata_bytes": 423868,
+        "metadata_sha256": "2f7eda8ae94cd3064e57585dcb6e6212a3162f00658b843023ab9d59707dc868",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 4,
+        "squat_depth:unsupported_orientation": 103,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 102
+      },
+      "frames": 11189,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "0eebd814161bce78ce7f3f97790dd84bb581b405ac71a9f35cdafa445d0f423a",
+      "pose_file": "ex6_Vasil_cam1_2d.npy",
+      "pose_sha256": "95da7a01c9cf2450b74a2a7e3024d4fb12756f0bc5539a6863ca6a916c275efc",
+      "xy_abs_99th_percentile": [
+        0.6038469672203065,
+        0.77716135263443
+      ]
+    },
+    {
+      "coordinate_mode": "normalized",
+      "dimensions": {
+        "dimensions_source": "MP4 tkhd video-track display dimensions",
+        "height": 1920,
+        "member": "videos/ex6/ex6_Vasil_cam3.mp4",
+        "metadata_bytes": 401824,
+        "metadata_sha256": "3f60c8f35bd86a634cccc858bb74a7b5d42d04bb983e2ab1a8082ee3507b7ead",
+        "source_url": "https://zenodo.org/records/23018128/files/videos.zip?download=1",
+        "video_payload_downloaded": false,
+        "width": 1080
+      },
+      "excluded": {
+        "squat_depth:other_error_type": 5,
+        "squat_depth:unsupported_orientation": 102,
+        "squat_knee_alignment:other_error_type": 4,
+        "squat_knee_alignment:unsupported_orientation": 103
+      },
+      "frames": 11118,
+      "labels_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+      "metadata_sha256": "0ea1c0a1b3888d7e136918e18e224465484dfabeec5635af4424b180491dd338",
+      "pose_file": "ex6_Vasil_cam3_2d.npy",
+      "pose_sha256": "38265aa5f34db5f378b9d9b17ec74a000b78c2f6f6dbc034b2a599685c3a1699",
+      "xy_abs_99th_percentile": [
+        0.73277520775795,
+        0.8055213415622712
+      ]
+    }
+  ],
+  "source": "https://zenodo.org/records/23018128",
+  "source_type": "real_public",
+  "unvalidated": [
+    "real B segmentation",
+    "forward torso control",
+    "symmetry",
+    "human corrective benefit"
+  ],
+  "view_selection": "relative camera-person angle exactly 0 or 90; side by median source visibility",
+  "wire_schema": "2.0.0"
+}

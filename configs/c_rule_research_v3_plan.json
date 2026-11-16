@@ -1,0 +1,53 @@
+{
+  "version": "v060-existing-data-development",
+  "created_utc": "2026-11-14T10:04:52.122364+00:00",
+  "source_commit": "96b8e562c5d20ebc3b3a67b3ec68991be2a89639",
+  "new_downloads": false,
+  "original_evidence_preserved": "docs/C/evidence/v050",
+  "status": "development on exposed data, not independent validation",
+  "projection_gate": {
+    "hypothesis": "Reject highly unequal or unresolved projected angle arms before scoring; keep original phase locator so rejection cannot relocate the bottom to an easier frame",
+    "ratio_grid": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "min_pixel_length": 5,
+    "no_visibility_fabrication": true
+  },
+  "knee_candidates": {
+    "baseline": "V0.5 conservative knee",
+    "feature": "sustained ankle contraction relative to beginning, normalized by shoulder width, forearm length, shin length, foot length or torso length",
+    "grid": [
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.26,
+      0.28,
+      0.3
+    ],
+    "selection": "Only Petra/Terka: minimize false fail, maximize true fail, minimize false pass, maximize coverage; report all trials and leave-one-person-out results",
+    "promotion": "No failure trigger promoted solely for improved reused-test recall; account for projection, missing scale evidence and normal actions"
+  },
+  "supplemental_selection": "One largest sustained projected feature change per person/check among unannotated squat clips; targeted development enrichment, not representative or blind evaluation",
+  "annotation": "Original full-frame render, old model labels preserved, new references separately versioned; actual visual inspection required; unknown where ambiguous",
+  "targets": [
+    "projection observability",
+    "knee missed cases",
+    "torso and symmetry negative candidate search",
+    "push-up trunk disagreement"
+  ],
+  "historical_reproduction": "The V0.5 execution lock is immutable. Reproduce original transfer on commit 96b8e562c5d20ebc3b3a67b3ec68991be2a89639; new source revisions must not bypass it."
+}

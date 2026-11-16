@@ -1,0 +1,160 @@
+{
+  "changes": [
+    {
+      "after": "unknown",
+      "before": "pass",
+      "check_id": "squat_knee_alignment",
+      "rep_id": "rehab-Terka-cam3-squat_knee_alignment-11846",
+      "split": "calibration"
+    }
+  ],
+  "conditions": {
+    "calibration": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 3,
+          "coverage": 0.875,
+          "decided_accuracy": 1.0,
+          "decided_f1": 1.0,
+          "decided_precision": 1.0,
+          "decided_recall": 1.0,
+          "fn_on_decided": 0,
+          "fp": 0,
+          "gt_decided_count": 24,
+          "gt_fail_count": 4,
+          "gt_pass_count": 20,
+          "gt_unknown_count": 0,
+          "labeled_count": 24,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.25,
+          "pred_decided_count": 21,
+          "pred_unknown_count": 3,
+          "pred_unknown_count_all_gt": 3,
+          "tn": 20,
+          "tp": 1
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 0,
+          "coverage": 0.9583333333333334,
+          "decided_accuracy": 1.0,
+          "decided_f1": 1.0,
+          "decided_precision": 1.0,
+          "decided_recall": 1.0,
+          "fn_on_decided": 0,
+          "fp": 0,
+          "gt_decided_count": 24,
+          "gt_fail_count": 4,
+          "gt_pass_count": 20,
+          "gt_unknown_count": 0,
+          "labeled_count": 24,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 1.0,
+          "pred_decided_count": 23,
+          "pred_unknown_count": 1,
+          "pred_unknown_count_all_gt": 1,
+          "tn": 19,
+          "tp": 4
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 0.9817333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.02005
+        }
+      },
+      "out": "calibration",
+      "participant_count": 2,
+      "rows": 48
+    },
+    "test": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 6,
+          "coverage": 0.9444444444444444,
+          "decided_accuracy": 0.8823529411764706,
+          "decided_f1": 0.0,
+          "decided_precision": null,
+          "decided_recall": 0.0,
+          "fn_on_decided": 4,
+          "fp": 0,
+          "gt_decided_count": 36,
+          "gt_fail_count": 6,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 36,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.0,
+          "pred_decided_count": 34,
+          "pred_unknown_count": 2,
+          "pred_unknown_count_all_gt": 2,
+          "tn": 30,
+          "tp": 0
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 5,
+          "coverage": 0.972972972972973,
+          "decided_accuracy": 0.8611111111111112,
+          "decided_f1": 0.4444444444444444,
+          "decided_precision": 1.0,
+          "decided_recall": 0.2857142857142857,
+          "fn_on_decided": 5,
+          "fp": 0,
+          "gt_decided_count": 37,
+          "gt_fail_count": 7,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 37,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.2857142857142857,
+          "pred_decided_count": 36,
+          "pred_unknown_count": 1,
+          "pred_unknown_count_all_gt": 1,
+          "tn": 29,
+          "tp": 2
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.4822333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.5794666666666666
+        }
+      },
+      "out": "test",
+      "participant_count": 3,
+      "rows": 73
+    }
+  },
+  "plan": {
+    "baseline_commit": "5ef377b42022c15c6e57b9d86afa419beb983c9a",
+    "previous_config_sha256": "8e1fdfdcdf9502f465a60493c7c6d88005f7f5c4caa0f3755fa8f84a2d22befb",
+    "purpose": "Paired rule-gate regression on already-seen data; not a new independent test",
+    "splits": {
+      "calibration": [
+        "Petra",
+        "Terka"
+      ],
+      "test": [
+        "Honza",
+        "Mima",
+        "Vasil"
+      ]
+    },
+    "thresholds_refitted": false
+  }
+}

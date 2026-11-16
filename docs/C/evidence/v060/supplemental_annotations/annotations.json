@@ -1,0 +1,279 @@
+{
+  "actual_pages_opened": 32,
+  "annotations": [
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-201",
+      "confidence": "high",
+      "evidence_frames": [
+        1166,
+        1174,
+        1180
+      ],
+      "rationale": "Blue knee remains visibly more flexed than orange through a sustained bottom interval; both chains are visible, followed by return to the initial configuration.",
+      "reviewed_pages": [
+        "pose-201_01.png",
+        "pose-201_02.png",
+        "pose-201_03.png",
+        "pose-201_04.png"
+      ],
+      "uncertainty": "Projected asymmetry only; no RGB or 3D confirmation of its physical cause.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-202",
+      "confidence": "high",
+      "evidence_frames": [
+        16372,
+        16436,
+        16447,
+        16480
+      ],
+      "rationale": "Shoulder-to-hip direction changes from near upright to a strongly forward-inclined orientation, persists through the bottom, then recovers.",
+      "reviewed_pages": [
+        "pose-202_01.png",
+        "pose-202_02.png",
+        "pose-202_03.png"
+      ],
+      "uncertainty": "Large projected torso change is observable; this is not an independent clinical judgment of squat technique.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-203",
+      "confidence": "high",
+      "evidence_frames": [
+        14733,
+        14737,
+        14742
+      ],
+      "rationale": "Orange thigh/knee chain bends outward visibly while the blue knee remains substantially straighter during the same sustained interval; both return toward their initial shape.",
+      "reviewed_pages": [
+        "pose-203_01.png",
+        "pose-203_02.png"
+      ],
+      "uncertainty": "The torso also shifts laterally. This labels the visible projected asymmetry, not its 3D biomechanical cause.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-204",
+      "confidence": "high",
+      "evidence_frames": [
+        14547,
+        14578,
+        14586,
+        14620
+      ],
+      "rationale": "Torso begins close to upright, rotates strongly forward through the bottom and recovers on ascent. The change persists over consecutive frames.",
+      "reviewed_pages": [
+        "pose-204_01.png",
+        "pose-204_02.png"
+      ],
+      "uncertainty": "Far-side limbs have low visibility; the near-side shoulder and hip are visible. No spinal curvature or safety judgment.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-205",
+      "confidence": "medium",
+      "evidence_frames": [
+        482,
+        489,
+        496,
+        511
+      ],
+      "rationale": "Both legs move together with a modest persistent projected difference near the bottom. The difference is not visually decisive under the qualitative symmetry rubric.",
+      "reviewed_pages": [
+        "pose-205_01.png",
+        "pose-205_02.png"
+      ],
+      "uncertainty": "Small frontal angle differences can reflect body rotation or landmark placement; no reliable negative label assigned.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-206",
+      "confidence": "high",
+      "evidence_frames": [
+        1117,
+        1156,
+        1167,
+        1207
+      ],
+      "rationale": "Visible shoulder-hip segment changes from almost vertical to a sustained strongly forward-inclined position before returning upright.",
+      "reviewed_pages": [
+        "pose-206_01.png",
+        "pose-206_02.png"
+      ],
+      "uncertainty": "Projected torso movement only. The far-side arm and leg are partially unobserved.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-207",
+      "confidence": "medium",
+      "evidence_frames": [
+        285,
+        297,
+        309
+      ],
+      "rationale": "Orange knee bends more than the blue knee near the bottom, but the difference is modest and the overall motion remains synchronized.",
+      "reviewed_pages": [
+        "pose-207_01.png",
+        "pose-207_02.png"
+      ],
+      "uncertainty": "The qualitative rubric does not reliably separate this mild projected difference from a tolerated asymmetry.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-208",
+      "confidence": "medium",
+      "evidence_frames": [
+        11775,
+        11799,
+        11804,
+        11827
+      ],
+      "rationale": "The visible torso changes from near upright to a clearly forward-diagonal direction over a sustained bottom interval, then returns.",
+      "reviewed_pages": [
+        "pose-208_01.png",
+        "pose-208_02.png"
+      ],
+      "uncertainty": "This is a large visible projection change, not an author-labeled technique error; borderline magnitude needs independent adjudication.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-209",
+      "confidence": "medium",
+      "evidence_frames": [
+        548,
+        558,
+        566,
+        583
+      ],
+      "rationale": "Blue knee bends outward more than orange in part of the cycle, while both sides descend and recover together. The difference is moderate rather than a decisive unilateral collapse.",
+      "reviewed_pages": [
+        "pose-209_01.png",
+        "pose-209_02.png"
+      ],
+      "uncertainty": "Projection and limb placement prevent a reliable pass/fail distinction under the existing qualitative rubric.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-210",
+      "confidence": "high",
+      "evidence_frames": [
+        699,
+        738,
+        749,
+        777
+      ],
+      "rationale": "Torso inclination increases smoothly by a moderate amount and returns. It is neither clearly negligible nor an unmistakably large fold.",
+      "reviewed_pages": [
+        "pose-210_01.png",
+        "pose-210_02.png"
+      ],
+      "uncertainty": "No independent acceptable forward-inclination standard is available for this person; keep the borderline state.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_knee_alignment",
+      "clip_id": "pose-211",
+      "confidence": "medium",
+      "evidence_frames": [
+        356,
+        386,
+        398,
+        430
+      ],
+      "rationale": "The projected knee spacing narrows modestly relative to the ankles around the bottom, but the knee chains remain close to straight. Subtle inward motion is visible without a decisive grade.",
+      "reviewed_pages": [
+        "pose-211_01.png",
+        "pose-211_02.png"
+      ],
+      "uncertainty": "Author failure was known before review. This morphology note does not overwrite author ground truth; RGB/3D foot motion is unavailable.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_knee_alignment",
+      "clip_id": "pose-212",
+      "confidence": "medium",
+      "evidence_frames": [
+        14636,
+        14662,
+        14671,
+        14697
+      ],
+      "rationale": "Both knee chains remain nearly straight with only a small inward change relative to the ankle stance. The image does not establish the exact error subtype.",
+      "reviewed_pages": [
+        "pose-212_01.png",
+        "pose-212_02.png"
+      ],
+      "uncertainty": "Author failure was known; the original label is retained. Modest pose differences cannot separate intended ankle motion from tracking/projection effects.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_knee_alignment",
+      "clip_id": "pose-213",
+      "confidence": "high",
+      "evidence_frames": [
+        440,
+        467,
+        476,
+        501
+      ],
+      "rationale": "During descent the visible knees move outward, not into a clear inward collapse; feet remain broadly planted. The six hip/knee/ankle points do not visibly explain the author error.",
+      "reviewed_pages": [
+        "pose-213_01.png",
+        "pose-213_02.png"
+      ],
+      "uncertainty": "Author label may concern ankle/foot motion not resolved by this skeleton. No relabeling of the author failure and no invented inward-knee signal.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_knee_alignment",
+      "clip_id": "pose-214",
+      "confidence": "high",
+      "evidence_frames": [
+        531,
+        551,
+        563,
+        595
+      ],
+      "rationale": "The knee chains flare outward through the bottom, with more blue-side flexion. No decisive inward-knee displacement is visible in these projected points.",
+      "reviewed_pages": [
+        "pose-214_01.png",
+        "pose-214_02.png"
+      ],
+      "uncertainty": "Same source interval as pose-209, reviewed for another check. Author failure remains unchanged; foot/ankle roll is not recoverable here.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_knee_alignment",
+      "clip_id": "pose-215",
+      "confidence": "high",
+      "evidence_frames": [
+        10656,
+        10674,
+        10682,
+        10700
+      ],
+      "rationale": "Both projected knees move outward as the hips lower. The ankle spacing changes slightly, but no reliable inward-collapse mechanism is observable.",
+      "reviewed_pages": [
+        "pose-215_01.png"
+      ],
+      "uncertainty": "Author failure known before review. Additional pixels or 3D foot information would be needed to adjudicate the exact ankle error.",
+      "verdict": "unknown"
+    }
+  ],
+  "annotator": "Codex visual review; backend identity unattested",
+  "evaluation_type": "synthetic_proxy",
+  "exposure": "Executor saw project rules, old disagreements and sampling features; knee author failures known; targeted development labels, not blind or independent",
+  "origin": "model_visual_annotation",
+  "protocol": "model-visual-projection-v1"
+}

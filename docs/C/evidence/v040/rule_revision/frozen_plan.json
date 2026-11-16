@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "5ef377b42022c15c6e57b9d86afa419beb983c9a",
+  "previous_config_sha256": "8e1fdfdcdf9502f465a60493c7c6d88005f7f5c4caa0f3755fa8f84a2d22befb",
+  "purpose": "Paired rule-gate regression on already-seen data; not a new independent test",
+  "splits": {
+    "calibration": [
+      "Petra",
+      "Terka"
+    ],
+    "test": [
+      "Honza",
+      "Mima",
+      "Vasil"
+    ]
+  },
+  "thresholds_refitted": false
+}

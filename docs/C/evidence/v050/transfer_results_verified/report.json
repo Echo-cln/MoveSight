@@ -1,0 +1,475 @@
+{
+  "annotation_sha256": "e998e6c0678f36b617bb9ae06e5a5c40293660f54f7171bb70898ea1ec6ad861",
+  "author_overall_association_not_depth_accuracy": {
+    "baseline": {
+      "confusion": {
+        "fail->pass": 5,
+        "pass->pass": 3
+      },
+      "coverage_on_decided_reference": 1.0,
+      "error_recall_vs_author_overall": 0.0,
+      "false_fails_vs_author_overall": 0,
+      "false_passes_vs_author_overall": 5,
+      "prediction_counts": {
+        "pass": 8
+      },
+      "prediction_decided_on_reference_decided": 8,
+      "reference_counts": {
+        "fail": 5,
+        "pass": 3
+      },
+      "reference_decided_rows": 8,
+      "rows": 8,
+      "selective_agreement": 0.375,
+      "unknown_reference_rule_decisions": 0
+    },
+    "prediction": {
+      "confusion": {
+        "fail->pass": 5,
+        "pass->pass": 3
+      },
+      "coverage_on_decided_reference": 1.0,
+      "error_recall_vs_author_overall": 0.0,
+      "false_fails_vs_author_overall": 0,
+      "false_passes_vs_author_overall": 5,
+      "prediction_counts": {
+        "pass": 8
+      },
+      "prediction_decided_on_reference_decided": 8,
+      "reference_counts": {
+        "fail": 5,
+        "pass": 3
+      },
+      "reference_decided_rows": 8,
+      "rows": 8,
+      "selective_agreement": 0.375,
+      "unknown_reference_rule_decisions": 0
+    }
+  },
+  "canonical_C_evaluated": false,
+  "details": [
+    {
+      "author_overall": "pass",
+      "baseline": "pass",
+      "clip_id": "pose-103",
+      "first": 480,
+      "last": 600,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 530,
+          "extension_px": 622.4437337459422,
+          "observed_excursion": 0.22731057845035196,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 533,
+          "extension_px": 547.7345981858884,
+          "observed_excursion": 0.21918387581835408,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "pass",
+      "clip_id": "pose-104",
+      "first": 620,
+      "last": 740,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 672,
+          "extension_px": 626.246471727143,
+          "observed_excursion": 0.24635438317190284,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 672,
+          "extension_px": 552.0829086183452,
+          "observed_excursion": 0.23746938883517388,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "pass",
+      "clip_id": "pose-105",
+      "first": 760,
+      "last": 880,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 806,
+          "extension_px": 631.2886345378034,
+          "observed_excursion": 0.24372293384073407,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 806,
+          "extension_px": 556.7104214498984,
+          "observed_excursion": 0.23375246079995948,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "pass",
+      "clip_id": "pose-106",
+      "first": 900,
+      "last": 995,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 948,
+          "extension_px": 639.1908117382364,
+          "observed_excursion": 0.28936318824669194,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 931,
+          "extension_px": 560.9713555068341,
+          "observed_excursion": 0.28374412053593123,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "pass",
+      "clip_id": "pose-107",
+      "first": 996,
+      "last": 1110,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 1056,
+          "extension_px": 639.3869469180189,
+          "observed_excursion": 0.47048546764512933,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 1056,
+          "extension_px": 562.8748370379127,
+          "observed_excursion": 0.4957044000205142,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "pass",
+      "clip_id": "pose-108",
+      "first": 1130,
+      "last": 1225,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 1175,
+          "extension_px": 637.9814634626099,
+          "observed_excursion": 0.3395293101847644,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 1173,
+          "extension_px": 562.5945559300458,
+          "observed_excursion": 0.36301859843726825,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "pass",
+      "clip_id": "pose-109",
+      "first": 1250,
+      "last": 1340,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 1291,
+          "extension_px": 638.8388966340071,
+          "observed_excursion": 0.39287009032526976,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 1291,
+          "extension_px": 566.0510270055802,
+          "observed_excursion": 0.39999313326032415,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "pass",
+      "clip_id": "pose-110",
+      "first": 1360,
+      "last": 1460,
+      "participant_id": "7",
+      "prediction": "pass",
+      "reference": "pass",
+      "reference_origin": "model_visual_annotation",
+      "sides": {
+        "left": {
+          "baseline": "pass",
+          "bottom_source_frame": 1409,
+          "extension_px": 639.1317368114413,
+          "observed_excursion": 0.5575734790177461,
+          "prediction": "pass",
+          "reference_excursion": 0.2317962091989902
+        },
+        "right": {
+          "baseline": "pass",
+          "bottom_source_frame": 1409,
+          "extension_px": 572.1397331173379,
+          "observed_excursion": 0.5754016946800569,
+          "prediction": "pass",
+          "reference_excursion": 0.22824327027146502
+        }
+      }
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "unknown",
+      "clip_id": "pose-111",
+      "first": 1880,
+      "last": 1990,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "unknown",
+      "clip_id": "pose-112",
+      "first": 2010,
+      "last": 2140,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "unknown",
+      "clip_id": "pose-113",
+      "first": 2160,
+      "last": 2290,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "unknown",
+      "clip_id": "pose-114",
+      "first": 2320,
+      "last": 2450,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "pass",
+      "baseline": "unknown",
+      "clip_id": "pose-115",
+      "first": 2470,
+      "last": 2590,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "unknown",
+      "clip_id": "pose-116",
+      "first": 2630,
+      "last": 2730,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "unknown",
+      "clip_id": "pose-117",
+      "first": 2750,
+      "last": 2860,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "unknown",
+      "clip_id": "pose-118",
+      "first": 2880,
+      "last": 2980,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "unknown",
+      "clip_id": "pose-119",
+      "first": 3000,
+      "last": 3110,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    },
+    {
+      "author_overall": "fail",
+      "baseline": "unknown",
+      "clip_id": "pose-120",
+      "first": 3120,
+      "last": 3240,
+      "participant_id": "7",
+      "prediction": "unknown",
+      "reason": "UNSUPPORTED_HALF_PROFILE",
+      "reference": "unknown",
+      "reference_origin": "not_annotated_unsupported_view"
+    }
+  ],
+  "evaluation_types": {
+    "author_overall_association_not_depth_accuracy": "real_gt_overall_association",
+    "model_reference_agreement": "synthetic_proxy"
+  },
+  "execution_lock_files_verified": 12,
+  "execution_lock_scope": "Post-audit reproducibility guard, not retroactive pre-inspection code freezing",
+  "execution_lock_sha256": "62b373e52845be8d1f46c960bc15966cd9b6765577954801128426680194570b",
+  "limitations": [
+    "No per-check author error truth; AI labels are non-blind synthetic_proxy references",
+    "Mocap geometry only; no MediaPipe visibility, actual B segmentation, or D execution",
+    "Single new record/participant ID does not establish population generalization"
+  ],
+  "model_reference_agreement": {
+    "baseline": {
+      "confusion": {
+        "pass->pass": 8
+      },
+      "coverage_on_decided_reference": 1.0,
+      "error_recall_vs_model_reference": null,
+      "false_fails_vs_model_reference": 0,
+      "false_passes_vs_model_reference": 0,
+      "prediction_counts": {
+        "pass": 8
+      },
+      "prediction_decided_on_reference_decided": 8,
+      "reference_counts": {
+        "pass": 8
+      },
+      "reference_decided_rows": 8,
+      "rows": 8,
+      "selective_agreement": 1.0,
+      "unknown_reference_rule_decisions": 0
+    },
+    "prediction": {
+      "confusion": {
+        "pass->pass": 8
+      },
+      "coverage_on_decided_reference": 1.0,
+      "error_recall_vs_model_reference": null,
+      "false_fails_vs_model_reference": 0,
+      "false_passes_vs_model_reference": 0,
+      "prediction_counts": {
+        "pass": 8
+      },
+      "prediction_decided_on_reference_decided": 8,
+      "reference_counts": {
+        "pass": 8
+      },
+      "reference_decided_rows": 8,
+      "rows": 8,
+      "selective_agreement": 1.0,
+      "unknown_reference_rule_decisions": 0
+    }
+  },
+  "plan_sha256": "e29000ae9d1a276833a6ab677cb7f13a3f1d2f8e0b5a8e394b156eed6b4f476e",
+  "pose_sha256": "12ef64c5a0bb8d777b4a5e1c8ada5baf38232ea294c79fe08df7aba8b53c53dc",
+  "pre_download_lock_entries_verified": 5,
+  "profile_queries": 8,
+  "references": {
+    "left": 0.2317962091989902,
+    "right": 0.22824327027146502
+  },
+  "scope": "New recording, unseen REHAB24 participant ID; cross-dataset identity disjointness unverified",
+  "support_in_query_metrics": false,
+  "support_reps": [
+    1,
+    2
+  ],
+  "thresholds_retuned": false,
+  "unsupported_half_profile_queries": 10,
+  "visibility_invented": false
+}

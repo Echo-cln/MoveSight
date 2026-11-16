@@ -1,0 +1,57 @@
+{
+  "plan_version": "c-rehab24-projection-audit-v1",
+  "source": "https://zenodo.org/records/13305826",
+  "locked_before_pose_inspection": true,
+  "purpose": "Fixed-threshold geometry-only probe of projected motion-capture joints; canonical C must abstain without visibility. Not a camera model validation.",
+  "exercise": "table-supported inclined push-ups; not floor push-ups",
+  "recordings": [
+    "PM_010",
+    "PM_011",
+    "PM_030",
+    "PM_031",
+    "PM_044",
+    "PM_045",
+    "PM_107",
+    "PM_108",
+    "PM_119"
+  ],
+  "exclusion": "PM_121 author mocap_erroneous=1 for every annotated rep; excluded before pose retrieval",
+  "camera": 17,
+  "fps": 30,
+  "frames": "inclusive first_frame/last_frame, preserved original source indices",
+  "joint_mapping": {
+    "left": [
+      7,
+      8,
+      9,
+      16,
+      18
+    ],
+    "right": [
+      12,
+      13,
+      14,
+      21,
+      23
+    ]
+  },
+  "joint_semantics": "shoulder/elbow/wrist/hip/ankle = BVH arm/forearm/hand/upper-leg/foot origins; no duplicated central hip",
+  "rules": {
+    "range_pass_deg": 100,
+    "range_fail_deg": 120,
+    "trunk_pass_deg": 165,
+    "trunk_fail_deg": 150,
+    "stable_ms": 100,
+    "minimum_samples": 3,
+    "minimum_coverage": 0.75
+  },
+  "phase": "per side, 7-frame centered median elbow angle; +/-3 frames around its minimum; author rep bounds substitute B",
+  "side_policy": "evaluate left and right separately; combined verdict requires agreement, otherwise unknown; never choose the side by label or angle",
+  "truth": "Original per-repetition overall correctness only. No specific range or trunk error labels; only aggregate screening metrics, not per-check accuracy.",
+  "calibration": "none; all thresholds frozen from prior code, no tuning on this subset",
+  "visibility": "source absent: canonical C visibility stays 0 (unobservable); geometry-only path bypasses visibility explicitly, no live-readiness claim",
+  "download_budget": {
+    "approximate_total_raw_pose_bytes": 200028432,
+    "whole_videos": false
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "ablations": "diagnostic only; minimal gate still requires two samples and 1 ms; unknown band epsilon 1e-6",
+  "conditions": {
+    "almost_no_unknown_band_test": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 4,
+          "coverage": 1.0,
+          "decided_accuracy": 0.8888888888888888,
+          "decided_f1": 0.5,
+          "decided_precision": 1.0,
+          "decided_recall": 0.3333333333333333,
+          "fn_on_decided": 4,
+          "fp": 0,
+          "gt_decided_count": 36,
+          "gt_fail_count": 6,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 36,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.3333333333333333,
+          "pred_decided_count": 36,
+          "pred_unknown_count": 0,
+          "pred_unknown_count_all_gt": 0,
+          "tn": 30,
+          "tp": 2
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 3,
+          "coverage": 1.0,
+          "decided_accuracy": 0.8378378378378378,
+          "decided_f1": 0.5714285714285714,
+          "decided_precision": 0.5714285714285714,
+          "decided_recall": 0.5714285714285714,
+          "fn_on_decided": 3,
+          "fp": 3,
+          "gt_decided_count": 37,
+          "gt_fail_count": 7,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 37,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.5714285714285714,
+          "pred_decided_count": 37,
+          "pred_unknown_count": 0,
+          "pred_unknown_count_all_gt": 0,
+          "tn": 27,
+          "tp": 4
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.4822333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 1.8993753165625529,
+          "final_false_quality_alerts": 3,
+          "labeled_rep_exposure_minutes": 1.5794666666666666
+        }
+      },
+      "out": "almost_no_unknown_band_test",
+      "participant_count": 3,
+      "rows": 73
+    },
+    "baseline_calibration": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 3,
+          "coverage": 0.8333333333333334,
+          "decided_accuracy": 1.0,
+          "decided_f1": 1.0,
+          "decided_precision": 1.0,
+          "decided_recall": 1.0,
+          "fn_on_decided": 0,
+          "fp": 0,
+          "gt_decided_count": 24,
+          "gt_fail_count": 4,
+          "gt_pass_count": 20,
+          "gt_unknown_count": 0,
+          "labeled_count": 24,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.25,
+          "pred_decided_count": 20,
+          "pred_unknown_count": 4,
+          "pred_unknown_count_all_gt": 4,
+          "tn": 19,
+          "tp": 1
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 0,
+          "coverage": 0.6666666666666666,
+          "decided_accuracy": 1.0,
+          "decided_f1": 1.0,
+          "decided_precision": 1.0,
+          "decided_recall": 1.0,
+          "fn_on_decided": 0,
+          "fp": 0,
+          "gt_decided_count": 24,
+          "gt_fail_count": 4,
+          "gt_pass_count": 20,
+          "gt_unknown_count": 0,
+          "labeled_count": 24,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 1.0,
+          "pred_decided_count": 16,
+          "pred_unknown_count": 8,
+          "pred_unknown_count_all_gt": 8,
+          "tn": 12,
+          "tp": 4
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 0.9817333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.02005
+        }
+      },
+      "out": "baseline_calibration",
+      "participant_count": 2,
+      "rows": 48
+    },
+    "baseline_test": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 6,
+          "coverage": 0.9444444444444444,
+          "decided_accuracy": 0.8823529411764706,
+          "decided_f1": 0.0,
+          "decided_precision": null,
+          "decided_recall": 0.0,
+          "fn_on_decided": 4,
+          "fp": 0,
+          "gt_decided_count": 36,
+          "gt_fail_count": 6,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 36,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.0,
+          "pred_decided_count": 34,
+          "pred_unknown_count": 2,
+          "pred_unknown_count_all_gt": 2,
+          "tn": 30,
+          "tp": 0
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 5,
+          "coverage": 0.8378378378378378,
+          "decided_accuracy": 0.9032258064516129,
+          "decided_f1": 0.5714285714285714,
+          "decided_precision": 1.0,
+          "decided_recall": 0.4,
+          "fn_on_decided": 3,
+          "fp": 0,
+          "gt_decided_count": 37,
+          "gt_fail_count": 7,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 37,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.2857142857142857,
+          "pred_decided_count": 31,
+          "pred_unknown_count": 6,
+          "pred_unknown_count_all_gt": 6,
+          "tn": 26,
+          "tp": 2
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.4822333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.5794666666666666
+        }
+      },
+      "out": "baseline_test",
+      "participant_count": 3,
+      "rows": 73
+    },
+    "calibrated_calibration": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 3,
+          "coverage": 0.875,
+          "decided_accuracy": 1.0,
+          "decided_f1": 1.0,
+          "decided_precision": 1.0,
+          "decided_recall": 1.0,
+          "fn_on_decided": 0,
+          "fp": 0,
+          "gt_decided_count": 24,
+          "gt_fail_count": 4,
+          "gt_pass_count": 20,
+          "gt_unknown_count": 0,
+          "labeled_count": 24,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.25,
+          "pred_decided_count": 21,
+          "pred_unknown_count": 3,
+          "pred_unknown_count_all_gt": 3,
+          "tn": 20,
+          "tp": 1
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 0,
+          "coverage": 1.0,
+          "decided_accuracy": 1.0,
+          "decided_f1": 1.0,
+          "decided_precision": 1.0,
+          "decided_recall": 1.0,
+          "fn_on_decided": 0,
+          "fp": 0,
+          "gt_decided_count": 24,
+          "gt_fail_count": 4,
+          "gt_pass_count": 20,
+          "gt_unknown_count": 0,
+          "labeled_count": 24,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 1.0,
+          "pred_decided_count": 24,
+          "pred_unknown_count": 0,
+          "pred_unknown_count_all_gt": 0,
+          "tn": 20,
+          "tp": 4
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 0.9817333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.02005
+        }
+      },
+      "out": "calibrated_calibration",
+      "participant_count": 2,
+      "rows": 48
+    },
+    "calibrated_test": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 6,
+          "coverage": 0.9444444444444444,
+          "decided_accuracy": 0.8823529411764706,
+          "decided_f1": 0.0,
+          "decided_precision": null,
+          "decided_recall": 0.0,
+          "fn_on_decided": 4,
+          "fp": 0,
+          "gt_decided_count": 36,
+          "gt_fail_count": 6,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 36,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.0,
+          "pred_decided_count": 34,
+          "pred_unknown_count": 2,
+          "pred_unknown_count_all_gt": 2,
+          "tn": 30,
+          "tp": 0
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 5,
+          "coverage": 0.972972972972973,
+          "decided_accuracy": 0.8611111111111112,
+          "decided_f1": 0.4444444444444444,
+          "decided_precision": 1.0,
+          "decided_recall": 0.2857142857142857,
+          "fn_on_decided": 5,
+          "fp": 0,
+          "gt_decided_count": 37,
+          "gt_fail_count": 7,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 37,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.2857142857142857,
+          "pred_decided_count": 36,
+          "pred_unknown_count": 1,
+          "pred_unknown_count_all_gt": 1,
+          "tn": 29,
+          "tp": 2
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.4822333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.5794666666666666
+        }
+      },
+      "out": "calibrated_test",
+      "participant_count": 3,
+      "rows": 73
+    },
+    "minimal_time_gate_test": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 6,
+          "coverage": 0.9444444444444444,
+          "decided_accuracy": 0.8823529411764706,
+          "decided_f1": 0.0,
+          "decided_precision": null,
+          "decided_recall": 0.0,
+          "fn_on_decided": 4,
+          "fp": 0,
+          "gt_decided_count": 36,
+          "gt_fail_count": 6,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 36,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.0,
+          "pred_decided_count": 34,
+          "pred_unknown_count": 2,
+          "pred_unknown_count_all_gt": 2,
+          "tn": 30,
+          "tp": 0
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 5,
+          "coverage": 0.972972972972973,
+          "decided_accuracy": 0.8611111111111112,
+          "decided_f1": 0.4444444444444444,
+          "decided_precision": 1.0,
+          "decided_recall": 0.2857142857142857,
+          "fn_on_decided": 5,
+          "fp": 0,
+          "gt_decided_count": 37,
+          "gt_fail_count": 7,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 37,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.2857142857142857,
+          "pred_decided_count": 36,
+          "pred_unknown_count": 1,
+          "pred_unknown_count_all_gt": 1,
+          "tn": 29,
+          "tp": 2
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.4822333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.5794666666666666
+        }
+      },
+      "out": "minimal_time_gate_test",
+      "participant_count": 3,
+      "rows": 73
+    },
+    "no_visibility_gate_test": {
+      "by_check": {
+        "squat_depth": {
+          "all_errors_missed": 6,
+          "coverage": 0.9444444444444444,
+          "decided_accuracy": 0.8823529411764706,
+          "decided_f1": 0.0,
+          "decided_precision": null,
+          "decided_recall": 0.0,
+          "fn_on_decided": 4,
+          "fp": 0,
+          "gt_decided_count": 36,
+          "gt_fail_count": 6,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 36,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.0,
+          "pred_decided_count": 34,
+          "pred_unknown_count": 2,
+          "pred_unknown_count_all_gt": 2,
+          "tn": 30,
+          "tp": 0
+        },
+        "squat_knee_alignment": {
+          "all_errors_missed": 5,
+          "coverage": 0.972972972972973,
+          "decided_accuracy": 0.8611111111111112,
+          "decided_f1": 0.4444444444444444,
+          "decided_precision": 1.0,
+          "decided_recall": 0.2857142857142857,
+          "fn_on_decided": 5,
+          "fp": 0,
+          "gt_decided_count": 37,
+          "gt_fail_count": 7,
+          "gt_pass_count": 30,
+          "gt_unknown_count": 0,
+          "labeled_count": 37,
+          "missing_prediction_count": 0,
+          "missing_prediction_count_all_gt": 0,
+          "operational_error_recall": 0.2857142857142857,
+          "pred_decided_count": 36,
+          "pred_unknown_count": 1,
+          "pred_unknown_count_all_gt": 1,
+          "tn": 29,
+          "tp": 2
+        }
+      },
+      "false_alerts": {
+        "squat_depth": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.4822333333333333
+        },
+        "squat_knee_alignment": {
+          "false_final_quality_alerts_per_minute": 0.0,
+          "final_false_quality_alerts": 0,
+          "labeled_rep_exposure_minutes": 1.5794666666666666
+        }
+      },
+      "out": "no_visibility_gate_test",
+      "participant_count": 3,
+      "rows": 73
+    }
+  },
+  "limitations": [
+    "Only five participants; three held out, not population validation",
+    "Only exact front/profile views; pose estimator and visibility failures retained as unknown",
+    "Original rep bounds and geometry-derived phases, not actual B outputs",
+    "Two camera files per participant remain in the same split",
+    "Alert rates use only annotated selected rep duration, not full workout duration",
+    "No automatic promotion to safe/production configuration"
+  ],
+  "plan_sha256": "5fd2b41724d5cd071697a4acf394acfe8241903327f3b976f87dc0c0821723b4",
+  "proxies_without_matching_truth": [
+    "squat_torso_control",
+    "squat_symmetry"
+  ],
+  "selected_config_hash": "b0b0818929072ac4067cd6486d41de379c0777399c9c3ee898807c9a2c2a6565",
+  "splits": {
+    "calibration": [
+      "Petra",
+      "Terka"
+    ],
+    "test": [
+      "Honza",
+      "Mima",
+      "Vasil"
+    ]
+  },
+  "unit": "per original repetition and target check"
+}

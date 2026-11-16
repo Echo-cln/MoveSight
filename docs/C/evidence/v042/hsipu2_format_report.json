@@ -1,0 +1,132 @@
+{
+  "source": "https://github.com/mindayao/HSiPu2",
+  "revision": "03cf182931f9e37e3306aeef8e1f594260b2d903",
+  "data_verification": {
+    "verified": true,
+    "raw_pose_bytes": 18683,
+    "raw_pose_files": 2,
+    "network_bytes_this_run": 0,
+    "source_files": 4,
+    "source_bytes": 19377
+  },
+  "windows": [
+    {
+      "path": "HSiPu2/HumanSportsActionFeatureData/standard/fwcce/0.csv",
+      "rows": 10,
+      "numeric_joint_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "source_clip_identifier": "fwcce1",
+      "source_frame_numbers": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "x_observed_range": [
+        0.0,
+        0.7222222222222222
+      ],
+      "y_observed_range": [
+        0.0,
+        0.6739130434782609
+      ],
+      "score_observed_range": [
+        0.0,
+        0.9794521927833556
+      ],
+      "zero_score_points": 21,
+      "point_records": 170,
+      "author_window_label": "standard",
+      "view_from_author_readme": "side",
+      "participant_identity_inferred": false
+    },
+    {
+      "path": "HSiPu2/HumanSportsActionFeatureData/not_standard/fwcce/0.csv",
+      "rows": 10,
+      "numeric_joint_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "source_clip_identifier": "fwcce1",
+      "source_frame_numbers": [
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "x_observed_range": [
+        0.0,
+        0.6898148148148148
+      ],
+      "y_observed_range": [
+        0.0,
+        0.6956521739130435
+      ],
+      "score_observed_range": [
+        0.0,
+        0.9312349557876588
+      ],
+      "zero_score_points": 45,
+      "point_records": 170,
+      "author_window_label": "not_standard",
+      "view_from_author_readme": "side",
+      "participant_identity_inferred": false
+    }
+  ],
+  "canonical_C_evaluation_run": false,
+  "quality_metrics_computed": false,
+  "scope": "Two small format probes, not an independent participant evaluation",
+  "required_metadata_not_established": [
+    "Numeric joint IDs mapped to anatomical names; do not assume COCO-17 or MediaPipe.",
+    "Coordinate normalization and source/crop aspect ratio for metric angles.",
+    "Frame rate or original media timestamps; frame numbers are not milliseconds.",
+    "Per-repetition boundaries and B phases; a ten-frame window is not a complete rep.",
+    "Participant grouping for an independent split; clip prefixes are not proven person IDs.",
+    "Check-specific labels; standard/not_standard is overall window-level annotation."
+  ],
+  "confidence_note": "Author scores are retained, not relabelled as calibrated MediaPipe visibility/presence."
+}

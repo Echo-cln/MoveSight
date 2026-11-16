@@ -1,0 +1,31 @@
+FF
+======================================================================
+FAIL: test_future_capture_is_rejected_before_start_is_consumed (test_engine.EngineTests.test_future_capture_is_rejected_before_start_is_consumed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\dongjian\MoveSight_C_Integration\tests\core_regression\test_engine.py", line 97, in test_future_capture_is_rejected_before_start_is_consumed
+    self.assertCode("FUTURE_CAPTURE",lambda:h.send((replace(pose,meta=future),
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        replace(motion,state=replace(motion.state,meta=future)))))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dongjian\MoveSight_C_Integration\tests\core_regression\test_engine.py", line 77, in assertCode
+    with self.assertRaises(ContractError) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+======================================================================
+FAIL: test_future_motion_emission_is_rejected_before_start_is_consumed (test_engine.EngineTests.test_future_motion_emission_is_rejected_before_start_is_consumed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\dongjian\MoveSight_C_Integration\tests\core_regression\test_engine.py", line 107, in test_future_motion_emission_is_rejected_before_start_is_consumed
+    self.assertCode("FUTURE_EVENT",lambda:h.send(h.frame(0,0,active="r1",events=(future,))))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dongjian\MoveSight_C_Integration\tests\core_regression\test_engine.py", line 77, in assertCode
+    with self.assertRaises(ContractError) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: ContractError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)

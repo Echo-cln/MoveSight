@@ -1,0 +1,70 @@
+{
+  "source": "synthetic pose/motion, simulated receipts, actual paced wall-clock execution",
+  "module_version": "0.4.0",
+  "source_sha256": {
+    "scripts/stress_coaching.py": "babb779a58136a6f48d72b57770c2cbe474d893f749b28061a06b34d465ccdb4",
+    "src/movesight/coaching/_core/engine.py": "9fc9738f901ebddf1e938229ec41145e5ab03ec300afb7f722c70fed0b61ee23",
+    "src/movesight/coaching/_core/rules/side_view.py": "d6864bfc228e05b99c1b1448210540cd40e094a8ced775fc5b50d7afb3ac8425"
+  },
+  "config_hash": "e2189efb87a9ce73a8a94ee49bf77e66df0b5ca1cdf17462b6bac8c51e15096f",
+  "final_verdict_counts": {
+    "fail": 30,
+    "pass": 30
+  },
+  "wire_schema": "2.0.0",
+  "requested_seconds": 180,
+  "wall_seconds": 180.0010571999992,
+  "fps": 30,
+  "frames": 5400,
+  "completed_reps": 60,
+  "final_quality_events": 60,
+  "feedback_requests": 30,
+  "open_reps": [],
+  "exceptions": 0,
+  "process_latency_ms": {
+    "n": 5400,
+    "p50": 0.5489,
+    "p95": 1.7318,
+    "p99": 3.1646,
+    "max": 8.2827
+  },
+  "max_scheduler_lag_ms": 26.623666664818302,
+  "cpu_seconds": 4.625,
+  "memory_samples": [
+    {
+      "elapsed_seconds": 0.0014837999988230877,
+      "working_set_bytes": 27029504
+    },
+    {
+      "elapsed_seconds": 30.00110499999937,
+      "working_set_bytes": 28934144
+    },
+    {
+      "elapsed_seconds": 60.0006601999994,
+      "working_set_bytes": 29085696
+    },
+    {
+      "elapsed_seconds": 90.00113580000107,
+      "working_set_bytes": 29212672
+    },
+    {
+      "elapsed_seconds": 120.00150399999984,
+      "working_set_bytes": 29286400
+    },
+    {
+      "elapsed_seconds": 150.00186300000132,
+      "working_set_bytes": 29372416
+    },
+    {
+      "elapsed_seconds": 180.0008420999984,
+      "working_set_bytes": 29466624
+    }
+  ],
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "limitations": [
+    "C only, no camera/MediaPipe/Qt/SQLite pipeline",
+    "memory includes bounded event ledger growth",
+    "receipts are simulated"
+  ]
+}
