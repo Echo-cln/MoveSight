@@ -1,27 +1,26 @@
-# MoveSight Web V0.11
+# MoveSight Web V0.12 — D 应用接入第一阶段
 
-D 岗位的 Web 前端交互原型。入口为 [index.html](index.html)，不依赖 Node.js 或额外安装前端包。
+保留 V0.11 产品界面及功能，拆分 HTML、CSS、JavaScript、图片资源。默认仍为自主训练/流程演示；真实实时识别未启用。
 
-## 运行
+## 启动
 
-在仓库根目录执行：
+在仓库根目录（Python 3.13）：
 
 ```powershell
-py -3.13 -m http.server 8000 --directory web
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e '.[vision]'
+.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+.\.venv\Scripts\python.exe -m uvicorn movesight.application.web_api:app --host 127.0.0.1 --port 8000
 ```
 
-浏览器打开 http://localhost:8000/。也可直接打开 index.html；摄像头功能建议使用 localhost 或 HTTPS，并在浏览器授权。
+打开 http://127.0.0.1:8000/。进入「个人设置 → 数据与设备 → 算法服务」，检查连接；「算法联调」执行现有 B/C 的合成骨架离线测试。安全配置下质量可为 unknown，未调用真实摄像头、未播报音频、未保存训练数据。
 
-## 当前功能与边界
+也可仅启动静态页面：`py -3.13 -m http.server 8000 --directory web`。此时算法服务未连接，原有自主训练和演示功能不受影响。请勿直接把服务绑定公网。
 
-- 深浅双主题、训练计划与日历、12 项动作库、60 分钟示例报告和逐次回放。
-- 训练工作区支持我的画面、动作示范、双画面；摄像头设备选择、镜像；示范速度独立于训练计数。
-- 支持手动计数、暂停、切组、切换动作、跳过休息、提前结束；报告区分完成、部分完成、跳过与未开始。
-- 自主训练为手动记录，不做姿态识别；流程演示使用模拟计数和纠错。摄像头预览不录制、不上传。真实算法、录像和 Python 公共接口的联调尚未完成。
-- 首页使用此前确认的内嵌静态创意图，非真实摄影；可在设置中更换本地照片。
+## 文件
 
-## 协作
+- `index.html`：页面 DOM；`css/app.css`：原有样式；`js/app.js`：原有交互与演示；`js/backend.js`：HTTP 接入及状态；`assets/`：原有图片。封面仍为创意示意图，不是真人实拍。
+- `src/movesight/application/web_api.py`：本地 FastAPI 服务、能力查询、B/C 离线诊断。
+- `tests/test_d_web_api.py`：HTTP 与现有 B/C 合成测试；执行 `python -m unittest discover -s tests -p test_d_web_api.py -v`（需安装 requirements-web.txt）。
 
-本目录独立于现有 Python 工程和公共接口。后续 D 岗位开发在 feat/d-web-frontend 分支进行，真实联调应遵循 docs/10-公共接口协议_V1.0.1.md 及当前 main 的接口实现。不要将模拟数据标记为真实检测结果。
-
-原始 V0.11 HTML Git blob SHA: bd55d45fb928d6773d1d350fc5903fbcd389dca1
+实时摄像头分析、真实反馈回执、SQLite 与录像尚待后续阶段。详见 `docs/16-D前端与算法联调路线.md`。
