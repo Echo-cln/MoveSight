@@ -113,6 +113,8 @@ class TrainingRun:
         self.source = None
         self.pi, self.group, self.rev = 0, 1, 0
         self.state = "active"
+        self.progression_mode = self.config["mode"]
+        self.data["mode_history"] = []
         self.paused = False
         self.closed_completed = self.closed_attempts = 0
         self.last_meta = self.last_pose = None
@@ -131,7 +133,7 @@ class TrainingRun:
             return dict(deepcopy(self.snapshot),control_acks=deepcopy(list(self.command_results.values())[-8:]))
 
     def command(self, action, command_id, expected_rev):
-        if action not in ("pause","resume","next_set","next_exercise","stop"):
+        if action not in ("pause","resume","next_set","next_exercise","stop","manual_progression","auto_progression"):
             raise ValueError("不支持的训练控制")
         if not isinstance(command_id,str) or not 1<=len(command_id)<=100:
             raise ValueError("command_id 缺失")
@@ -169,7 +171,7 @@ class TrainingRun:
             reasons.extend(motion["reason_codes"])
         with self.lock:
             changes=dict(status="paused" if self.paused else {"active":"running","completed":"finishing"}.get(self.state,self.state),
-                context_rev=a.context.context_rev if a else self.rev,
+                context_rev=a.context.context_rev if a else self.rev, mode=self.progression_mode,
                 plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=p["view"],
                 set_count=a.completed if a else 0,total_completed=self.closed_completed+(a.completed if a else 0),
                 attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,last_quality=quality,
@@ -241,6 +243,17 @@ class TrainingRun:
                     self.rev=self.active.context.context_rev
                     self.data["contexts"].append(asdict(self.active.context))
                 self.paused=False
+            elif action in ("manual_progression","auto_progression"):
+                new_mode = "manual" if action == "manual_progression" else "auto"
+                if new_mode != self.progression_mode:
+                    self.progression_mode = new_mode
+                    self.data["mode"] = new_mode
+                    self.data["mode_history"].append(dict(command_id=cid, mode=new_mode,
+                        context_rev=current_rev, source_t_ms=self.last_meta.t_ms if self.last_meta else None))
+                    if new_mode == "manual" and self.state == "rest":
+                        self.state, self.rest_left = "between", 0.
+                    elif new_mode == "auto" and self.state == "between":
+                        self.state, self.rest_left = "rest", float(self.config["rest_seconds"])
             elif action in ("next_set","next_exercise"):
                 self._advance(action=="next_exercise")
             self._publish()
@@ -315,7 +328,7 @@ class TrainingRun:
                         self.data["completedSets"]+=1
                         self.active.pause()
                         last=self.pi==len(self.config["plan"])-1 and self.group==p["sets"]
-                        self.state="completed" if last else "rest" if self.config["mode"]=="auto" else "between"
+                        self.state="completed" if last else "rest" if self.progression_mode=="auto" else "between"
                         self.rest_left=float(self.config["rest_seconds"])
                 codes=set(pose.reason_codes)
                 if self.active and self.active.state:

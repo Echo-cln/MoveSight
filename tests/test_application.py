@@ -78,6 +78,43 @@ class ApplicationTests(unittest.TestCase):
         record=self.store.record(run.sid)
         self.assertNotEqual(record["status"],"error",record.get("detail"))
         return run,record,fixture
+    def test_manual_takeover_during_rest_and_resume_auto(self):
+        conf=config()
+        conf["plan"][0]["sets"]=3
+        conf["rest_seconds"]=60
+        fixture=Fixture(("squat",)*8,delay=.02)
+        run=TrainingRun(self.store,"unused",conf,source_factory=fixture.source,
+                        pose_factory=fixture.pose,realtime=False)
+        run.start()
+        def wait(predicate):
+            deadline=monotonic()+4
+            while monotonic()<deadline:
+                state=run.get_snapshot()
+                if predicate(state):
+                    return state
+                sleep(.005)
+            self.fail("Timed out: "+str(run.get_snapshot().get("status")))
+        try:
+            rest=wait(lambda s:s["status"]=="rest")
+            run.command("manual_progression","manual-mode",rest["context_rev"])
+            manual=wait(lambda s:s["status"]=="between" and s.get("mode")=="manual")
+            self.assertEqual(manual["total_completed"],1)
+            self.assertEqual(manual["context_rev"],rest["context_rev"])
+            run.command("manual_progression","manual-mode",rest["context_rev"])
+            sleep(.05)
+            self.assertEqual(run.get_snapshot()["set"],1)
+            run.command("auto_progression","auto-mode",manual["context_rev"])
+            auto=wait(lambda s:s["status"]=="rest" and s.get("mode")=="auto" and any(
+                a["command_id"]=="auto-mode" and a["result"]=="applied" for a in s["control_acks"]))
+            self.assertEqual(auto["total_completed"],1)
+            self.assertEqual(auto["set"],1)
+            self.assertEqual(run.config["mode"],"auto")
+            self.assertEqual([x["mode"] for x in self.store.record(run.sid)["mode_history"]],["manual","auto"])
+        finally:
+            run.stop_event.set()
+            run.thread.join(5)
+        self.assertFalse(run.thread.is_alive())
+
     def test_two_exercises_persist_exact_counts_finals_and_source_identity(self):
         conf=config()
         conf["plan"].append(dict(exercise="pushup",sets=1,target=1,view="left_side"))

@@ -1,10 +1,10 @@
 name: D Web and offline ABC bridge
 on:
   push:
-    paths: ['web/**', 'src/movesight/application/**', 'tests/test_d_web_api.py', 'requirements-web.txt', '.github/workflows/d-web.yml']
+    paths: ['web/**', 'src/movesight/application/**', 'tests/test_d_web_api.py', 'tests/test_live_coach.cjs', 'requirements-web.txt', '.github/workflows/d-web.yml']
   workflow_dispatch:
   pull_request:
-    paths: ['web/**', 'src/movesight/application/**', 'tests/test_d_web_api.py', 'requirements-web.txt', '.github/workflows/d-web.yml']
+    paths: ['web/**', 'src/movesight/application/**', 'tests/test_d_web_api.py', 'tests/test_live_coach.cjs', 'requirements-web.txt', '.github/workflows/d-web.yml']
 permissions:
   contents: read
 jobs:
@@ -19,4 +19,4 @@ jobs:
       - run: python -m unittest discover -s tests -p test_d_web_api.py -v
         env:
           PYTHONPATH: src
-      - run: node --check web/js/app.js && node --check web/js/backend.js && node --check web/bridge.js
+      - run: node --check web/js/app.js && node --check web/js/backend.js && node --check web/bridge.js && node --check web/js/live-coach.js && node tests/test_live_coach.cjs

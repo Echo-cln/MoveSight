@@ -13,7 +13,7 @@ from .storage import Store, dumps
 
 MAX_UPLOAD = 1024 * 1024 * 1024
 STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css",
-    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js",
+    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js", "/js/live-coach.js":"js/live-coach.js",
     "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
 
 
@@ -101,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(self.server.controller.snapshot())
             elif path=="/api/v1/capabilities":
                 self._json(dict(service="movesight-d",schema_version="2.0.0",live=True,recording=True,persistence=True,
-                    voice_delivery=False,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
+                    voice_delivery=False,flow_voice=True,progression_switch=True,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
             elif path=="/api/sessions":
                 self._json(self.server.store.records())
             elif path.startswith("/api/sessions/"):
