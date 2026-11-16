@@ -101,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(self.server.controller.snapshot())
             elif path=="/api/v1/capabilities":
                 self._json(dict(service="movesight-d",schema_version="2.0.0",live=True,recording=True,persistence=True,
-                    voice_delivery=False,flow_voice=True,progression_switch=True,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
+                    voice_delivery=True,flow_voice=True,progression_switch=True,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
             elif path=="/api/sessions":
                 self._json(self.server.store.records())
             elif path.startswith("/api/sessions/"):
@@ -201,6 +201,8 @@ class Handler(BaseHTTPRequestHandler):
             elif path=="/api/v1/diagnostics/bc":
                 from .web_api import DiagnosticRequest,run_bc_diagnostic
                 self._json(run_bc_diagnostic(DiagnosticRequest(**self._body())))
+            elif re.fullmatch(r"/api/sessions/[^/]+/feedback",path):
+                self._json(self.server.controller.feedback_action(path.split("/")[3],self._body()))
             elif re.fullmatch(r"/api/sessions/[^/]+/control",path):
                 self._json(self.server.controller.command(path.split("/")[3],self._body()),202)
             else:

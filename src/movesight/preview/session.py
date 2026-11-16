@@ -32,7 +32,7 @@ class PreviewSession:
     """
     def __init__(self, session_id: str, options: Options, *, mode="live",
                  clock_ns=None, coaching_clock=None, context_rev=1, set_id=None,
-                 config_hash=None, event_sink=None):
+                 config_hash=None, event_sink=None, coaching_config=None, feedback_sink=None):
         self.options = options
         config = CoachingConfig()
         config = replace(config,
@@ -41,7 +41,9 @@ class PreviewSession:
                                           text_enabled=False, voice_enabled=False))
         checks = (("squat_depth", "squat_torso_control") if options.exercise == "squat"
                   else ("pushup_range", "pushup_trunk_control"))
+        config = coaching_config or config
         self.event_sink = event_sink
+        self.feedback_sink = feedback_sink
         digest = config_hash or config.digest()
         self.context = SetContext(session_id, set_id or str(uuid4()), context_rev, options.exercise,
                                   "manual", f"{options.exercise}_side_v1", checks,
@@ -61,7 +63,9 @@ class PreviewSession:
 
     def _collect(self, reps, result):
         if self.event_sink:
-            self.event_sink((*reps, *result.quality_events))
+            self.event_sink((*reps, *result.quality_events, *result.feedback_events))
+        if self.feedback_sink and result.feedback_events:
+            self.feedback_sink(result.feedback_events, self.coaching)
         for rep in reps:
             self.attempts = max(self.attempts, rep.attempt_index)
             if rep.status != "started":
