@@ -19,4 +19,5 @@ jobs:
       - run: python -m unittest discover -s tests -p test_d_web_api.py -v
         env:
           PYTHONPATH: src
+      - run: python -m py_compile scripts/run-desktop.py src/movesight/application/local_asr.py
       - run: node --check web/js/app.js && node --check web/js/backend.js && node --check web/bridge.js && node --check web/js/live-coach.js && node tests/test_live_coach.cjs && node --check web/js/voice-control.js && node --check web/js/voice-worklet.js && node --check web/js/review-insights.js && node tests/test_voice_control.cjs
