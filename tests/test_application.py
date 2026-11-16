@@ -311,6 +311,21 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(data["counts"]["completed"],1)
             self.assertFalse(data["actual_audio_played"])
         self.assertEqual(len(self.store.records()),before)
+    def test_local_voice_route_token_size_and_no_persistence(self):
+        from types import SimpleNamespace
+        self.server.asr=SimpleNamespace(status=lambda:{'available':True},decode=lambda pcm:{'text':'动见下一组','offline':True})
+        self.assertEqual(self.request('/api/voice/status')[0],200)
+        body=bytes(3200)
+        headers={'Content-Type':'application/octet-stream','X-MoveSight-Token':self.server.token}
+        self.assertEqual(self.request('/api/voice/recognize','POST',body,{'Content-Type':'application/octet-stream'})[0],403)
+        self.assertEqual(self.request('/api/voice/recognize','POST',b'bad',headers)[0],400)
+        status,_,data=self.request('/api/voice/recognize','POST',body,headers)
+        self.assertEqual(status,200)
+        self.assertEqual(json.loads(data)['text'],'动见下一组')
+        self.assertEqual(self.store.records(),[])
+        for path in ('/js/voice-control.js','/js/voice-worklet.js','/js/review-insights.js'):
+            self.assertEqual(self.request(path)[0],200)
+
     def test_cross_origin_and_missing_control_token_are_rejected(self):
         self.assertEqual(self.request("/api/bootstrap",headers={"Origin":"https://example.com"})[0],403)
         self.assertEqual(self.request("/api/bootstrap",headers={"Host":"attacker.invalid"})[0],403)

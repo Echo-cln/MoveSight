@@ -99,6 +99,7 @@ class Store:
                 return None
             data = json.loads(row[0])
             events = [json.loads(r[0]) for r in self.db.execute("SELECT data FROM events WHERE session=? ORDER BY seq", (sid,))]
+        starts = {e['rep_id']:e for e in events if e.get('event_type')=='rep.started'}
         closes = [e for e in events if e.get("event_type") == "rep.closed"]
         closed_ids={e["rep_id"] for e in closes}
         unclosed=[e for e in events if e.get("event_type")=="rep.started" and e["rep_id"] not in closed_ids]
@@ -106,7 +107,7 @@ class Store:
         reps, attempts = [], []
         for event in closes:
             quality = finals.get(event["rep_id"])
-            item = dict(event, quality_event=quality)
+            item = dict(event, quality_event=quality, start_emitted_mono_ns=starts.get(event['rep_id'],{}).get('meta',{}).get('emitted_mono_ns'))
             attempts.append(item)
             if event["status"] == "completed":
                 verdict = quality["overall"] if quality else "unknown"

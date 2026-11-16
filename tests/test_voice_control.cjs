@@ -22,4 +22,9 @@ const b={...a,rep_id:'b',attempt_index:2,start_ms:1200,end_ms:2300,quality_event
 const record={reps:[{exercise:'squat',checks:[check('fail')]},{exercise:'squat',checks:[check('pass')]}],attempts:[a,b]};
 assert.equal(reviewInsights(record)[0].transitions[0].verdict,'pass');
 assert.equal(reviewInsights({...record,attempts:[a,{...b,meta:{set_id:'g2',context_rev:2}}]})[0].transitions.length,0);
+const event={feedback_id:'f',rep_id:'a',source_event_ids:['q'],dedupe_key:'g:squat_depth'};
+const ack={feedback_id:'f',status:'displayed',delivered_mono_ns:500};
+const paired={...record,attempts:[a,{...b,start_emitted_mono_ns:600}],feedback_events:[event],feedback_acks:[ack]};
+assert.equal(reviewInsights(paired)[0].transitions[0].deliveryBeforeNext,true);
+assert.equal(reviewInsights({...paired,feedback_acks:[{...ack,delivered_mono_ns:700}]})[0].transitions[0].deliveryBeforeNext,false);
 console.log('voice intent, confirmation, PCM and review tests passed');

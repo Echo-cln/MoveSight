@@ -18,9 +18,10 @@ function reviewInsights(record){
   for(const c of qa.checks||[]){
    const next=qb.checks?.find(x=>x.check_id===c.check_id);if(c.verdict!=='fail'||!next||!['pass','fail'].includes(next.verdict))continue;
    const row=groups.get(a.exercise_id+'|'+c.check_id);if(!row)continue;
-   const feedback=(record.feedback_events||[]).filter(e=>e.rep_id===a.rep_id&&e.source_event_ids?.includes(qa.meta.event_id)&&e.dedupe_key?.includes(c.check_id));
-   const delivered=feedback.some(e=>(record.feedback_acks||[]).some(k=>k.feedback_id===e.feedback_id&&['displayed','completed'].includes(k.status)));
-   row.transitions.push({before:a.rep_id,after:b.rep_id,verdict:next.verdict,feedbackRequested:feedback.length>0,deliveryRecorded:delivered});
+   const feedback=(record.feedback_events||[]).filter(e=>e.rep_id===a.rep_id&&e.source_event_ids?.includes(qa.meta.event_id)&&e.dedupe_key===a.meta.set_id+':'+c.check_id);
+   const receipts=feedback.flatMap(e=>(record.feedback_acks||[]).filter(k=>k.feedback_id===e.feedback_id&&['displayed','completed'].includes(k.status)));const delivered=receipts.length>0;
+   const before=Number.isSafeInteger(b.start_emitted_mono_ns)&&receipts.some(k=>Number.isSafeInteger(k.delivered_mono_ns)&&k.delivered_mono_ns<=b.start_emitted_mono_ns);
+   row.transitions.push({before:a.rep_id,after:b.rep_id,verdict:next.verdict,feedbackRequested:feedback.length>0,deliveryRecorded:delivered,deliveryBeforeNext:before});
   }
  }
  return [...groups.values()].sort((a,b)=>b.fail-a.fail||a.check_id.localeCompare(b.check_id));

@@ -11,3 +11,5 @@
 .live-correction{position:relative;margin:12px 0;padding:14px 38px 14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--white);color:var(--ink);display:grid;gap:6px}.live-correction[hidden]{display:none}.live-correction small{color:var(--muted);font-size:12px}.live-correction strong{font-size:16px}.live-correction button{position:absolute;right:12px;top:10px;color:var(--ink);font-size:20px}.live-feedback-audit{margin-top:28px}.live-feedback-audit h3{margin-bottom:8px}.live-feedback-audit details{background:var(--white);color:var(--ink)}
 
 #liveDiagnostics[hidden],#liveMirror[hidden]{display:none!important}#liveDiagnostics p{margin:6px 0;color:var(--ink)}#liveDiagnostics small{color:var(--muted)}#liveVoiceStatus{min-width:160px;flex:1 1 180px;color:var(--muted)}#liveCoachControls .check-option{display:flex;align-items:center;gap:6px;color:var(--ink)}
+
+#liveCandidate[hidden]{display:none!important}#liveCandidate p{color:var(--ink);margin:6px 0}#liveCandidate .live-actions{margin:10px 0 0}#liveMirror{white-space:nowrap}

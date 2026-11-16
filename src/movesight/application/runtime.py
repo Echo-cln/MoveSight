@@ -183,7 +183,7 @@ class TrainingRun:
                 context_rev=a.context.context_rev if a else self.rev, mode=self.progression_mode,
                 plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=p["view"],
                 set_count=a.completed if a else 0,total_completed=self.closed_completed+(a.completed if a else 0),
-                attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,last_quality=quality,
+                attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,last_quality=quality,last_attempt=asdict(a.last_closed) if a and a.last_closed else None,
                 reasons=list(dict.fromkeys(reasons)),rest_left=max(0,round(self.rest_left)),
                 elapsed=self.data["seconds"],completed_sets=self.data["completedSets"],group_outcomes=dict(self.data["groupOutcomes"]),
                 recording_status="failed" if self.recorder.error else "recording" if self.config["recording"] else "disabled")
