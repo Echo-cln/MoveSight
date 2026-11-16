@@ -36,7 +36,7 @@ function pcm16(samples,rate){
  for(let i=0;i<n;i++){const a=Math.floor(i*rate/16000),b=Math.max(a+1,Math.floor((i+1)*rate/16000));let sum=0;for(let j=a;j<b&&j<samples.length;j++)sum+=samples[j];const x=Math.max(-1,Math.min(1,sum/(b-a)));v.setInt16(i*2,x<0?x*32768:x*32767,true);}return out;
 }
 class VoiceInput {
- constructor(opts){this.opts=opts;this.generation=0;this.stream=null;this.context=null;this.node=null;this.source=null;this.busy=false;this.starting=false;this.reset();}
+ constructor(opts){this.opts=opts;this.generation=0;this.stream=null;this.context=null;this.node=null;this.source=null;this.busy=false;this.starting=false;this.abort=null;this.reset();}
  reset(){this.parts=[];this.count=0;this.quiet=0;this.loud=0;this.pre=[];this.key='';}
  async start(){
   if(this.stream||this.starting)return;const g=++this.generation;this.starting=true;
@@ -54,7 +54,7 @@ class VoiceInput {
   }catch(e){if(g===this.generation)this.stop(e.message||'麦克风不可用');}finally{if(g===this.generation)this.starting=false;}
  }
  stop(message='语音控制已关闭'){
-  ++this.generation;this.starting=false;this.busy=false;this.reset();
+  ++this.generation;this.starting=false;this.busy=false;this.abort?.abort();this.abort=null;this.reset();
   this.node?.disconnect();this.source?.disconnect();this.stream?.getTracks().forEach(t=>t.stop());this.context?.close().catch(()=>{});
   this.node=this.source=this.stream=this.context=null;this.opts.message(message);
  }
@@ -70,10 +70,10 @@ class VoiceInput {
    const all=new Float32Array(count);let i=0;for(const a of pieces){all.set(a,i);i+=a.length;}this.send(pcm16(all,rate),captured);}
  }
  async send(bytes,key){
-  const g=this.generation;this.busy=true;this.opts.message('正在本地识别…');
-  try{const r=await this.opts.recognize(bytes);if(g===this.generation&&!this.opts.blocked()&&key===this.opts.key()){await this.opts.result(r.text,key);}}
+  const g=this.generation;this.busy=true;const abort=new AbortController();this.abort=abort;const timeout=setTimeout(()=>abort.abort(),30000);this.opts.message('正在本地识别…');
+  try{const r=await this.opts.recognize(bytes,abort.signal);if(g===this.generation&&!this.opts.blocked()&&key===this.opts.key()){await this.opts.result(r.text,key);}else if(g===this.generation)this.opts.message('训练状态已变化，请重新发出指令');}
   catch(e){if(g===this.generation)this.opts.message(e.message||'语音识别失败');}
-  finally{if(g===this.generation){this.busy=false;this.reset();}}
+  finally{clearTimeout(timeout);if(g===this.generation){this.abort=null;this.busy=false;this.reset();}}
  }
 }
 const api={parseVoice,stateKey,decideVoice,pcm16,VoiceInput};if(typeof module!=='undefined')module.exports=api;else root.MoveSightVoice=api;

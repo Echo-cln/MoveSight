@@ -1,0 +1,50 @@
+name: D delivery browser and offline speech
+on:
+  push:
+    branches: ['feat/d-web-frontend']
+    paths: ['web/**','src/movesight/application/**','scripts/**','desktop.cmd','pyproject.toml','.github/workflows/d-delivery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'numpy>=1.26,<3' 'opencv-python>=4.10,<5' 'av>=17,<20' 'Pillow>=11,<14' -r requirements-web.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/qa-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: D-browser-qa
+          path: outputs/d-browser-qa/
+  offline-asr:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'numpy>=1.26,<3' sherpa-onnx==2.0.1
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force models | Out-Null
+          curl.exe -L --fail --retry 3 "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-paraformer-zh-2023-09-14.tar.bz2" -o models/asr.tar.bz2
+          if ($LASTEXITCODE -ne 0) { throw "ASR model download failed" }
+          tar.exe -xjf models/asr.tar.bz2 -C models
+          if ($LASTEXITCODE -ne 0) { throw "ASR model extract failed" }
+          python scripts/qa-local-asr.py
+  source-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --prefix=MoveSight/ HEAD -o MoveSight-Windows-source.zip
+      - run: unzip -t MoveSight-Windows-source.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MoveSight-Windows-source
+          path: MoveSight-Windows-source.zip

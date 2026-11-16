@@ -453,7 +453,7 @@
     const coach=document.createElement('div');coach.id='liveCoachControls';coach.className='visual-options';coach.hidden=true;
     coach.innerHTML='<label class="check-option"><input type="checkbox" id="liveFlowToggle">流程语音</label><label class="check-option"><input type="checkbox" id="liveCorrectionVoice">动作纠错语音</label><label class="check-option"><input type="checkbox" id="liveMicToggle">本地语音控制</label><span id="liveVoiceStatus" class="small-print" role="status">麦克风已关闭</span><span id="liveFlowStatus" class="small-print" role="status">流程语音已关闭</span>';
     document.querySelector('#page-training .visual-options').after(coach);
-    voiceInput=new window.MoveSightVoice.VoiceInput({status:()=>api('/api/voice/status'),recognize:body=>api('/api/voice/recognize',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body}),blocked:voiceBlocked,key:voiceKey,message:text=>{voiceMessage(text);if(!voiceInput?.stream&&!voiceInput?.starting)$('liveMicToggle').checked=false;},result:async(text,key)=>{
+    voiceInput=new window.MoveSightVoice.VoiceInput({status:()=>api('/api/voice/status'),recognize:(body,signal)=>api('/api/voice/recognize',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body,signal}),blocked:voiceBlocked,key:voiceKey,message:text=>{voiceMessage(text);if(!voiceInput?.stream&&!voiceInput?.starting)$('liveMicToggle').checked=false;},result:async(text,key)=>{
       if(key!==voiceKey()||voiceBlocked())return;
       const action=window.MoveSightVoice.parseVoice(text);
       if(!action){voiceMessage('未识别到唤醒指令，请说“动见，下一组”');return;}
