@@ -18,6 +18,7 @@ from movesight.preview.session import Options, PreviewSession
 from movesight.vision import RGBFrameSource, MediaPipePoseEngine, PoseSettings
 from .recording import LocalRecording
 from .feedback_delivery import FeedbackDelivery
+from .observation import ObservationTrace
 from .storage import dumps, utc_now
 
 
@@ -105,6 +106,7 @@ class TrainingRun:
             seconds=0, activeSeconds=0, pausedSeconds=0, restElapsed=0, contexts=[],
             completion="ended_early", configuration={"motion":asdict(self.motion_config),"training":self.config})
         self.data["observation_reasons"]={}
+        self.observation_trace=ObservationTrace()
         coaching=CoachingConfig()
         coaching=replace(coaching,rules=replace(coaching.rules,experimental_rules_enabled=self.config["experimental"]),
                          feedback=replace(coaching.feedback,enabled=self.config["feedback_text"] or self.config["feedback_voice"],
@@ -193,7 +195,7 @@ class TrainingRun:
                 context_rev=a.context.context_rev if a else self.rev, mode=self.progression_mode,
                 plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=p["view"],
                 set_count=a.completed if a else 0,total_completed=self.closed_completed+(a.completed if a else 0),
-                attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,observation=observation,last_quality=quality,last_attempt=asdict(a.last_closed) if a and a.last_closed else None,
+                attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,observation=observation,observation_trace=self.observation_trace.latest(),last_quality=quality,last_attempt=asdict(a.last_closed) if a and a.last_closed else None,
                 reasons=list(dict.fromkeys(reasons)),rest_left=max(0,round(self.rest_left)),
                 elapsed=self.data["seconds"],completed_sets=self.data["completedSets"],group_outcomes=dict(self.data["groupOutcomes"]),
                 recording_status="failed" if self.recorder.error else "recording" if self.config["recording"] else "disabled")
@@ -346,9 +348,12 @@ class TrainingRun:
                 self.last_meta,self.last_pose=frame.meta,pose
                 self.data["seconds"]=frame.meta.t_ms/1000
                 self.recorder.submit(frame)
+                observed_motion=None
+                observed_status="paused" if self.paused else self.state
                 if self.state=="active" and not self.paused:
                     self.feedback.open(self.active.context)
                     self.active.process(pose)
+                    observed_motion=self.active.state
                     p=self.config["plan"][self.pi]
                     if self.active.completed>=p["target"]:
                         self.data["groupOutcomes"][self.active.context.set_id]="completed"
@@ -358,6 +363,8 @@ class TrainingRun:
                         last=self.pi==len(self.config["plan"])-1 and self.group==p["sets"]
                         self.state="completed" if last else "rest" if self.progression_mode=="auto" else "between"
                         self.rest_left=float(self.config["rest_seconds"])
+                self.observation_trace.observe(pose,observed_motion,self.motion_config,
+                    self.config["plan"][self.pi]["exercise"],self.active.context.context_rev if self.active else self.rev,observed_status)
                 codes=set(pose.reason_codes)
                 if self.active and self.active.state:
                     codes.update(self.active.state.reason_codes)
@@ -392,6 +399,8 @@ class TrainingRun:
             self.data.update(status=terminal,detail=detail,ended_at=utc_now(),recording=self.recorder.close(),
                 completion="completed" if self.data["completedSets"]==sum(p["sets"] for p in self.config["plan"]) else "ended_early")
             try:
+                self.store.save_diagnostics(self.sid,self.observation_trace.export())
+                self.data["diagnostics_available"]=True
                 self.store.save_session(self.sid,self.data)
             except Exception as exc:
                 terminal,detail="error",f"结果未完整保存：{exc}"
@@ -419,6 +428,12 @@ class TrainingController:
     def snapshot(self):
         with self.lock:
             return self.current.get_snapshot() if self.current else {"status":"idle"}
+
+    def diagnostics(self,sid):
+        with self.lock:
+            if self.current and self.current.sid==sid:
+                return self.current.observation_trace.export()
+        return self.store.diagnostics(sid)
 
     def command(self,sid,data):
         with self.lock:

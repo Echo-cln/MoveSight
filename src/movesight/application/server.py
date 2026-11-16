@@ -116,6 +116,16 @@ class Handler(BaseHTTPRequestHandler):
                     self._json({"error":"训练记录不存在"},404)
                 elif len(parts)==4:
                     self._json(record)
+                elif len(parts)==5 and parts[4]=="diagnostics":
+                    data=self.server.controller.diagnostics(sid)
+                    if data is None:
+                        self._json({"error":"此记录没有诊断轨迹"},404)
+                    else:
+                        raw=dumps(data).encode("utf-8")
+                        self._headers(200,"application/json; charset=utf-8",len(raw))
+                        self.send_header("Content-Disposition",f'attachment; filename="movesight-diagnostics-{sid}.json"')
+                        self.end_headers()
+                        self.wfile.write(raw)
                 elif len(parts)==5 and parts[4]=="pose":
                     time=int(parse_qs(url.query).get("t",["0"])[0])
                     self._json({"pose":self.server.store.nearest_pose(sid,max(0,time))})

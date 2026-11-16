@@ -78,6 +78,19 @@ class ApplicationTests(unittest.TestCase):
         record=self.store.record(run.sid)
         self.assertNotEqual(record["status"],"error",record.get("detail"))
         return run,record,fixture
+    def test_observation_diagnostics_are_bounded_read_only_and_persisted(self):
+        run,record,_=self.run_fixture()
+        trace=run.observation_trace.export()
+        self.assertEqual(trace,self.store.diagnostics(run.sid))
+        self.assertTrue(trace["rows"])
+        self.assertLessEqual(len(trace["rows"]),600)
+        self.assertEqual(record["summary"]["completed"],1)
+        self.assertTrue(any(x["can_count"] for x in trace["rows"]))
+        self.assertTrue(all("angles_deg" in x and "frame_gap_ms" in x and "landmarks" not in x for x in trace["rows"]))
+        self.assertTrue(any(x["angles_deg"]["left"] is not None for x in trace["rows"]))
+        self.store.delete_session(run.sid)
+        self.assertIsNone(self.store.diagnostics(run.sid))
+
     def test_manual_takeover_during_rest_and_resume_auto(self):
         conf=config()
         conf["plan"][0]["sets"]=3

@@ -32,6 +32,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS recording_index(session TEXT, frame_index INTEGER, video_pts_ms INTEGER,
                 source_frame_id INTEGER, source_t_ms INTEGER, PRIMARY KEY(session,frame_index));
             CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY, name TEXT, relative_path TEXT);
+            CREATE TABLE IF NOT EXISTS diagnostics(session TEXT PRIMARY KEY, data TEXT);
         """)
         # A killed application cannot silently leave a train session 'running'.
         with self.lock, self.db:
@@ -69,6 +70,15 @@ class Store:
         with self.lock:
             rows = self.db.execute("SELECT frame_index,video_pts_ms,source_frame_id,source_t_ms FROM recording_index WHERE session=? ORDER BY frame_index", (sid,)).fetchall()
         return [dict(zip(("video_frame_index","video_pts_ms","source_frame_id","source_t_ms"), row), is_duplicate=False) for row in rows]
+
+    def save_diagnostics(self,sid,data):
+        with self.lock,self.db:
+            self.db.execute("INSERT OR REPLACE INTO diagnostics VALUES(?,?)",(sid,dumps(data)))
+
+    def diagnostics(self,sid):
+        with self.lock:
+            row=self.db.execute("SELECT data FROM diagnostics WHERE session=?",(sid,)).fetchone()
+        return json.loads(row[0]) if row else None
 
     def add_upload(self, uid, name, relative):
         with self.lock, self.db:
@@ -147,7 +157,7 @@ class Store:
                 raise ValueError("Invalid recording directory")
             path.unlink(missing_ok=True)
         with self.lock,self.db:
-            for table in ("events","poses","recording_index"):
+            for table in ("events","poses","recording_index","diagnostics"):
                 self.db.execute(f"DELETE FROM {table} WHERE session=?",(sid,))
             self.db.execute("DELETE FROM sessions WHERE id=?",(sid,))
 
