@@ -28,3 +28,15 @@ const paired={...record,attempts:[a,{...b,start_emitted_mono_ns:600}],feedback_e
 assert.equal(reviewInsights(paired)[0].transitions[0].deliveryBeforeNext,true);
 assert.equal(reviewInsights({...paired,feedback_acks:[{...ack,delivered_mono_ns:700}]})[0].transitions[0].deliveryBeforeNext,false);
 console.log('voice intent, confirmation, PCM and review tests passed');
+
+const {historyTrends}=require('../web/js/review-insights.js');
+const config={coaching:{rules:{experimental_rules_enabled:true},engine:{x:1},config_version:'c-test'},motion:{squat:{start_deg:150}}};
+const qa=(id,index,verdict,severity='low',set=1)=>({rep_id:id,exercise_id:'squat',status:'completed',start_ms:index*1000,end_ms:index*1000+800,meta:{set_id:'set-0-'+set,context_rev:1},quality_event:{stage:'final',assessment_profile_id:'squat_side_v1',checks:[{check_id:'squat_depth',verdict,severity}]}});
+const session=(id,date,attempts,extra={})=>({id,date,created_at:date+'T10:00:00Z',source:'live',synthetic:false,status:'completed',input_kind:'camera',configuration:config,plan:[{exercise:'squat',view:'left_side'}],attempts,...extra});
+const cur=session('current','2026-11-16',[qa('a',1,'fail'),qa('b',2,'fail','high'),qa('c',3,'unknown'),qa('d',4,'pass')]);
+const previous=session('prior','2026-11-15',[qa('p',1,'pass')]);
+const synthetic=session('synth','2026-11-14',[qa('x',1,'pass')],{synthetic:true});
+const other=session('other','2026-11-14',[qa('x',1,'pass')],{plan:[{exercise:'squat',view:'right_side'}]});
+const changed=session('changed','2026-11-14',[qa('x',1,'pass')],{configuration:{...config,coaching:{...config.coaching,rules:{experimental_rules_enabled:false}}}});
+const trend=historyTrends(cur,[cur,previous,synthetic,other,changed])[0];assert.deepEqual(trend.sessions.map(s=>s.id),['prior','current']);assert.equal(trend.sessions[1].unknown,1);assert.equal(trend.representative.rep_id,'b');assert.deepEqual(historyTrends({...cur,synthetic:true},[previous]),[]);assert.equal(historyTrends(cur,[previous],1).length,0);assert.equal(historyTrends({...cur,configuration:null},[previous]).length,0);
+console.log('history comparison and representative clip assertions passed');

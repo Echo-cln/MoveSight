@@ -26,5 +26,53 @@ function reviewInsights(record){
  }
  return [...groups.values()].sort((a,b)=>b.fail-a.fail||a.check_id.localeCompare(b.check_id));
 }
-const api={reviewInsights};if(typeof module!=='undefined')module.exports=api;else root.MoveSightReview=api;
+// Cross-session comparison deliberately uses exact recorded rule/motion settings,
+// input kind, confirmed side and assessment profile. Unknown remains in coverage.
+function canonical(value){
+ if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
+ if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
+ return JSON.stringify(value);
+}
+function compareScope(record){
+ const c=record.configuration?.coaching,m=record.configuration?.motion;
+ if(record.source!=='live'||record.synthetic||!['completed','stopped','ended'].includes(record.status)||!c?.rules||!c?.engine||!c?.config_version||!m||!['camera','video'].includes(record.input_kind))return null;
+ return canonical({rules:c.rules,engine:c.engine,version:c.config_version,motion:m,input:record.input_kind});
+}
+function attemptChecks(record,planIndex=null){
+ const groups=new Map();
+ for(const a of record.attempts||[]){
+  const match=/^set-(\d+)-\d+$/.exec(a.meta?.set_id||'');
+  if(!match||a.status!=='completed'||a.quality_event?.stage!=='final')continue;
+  const index=Number(match[1]),plan=record.plan?.[index],q=a.quality_event;
+  if((planIndex!==null&&index!==planIndex)||!plan||plan.exercise!==a.exercise_id||!['left_side','right_side'].includes(plan.view)||!q.assessment_profile_id)continue;
+  for(const check of q.checks||[]){
+   if(!['pass','fail','unknown'].includes(check.verdict))continue;
+   const key=canonical([a.exercise_id,check.check_id,plan.view,q.assessment_profile_id]);
+   const row=groups.get(key)||{exercise:a.exercise_id,check_id:check.check_id,view:plan.view,profile:q.assessment_profile_id,pass:0,fail:0,unknown:0,representative:null};
+   row[check.verdict]++;
+   if(check.verdict==='fail'){
+    const rank={high:3,medium:2,low:1}[check.severity]||0;
+    if(!row.representative||rank>row.representative.rank||rank===row.representative.rank&&a.start_ms<row.representative.start_ms)
+     row.representative={rep_id:a.rep_id,start_ms:a.start_ms,end_ms:a.end_ms,rank};
+   }
+   groups.set(key,row);
+  }
+ }
+ return groups;
+}
+function historyTrends(record,records,planIndex=null){
+ const scope=compareScope(record);if(!scope)return [];
+ const current=attemptChecks(record,planIndex);
+ const when=Date.parse(record.created_at);if(!Number.isFinite(when))return [];
+ const seen=new Set([record.id]);const history=[];
+ for(const prior of [...(records||[])].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))){
+  const time=Date.parse(prior.created_at);
+  if(!prior.id||seen.has(prior.id)||!Number.isFinite(time)||time>=when||compareScope(prior)!==scope)continue;
+  seen.add(prior.id);history.push({record:prior,checks:attemptChecks(prior)});
+ }
+ const entry=(r,c)=>({id:r.id,date:r.date,created_at:r.created_at,pass:c.pass,fail:c.fail,unknown:c.unknown});
+ return [...current].map(([key,row])=>({...row,sessions:[...history.filter(h=>h.checks.has(key)).slice(0,4).reverse().map(h=>entry(h.record,h.checks.get(key))),entry(record,row)]}))
+  .sort((a,b)=>b.fail-a.fail||a.check_id.localeCompare(b.check_id)||a.view.localeCompare(b.view));
+}
+const api={reviewInsights,historyTrends};if(typeof module!=='undefined')module.exports=api;else root.MoveSightReview=api;
 })(typeof window!=='undefined'?window:globalThis);

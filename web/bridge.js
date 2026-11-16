@@ -341,12 +341,36 @@
     $('analysisContent').append(section);
     renderFeedbackAudit(section,r);
     const insight=document.createElement('section');insight.className='live-feedback-audit';const head=document.createElement('h3');head.textContent='动作质量趋势与下一次训练重点';insight.append(head);const note=document.createElement('p');note.textContent='仅统计完整动作的最终检查，未知不参与通过率；连续动作变化不证明由纠错导致。实验规则尚未验证。';insight.append(note);const rows=window.MoveSightReview.reviewInsights(r);for(const row of rows){if(ui.reportFilter!=='all'&&r.plan[+ui.reportFilter]?.exercise!==row.exercise)continue;const item=document.createElement('details');const sum=document.createElement('summary');sum.textContent=(row.exercise==='squat'?'深蹲':'俯卧撑')+' · '+(checkNames[row.check_id]||row.check_id)+' · '+row.fail+' 次未通过 / '+row.unknown+' 次未知';item.append(sum);const text=document.createElement('p');text.textContent='已判定 '+(row.pass+row.fail)+' 次；'+(row.pass+row.fail?'通过率 '+Math.round(row.pass/(row.pass+row.fail)*100)+'%':'证据不足')+'。连续可比失败→通过 '+row.transitions.filter(t=>t.verdict==='pass').length+' / '+row.transitions.length+' 对；其中下一动作开始前有投递回执 '+row.transitions.filter(t=>t.deliveryBeforeNext).length+' 对，随后通过 '+row.transitions.filter(t=>t.deliveryBeforeNext&&t.verdict==='pass').length+' 对。';item.append(text);const tip=document.createElement('p');tip.textContent=row.fail?'下次重点复核该检查项，优先回看实际未通过的动作；不把实验规则当成医学建议。':'若未知较多，优先改善机位和可见度。';item.append(tip);insight.append(item);}if(!rows.length){const empty=document.createElement('p');empty.textContent='没有可比较的完整动作检查。';insight.append(empty);}section.append(insight);
+    renderHistoryTrends(section,r);
     if(r.synthetic)section.querySelector('h2').textContent='合成尝试与检查证据（非真人）';
     const observed=Object.entries(r.observation_reasons||{});
     if(observed.length){const p=document.createElement('p');p.className='live-disclosure';p.textContent='观察与计数门控：'+observed.map(([code,n])=>`${reason(code)}（${n} 帧）`).join('；');section.prepend(p);}
     $('liveWholeReplay').onclick=()=>ui.route('replay');
     $('liveDeleteRecord').onclick=async()=>{if(!confirm('永久删除这次本地训练记录、骨架和录像？原始导入视频不会删除。'))return;try{await api(`/api/sessions/${r.id}`,{method:'DELETE'});await records();ui.deletedRecord();ui.toast('本地训练记录已删除');}catch(e){ui.toast(e.message);}};
     if(ui.reportFilter!=='all'){const view=r.plan[+ui.reportFilter]?.view;document.querySelectorAll('#analysisContent .report-summary-meta span').forEach(e=>{if(e.textContent.startsWith('机位：'))e.textContent='机位：'+({left_side:'身体左侧面',right_side:'身体右侧面',front:'正面',unknown:'未确认'}[view]||'未确认');});}
+  }
+  function renderHistoryTrends(section,r){
+    const block=document.createElement('section');block.className='live-feedback-audit';
+    const heading=document.createElement('h3');heading.textContent='同配置历史对照与重点回看';block.append(heading);
+    const note=document.createElement('p');note.textContent='仅比较本机真实记录中相同动作、检查、确认侧面、输入类型与规则/运动配置；最近最多 5 场。通过率只包含已判定样本，未知另列。历史关联不代表因果或医学结论。';block.append(note);
+    const rows=window.MoveSightReview.historyTrends(r,window.MoveSightLiveRecords,ui.reportFilter==='all'?null:+ui.reportFilter);
+    for(const row of rows){
+      const item=document.createElement('details');const title=document.createElement('summary');
+      title.textContent=(row.exercise==='squat'?'深蹲':'俯卧撑')+' · '+(checkNames[row.check_id]||row.check_id)+' · '+(row.view==='left_side'?'左侧面':'右侧面');
+      item.append(title);
+      if(row.sessions.length<2){const hint=document.createElement('p');hint.textContent='尚无同配置可比历史；不生成跨次改善结论。';item.append(hint);}
+      const table=document.createElement('table');table.className='live-trend-table';
+      const head=document.createElement('thead');const hr=document.createElement('tr');
+      for(const label of ['训练','通过率','已判定','未知']){const th=document.createElement('th');th.textContent=label;hr.append(th);}head.append(hr);table.append(head);
+      const body=document.createElement('tbody');
+      for(const s of row.sessions){const tr=document.createElement('tr'),n=s.pass+s.fail;
+        for(const value of [s.id===r.id?'本次':(s.date||s.created_at.slice(0,10)),n?Math.round(s.pass/n*100)+'%':'—',n+' 次',s.unknown+' 次']){const td=document.createElement('td');td.textContent=value;tr.append(td);}body.append(tr);
+      }table.append(body);item.append(table);
+      if(row.representative){const idx=r.reps.findIndex(x=>x.rep_id===row.representative.rep_id);if(idx>=0){const btn=document.createElement('button');btn.className='btn outline small';btn.textContent='回看代表性未通过动作 ↗';btn.onclick=()=>ui.openRep(idx);item.append(btn);const detail=document.createElement('p');detail.textContent='选择规则：最终检查为 fail；优先更高严重度，同级选择最早完整动作。';item.append(detail);}}
+      block.append(item);
+    }
+    if(!rows.length){const empty=document.createElement('p');empty.textContent='没有满足同配置对照条件的真实完整动作；示例、合成验收、缺少配置或最终检查的记录不参与。';block.append(empty);}
+    section.append(block);
   }
   function renderFeedbackAudit(section,r){
     const label={displayed:'已显示',started:'已开始播放',completed:'浏览器报告播放完成',cancelled:'已取消',failed:'执行失败'};
