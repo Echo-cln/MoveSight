@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-16",
+  "D_commits": [
+    "723185da165032313120758e72ed0287cb0c5a53",
+    "78b6eac"
+  ],
+  "local_tests": {
+    "total": 307,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "command": "python scripts/run_c_tests.py",
+    "application_tests": 17,
+    "D_original_api_tests": 3
+  },
+  "javascript_syntax": [
+    "node --check web/js/app.js",
+    "node --check web/js/backend.js",
+    "node --check web/bridge.js"
+  ],
+  "real_public_video": {
+    "source": "https://github.com/david-dabert/workout-vision/blob/main/public/demo/bodyweight-squat-9.mp4",
+    "sha256": "64f658274e6c6d05242122293d63f7ceac725ad83ec1856db5d9b27b61a47a3c",
+    "input_view": "front",
+    "processed_frames": 830,
+    "completed_reps": 0,
+    "observation_reasons": {
+      "UNSUPPORTED_VIEW": 830
+    },
+    "A_model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "recorded_frames": 830,
+    "index_rows": 830,
+    "browser_playback": {
+      "readyState": 4,
+      "duration_seconds": 27.666313,
+      "seek_verified_seconds": 24.87,
+      "error": null
+    },
+    "browser_pause_resume": true,
+    "browser_page_reload": true,
+    "server_restart_reopens_recording": true,
+    "latest_D_modular_assets_verified": true
+  },
+  "synthetic_ui_case": {
+    "synthetic": true,
+    "input": "synthetic A fixture; actual B/C implementations",
+    "completed_reps": 1,
+    "final_quality": [
+      "pass"
+    ],
+    "checks": [
+      {
+        "squat_depth": "pass",
+        "squat_torso_control": "pass"
+      }
+    ],
+    "browser_rep_click_to_skeleton_replay": true,
+    "browser_source_label": "合成验收（非真人效果）",
+    "reproduce": "python tests/support/web_fixture_server.py; open 127.0.0.1:8878"
+  },
+  "D_diagnostics": {
+    "browser_checked": true,
+    "exercise_ids": [
+      "squat",
+      "pushup"
+    ],
+    "counts_completed_each": 1,
+    "safe_final_quality": "unknown",
+    "synthetic": true,
+    "persisted_to_training": false,
+    "audio_played": false
+  },
+  "limitations": [
+    "No usable camera on this machine; no human side-view camera acceptance.",
+    "Front-view video verifies observation, rejection and product integration, not side-view accuracy.",
+    "Experimental quality thresholds are not human-validated form assessment.",
+    "Live voice feedback delivery and Windows installer/cross-machine acceptance remain pending."
+  ]
+}
