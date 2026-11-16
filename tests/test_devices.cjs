@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {normalize,capability}=require('../web/js/devices.js');
+assert.equal(normalize({camera:99,view:'wrong',mirror:'false'}).camera,0);
+assert.equal(normalize({view:'front'}).view,'front');
+assert.equal(normalize({mirror:false,camera:'2'}).mirror,false);
+assert.equal(normalize({camera:'2'}).camera,2);
+assert.equal(capability('front').count,false);
+assert.equal(capability('unknown').count,false);
+assert.equal(capability('left_side').count,true);
+assert.equal(capability('right_side',[{view:'front'}]).count,false);
+console.log('device preferences and counting capabilities passed');
