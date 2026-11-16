@@ -41,7 +41,10 @@ class VoiceInput {
  async start(){
   if(this.stream||this.starting)return;const g=++this.generation;this.starting=true;
   try{
-   const status=await this.opts.status();if(!status.available)throw Error('请先安装本地 sherpa-onnx 及中文模型');
+   const status=await this.opts.status();if(g!==this.generation)return;if(!status.available)throw Error('请先安装本地 sherpa-onnx 及中文模型');
+   this.opts.message('正在加载本地中文语音模型…');
+   if(this.opts.prepare){const abort=new AbortController();this.abort=abort;const timer=setTimeout(()=>abort.abort(),30000);try{await this.opts.prepare(abort.signal);}finally{clearTimeout(timer);if(this.abort===abort)this.abort=null;}}
+   if(g!==this.generation)return;
    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false});
    if(g!==this.generation){stream.getTracks().forEach(t=>t.stop());return;}this.stream=stream;
    const ctx=new AudioContext();this.context=ctx;await ctx.audioWorklet.addModule('/js/voice-worklet.js');await ctx.resume();

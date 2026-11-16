@@ -29,6 +29,7 @@ class LocalASRTests(unittest.TestCase):
                 calls.append(kwargs)
                 return Recognizer()
             asr=LocalASR(root,factory=factory)
+            self.assertTrue(asr.prepare()["loaded"])
             self.assertEqual(asr.decode(bytes(3200))["text"],"动见下一组")
             self.assertTrue(asr.decode(bytes(3200))["offline"])
             self.assertEqual(len(calls),1)

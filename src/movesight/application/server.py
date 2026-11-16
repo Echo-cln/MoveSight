@@ -198,7 +198,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             path=urlsplit(self.path).path
-            if path=="/api/voice/recognize":
+            if path=="/api/voice/prepare":
+                self._body()
+                self._json(self.server.asr.prepare())
+            elif path=="/api/voice/recognize":
                 from .local_asr import MAX_BYTES
                 if self.headers.get("Content-Type")!="application/octet-stream":
                     raise ValueError("Expected PCM audio")

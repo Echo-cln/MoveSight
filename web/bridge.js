@@ -14,14 +14,14 @@
   let ui, token='', connected=false, syntheticService=false, activeSid=null, snapshot=null, polling=false, pending=null, uploadId=null, uploadFile=null;
   let replaySession=null, replayVideo=null, replayPlaying=false, replayFrame=null, poseRequest=0, lastPoseRequest=0, lost=0;
   window.MoveSightLiveRecords=[];
-  let voiceInput=null,voiceConfirm=null,voiceCommand=null,voiceTail=0,voiceEpoch=0,voiceReply=null,ignoredCandidate='';
+  let voiceInput=null,voiceConfirm=null,voiceCommand=null,voiceTail=0,voiceEpoch=0,voiceReply=null,voiceReplyTimer=null,flowTimer=null,ignoredCandidate='';
   const voiceMessage=text=>{if($('liveVoiceStatus'))$('liveVoiceStatus').textContent=text;};
   function blockVoice(keepConfirmation=false){voiceTail=performance.now()+800;voiceEpoch++;if(!keepConfirmation)voiceConfirm=null;voiceInput?.reset();}
-  function stopVoice(text){voiceConfirm=null;voiceCommand=null;if(voiceReply){voiceReply=null;window.speechSynthesis?.cancel();blockVoice();}voiceInput?.stop(text);if($('liveMicToggle'))$('liveMicToggle').checked=false;}
+  function stopVoice(text){voiceConfirm=null;voiceCommand=null;if(voiceReply){clearTimeout(voiceReplyTimer);voiceReply=null;window.speechSynthesis?.cancel();blockVoice();}voiceInput?.stop(text);if($('liveMicToggle'))$('liveMicToggle').checked=false;}
   const voiceBlocked=()=>!!(voiceReply||flowUtterance||correctionVoice||window.speechSynthesis?.speaking||performance.now()<voiceTail||document.hidden||pending||lost||!realCurrent()||ui.lastRoute!=='training');
   const voiceKey=()=>snapshot?window.MoveSightVoice.stateKey(snapshot)+'|'+voiceEpoch:'';
   let flowEnabled=false, flowPrevious=null, flowUtterance=null, flowGeneration=0;
-  function cancelFlow(){flowGeneration++;if(flowUtterance&&window.speechSynthesis){blockVoice();window.speechSynthesis.cancel();}flowUtterance=null;}
+  function cancelFlow(){clearTimeout(flowTimer);flowGeneration++;if(flowUtterance&&window.speechSynthesis){blockVoice();window.speechSynthesis.cancel();}flowUtterance=null;}
   function flowVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^zh(?:-|_|$)/i.test(v.lang));}
   function flowStatus(text){const el=$('liveFlowStatus');if(el)el.textContent=text;}
   function speakFlow(text){
@@ -33,17 +33,18 @@
     const utterance=new SpeechSynthesisUtterance(text);utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=1;
     blockVoice();flowUtterance=utterance;
     utterance.onstart=()=>{if(generation===flowGeneration)flowStatus('正在播报训练流程');};
-    utterance.onend=()=>{if(generation===flowGeneration){flowUtterance=null;blockVoice();flowStatus('流程语音已开启');}};
-    utterance.onerror=()=>{if(generation===flowGeneration){flowUtterance=null;blockVoice();flowStatus('语音不可用，继续使用屏幕提示');}};
-    try{window.speechSynthesis.speak(utterance);}catch(e){flowStatus('语音不可用，继续使用屏幕提示');}
+    utterance.onend=()=>{if(generation===flowGeneration){clearTimeout(flowTimer);flowUtterance=null;blockVoice();flowStatus('流程语音已开启');}};
+    utterance.onerror=()=>{if(generation===flowGeneration){clearTimeout(flowTimer);flowUtterance=null;blockVoice();flowStatus('语音不可用，继续使用屏幕提示');}};
+    flowTimer=setTimeout(()=>{if(generation===flowGeneration){cancelFlow();flowStatus('播报超时，继续使用屏幕提示');}},15000);
+    try{window.speechSynthesis.speak(utterance);}catch(e){cancelFlow();flowStatus('语音不可用，继续使用屏幕提示');}
   }
   function speakVoiceReply(text,confirming=false){
     voiceMessage(text);
     if(!voiceInput?.stream||!flowEnabled||correctionVoice||!flowVoice()||document.hidden||syntheticService)return;
     const saved=confirming?voiceConfirm:null;cancelFlow();blockVoice(true);voiceConfirm=saved;
     const utterance=new SpeechSynthesisUtterance(text);utterance.voice=flowVoice();utterance.lang=utterance.voice.lang;voiceReply=utterance;
-    const finish=()=>{if(voiceReply!==utterance)return;voiceReply=null;blockVoice(true);if(saved&&voiceConfirm===saved){if(saved.key===window.MoveSightVoice.stateKey(snapshot))saved.until=performance.now()+12000;else voiceConfirm=null;}};
-    utterance.onend=finish;utterance.onerror=finish;try{window.speechSynthesis.speak(utterance);}catch{finish();}
+    const finish=()=>{if(voiceReply!==utterance)return;clearTimeout(voiceReplyTimer);voiceReply=null;blockVoice(true);if(saved&&voiceConfirm===saved){if(saved.key===window.MoveSightVoice.stateKey(snapshot))saved.until=performance.now()+12000;else voiceConfirm=null;}};
+    utterance.onend=finish;utterance.onerror=finish;voiceReplyTimer=setTimeout(()=>{if(voiceReply===utterance){window.speechSynthesis?.cancel();finish();}},15000);try{window.speechSynthesis.speak(utterance);}catch{finish();}
   }
   function observeFlow(s){
     const previous=flowPrevious;flowPrevious=s;
@@ -220,7 +221,7 @@
   async function command(action,ask=false,viaVoice=false) {
     if(!realCurrent()||pending)return;
     if(ask&&!confirm(action==='stop'?'结束真实训练并保存实际结果？进行中的半次动作不会算作完成。':'继续将关闭当前尝试，并保留已完成次数。确认切换？'))return;
-    const sid=activeSid,id=crypto.randomUUID();pending=id;if(viaVoice)voiceCommand={id,action};voiceConfirm=null;if(voiceReply){voiceReply=null;window.speechSynthesis?.cancel();blockVoice();}cancelFlow();cancelCorrection('USER_CONTROL');
+    const sid=activeSid,id=crypto.randomUUID();pending=id;if(viaVoice)voiceCommand={id,action};voiceConfirm=null;if(voiceReply){clearTimeout(voiceReplyTimer);voiceReply=null;window.speechSynthesis?.cancel();blockVoice();}cancelFlow();cancelCorrection('USER_CONTROL');
     try{
       const result=await api(`/api/sessions/${sid}/control`,{method:'POST',json:{action,command_id:id,expected_context_rev:snapshot.context_rev}});
       if(result.result==='accepted'){pending=null;if(viaVoice)voiceMessage('结束请求已接受，等待保存报告');}
@@ -454,7 +455,7 @@
     const coach=document.createElement('div');coach.id='liveCoachControls';coach.className='visual-options';coach.hidden=true;
     coach.innerHTML='<label class="check-option"><input type="checkbox" id="liveFlowToggle">流程语音</label><label class="check-option"><input type="checkbox" id="liveCorrectionVoice">动作纠错语音</label><label class="check-option"><input type="checkbox" id="liveMicToggle">本地语音控制</label><span id="liveVoiceStatus" class="small-print" role="status">麦克风已关闭</span><span id="liveFlowStatus" class="small-print" role="status">流程语音已关闭</span>';
     document.querySelector('#page-training .visual-options').after(coach);
-    voiceInput=new window.MoveSightVoice.VoiceInput({status:()=>api('/api/voice/status'),recognize:(body,signal)=>api('/api/voice/recognize',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body,signal}),blocked:voiceBlocked,key:voiceKey,message:text=>{voiceMessage(text);if(!voiceInput?.stream&&!voiceInput?.starting)$('liveMicToggle').checked=false;},result:async(text,key)=>{
+    voiceInput=new window.MoveSightVoice.VoiceInput({status:()=>api('/api/voice/status'),prepare:signal=>api('/api/voice/prepare',{method:'POST',json:{},signal}),recognize:(body,signal)=>api('/api/voice/recognize',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body,signal}),blocked:voiceBlocked,key:voiceKey,message:text=>{voiceMessage(text);if(!voiceInput?.stream&&!voiceInput?.starting)$('liveMicToggle').checked=false;},result:async(text,key)=>{
       if(key!==voiceKey()||voiceBlocked())return;
       const action=window.MoveSightVoice.parseVoice(text);
       if(!action){voiceMessage('未识别到唤醒指令，请说“动见，下一组”');return;}
