@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-16",
+  "scope": "Local A/B/C acceptance preview; D frontend integration deferred until D source is pushed",
+  "python": "3.13.17",
+  "local_tests": {
+    "run": 287,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "preview_tests": 13,
+    "command": "python scripts/run_c_tests.py"
+  },
+  "real_video": {
+    "status": "ended",
+    "detail": "视频播放结束",
+    "processed": 830,
+    "completed": 0,
+    "attempts": 0,
+    "fps": 64.10665518467246,
+    "options": {
+      "exercise": "squat",
+      "view": "front",
+      "experimental": false
+    },
+    "input_kind": "local_video",
+    "recording_enabled": false,
+    "observation_reasons": [],
+    "motion_reasons": [
+      "UNSUPPORTED_VIEW"
+    ],
+    "motion_input_view": "front",
+    "experimental_rules": false
+  },
+  "video_source": "https://github.com/david-dabert/workout-vision/blob/main/public/demo/bodyweight-squat-9.mp4",
+  "video_sha256": "64f658274e6c6d05242122293d63f7ceac725ad83ec1856db5d9b27b61a47a3c",
+  "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+  "camera": {
+    "result": "CAMERA_OPEN_FAILED: 0",
+    "pnp_camera_image_devices": 0,
+    "human_acceptance": "not_performed; user confirmed this machine cannot use a camera"
+  },
+  "limitations": [
+    "Front-view real video verifies rendering and unsupported-view rejection only, not side-view count accuracy.",
+    "Synthetic pass/fail/unknown regression is not validation of form-assessment accuracy.",
+    "No camera recordings or screenshots saved; no audio played.",
+    "D source absent in visible branches/PRs; application remains a placeholder; no claim of a complete D product."
+  ]
+}
