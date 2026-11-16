@@ -55,12 +55,11 @@ def lifecycle_rows(config, switch=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--c-root', type=Path, required=True)
+    parser.add_argument('--c-root', type=Path, default=REPO)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     # Only add C's module directory. Public contracts and B stay from this repo.
-    import movesight.coaching
-    movesight.coaching.__path__.insert(0, str(args.c_root/'src/movesight/coaching'))
+    movesight.__path__.insert(0, str(args.c_root/'src/movesight'))
     from movesight.coaching.config import load_config
     from movesight.coaching.demo import execute_stream
     config = load_config(args.c_root/'configs/safe.json')

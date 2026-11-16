@@ -1,6 +1,7 @@
 param(
     [switch]$Test,
     [switch]$Evaluate,
+    [switch]$Suggest,
     [string[]]$Events,
     [string]$Labels,
     [ValidateSet('motion', 'c-replay')][string]$Format = 'motion',
@@ -41,6 +42,7 @@ if ($Evaluate) {
     if ($Output) { $moduleArgs += @('--output', $Output) }
     $moduleArgs += @('--format', $Format)
     if ($CoachingConfig) { $moduleArgs += @('--coaching-config', $CoachingConfig) }
+    if ($Suggest) { $moduleArgs += '--suggest' }
 }
 # Explicit source path also supports the isolated official embedded Python;
 # no pip installation, environment-variable changes or global settings needed.

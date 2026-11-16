@@ -15,6 +15,7 @@ from movesight.contracts import (
     MotionResult, PoseFrame, RepEvent, SetContext, validate,
 )
 from .geometry import select_signal
+from .candidate import ActionCandidateDetector
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,6 +37,7 @@ class MotionConfig:
     visibility_min: float = 0.5
     presence_min: float = 0.5
     min_segment_ratio: float = 0.02
+    suggest_actions: bool = False
     ready_hold_ms: int = 200
     start_hold_ms: int = 80
     min_cycle_ms: int = 800
@@ -46,6 +48,8 @@ class MotionConfig:
     supported_views: tuple[str, ...] = ("left_side", "right_side")
 
     def __post_init__(self):
+        if type(self.suggest_actions) is not bool:
+            raise ValueError("suggest_actions must be a boolean")
         for name in ("ready_hold_ms", "start_hold_ms", "min_cycle_ms", "max_cycle_ms", "max_gap_ms"):
             value = getattr(self, name)
             if type(value) is not int or value <= 0:
@@ -86,6 +90,9 @@ class BaselineMotionEngine:
         self._barrier_ms = self._barrier_frame = -1
         self._suspended: str | None = None
         self._confirmed_view = None
+        self._detector = ActionCandidateDetector(self.config.visibility_min,
+                self.config.presence_min, self.config.min_segment_ratio)
+        self._suggestion = None
         self._clear_cycle()
 
     def _clear_cycle(self):
@@ -127,6 +134,8 @@ class BaselineMotionEngine:
                 self._barrier_ms = self._barrier_frame = -1
         self._context = context
         self._suspended = None
+        self._detector.reset()
+        self._suggestion = None
         self._clear_cycle()
 
     def _check_context(self, context):
@@ -175,6 +184,7 @@ class BaselineMotionEngine:
                      "Changing the confirmed camera view requires a new set_id")
             self._confirmed_view = pose.view
         self._last_frame = frame
+        self._suggestion = self._detector.observe(pose) if self.config.suggest_actions else None
         events = []
         if (self._last_good is not None
                 and frame.t_ms - self._last_good.t_ms > self.config.max_gap_ms):
@@ -255,7 +265,7 @@ class BaselineMotionEngine:
             phase_started_ms=None if unknown else self._phase_at,
             active_rep_id=self._active[0] if self._active else None,
             completed_reps=self.completed_reps, can_count=can_count, reason_codes=reasons,
-            candidate_exercise_id=None, candidate_confidence=None,
+            candidate_exercise_id=self._suggestion, candidate_confidence=None,
         ), tuple(events))
 
     def flush(self, boundary: Boundary, context: SetContext) -> tuple[RepEvent, ...]:

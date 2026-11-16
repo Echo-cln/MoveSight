@@ -27,12 +27,12 @@ def replay_rows(poses, context, coaching_config, *, synthetic, config=None):
     def new_id():
         nonlocal counter
         counter += 1
-        return str(uuid5(NAMESPACE_URL, f"movesight-b-v0.2:{fingerprint}:{counter}"))
+        return str(uuid5(NAMESPACE_URL, f"movesight-b-v0.3:{fingerprint}:{counter}"))
     engine = BaselineMotionEngine(config, clock_ns=lambda: now, id_factory=new_id)
     engine.reset(context)
     yield {"kind": "header", "schema_version": "2.0.0", "synthetic": synthetic,
            "coaching_config": coaching_config, "session_config_hash": context.config_hash,
-           "motion_version": "0.2.0", "motion_config": asdict(config),
+           "motion_version": "0.3.0", "motion_config": asdict(config),
            "clock_policy": "rebased_offline_simulated_not_latency_measurement",
            "id_prefix": f"b-{fingerprint[:12]}"}
     yield {"kind": "context", "now_ns": 0, "context": asdict(context)}

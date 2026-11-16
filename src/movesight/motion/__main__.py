@@ -9,7 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from movesight.contracts import Boundary, ContractError, FrameMeta, Landmark, PoseFrame, SetContext
-from .engine import BaselineMotionEngine
+from .engine import BaselineMotionEngine, MotionConfig
 from .synthetic import demo_context, demo_poses
 from .io import atomic_output, loads
 from .replay import replay_rows
@@ -40,6 +40,7 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, help="New output JSONL file; refuses to overwrite")
     parser.add_argument("--format", choices=("motion", "c-replay"), default="motion")
     parser.add_argument("--coaching-config", type=Path, help="C config JSON, required for c-replay")
+    parser.add_argument("--suggest", action="store_true", help="Experimental action candidates; never auto-switches the set")
     args = parser.parse_args(argv)
     if args.poses and not args.context:
         parser.error("--poses requires --context")
@@ -54,7 +55,8 @@ def main(argv=None):
             data["required_check_ids"] = tuple(data["required_check_ids"])
             context = SetContext(**data)
             poses = read_poses(args.poses)
-        engine = BaselineMotionEngine()
+        config = MotionConfig(suggest_actions=args.suggest)
+        engine = BaselineMotionEngine(config)
         engine.reset(context)
         destination = atomic_output(args.output) if args.output else nullcontext(sys.stdout)
         with destination as out:
@@ -64,10 +66,11 @@ def main(argv=None):
                 cfg = loads(args.coaching_config.read_text(encoding="utf-8-sig"))
                 if type(cfg) is not dict:
                     raise ValueError("Coaching config must be a JSON object")
-                for row in replay_rows(poses, context, cfg, synthetic=bool(args.demo)):
+                for row in replay_rows(poses, context, cfg, synthetic=bool(args.demo), config=config):
                     write(row)
                 return 0
-            write({"kind": "input", "synthetic": bool(args.demo), "context": asdict(context)})
+            write({"kind": "input", "synthetic": bool(args.demo), "context": asdict(context),
+                   "motion_config": asdict(config)})
             last = None
             for pose in poses:
                 result = engine.process(pose, context)
