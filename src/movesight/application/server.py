@@ -13,7 +13,7 @@ from .storage import Store, dumps
 
 MAX_UPLOAD = 1024 * 1024 * 1024
 STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css",
-    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js", "/js/voice-control.js":"js/voice-control.js", "/js/voice-worklet.js":"js/voice-worklet.js", "/js/review-insights.js":"js/review-insights.js", "/js/live-coach.js":"js/live-coach.js",
+    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js", "/js/devices.js":"js/devices.js", "/js/voice-control.js":"js/voice-control.js", "/js/voice-worklet.js":"js/voice-worklet.js", "/js/review-insights.js":"js/review-insights.js", "/js/live-coach.js":"js/live-coach.js",
     "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
 
 
