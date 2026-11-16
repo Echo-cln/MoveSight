@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-14",
+  "overall_verdict": "WARN",
+  "freeze_boundary_remediation_verdict": "PASS",
+  "requested_model": "gpt-6-astra",
+  "requested_reasoning": "ultra",
+  "reported_model": null,
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "auditor_task": "/root/experiment_audit",
+  "executor_issued_verdict": false,
+  "reports": {
+    "EXPERIMENT_AUDIT_original.md": "7f0e07e98df0a5c93a296de6520e666c2ea10a1a61452f324bb1f604e4daea4f",
+    "EXPERIMENT_AUDIT_original.json": "e2f60879843b1bb973ccbbcc7850cfdb4226ff0dff86cec49cb355aa429c9ed8",
+    "EXPERIMENT_AUDIT_remediation.md": "60b25b353446da3b6d097b8a5838da4b23fe740516a02e99bcd86781a035334d",
+    "EXPERIMENT_AUDIT_remediation.json": "9cf0f219a3b9c4b7848f4a438a29a70e62725a2b6015bf7d065b134a51a7ce56"
+  },
+  "original_category_status": {
+    "A_ground_truth": "WARN",
+    "B_metrics": "PASS",
+    "C_existence_and_freezing": "WARN",
+    "D_execution": "PASS",
+    "E_scope": "WARN",
+    "F_evaluation_type": "PASS"
+  },
+  "remaining_limits": [
+    "Historical complete adapter freeze was not established",
+    "Foreshortened limb observability needs a new development round",
+    "Personal reference subject/camera binding is a caller integration obligation",
+    "Reused people and exposed model proxy labels do not establish independent accuracy",
+    "New transfer record has no shallow-squat failure references",
+    "Torso and symmetry have no negative model references",
+    "A/B/D integration deferred by user"
+  ]
+}

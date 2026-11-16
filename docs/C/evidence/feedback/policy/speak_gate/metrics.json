@@ -1,0 +1,142 @@
+{
+  "channels": {
+    "text": {
+      "actually_started_or_displayed": 0,
+      "cancelled_after_start": 0,
+      "matching": {
+        "f1": null,
+        "false_requests_per_labeled_minute": 0.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "request_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "requests": 0,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    },
+    "voice": {
+      "actually_started_or_displayed": 10,
+      "cancelled_after_start": 0,
+      "matching": {
+        "f1": 1.0,
+        "false_requests_per_labeled_minute": 0.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 10
+      },
+      "request_to_execution_ms": {
+        "max": 100.0,
+        "n": 10,
+        "p50": 100.0,
+        "p95": 100.0
+      },
+      "requests": 10,
+      "source_capture_to_execution_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "source_capture_to_request_ms": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "without_execution_receipt": 0
+    }
+  },
+  "executed_after_ttl": 0,
+  "labeled_exposure_ms": 60000,
+  "latency_definition": "same-machine monotonic clocks; displayed/started only, completed is not onset",
+  "limitations": [
+    "request matching measures source association, not physical speech timing",
+    "camera latency requires genuine capture timestamps; offline/synthetic times are not real camera latency",
+    "targets and labeled exposure must cover the entire evaluated request population"
+  ],
+  "matches": [
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000003",
+      "label_id": "target-0",
+      "source_t_ms": 0
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000068",
+      "label_id": "target-6000",
+      "source_t_ms": 6100
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000133",
+      "label_id": "target-12000",
+      "source_t_ms": 12200
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000198",
+      "label_id": "target-18000",
+      "source_t_ms": 18300
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000263",
+      "label_id": "target-24000",
+      "source_t_ms": 24400
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000328",
+      "label_id": "target-30000",
+      "source_t_ms": 30500
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000393",
+      "label_id": "target-36000",
+      "source_t_ms": 36600
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000458",
+      "label_id": "target-42000",
+      "source_t_ms": 42700
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000523",
+      "label_id": "target-48000",
+      "source_t_ms": 48800
+    },
+    {
+      "channel": "voice",
+      "feedback_id": "speak_gate-feedback-000588",
+      "label_id": "target-54000",
+      "source_t_ms": 54900
+    }
+  ],
+  "matching_definition": "one-to-one maximum cardinality; scope+template+channel; source_t_ms in expanded half-open desired-request interval",
+  "tolerance_ms": 1000
+}

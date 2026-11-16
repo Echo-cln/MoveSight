@@ -1,0 +1,236 @@
+{
+  "actual_audio_played": false,
+  "counts": {
+    "aborted_count": 1,
+    "completed_count": 12,
+    "fail_count": 6,
+    "incomplete_count": 0,
+    "not_scored_count": 1,
+    "pass_count": 4,
+    "pending_quality_count": 0,
+    "unknown_count": 2
+  },
+  "delivery_receipts_are_simulated": true,
+  "experimental_rules_enabled": true,
+  "feedback_request_count": 6,
+  "origin": "offline_protocol_replay",
+  "quality_event_count": 17,
+  "rep_results": [
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": null,
+          "verdict": "pass"
+        }
+      ],
+      "overall": "pass",
+      "profile": "squat_side_demo_v1",
+      "rep_id": "demo-rep-1",
+      "set_id": "demo-set-1"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      ],
+      "overall": "fail",
+      "profile": "squat_side_demo_v1",
+      "rep_id": "demo-rep-2",
+      "set_id": "demo-set-2"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": "LOW_VISIBILITY",
+          "verdict": "unknown"
+        }
+      ],
+      "overall": "unknown",
+      "profile": "squat_side_demo_v1",
+      "rep_id": "demo-rep-3",
+      "set_id": "demo-set-3"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": null,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "squat_torso_control",
+          "reason_code": "LOW_VISIBILITY",
+          "verdict": "unknown"
+        }
+      ],
+      "overall": "unknown",
+      "profile": "squat_side_v1",
+      "rep_id": "demo-rep-4",
+      "set_id": "demo-set-4"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "reason_code": null,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "reason_code": null,
+          "verdict": "pass"
+        }
+      ],
+      "overall": "pass",
+      "profile": "pushup_side_v1",
+      "rep_id": "demo-rep-5",
+      "set_id": "demo-set-5"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "reason_code": null,
+          "verdict": "pass"
+        }
+      ],
+      "overall": "fail",
+      "profile": "pushup_side_v1",
+      "rep_id": "demo-rep-6",
+      "set_id": "demo-set-6"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "reason_code": null,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      ],
+      "overall": "fail",
+      "profile": "pushup_side_v1",
+      "rep_id": "demo-rep-7",
+      "set_id": "demo-set-7"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": "EVALUATION_INCOMPLETE",
+          "verdict": "unknown"
+        }
+      ],
+      "overall": "not_scored",
+      "profile": "squat_side_demo_v1",
+      "rep_id": "demo-rep-8",
+      "set_id": "demo-set-8"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": null,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "squat_torso_control",
+          "reason_code": null,
+          "verdict": "pass"
+        }
+      ],
+      "overall": "pass",
+      "profile": "squat_side_v1",
+      "rep_id": "demo-rep-9",
+      "set_id": "demo-set-9"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_depth",
+          "reason_code": null,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "squat_torso_control",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      ],
+      "overall": "fail",
+      "profile": "squat_side_v1",
+      "rep_id": "demo-rep-10",
+      "set_id": "demo-set-10"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_knee_alignment",
+          "reason_code": null,
+          "verdict": "pass"
+        },
+        {
+          "check_id": "squat_symmetry",
+          "reason_code": null,
+          "verdict": "pass"
+        }
+      ],
+      "overall": "pass",
+      "profile": "squat_front_v1",
+      "rep_id": "demo-rep-11",
+      "set_id": "demo-set-11"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_knee_alignment",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        {
+          "check_id": "squat_symmetry",
+          "reason_code": null,
+          "verdict": "pass"
+        }
+      ],
+      "overall": "fail",
+      "profile": "squat_front_v1",
+      "rep_id": "demo-rep-12",
+      "set_id": "demo-set-12"
+    },
+    {
+      "checks": [
+        {
+          "check_id": "squat_knee_alignment",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        {
+          "check_id": "squat_symmetry",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      ],
+      "overall": "fail",
+      "profile": "squat_front_v1",
+      "rep_id": "demo-rep-13",
+      "set_id": "demo-set-13"
+    }
+  ],
+  "schema_version": "2.0.0",
+  "synthetic": true
+}

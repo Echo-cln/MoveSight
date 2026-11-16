@@ -1,0 +1,75 @@
+{
+  "user_action_required_now": false,
+  "bulk_download_requested": false,
+  "priority_knee_clips": [
+    {
+      "clip_id": "pose-211",
+      "dataset": "REHAB26",
+      "person": "Mima",
+      "camera": 1,
+      "first": 356,
+      "last": 434,
+      "pose_file": "data/public/rehab26/poses/mediapipe/ex6/ex6_Mima_cam1_2d.npy",
+      "pose_sha256": "b701f60ab123731a9c40d9b9fcebd41fe72f272fc3962d699a3fd39ec823f468",
+      "needed": "Matched original RGB frames or author-verified ankle/foot error detail; preserve author failure label",
+      "purpose": "Determine which visible feature can explain ERR_KNEES_INSIDE; six hip/knee/ankle joints alone did not explain all five misses."
+    },
+    {
+      "clip_id": "pose-212",
+      "dataset": "REHAB26",
+      "person": "Mima",
+      "camera": 3,
+      "first": 14636,
+      "last": 14703,
+      "pose_file": "data/public/rehab26/poses/mediapipe/ex6/ex6_Mima_cam3_2d.npy",
+      "pose_sha256": "87d6dde6fd23531a199ced1ffb8a202c604ec04d3b5f6c53c4fe62479f75fd73",
+      "needed": "Matched original RGB frames or author-verified ankle/foot error detail; preserve author failure label",
+      "purpose": "Determine which visible feature can explain ERR_KNEES_INSIDE; six hip/knee/ankle joints alone did not explain all five misses."
+    },
+    {
+      "clip_id": "pose-213",
+      "dataset": "REHAB26",
+      "person": "Vasil",
+      "camera": 1,
+      "first": 440,
+      "last": 508,
+      "pose_file": "data/public/rehab26/poses/mediapipe/ex6/ex6_Vasil_cam1_2d.npy",
+      "pose_sha256": "95da7a01c9cf2450b74a2a7e3024d4fb12756f0bc5539a6863ca6a916c275efc",
+      "needed": "Matched original RGB frames or author-verified ankle/foot error detail; preserve author failure label",
+      "purpose": "Determine which visible feature can explain ERR_KNEES_INSIDE; six hip/knee/ankle joints alone did not explain all five misses."
+    },
+    {
+      "clip_id": "pose-214",
+      "dataset": "REHAB26",
+      "person": "Vasil",
+      "camera": 1,
+      "first": 531,
+      "last": 607,
+      "pose_file": "data/public/rehab26/poses/mediapipe/ex6/ex6_Vasil_cam1_2d.npy",
+      "pose_sha256": "95da7a01c9cf2450b74a2a7e3024d4fb12756f0bc5539a6863ca6a916c275efc",
+      "needed": "Matched original RGB frames or author-verified ankle/foot error detail; preserve author failure label",
+      "purpose": "Determine which visible feature can explain ERR_KNEES_INSIDE; six hip/knee/ankle joints alone did not explain all five misses."
+    },
+    {
+      "clip_id": "pose-215",
+      "dataset": "REHAB26",
+      "person": "Vasil",
+      "camera": 3,
+      "first": 10656,
+      "last": 10701,
+      "pose_file": "data/public/rehab26/poses/mediapipe/ex6/ex6_Vasil_cam3_2d.npy",
+      "pose_sha256": "38265aa5f34db5f378b9d9b17ec74a000b78c2f6f6dbc034b2a599685c3a1699",
+      "needed": "Matched original RGB frames or author-verified ankle/foot error detail; preserve author failure label",
+      "purpose": "Determine which visible feature can explain ERR_KNEES_INSIDE; six hip/knee/ankle joints alone did not explain all five misses."
+    }
+  ],
+  "projection_ambiguity": {
+    "clip_id": "pose-028",
+    "pose_file": "data/public/rehab24/poses/Ex3/PM_031-c17-30fps.npy",
+    "first": 1071,
+    "last": 1212,
+    "needed": "Matching side RGB or 3D limb orientation to resolve elbow/arm projection ambiguity"
+  },
+  "independent_validation": "Unseen-person, matched per-check positive and negative examples for each intended viewpoint; floor push-up data for the floor-push-up claim. Not replaceable by more labels on the same exposed skeletons.",
+  "integration": "A/B/D integration is deferred by user and separate from this research."
+}

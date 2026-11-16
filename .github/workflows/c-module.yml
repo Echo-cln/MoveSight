@@ -1,0 +1,21 @@
+name: C module contracts and regressions
+on:
+  push:
+    paths: ['src/movesight/coaching/**', 'src/movesight/contracts/**', 'tests/**', 'scripts/run_c_tests.py', '.github/workflows/c-module.yml']
+  pull_request:
+    paths: ['src/movesight/coaching/**', 'src/movesight/contracts/**', 'tests/**', 'scripts/run_c_tests.py', '.github/workflows/c-module.yml']
+jobs:
+  c-tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ['3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python scripts/run_c_tests.py
+      - run: python run_c.py demo --scenario all --out outputs/ci-demo
+      - run: python run_c.py replay --input outputs/ci-demo/input_stream.jsonl --out outputs/ci-replay

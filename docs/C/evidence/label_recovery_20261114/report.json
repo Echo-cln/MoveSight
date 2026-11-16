@@ -1,0 +1,219 @@
+{
+  "author_repetitions": 554,
+  "camera_check_rows": 1328,
+  "evaluation": {
+    "incline_overall_projection_only": {
+      "all_errors_missed": 32,
+      "coverage": 0.5,
+      "decided_accuracy": 1.0,
+      "decided_f1": 1.0,
+      "decided_precision": 1.0,
+      "decided_recall": 1.0,
+      "fn_on_decided": 0,
+      "fp": 0,
+      "gt_decided_count": 96,
+      "gt_fail_count": 50,
+      "gt_pass_count": 46,
+      "gt_unknown_count": 0,
+      "labeled_count": 96,
+      "missing_prediction_count": 0,
+      "missing_prediction_count_all_gt": 0,
+      "operational_error_recall": 0.36,
+      "pred_decided_count": 48,
+      "pred_unknown_count": 48,
+      "pred_unknown_count_all_gt": 48,
+      "tn": 30,
+      "tp": 18
+    },
+    "reused_calibration": {
+      "squat_depth": {
+        "all_errors_missed": 3,
+        "coverage": 0.875,
+        "decided_accuracy": 1.0,
+        "decided_f1": 1.0,
+        "decided_precision": 1.0,
+        "decided_recall": 1.0,
+        "fn_on_decided": 0,
+        "fp": 0,
+        "gt_decided_count": 24,
+        "gt_fail_count": 4,
+        "gt_pass_count": 20,
+        "gt_unknown_count": 0,
+        "labeled_count": 24,
+        "missing_prediction_count": 0,
+        "missing_prediction_count_all_gt": 0,
+        "operational_error_recall": 0.25,
+        "pred_decided_count": 21,
+        "pred_unknown_count": 3,
+        "pred_unknown_count_all_gt": 3,
+        "tn": 20,
+        "tp": 1
+      },
+      "squat_knee_alignment": {
+        "all_errors_missed": 0,
+        "coverage": 0.9583333333333334,
+        "decided_accuracy": 1.0,
+        "decided_f1": 1.0,
+        "decided_precision": 1.0,
+        "decided_recall": 1.0,
+        "fn_on_decided": 0,
+        "fp": 0,
+        "gt_decided_count": 24,
+        "gt_fail_count": 4,
+        "gt_pass_count": 20,
+        "gt_unknown_count": 0,
+        "labeled_count": 24,
+        "missing_prediction_count": 0,
+        "missing_prediction_count_all_gt": 0,
+        "operational_error_recall": 1.0,
+        "pred_decided_count": 23,
+        "pred_unknown_count": 1,
+        "pred_unknown_count_all_gt": 1,
+        "tn": 19,
+        "tp": 4
+      }
+    },
+    "reused_test": {
+      "squat_depth": {
+        "all_errors_missed": 6,
+        "coverage": 0.9444444444444444,
+        "decided_accuracy": 0.8823529411764706,
+        "decided_f1": 0.0,
+        "decided_precision": null,
+        "decided_recall": 0.0,
+        "fn_on_decided": 4,
+        "fp": 0,
+        "gt_decided_count": 36,
+        "gt_fail_count": 6,
+        "gt_pass_count": 30,
+        "gt_unknown_count": 0,
+        "labeled_count": 36,
+        "missing_prediction_count": 0,
+        "missing_prediction_count_all_gt": 0,
+        "operational_error_recall": 0.0,
+        "pred_decided_count": 34,
+        "pred_unknown_count": 2,
+        "pred_unknown_count_all_gt": 2,
+        "tn": 30,
+        "tp": 0
+      },
+      "squat_knee_alignment": {
+        "all_errors_missed": 5,
+        "coverage": 0.972972972972973,
+        "decided_accuracy": 0.8611111111111112,
+        "decided_f1": 0.4444444444444444,
+        "decided_precision": 1.0,
+        "decided_recall": 0.2857142857142857,
+        "fn_on_decided": 5,
+        "fp": 0,
+        "gt_decided_count": 37,
+        "gt_fail_count": 7,
+        "gt_pass_count": 30,
+        "gt_unknown_count": 0,
+        "labeled_count": 37,
+        "missing_prediction_count": 0,
+        "missing_prediction_count_all_gt": 0,
+        "operational_error_recall": 0.2857142857142857,
+        "pred_decided_count": 36,
+        "pred_unknown_count": 1,
+        "pred_unknown_count_all_gt": 1,
+        "tn": 29,
+        "tp": 2
+      }
+    }
+  },
+  "incline_overall_labels": 96,
+  "label_integrity": "Source hashes and row hashes retained; missing/contradictory truth never inferred",
+  "label_origin": "author",
+  "new_download_bytes": 0,
+  "new_independent_test": false,
+  "new_manual_labels": 0,
+  "per_check_labels_recovered": [
+    "squat_depth",
+    "squat_knee_alignment"
+  ],
+  "policy": "author-label-recovery-v1",
+  "pose_sources": [
+    {
+      "camera": 1,
+      "frames": 17378,
+      "metadata_sha256": "3de4046d395d391e1def11fbb0e621eec9cfdc006dfc490a3c86fe2e0041f5c4",
+      "sha256": "aa12a54e16f0ce7b1416a20bfc6e39f38da6b8540309b009e016a2cefc7e8411",
+      "video_id": "ex6_Honza"
+    },
+    {
+      "camera": 3,
+      "frames": 17354,
+      "metadata_sha256": "0c546cf2524e1792f4127240906d5718f2f757f2e2c06f5cad77a266716b28b2",
+      "sha256": "db427282d4bd35ca6ede73be682426c3bdd4dcb57bb87c375a645f7f0c8b20af",
+      "video_id": "ex6_Honza"
+    },
+    {
+      "camera": 1,
+      "frames": 15264,
+      "metadata_sha256": "7df2349af85e9cf469fb2126ffc07bddcceb27ec3d668ec540aa062fb97872e2",
+      "sha256": "b701f60ab123731a9c40d9b9fcebd41fe72f272fc3962d699a3fd39ec823f468",
+      "video_id": "ex6_Mima"
+    },
+    {
+      "camera": 3,
+      "frames": 15302,
+      "metadata_sha256": "112697cd35b95ad745b5fc98ce4315f1c1369743dbd08858b9a17779b86625c6",
+      "sha256": "87d6dde6fd23531a199ced1ffb8a202c604ec04d3b5f6c53c4fe62479f75fd73",
+      "video_id": "ex6_Mima"
+    },
+    {
+      "camera": 1,
+      "frames": 15488,
+      "metadata_sha256": "2ffacb9eacccd30973a174b23c32585050f70c911e950b9fb52c75105bd4eea4",
+      "sha256": "06d478fbaa0cd8d3e1a29a39480abf990d7684f62d78f0ed3537157e0ea27647",
+      "video_id": "ex6_Petra"
+    },
+    {
+      "camera": 3,
+      "frames": 15526,
+      "metadata_sha256": "55fa5c8e13d0c8203c796094d9713999775271c4027dffdb8309ea571e4c03f1",
+      "sha256": "37e417bdc71df7693a3424a6a990cc0aa7fbc0522602571e8ceeb6cd4631dfd7",
+      "video_id": "ex6_Petra"
+    },
+    {
+      "camera": 1,
+      "frames": 12243,
+      "metadata_sha256": "74b79619f8b8d1c07d361881e047df85884bbb63d8d4424cecbca81573305012",
+      "sha256": "f3adfdfd22b9365de7c7b23097d22106531f9016e6ed51367fdec36ea1024bca",
+      "video_id": "ex6_Terka"
+    },
+    {
+      "camera": 3,
+      "frames": 12019,
+      "metadata_sha256": "9e3723c19d9588d84c969ec23e2776a5e9c2d682c0f296c629dc8dad91e22f9a",
+      "sha256": "ce74694cfa4c1150bb24a180da01fbf01ae6ad065cbf037d902e27515d2b4d38",
+      "video_id": "ex6_Terka"
+    },
+    {
+      "camera": 1,
+      "frames": 11189,
+      "metadata_sha256": "0eebd814161bce78ce7f3f97790dd84bb581b405ac71a9f35cdafa445d0f423a",
+      "sha256": "95da7a01c9cf2450b74a2a7e3024d4fb12756f0bc5539a6863ca6a916c275efc",
+      "video_id": "ex6_Vasil"
+    },
+    {
+      "camera": 3,
+      "frames": 11118,
+      "metadata_sha256": "0ea1c0a1b3888d7e136918e18e224465484dfabeec5635af4424b180491dd338",
+      "sha256": "38265aa5f34db5f378b9d9b17ec74a000b78c2f6f6dbc034b2a599685c3a1699",
+      "video_id": "ex6_Vasil"
+    }
+  ],
+  "prediction_derived_labels": 0,
+  "ready_check_rows": 121,
+  "ready_unique_source_repetitions": 71,
+  "recoverable_check_labels_before_view_filter": 664,
+  "still_missing": [
+    "squat_torso_control",
+    "squat_symmetry",
+    "pushup_range",
+    "pushup_trunk_control"
+  ],
+  "unresolved_check_slots": 1552
+}

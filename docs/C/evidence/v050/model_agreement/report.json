@@ -1,0 +1,120 @@
+{
+  "annotation_sha256": "1e1bde4f97c8056bc8652fcaaa1cf4ae02e272df8d726c75bea5d43e516f338e",
+  "by_check": {
+    "pushup_range": {
+      "confusion": {
+        "fail->fail": 1,
+        "pass->pass": 9,
+        "unknown->pass": 2,
+        "unknown->unknown": 6
+      },
+      "coverage_on_decided_reference": 1.0,
+      "error_recall_vs_model_reference": 1.0,
+      "false_fails_vs_model_reference": 0,
+      "false_passes_vs_model_reference": 0,
+      "prediction_counts": {
+        "fail": 1,
+        "pass": 11,
+        "unknown": 6
+      },
+      "prediction_decided_on_reference_decided": 10,
+      "reference_counts": {
+        "fail": 1,
+        "pass": 9,
+        "unknown": 8
+      },
+      "reference_decided_rows": 10,
+      "rows": 18,
+      "selective_agreement": 1.0,
+      "unknown_reference_rule_decisions": 2
+    },
+    "pushup_trunk_control": {
+      "confusion": {
+        "fail->fail": 3,
+        "fail->unknown": 4,
+        "pass->pass": 6,
+        "pass->unknown": 4,
+        "unknown->unknown": 1
+      },
+      "coverage_on_decided_reference": 0.5294117647058824,
+      "error_recall_vs_model_reference": 0.42857142857142855,
+      "false_fails_vs_model_reference": 0,
+      "false_passes_vs_model_reference": 0,
+      "prediction_counts": {
+        "fail": 3,
+        "pass": 6,
+        "unknown": 9
+      },
+      "prediction_decided_on_reference_decided": 9,
+      "reference_counts": {
+        "fail": 7,
+        "pass": 10,
+        "unknown": 1
+      },
+      "reference_decided_rows": 17,
+      "rows": 18,
+      "selective_agreement": 1.0,
+      "unknown_reference_rule_decisions": 0
+    },
+    "squat_symmetry": {
+      "confusion": {
+        "pass->fail": 3,
+        "pass->pass": 6,
+        "unknown->unknown": 1
+      },
+      "coverage_on_decided_reference": 1.0,
+      "error_recall_vs_model_reference": null,
+      "false_fails_vs_model_reference": 3,
+      "false_passes_vs_model_reference": 0,
+      "prediction_counts": {
+        "fail": 3,
+        "pass": 6,
+        "unknown": 1
+      },
+      "prediction_decided_on_reference_decided": 9,
+      "reference_counts": {
+        "pass": 9,
+        "unknown": 1
+      },
+      "reference_decided_rows": 9,
+      "rows": 10,
+      "selective_agreement": 0.6666666666666666,
+      "unknown_reference_rule_decisions": 0
+    },
+    "squat_torso_control": {
+      "confusion": {
+        "pass->pass": 1,
+        "pass->unknown": 1,
+        "unknown->pass": 5,
+        "unknown->unknown": 3
+      },
+      "coverage_on_decided_reference": 0.5,
+      "error_recall_vs_model_reference": null,
+      "false_fails_vs_model_reference": 0,
+      "false_passes_vs_model_reference": 0,
+      "prediction_counts": {
+        "pass": 6,
+        "unknown": 4
+      },
+      "prediction_decided_on_reference_decided": 1,
+      "reference_counts": {
+        "pass": 2,
+        "unknown": 8
+      },
+      "reference_decided_rows": 2,
+      "rows": 10,
+      "selective_agreement": 1.0,
+      "unknown_reference_rule_decisions": 5
+    }
+  },
+  "evaluation_type": "synthetic_proxy",
+  "freeze_sha256": "fb711c0fa99593fb717344c3801324a1bd986f828df92d69a103aac04b149fac",
+  "limitations": [
+    "Agreement with model visual labels, not independent human/author accuracy",
+    "Same source poses inform labels and rule features; executor previously saw project rules",
+    "No negative examples for a check means its error recall is unmeasured, never 100%",
+    "Incline push-ups use motion-capture projection only, without invented visibility",
+    "Source repetition bounds and fixed geometry phases replace actual B input; D not tested"
+  ],
+  "thresholds_tuned_to_model_labels": false
+}

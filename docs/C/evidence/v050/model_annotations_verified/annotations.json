@@ -1,0 +1,1121 @@
+{
+  "annotations": [
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-001",
+      "confidence": "medium",
+      "evidence_frames": [
+        930,
+        980,
+        993,
+        1003,
+        1059
+      ],
+      "rationale": "Both visible knee chains change together and remain close to mirror symmetry throughout the rendered interval; no sustained unilateral flexion difference is apparent.",
+      "reviewed_pages": [
+        "pose-001_01.png",
+        "pose-001_02.png",
+        "pose-001_03.png"
+      ],
+      "uncertainty": "Small frontal projection changes limit sensitivity to mild asymmetry or out-of-plane motion.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-002",
+      "confidence": "high",
+      "evidence_frames": [
+        16231,
+        16267,
+        16280,
+        16294,
+        16333
+      ],
+      "rationale": "Both knees move outward and flex at the same time, then return together. The two projected knee chains remain visibly similar without a persistent one-sided bend.",
+      "reviewed_pages": [
+        "pose-002_01.png",
+        "pose-002_02.png",
+        "pose-002_03.png"
+      ],
+      "uncertainty": "This is only projected symmetry, not three-dimensional joint symmetry.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-003",
+      "confidence": "medium",
+      "evidence_frames": [
+        930,
+        980,
+        994,
+        1004,
+        1059
+      ],
+      "rationale": "The trunk starts nearly upright and inclines forward moderately through the bottom, then returns. The change is neither clearly negligible nor an unmistakably large fold under the frozen visual rubric.",
+      "reviewed_pages": [
+        "pose-003_01.png",
+        "pose-003_02.png",
+        "pose-003_03.png"
+      ],
+      "uncertainty": "Intermediate projected trunk rotation; no spine geometry is available.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-004",
+      "confidence": "medium",
+      "evidence_frames": [
+        16231,
+        16273,
+        16280,
+        16294,
+        16333
+      ],
+      "rationale": "The shoulder-to-hip segment rotates forward smoothly to an intermediate inclination before returning upright, without a clear abrupt collapse.",
+      "reviewed_pages": [
+        "pose-004_01.png",
+        "pose-004_02.png",
+        "pose-004_03.png"
+      ],
+      "uncertainty": "The magnitude lies in the rubric's ambiguous middle range.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-005",
+      "confidence": "medium",
+      "evidence_frames": [
+        650,
+        676,
+        684,
+        695,
+        728
+      ],
+      "rationale": "The two projected knee chains shorten and recover together, with similar outward bends and no persistent unilateral flexion difference.",
+      "reviewed_pages": [
+        "pose-005_01.png",
+        "pose-005_02.png"
+      ],
+      "uncertainty": "Frontal projection compresses sagittal flexion and cannot establish three-dimensional symmetry.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-006",
+      "confidence": "medium",
+      "evidence_frames": [
+        14636,
+        14654,
+        14660,
+        14670,
+        14703
+      ],
+      "rationale": "Both knee chains flex and straighten together. The slight shoulder tilt does not accompany a sustained one-sided difference in projected knee flexion.",
+      "reviewed_pages": [
+        "pose-006_01.png",
+        "pose-006_02.png"
+      ],
+      "uncertainty": "Only frontal projected symmetry is visible.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-007",
+      "confidence": "medium",
+      "evidence_frames": [
+        650,
+        676,
+        685,
+        695,
+        728
+      ],
+      "rationale": "The trunk already inclines forward at the start and adds a moderate rotation at the bottom. The images do not show an unequivocally small change or a large fold.",
+      "reviewed_pages": [
+        "pose-007_01.png",
+        "pose-007_02.png"
+      ],
+      "uncertainty": "Baseline posture is already inclined; intermediate relative change.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-008",
+      "confidence": "medium",
+      "evidence_frames": [
+        14636,
+        14656,
+        14666,
+        14676,
+        14703
+      ],
+      "rationale": "The trunk rotates forward by a moderate amount and recovers smoothly; its baseline is already somewhat inclined.",
+      "reviewed_pages": [
+        "pose-008_01.png",
+        "pose-008_02.png"
+      ],
+      "uncertainty": "Intermediate relative rotation cannot be assigned confidently to the small-change or large-fold categories.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-009",
+      "confidence": "medium",
+      "evidence_frames": [
+        784,
+        802,
+        819,
+        835,
+        872
+      ],
+      "rationale": "Both projected legs shorten and recover concurrently with similar knee-chain shapes; no sustained unilateral flexion difference is evident.",
+      "reviewed_pages": [
+        "pose-009_01.png",
+        "pose-009_02.png"
+      ],
+      "uncertainty": "Small frontal flexion changes offer limited sensitivity to subtle asymmetry.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-010",
+      "confidence": "medium",
+      "evidence_frames": [
+        14604,
+        14628,
+        14640,
+        14656,
+        14680
+      ],
+      "rationale": "The two projected knee chains bend inward by similar amounts and recover in synchrony; the symmetric inward movement is separate from knee-alignment quality.",
+      "reviewed_pages": [
+        "pose-010_01.png",
+        "pose-010_02.png"
+      ],
+      "uncertainty": "Does not judge whether the shared inward knee motion is correct.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-011",
+      "confidence": "medium",
+      "evidence_frames": [
+        784,
+        808,
+        824,
+        840,
+        872
+      ],
+      "rationale": "The shoulder-to-hip segment stays close to upright with a limited smooth forward rotation and returns to its initial direction; no pronounced fold is visible.",
+      "reviewed_pages": [
+        "pose-011_01.png",
+        "pose-011_02.png"
+      ],
+      "uncertainty": "The small-to-moderate transition remains subjective; this is a projected segment judgment only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-012",
+      "confidence": "medium",
+      "evidence_frames": [
+        14604,
+        14630,
+        14640,
+        14650,
+        14680
+      ],
+      "rationale": "The trunk changes from near upright to a sustained intermediate forward inclination. It is visibly larger than the small-change examples but does not form an unequivocally large fold.",
+      "reviewed_pages": [
+        "pose-012_01.png",
+        "pose-012_02.png"
+      ],
+      "uncertainty": "Intermediate magnitude under a qualitative projection rubric.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-013",
+      "confidence": "medium",
+      "evidence_frames": [
+        657,
+        681,
+        696,
+        711,
+        751
+      ],
+      "rationale": "Both projected legs change length and knee direction together with no sustained one-sided bend or delayed return.",
+      "reviewed_pages": [
+        "pose-013_01.png",
+        "pose-013_02.png"
+      ],
+      "uncertainty": "Frontal sagittal foreshortening limits subtle asymmetry assessment.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-014",
+      "confidence": "high",
+      "evidence_frames": [
+        11302,
+        11320,
+        11323,
+        11327,
+        11332,
+        11334,
+        11370
+      ],
+      "rationale": "The knee chains overlap and the left/right shoulder and hip layout abruptly flips around the bottom. The middle interval cannot support a reliable symmetry comparison.",
+      "reviewed_pages": [
+        "pose-014_01.png",
+        "pose-014_02.png"
+      ],
+      "uncertainty": "Apparent pose-estimation identity swaps or out-of-plane ambiguity; cannot interpret the asymmetric-looking frames as physical asymmetry.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-015",
+      "confidence": "medium",
+      "evidence_frames": [
+        657,
+        689,
+        704,
+        711,
+        751
+      ],
+      "rationale": "The trunk moves from near vertical to a moderate forward inclination and returns. The visible relative rotation is intermediate rather than a clear large fold.",
+      "reviewed_pages": [
+        "pose-015_01.png",
+        "pose-015_02.png"
+      ],
+      "uncertainty": "The initial segment leans slightly backward, making the qualitative change near the ambiguous boundary.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-016",
+      "confidence": "medium",
+      "evidence_frames": [
+        11302,
+        11320,
+        11328,
+        11338,
+        11370
+      ],
+      "rationale": "A sustained forward trunk rotation is visible around the bottom, but its relative magnitude remains in the intermediate band of the qualitative rubric.",
+      "reviewed_pages": [
+        "pose-016_01.png",
+        "pose-016_02.png"
+      ],
+      "uncertainty": "Cannot turn projected shoulder-hip inclination alone into a definitive control-quality label.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-017",
+      "confidence": "high",
+      "evidence_frames": [
+        958,
+        980,
+        1003,
+        1028,
+        1058
+      ],
+      "rationale": "Both knees flex outward together, remain close to mirror symmetry throughout the bottom, and straighten together.",
+      "reviewed_pages": [
+        "pose-017_01.png",
+        "pose-017_02.png",
+        "pose-017_03.png"
+      ],
+      "uncertainty": "Projected symmetry does not establish equal loading or three-dimensional symmetry.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_symmetry",
+      "clip_id": "pose-018",
+      "confidence": "medium",
+      "evidence_frames": [
+        10656,
+        10671,
+        10677,
+        10685,
+        10701
+      ],
+      "rationale": "Both knees move outward and return together; their projected flexion shapes remain similar despite a small side-to-side difference at the bottom.",
+      "reviewed_pages": [
+        "pose-018_01.png"
+      ],
+      "uncertainty": "Minor apparent differences may be projection or tracking variation; no clear sustained large asymmetry.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-019",
+      "confidence": "medium",
+      "evidence_frames": [
+        958,
+        991,
+        1008,
+        1024,
+        1058
+      ],
+      "rationale": "The shoulder-to-hip segment rotates forward moderately during the bottom plateau and returns upright; its extent sits in the qualitative middle band.",
+      "reviewed_pages": [
+        "pose-019_01.png",
+        "pose-019_02.png",
+        "pose-019_03.png"
+      ],
+      "uncertainty": "A moderate projection change alone does not establish abnormal trunk control.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "squat_torso_control",
+      "clip_id": "pose-020",
+      "confidence": "medium",
+      "evidence_frames": [
+        10656,
+        10669,
+        10677,
+        10685,
+        10701
+      ],
+      "rationale": "Relative to its slightly inclined starting direction, the trunk adds only a limited forward rotation and remains well away from a pronounced fold throughout the cycle.",
+      "reviewed_pages": [
+        "pose-020_01.png"
+      ],
+      "uncertainty": "Baseline is slightly inclined; judgment concerns the change in the projected segment, not absolute posture.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-021",
+      "confidence": "high",
+      "evidence_frames": [
+        2260,
+        2308,
+        2316,
+        2324,
+        2370
+      ],
+      "rationale": "At the deepest portion the blue arm approaches a right angle while the orange arm remains clearly more open; the two projected sides do not support one agreed range verdict.",
+      "reviewed_pages": [
+        "pose-021_01.png",
+        "pose-021_02.png",
+        "pose-021_03.png"
+      ],
+      "uncertainty": "Bilateral projection disagreement, with no source visibility to select a trustworthy side.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-021",
+      "confidence": "medium",
+      "evidence_frames": [
+        2260,
+        2308,
+        2316,
+        2340,
+        2370
+      ],
+      "rationale": "On both projected sides the shoulder, hip and ankle remain close to a straight oblique line through the cycle, with no sustained obvious hip fold or sag.",
+      "reviewed_pages": [
+        "pose-021_01.png",
+        "pose-021_02.png",
+        "pose-021_03.png"
+      ],
+      "uncertainty": "Motion-capture projection only; small departures from exact collinearity remain visible.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-022",
+      "confidence": "high",
+      "evidence_frames": [
+        2861,
+        2909,
+        2917,
+        2925,
+        2970
+      ],
+      "rationale": "Both elbows form clear right-angle or tighter bends over multiple bottom frames and subsequently extend.",
+      "reviewed_pages": [
+        "pose-022_01.png",
+        "pose-022_02.png",
+        "pose-022_03.png"
+      ],
+      "uncertainty": "This labels projected elbow range of an incline push-up only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-022",
+      "confidence": "medium",
+      "evidence_frames": [
+        2861,
+        2909,
+        2917,
+        2933,
+        2970
+      ],
+      "rationale": "The shoulder-hip-ankle chains remain nearly straight on both sides; visible knee flexion does not create an obvious hip hinge or sag.",
+      "reviewed_pages": [
+        "pose-022_01.png",
+        "pose-022_02.png",
+        "pose-022_03.png"
+      ],
+      "uncertainty": "Small differences from exact collinearity are present in the projection.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-023",
+      "confidence": "high",
+      "evidence_frames": [
+        411,
+        451,
+        459,
+        467,
+        505
+      ],
+      "rationale": "Both elbow chains reach clearly bent right-angle or tighter configurations, sustain them over adjacent frames, then extend.",
+      "reviewed_pages": [
+        "pose-023_01.png",
+        "pose-023_02.png"
+      ],
+      "uncertainty": "Incline motion and projected angles only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-023",
+      "confidence": "high",
+      "evidence_frames": [
+        411,
+        451,
+        459,
+        475,
+        505
+      ],
+      "rationale": "Both shoulder-hip-ankle chains remain close to a single straight line throughout lowering and return.",
+      "reviewed_pages": [
+        "pose-023_01.png",
+        "pose-023_02.png"
+      ],
+      "uncertainty": "No inference about spine shape or muscle activation.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-024",
+      "confidence": "high",
+      "evidence_frames": [
+        1291,
+        1331,
+        1339,
+        1347,
+        1380
+      ],
+      "rationale": "The blue elbow bends tightly near the bottom while the orange elbow remains much straighter; the projected sides conflict.",
+      "reviewed_pages": [
+        "pose-024_01.png",
+        "pose-024_02.png"
+      ],
+      "uncertainty": "No visibility metadata establishes which projected side should determine range.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-024",
+      "confidence": "high",
+      "evidence_frames": [
+        1291,
+        1331,
+        1339,
+        1347,
+        1380
+      ],
+      "rationale": "Across many bottom frames the shoulder-to-hip segment stays steep while the hip-to-ankle segment becomes much flatter, producing an obvious sustained hip bend on both sides.",
+      "reviewed_pages": [
+        "pose-024_01.png",
+        "pose-024_02.png"
+      ],
+      "uncertainty": "This is a projected hip-line failure, not a diagnosis of lumbar posture.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-025",
+      "confidence": "high",
+      "evidence_frames": [
+        780,
+        824,
+        836,
+        844,
+        890
+      ],
+      "rationale": "Both elbow projections reach a right-angle or tighter bend through the bottom interval before extending again.",
+      "reviewed_pages": [
+        "pose-025_01.png",
+        "pose-025_02.png",
+        "pose-025_03.png"
+      ],
+      "uncertainty": "Incline push-up projection only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-025",
+      "confidence": "medium",
+      "evidence_frames": [
+        780,
+        824,
+        836,
+        852,
+        890
+      ],
+      "rationale": "The shoulder-hip-ankle chains remain close to straight on both sides across the complete cycle; knee flexion is visible but no clear hip fold is present.",
+      "reviewed_pages": [
+        "pose-025_01.png",
+        "pose-025_02.png",
+        "pose-025_03.png"
+      ],
+      "uncertainty": "Small projected departures from collinearity do not support a confident failure.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-026",
+      "confidence": "high",
+      "evidence_frames": [
+        1341,
+        1405,
+        1413,
+        1421,
+        1490
+      ],
+      "rationale": "At maximum lowering the blue elbow approaches a right angle but the orange elbow remains conspicuously open, so the projected sides disagree.",
+      "reviewed_pages": [
+        "pose-026_01.png",
+        "pose-026_02.png",
+        "pose-026_03.png",
+        "pose-026_04.png"
+      ],
+      "uncertainty": "No visibility values are available for side selection.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-026",
+      "confidence": "medium",
+      "evidence_frames": [
+        1341,
+        1405,
+        1413,
+        1421,
+        1430,
+        1490
+      ],
+      "rationale": "The shoulder-hip segment becomes noticeably flatter than the hip-ankle segment over a sustained central interval, making an evident hip hinge on both projected sides.",
+      "reviewed_pages": [
+        "pose-026_01.png",
+        "pose-026_02.png",
+        "pose-026_03.png",
+        "pose-026_04.png"
+      ],
+      "uncertainty": "Magnitude is less extreme than other folding examples; no spinal detail is represented.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-027",
+      "confidence": "high",
+      "evidence_frames": [
+        566,
+        602,
+        610,
+        618,
+        656
+      ],
+      "rationale": "Both elbows reach clearly acute projected bends over the bottom frames and then extend.",
+      "reviewed_pages": [
+        "pose-027_01.png",
+        "pose-027_02.png"
+      ],
+      "uncertainty": "Projected incline push-up range only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-027",
+      "confidence": "medium",
+      "evidence_frames": [
+        566,
+        602,
+        610,
+        626,
+        656
+      ],
+      "rationale": "Both shoulder-hip-ankle chains stay close to straight across the cycle with only small smooth changes in alignment.",
+      "reviewed_pages": [
+        "pose-027_01.png",
+        "pose-027_02.png"
+      ],
+      "uncertainty": "No spine-level or load-symmetry inference.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-028",
+      "confidence": "high",
+      "evidence_frames": [
+        1071,
+        1135,
+        1143,
+        1151,
+        1160,
+        1212
+      ],
+      "rationale": "The blue elbow bends deeply, but the orange shoulder-elbow segment becomes severely foreshortened at the bottom, leaving its projected range ambiguous.",
+      "reviewed_pages": [
+        "pose-028_01.png",
+        "pose-028_02.png",
+        "pose-028_03.png"
+      ],
+      "uncertainty": "Severe bilateral projection difference; no source visibility or 3D angle was reviewed.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-028",
+      "confidence": "high",
+      "evidence_frames": [
+        1071,
+        1135,
+        1143,
+        1151,
+        1160,
+        1212
+      ],
+      "rationale": "The torso becomes nearly horizontal while the legs remain steep, creating a large sustained hip hinge on both sides.",
+      "reviewed_pages": [
+        "pose-028_01.png",
+        "pose-028_02.png",
+        "pose-028_03.png"
+      ],
+      "uncertainty": "Hip-line projection only.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-029",
+      "confidence": "high",
+      "evidence_frames": [
+        541,
+        581,
+        589,
+        597,
+        647
+      ],
+      "rationale": "The blue elbow reaches a tight bend but the orange elbow remains substantially more open at the deepest portion; a common bilateral range verdict is unsupported.",
+      "reviewed_pages": [
+        "pose-029_01.png",
+        "pose-029_02.png",
+        "pose-029_03.png"
+      ],
+      "uncertainty": "Projection disagreement and absent visibility metadata.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-029",
+      "confidence": "medium",
+      "evidence_frames": [
+        541,
+        581,
+        589,
+        605,
+        647
+      ],
+      "rationale": "A modest but persistent hip bend appears at the bottom. It is not clearly collinear, yet is less pronounced than an unmistakable folding failure.",
+      "reviewed_pages": [
+        "pose-029_01.png",
+        "pose-029_02.png",
+        "pose-029_03.png"
+      ],
+      "uncertainty": "Intermediate projected bend under the qualitative rubric.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-030",
+      "confidence": "high",
+      "evidence_frames": [
+        1091,
+        1117,
+        1125,
+        1133,
+        1168
+      ],
+      "rationale": "The blue elbow bends to near a right angle but the orange elbow remains almost straight across the same bottom interval.",
+      "reviewed_pages": [
+        "pose-030_01.png",
+        "pose-030_02.png"
+      ],
+      "uncertainty": "Large bilateral disagreement prevents a trustworthy shared projected range label.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-030",
+      "confidence": "high",
+      "evidence_frames": [
+        1091,
+        1117,
+        1125,
+        1143,
+        1168
+      ],
+      "rationale": "Both shoulder-hip-ankle chains remain almost straight through the entire recorded repetition.",
+      "reviewed_pages": [
+        "pose-030_01.png",
+        "pose-030_02.png"
+      ],
+      "uncertainty": "Only the projected three-joint alignment is assessed.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-031",
+      "confidence": "medium",
+      "evidence_frames": [
+        391,
+        431,
+        439,
+        447,
+        480
+      ],
+      "rationale": "Both elbow projections reach approximately right-angle or tighter bends for multiple adjacent bottom frames before extension.",
+      "reviewed_pages": [
+        "pose-031_01.png",
+        "pose-031_02.png"
+      ],
+      "uncertainty": "The orange elbow is less flexed than the blue side but still near a right-angle bend.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-031",
+      "confidence": "high",
+      "evidence_frames": [
+        391,
+        431,
+        439,
+        455,
+        480
+      ],
+      "rationale": "The shoulder, hip and ankle remain close to a continuous straight line on both sides throughout lowering and return.",
+      "reviewed_pages": [
+        "pose-031_01.png",
+        "pose-031_02.png"
+      ],
+      "uncertainty": "Projected three-joint alignment only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-032",
+      "confidence": "medium",
+      "evidence_frames": [
+        800,
+        856,
+        864,
+        872,
+        916
+      ],
+      "rationale": "Both projected elbows reach near-right-angle or tighter bends over adjacent bottom frames before extending.",
+      "reviewed_pages": [
+        "pose-032_01.png",
+        "pose-032_02.png",
+        "pose-032_03.png"
+      ],
+      "uncertainty": "The orange side is close to the qualitative right-angle boundary.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-032",
+      "confidence": "high",
+      "evidence_frames": [
+        800,
+        856,
+        864,
+        872,
+        880,
+        916
+      ],
+      "rationale": "The torso becomes markedly flatter than the hip-to-ankle chain, creating a clear sustained hip hinge on both sides around the bottom.",
+      "reviewed_pages": [
+        "pose-032_01.png",
+        "pose-032_02.png",
+        "pose-032_03.png"
+      ],
+      "uncertainty": "Projected hip-line control only.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-033",
+      "confidence": "medium",
+      "evidence_frames": [
+        301,
+        349,
+        357,
+        365,
+        398
+      ],
+      "rationale": "Both elbows sustain near-right-angle or tighter projected bends at the bottom and extend again.",
+      "reviewed_pages": [
+        "pose-033_01.png",
+        "pose-033_02.png",
+        "pose-033_03.png"
+      ],
+      "uncertainty": "The orange bend is less deep than the blue side and close to the qualitative boundary.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-033",
+      "confidence": "high",
+      "evidence_frames": [
+        301,
+        349,
+        357,
+        373,
+        398
+      ],
+      "rationale": "Both shoulder-hip-ankle projections stay almost collinear throughout the repetition.",
+      "reviewed_pages": [
+        "pose-033_01.png",
+        "pose-033_02.png",
+        "pose-033_03.png"
+      ],
+      "uncertainty": "Does not assess spine curvature or muscle control directly.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-034",
+      "confidence": "medium",
+      "evidence_frames": [
+        921,
+        961,
+        969,
+        977,
+        1025
+      ],
+      "rationale": "Both elbow chains form near-right-angle or tighter bends during a sustained bottom interval and then extend.",
+      "reviewed_pages": [
+        "pose-034_01.png",
+        "pose-034_02.png",
+        "pose-034_03.png"
+      ],
+      "uncertainty": "The orange upper arm is foreshortened but remains separated from the shoulder; borderline projection reduces confidence.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-034",
+      "confidence": "high",
+      "evidence_frames": [
+        921,
+        961,
+        969,
+        977,
+        985,
+        1025
+      ],
+      "rationale": "The shoulder-hip segment becomes nearly horizontal while the hip-ankle segment remains diagonal, forming a clear sustained hip hinge on both sides.",
+      "reviewed_pages": [
+        "pose-034_01.png",
+        "pose-034_02.png",
+        "pose-034_03.png"
+      ],
+      "uncertainty": "Projected geometry only.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-035",
+      "confidence": "medium",
+      "evidence_frames": [
+        1031,
+        1127,
+        1143,
+        1151,
+        1175,
+        1240
+      ],
+      "rationale": "Both elbow projections sustain near-right-angle or tighter bends through the central bottom plateau and then extend.",
+      "reviewed_pages": [
+        "pose-035_01.png",
+        "pose-035_02.png",
+        "pose-035_03.png",
+        "pose-035_04.png",
+        "pose-035_05.png"
+      ],
+      "uncertainty": "Orange upper-arm foreshortening reduces confidence, but a separated elbow and a near-right-angle bend remain visible.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-035",
+      "confidence": "high",
+      "evidence_frames": [
+        1031,
+        1127,
+        1143,
+        1175,
+        1240
+      ],
+      "rationale": "The shoulder-hip-ankle chains remain nearly collinear on both sides throughout the full interval.",
+      "reviewed_pages": [
+        "pose-035_01.png",
+        "pose-035_02.png",
+        "pose-035_03.png",
+        "pose-035_04.png",
+        "pose-035_05.png"
+      ],
+      "uncertainty": "Projected alignment only, with no direct visibility or spine-level information.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-036",
+      "confidence": "high",
+      "evidence_frames": [
+        2000,
+        2088,
+        2104,
+        2112,
+        2144,
+        2210
+      ],
+      "rationale": "The blue elbow bends clearly, but the orange upper-arm projection contracts almost to a point at the bottom and cannot establish its elbow angle.",
+      "reviewed_pages": [
+        "pose-036_01.png",
+        "pose-036_02.png",
+        "pose-036_03.png",
+        "pose-036_04.png",
+        "pose-036_05.png"
+      ],
+      "uncertainty": "Severe upper-arm foreshortening and bilateral disagreement.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-036",
+      "confidence": "high",
+      "evidence_frames": [
+        2000,
+        2088,
+        2104,
+        2112,
+        2144,
+        2210
+      ],
+      "rationale": "The torso becomes nearly horizontal while the legs stay steep during a long central interval, producing an unmistakable sustained hip hinge.",
+      "reviewed_pages": [
+        "pose-036_01.png",
+        "pose-036_02.png",
+        "pose-036_03.png",
+        "pose-036_04.png",
+        "pose-036_05.png"
+      ],
+      "uncertainty": "Projection-level hip alignment, not a lumbar diagnosis.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-037",
+      "confidence": "high",
+      "evidence_frames": [
+        426,
+        458,
+        466,
+        474,
+        506
+      ],
+      "rationale": "The blue elbow reaches near a right angle while the orange elbow stays substantially more open at maximum lowering.",
+      "reviewed_pages": [
+        "pose-037_01.png",
+        "pose-037_02.png"
+      ],
+      "uncertainty": "Bilateral projection conflict without visibility-based side selection.",
+      "verdict": "unknown"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-037",
+      "confidence": "high",
+      "evidence_frames": [
+        426,
+        458,
+        466,
+        482,
+        506
+      ],
+      "rationale": "The projected shoulder-hip-ankle chains remain nearly straight on both sides through lowering and recovery.",
+      "reviewed_pages": [
+        "pose-037_01.png",
+        "pose-037_02.png"
+      ],
+      "uncertainty": "Projected alignment only.",
+      "verdict": "pass"
+    },
+    {
+      "check_id": "pushup_range",
+      "clip_id": "pose-038",
+      "confidence": "high",
+      "evidence_frames": [
+        1050,
+        1074,
+        1080,
+        1086,
+        1120
+      ],
+      "rationale": "Both projected elbows remain clearly obtuse through the deepest interval and return to extension; neither side reaches a near-right-angle bend.",
+      "reviewed_pages": [
+        "pose-038_01.png",
+        "pose-038_02.png"
+      ],
+      "uncertainty": "This labels projected incline push-up range only, with no measured source visibility.",
+      "verdict": "fail"
+    },
+    {
+      "check_id": "pushup_trunk_control",
+      "clip_id": "pose-038",
+      "confidence": "high",
+      "evidence_frames": [
+        1050,
+        1074,
+        1080,
+        1086,
+        1120
+      ],
+      "rationale": "The shoulder-hip segment remains conspicuously flatter than the hip-ankle segment across the central interval, creating a sustained obvious hip hinge on both sides.",
+      "reviewed_pages": [
+        "pose-038_01.png",
+        "pose-038_02.png"
+      ],
+      "uncertainty": "Projected hip alignment only; no spinal diagnosis.",
+      "verdict": "fail"
+    }
+  ],
+  "annotator": "Codex current-session visual review",
+  "annotator_model_identifier": null,
+  "annotator_model_identifier_note": "Exact executor backend is not exposed by this session; do not relabel this as verified Astra output.",
+  "evaluation_type": "synthetic_proxy",
+  "exposure": "Executor knows project rules and historical results; no claim of fully blinded or human annotation.",
+  "origin": "model_visual_annotation",
+  "protocol": "model-visual-projection-v1"
+}

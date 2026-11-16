@@ -1,0 +1,132 @@
+{
+  "canonical_C_evaluated": false,
+  "labels_sha256": "72c70bc7e56eafb132452a850f7a56d21c3cb4a602bab1e98370f9b606567100",
+  "limitations": [
+    "Projected motion capture GT, not camera pose detection; no visibility confidence was invented",
+    "Table-supported inclined push-ups, not floor push-ups",
+    "Overall correctness labels cannot identify range/trunk mistakes; metrics only measure aggregate screening association",
+    "Original rep bounds and geometry-derived phases replace B; no actual A/B/D pipeline",
+    "Both sides evaluated, agreement required; no favorable-side selection",
+    "No production promotion; no generalization claim beyond this small public subset"
+  ],
+  "participants": 9,
+  "plan_sha256": "0e0038693c88407f81cc3c2d0a014cacece67bab4df941167ddb36d3da12ebf3",
+  "recordings": [
+    {
+      "path": "poses\\Ex3\\PM_010-c17-30fps.npy",
+      "sha256": "e5f50d67727b50fcd5b9e70d71ff0d6cc2e91aec2dce907bb8b72b29def87554",
+      "shape": [
+        4071,
+        26,
+        2
+      ],
+      "video": "PM_010"
+    },
+    {
+      "path": "poses\\Ex3\\PM_011-c17-30fps.npy",
+      "sha256": "a06cfbb932e7c4b56ff0141f6b78aea5993f946826cc20edd285afa7ce280638",
+      "shape": [
+        1634,
+        26,
+        2
+      ],
+      "video": "PM_011"
+    },
+    {
+      "path": "poses\\Ex3\\PM_030-c17-30fps.npy",
+      "sha256": "95184b28d071a6db0c8aed61a79e4dc79b181655f75a47dcd9ba81b51c4f97a5",
+      "shape": [
+        2186,
+        26,
+        2
+      ],
+      "video": "PM_030"
+    },
+    {
+      "path": "poses\\Ex3\\PM_031-c17-30fps.npy",
+      "sha256": "0de9f1575bb77ef0f4610ff9eee04fa18292caf1aa9f91bfaeb032740fc66365",
+      "shape": [
+        1633,
+        26,
+        2
+      ],
+      "video": "PM_031"
+    },
+    {
+      "path": "poses\\Ex3\\PM_044-c17-30fps.npy",
+      "sha256": "ad8fd9353d334013143b14ae75332442c4f318ba40429042bd181b51996fcd2f",
+      "shape": [
+        1615,
+        26,
+        2
+      ],
+      "video": "PM_044"
+    },
+    {
+      "path": "poses\\Ex3\\PM_045-c17-30fps.npy",
+      "sha256": "e5144bc3b4e8c22dcfbdec2daa8eec904b3c8a387264a331a8becd81cf3d9a42",
+      "shape": [
+        1096,
+        26,
+        2
+      ],
+      "video": "PM_045"
+    },
+    {
+      "path": "poses\\Ex3\\PM_107-c17-30fps.npy",
+      "sha256": "1e67529cfe18d866ecd5699ce797534f95f435277e4065e6bba405d9dc649c20",
+      "shape": [
+        1362,
+        26,
+        2
+      ],
+      "video": "PM_107"
+    },
+    {
+      "path": "poses\\Ex3\\PM_108-c17-30fps.npy",
+      "sha256": "0b0218cf922bb22f86bd39a247f7f13f80bfc9ded628f0b77d0c77e496194a5c",
+      "shape": [
+        2830,
+        26,
+        2
+      ],
+      "video": "PM_108"
+    },
+    {
+      "path": "poses\\Ex3\\PM_119-c17-30fps.npy",
+      "sha256": "52f322f5612c10533a21d95639314e8b4f67de7a23d2566107ee2c9d0bdc3fbf",
+      "shape": [
+        1517,
+        26,
+        2
+      ],
+      "video": "PM_119"
+    }
+  ],
+  "repetitions": 96,
+  "safe_rules_enabled": false,
+  "screening_metrics": {
+    "all_errors_missed": 32,
+    "coverage": 0.5,
+    "decided_accuracy": 1.0,
+    "decided_f1": 1.0,
+    "decided_precision": 1.0,
+    "decided_recall": 1.0,
+    "fn_on_decided": 0,
+    "fp": 0,
+    "gt_decided_count": 96,
+    "gt_fail_count": 50,
+    "gt_pass_count": 46,
+    "gt_unknown_count": 0,
+    "labeled_count": 96,
+    "missing_prediction_count": 0,
+    "missing_prediction_count_all_gt": 0,
+    "operational_error_recall": 0.36,
+    "pred_decided_count": 48,
+    "pred_unknown_count": 48,
+    "pred_unknown_count_all_gt": 48,
+    "tn": 30,
+    "tp": 18
+  },
+  "thresholds_tuned": false
+}

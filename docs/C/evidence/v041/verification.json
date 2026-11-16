@@ -1,0 +1,59 @@
+{
+  "base_commit": "4ca2957e8fcb30792ee4483dfd29d035be01aecb",
+  "compileall_passed": true,
+  "data_verification": {
+    "complete_video_downloaded": false,
+    "raw_pose_bytes": 200028432,
+    "raw_pose_files": 21,
+    "source": "REHAB26 + MM-Fit + REHAB24-6 projected GT",
+    "verified": true
+  },
+  "main_dependencies_unchanged": true,
+  "module_version": "0.4.1",
+  "notes": "Real data quality limitations and explicit delivery boundaries are documented separately",
+  "platform": "win32",
+  "public_contracts_sha256": {
+    "src/movesight/contracts/__init__.py": "ff1e9e9675f061a8ef3d9db6a52b763db4351782e1fe65b5dbf31949d4d57787",
+    "src/movesight/contracts/models.py": "1bf27f299a2c16058e8794b0a18ac9581b31b25965611d3c7c7acc8ab9d226bc",
+    "src/movesight/contracts/validation.py": "f09503778a67f3f1ed69c9727ba45d9d7aef70844bf339bae075734f2e4f638b"
+  },
+  "public_contracts_unchanged": true,
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "real_ABD_end_to_end_verified": false,
+  "remote_ci_run": false,
+  "replay_byte_equal_files": [
+    "quality_events.jsonl",
+    "feedback_events.jsonl",
+    "feedback_delivery.jsonl",
+    "rep_events.jsonl",
+    "predictions.csv"
+  ],
+  "synthetic_demo_counts": {
+    "aborted_count": 1,
+    "completed_count": 12,
+    "fail_count": 6,
+    "incomplete_count": 0,
+    "not_scored_count": 1,
+    "pass_count": 4,
+    "pending_quality_count": 0,
+    "unknown_count": 2
+  },
+  "test_categories": {
+    "core_regression.test_cli": 8,
+    "core_regression.test_contracts_v101": 21,
+    "core_regression.test_engine": 23,
+    "core_regression.test_evaluation": 11,
+    "core_regression.test_evaluation_extensions": 3,
+    "core_regression.test_feedback": 21,
+    "core_regression.test_rules": 33,
+    "core_regression.test_squat_extensions": 12,
+    "test_bootstrap": 2,
+    "test_c_schema2": 10,
+    "test_contracts_v101": 7,
+    "test_feedback_evaluation": 15,
+    "test_projection_audit": 4
+  },
+  "test_log_sha256": "f920f07c4339d4ca6a27a7c6f8f7e75d69192f6ab53b72d9294a21345f0aa194",
+  "tests_passed": 170,
+  "wire_schema": "2.0.0"
+}

@@ -1,0 +1,63 @@
+{
+  "baseline_reused_subjects": {
+    "all_errors_missed": 6,
+    "coverage": 0.9444444444444444,
+    "decided_accuracy": 0.8823529411764706,
+    "decided_f1": 0.0,
+    "decided_precision": null,
+    "decided_recall": 0.0,
+    "fn_on_decided": 4,
+    "fp": 0,
+    "gt_decided_count": 36,
+    "gt_fail_count": 6,
+    "gt_pass_count": 30,
+    "gt_unknown_count": 0,
+    "labeled_count": 36,
+    "missing_prediction_count": 0,
+    "missing_prediction_count_all_gt": 0,
+    "operational_error_recall": 0.0,
+    "pred_decided_count": 34,
+    "pred_unknown_count": 2,
+    "pred_unknown_count_all_gt": 2,
+    "tn": 30,
+    "tp": 0
+  },
+  "calibration": {
+    "coverage": 0.5,
+    "decided_f1": 0.5,
+    "decided_precision": 0.3333333333333333,
+    "decided_recall": 1.0,
+    "fn_on_decided": 0,
+    "fp": 8,
+    "gt_fail_count": 4,
+    "n": 24,
+    "operational_error_recall": 1.0,
+    "tp": 4
+  },
+  "limitations": [
+    "test subjects were already viewed before proposing this proxy",
+    "only 3 reused participants and 6 depth-error labels",
+    "same author bounds and knee-angle phase adapter",
+    "relative 2D height is still a projection proxy"
+  ],
+  "next_validation": "freeze candidate, obtain unseen participants and actual B pairing before promotion",
+  "plan_sha256": "a05071d38dfc8a1107e9da7df3aa3d90a60aff17ffac01093d35e29e9fd2c7ca",
+  "production_enabled": false,
+  "reused_viewed_subjects": {
+    "coverage": 0.16666666666666666,
+    "decided_f1": 1.0,
+    "decided_precision": 1.0,
+    "decided_recall": 1.0,
+    "fn_on_decided": 0,
+    "fp": 0,
+    "gt_fail_count": 6,
+    "n": 36,
+    "operational_error_recall": 1.0,
+    "tp": 6
+  },
+  "selected_thresholds": {
+    "fail_min": 0.6,
+    "pass_max": 0
+  },
+  "status": "post_hoc_exploratory_not_independent"
+}

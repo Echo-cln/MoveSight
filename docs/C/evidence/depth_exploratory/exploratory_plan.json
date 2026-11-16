@@ -1,0 +1,29 @@
+{
+  "calibration_participants": [
+    "Petra",
+    "Terka"
+  ],
+  "fail_grid": [
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "feature": "(knee_pixel_y - hip_pixel_y) / pixel thigh length during fixed original turning window",
+  "pass_grid": [
+    0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "promotion": "none; new independently held-out annotated recordings required",
+  "reused_viewed_subjects": [
+    "Honza",
+    "Mima",
+    "Vasil"
+  ],
+  "selection": "minimize calibration FP; maximize operational recall; maximize coverage; wider unknown band",
+  "shared_gates": "original visibility, view, timing and coverage gates retained; candidate also rejects thigh <5 pixels",
+  "status": "post_hoc_exploratory",
+  "trigger": "knee-angle false negatives already inspected"
+}
