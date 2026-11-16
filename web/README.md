@@ -1,6 +1,6 @@
 # MoveSight D 前端 + A/B/C 本地训练工作台
 
-D 岗位的 V0.11 设计已接入本地 Python A/B/C 服务，保留原页面和明确标注的手动/模拟流程；新增真实识别、保存、可选录像与实际逐次回放，不依赖 Node.js 或额外前端包。
+D 岗位的 V0.12 模块化设计已接入本地 Python A/B/C 服务，保留原页面和明确标注的手动/模拟流程；新增真实识别、保存、可选录像与实际逐次回放，不依赖 Node.js 或额外前端包。
 
 ## 运行
 
@@ -25,6 +25,8 @@ python scripts/run-web.py --model D:\Models\pose_landmarker_lite.task
 - 首页使用此前确认的内嵌静态创意图，非真实摄影；可在设置中更换本地照片。
 
 ## 协作
+
+已保留 D 后续提交 `78b6eac` 的 HTML/CSS/JS/图片拆分，以及“算法服务”连接和合成 B/C 诊断。前端资源位于 `css/`、`js/` 和 `assets/`；接线钩子放在 `js/app.js`，实时代码仍独立在 `bridge.js`。`web_api.py` 是 D 原来的 FastAPI 离线诊断入口；完整训练入口统一为上述 `run-web.py`，同时兼容 `/api/v1` 诊断接口，避免误把诊断入口当作实时训练服务。
 
 前端接线位于 `bridge.js`/`bridge.css`，后台位于 `src/movesight/application`；遵循现有 schema 2 公共接口。完整用法和限制见 [D 前端联调与本地数据](../docs/17-D前端联调与本地数据.md)。本机无摄像头，真人侧面准确率、规则有效性和跨机器交付仍需验收。
 

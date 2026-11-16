@@ -138,7 +138,10 @@ class Store:
         if relative:
             if not relative.startswith("media/"):
                 raise ValueError("Invalid recording path")
-            self.safe_path(relative).unlink(missing_ok=True)
+            path=self.safe_path(relative)
+            if path.parent!=self.root/"media":
+                raise ValueError("Invalid recording directory")
+            path.unlink(missing_ok=True)
         with self.lock,self.db:
             for table in ("events","poses","recording_index"):
                 self.db.execute(f"DELETE FROM {table} WHERE session=?",(sid,))

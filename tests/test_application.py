@@ -155,6 +155,24 @@ class ApplicationTests(unittest.TestCase):
         self.assertFalse(path.exists())
         self.assertEqual(imported.read_bytes(),b"original-import")
         self.assertEqual(self.store.recording_index(run.sid),[])
+
+    def test_lost_web_client_aborts_open_attempt_and_releases_input(self):
+        fixture=Fixture(("squat",),delay=.02)
+        conf=config()
+        conf["plan"][0]["target"]=20
+        run=TrainingRun(self.store,"unused",conf,source_factory=fixture.source,pose_factory=fixture.pose,realtime=False)
+        run.start()
+        deadline=monotonic()+3
+        while run.get_snapshot()["processed"]<8 and monotonic()<deadline:
+            sleep(.003)
+        run.last_client_seen=monotonic()-20
+        run.thread.join(3)
+        self.assertFalse(run.thread.is_alive())
+        record=self.store.record(run.sid)
+        self.assertEqual(record["status"],"interrupted")
+        self.assertEqual(record["summary"]["completed"],0)
+        self.assertEqual(record["attempts"][0]["reason_code"],"SOURCE_LOST")
+        self.assertEqual(fixture.closed,["source","pose"])
     def test_actual_video_recording_has_h264_and_exact_index(self):
         import av
         run,record,_=self.run_fixture(conf=config(recording=True))
@@ -239,6 +257,23 @@ class HTTPTests(unittest.TestCase):
         self.assertIn("frame-ancestors 'none'",headers["Content-Security-Policy"])
         status,_,body=self.request("/api/bootstrap")
         self.assertEqual(json.loads(body)["service"],"MoveSightLocal")
+        for path in ("/css/app.css","/js/app.js","/js/backend.js","/bridge.js","/assets/hero.jpg"):
+            self.assertEqual(self.request(path)[0],200,path)
+
+    def test_d_diagnostic_api_works_on_the_real_workbench_without_persisting_fake_results(self):
+        status,_,body=self.request("/api/v1/capabilities")
+        self.assertEqual(status,200)
+        self.assertTrue(json.loads(body)["live"])
+        before=len(self.store.records())
+        headers={"Content-Type":"application/json","X-MoveSight-Token":self.server.token}
+        for exercise in ("squat","pushup"):
+            status,_,body=self.request("/api/v1/diagnostics/bc","POST",json.dumps(dict(exercise=exercise)),headers)
+            self.assertEqual(status,200)
+            data=json.loads(body)
+            self.assertTrue(data["synthetic"])
+            self.assertEqual(data["counts"]["completed"],1)
+            self.assertFalse(data["actual_audio_played"])
+        self.assertEqual(len(self.store.records()),before)
     def test_cross_origin_and_missing_control_token_are_rejected(self):
         self.assertEqual(self.request("/api/bootstrap",headers={"Origin":"https://example.com"})[0],403)
         self.assertEqual(self.request("/api/bootstrap",headers={"Host":"attacker.invalid"})[0],403)

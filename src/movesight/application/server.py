@@ -12,7 +12,9 @@ from .runtime import TrainingController
 from .storage import Store, dumps
 
 MAX_UPLOAD = 1024 * 1024 * 1024
-STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css"}
+STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css",
+    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js",
+    "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -97,6 +99,9 @@ class Handler(BaseHTTPRequestHandler):
                     supported_exercises=["squat","pushup"],recording_available=True))
             elif path=="/api/state":
                 self._json(self.server.controller.snapshot())
+            elif path=="/api/v1/capabilities":
+                self._json(dict(service="movesight-d",schema_version="2.0.0",live=True,recording=True,persistence=True,
+                    voice_delivery=False,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
             elif path=="/api/sessions":
                 self._json(self.server.store.records())
             elif path.startswith("/api/sessions/"):
@@ -193,6 +198,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._upload()
             elif path=="/api/sessions/start":
                 self._json(self.server.controller.start(self._body()),201)
+            elif path=="/api/v1/diagnostics/bc":
+                from .web_api import DiagnosticRequest,run_bc_diagnostic
+                self._json(run_bc_diagnostic(DiagnosticRequest(**self._body())))
             elif re.fullmatch(r"/api/sessions/[^/]+/control",path):
                 self._json(self.server.controller.command(path.split("/")[3],self._body()),202)
             else:
