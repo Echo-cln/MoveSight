@@ -142,13 +142,15 @@
         ui.begin(makeCurrent(await api(`/api/sessions/${activeSid}`),s));
       }
       if(!activeSid||s.session_id!==activeSid)return;
-      snapshot=s;observeFlow(s);
+      const completionCue=terminal.has(s.status)&&ui.lastRoute==='training'&&flowEnabled?window.MoveSightFlowCue(flowPrevious,s):null;
+      snapshot=s;if(!terminal.has(s.status))observeFlow(s);else cancelFlow();
       if(pending){const ack=s.control_acks?.find(a=>a.command_id===pending&&a.result!=='pending');if(ack){pending=null;if(ack.result==='rejected')ui.toast(ack.reason);}}
       if(terminal.has(s.status)){
         const sid=activeSid;
         const rec=await api(`/api/sessions/${sid}`);await records();
         rec.status=s.status;rec.detail=s.detail;activeSid=null;pending=null;ui.finish(rec);
         ui.toast(detailText(s.detail));$('liveRunningBar').hidden=true;
+        if(completionCue)speakFlow(completionCue);flowPrevious=null;
         return;
       }
       if(realCurrent()){

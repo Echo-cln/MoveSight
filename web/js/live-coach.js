@@ -3,7 +3,7 @@ function flowCue(previous,next){
   if(!previous||!next||previous.session_id!==next.session_id||next.synthetic)return null;
   if(["paused","waiting","error","interrupted","preparing"].includes(next.status))return null;
   const name=next.exercise==="pushup"?"俯卧撑":"深蹲";
-  if(next.status==="completed")return previous.status==="completed"?null:"本次训练完成。";
+  if(next.status==="completed")return previous.status==="completed"?null:"本次训练已结束，报告已保存。";
   if(["stopped","ended","finishing"].includes(next.status))return null;
   if(next.status==="rest"&&previous.status!=="rest"&&previous.status!=="paused"&&previous.status!=="waiting")
     return next.rest_left>0?`本组完成，休息${next.rest_left}秒。`:"本组完成，准备下一组。";
