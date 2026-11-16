@@ -37,7 +37,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "ASR model download failed" }
           tar.exe -xjf models/asr.tar.bz2 -C models
           if ($LASTEXITCODE -ne 0) { throw "ASR model extract failed" }
-          python scripts/qa-local-asr.py
+          python -X utf8 scripts/qa-local-asr.py
+          if ($LASTEXITCODE -ne 0) { throw 'Local ASR smoke failed' }
   source-package:
     runs-on: ubuntu-latest
     steps:

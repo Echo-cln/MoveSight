@@ -22,6 +22,7 @@ class LongFixtureSource(SyntheticSource):
 def main():
     with TemporaryDirectory() as d:
         store=Store(d)
+        store.add_upload('synthetic','Synthetic test input only','uploads/synthetic.fixture')
         server=LocalServer(("127.0.0.1",0),store,"unused",ROOT/"web",
             source_factory=LongFixtureSource,pose_factory=SyntheticPose,realtime=False,synthetic=True)
         server.asr=SimpleNamespace(status=lambda:{"available":True},
@@ -40,10 +41,18 @@ def main():
                 page.on("dialog",lambda d:d.accept())
                 page.goto(url)
                 page.locator(".nav button[data-route=prepare]").click()
+                page.wait_for_function("document.querySelector('#liveServiceStatus')?.textContent.includes('合成联调服务')",timeout=10000)
                 page.locator("#sessionInput").select_option("live")
+                page.locator("#liveUploaded").select_option('synthetic')
                 page.locator("#liveView").select_option("left_side")
                 page.locator("#startDemo").click()
-                page.locator("#page-training.active").wait_for()
+                try:
+                    page.locator('#page-training.active').wait_for(timeout=10000)
+                except Exception:
+                    page.screenshot(path=str(out/'startup-failure.png'),full_page=True)
+                    print('Startup state:',page.evaluate("async()=>{const s=await (await fetch('/api/state')).json();return {status:s.status,detail:s.detail,active:document.querySelector('.page.active')?.id,toast:document.querySelector('#toast')?.textContent}}"))
+                    print('Browser errors:',errors)
+                    raise
                 page.wait_for_function("document.querySelector('#liveFrame')?.src.startsWith('data:image/jpeg')")
                 page.locator("#liveMirror").wait_for()
                 assert page.locator("#liveMicToggle").is_disabled(), "Synthetic service must not pretend physical ASR"

@@ -21,6 +21,6 @@ def main():
     if not any("\u4e00"<=c<="\u9fff" for c in result["text"]):
         raise SystemExit("Expected non-empty Mandarin transcript")
     print("PASS: official local model decoded Mandarin PCM; no microphone or command accuracy claim")
-    print(result["text"])
+    print("Transcript (escaped for Windows console):",ascii(result["text"]))
 if __name__=="__main__":
     main()
