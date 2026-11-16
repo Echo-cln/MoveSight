@@ -97,12 +97,13 @@ class TrainingRun:
         self.snapshot = dict(session_id=self.sid,status="preparing",detail="正在加载模型",context_rev=0,
                              jpeg=None,frame_id=None,motion=None,last_quality=None,processed=0,synthetic=synthetic)
         now = utc_now()
+        self.motion_config=MotionConfig(suggest_actions=True)
         self.data = dict(id=self.sid, created_at=now, date=datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d"), status="running",
             input_kind=self.config["input_kind"], synthetic=synthetic, exercise=self.config["plan"][0]["exercise"],
             plan=self.config["plan"], experimental=self.config["experimental"], recording={"status":"preparing" if self.config["recording"] else "disabled"},
             mode=self.config["mode"], restSeconds=self.config["rest_seconds"], completedSets=0, groupOutcomes={},
             seconds=0, activeSeconds=0, pausedSeconds=0, restElapsed=0, contexts=[],
-            completion="ended_early", configuration={"motion":asdict(MotionConfig()),"training":self.config})
+            completion="ended_early", configuration={"motion":asdict(self.motion_config),"training":self.config})
         self.data["observation_reasons"]={}
         coaching=CoachingConfig()
         coaching=replace(coaching,rules=replace(coaching.rules,experimental_rules_enabled=self.config["experimental"]),
@@ -196,7 +197,7 @@ class TrainingRun:
             mode="offline" if self.source_path else "live",context_rev=self.rev,
             set_id=f"set-{self.pi}-{self.group}",config_hash=self.data["config_hash"],
             event_sink=lambda events:self.store.events(self.sid,events),coaching_config=self.coaching_config,
-            feedback_sink=self.feedback.add)
+            feedback_sink=self.feedback.add,motion_config=self.motion_config)
         self.feedback.open(self.active.context)
         self.data["contexts"].append(asdict(self.active.context))
         if self.pose_engine:

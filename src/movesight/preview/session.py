@@ -5,7 +5,7 @@ from uuid import uuid4
 from movesight.coaching import RuleBasedCoachingEngine
 from movesight.coaching.config import CoachingConfig
 from movesight.contracts import Boundary, SetContext
-from movesight.motion.engine import BaselineMotionEngine
+from movesight.motion.engine import BaselineMotionEngine, MotionConfig
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,7 @@ class PreviewSession:
     """
     def __init__(self, session_id: str, options: Options, *, mode="live",
                  clock_ns=None, coaching_clock=None, context_rev=1, set_id=None,
-                 config_hash=None, event_sink=None, coaching_config=None, feedback_sink=None):
+                 config_hash=None, event_sink=None, coaching_config=None, feedback_sink=None, motion_config=None):
         self.options = options
         config = CoachingConfig()
         config = replace(config,
@@ -48,7 +48,7 @@ class PreviewSession:
         self.context = SetContext(session_id, set_id or str(uuid4()), context_rev, options.exercise,
                                   "manual", f"{options.exercise}_side_v1", checks,
                                   digest, mode)
-        self.motion = BaselineMotionEngine(clock_ns=clock_ns)
+        self.motion = BaselineMotionEngine(config=motion_config,clock_ns=clock_ns)
         self.coaching = RuleBasedCoachingEngine(config, clock=coaching_clock,
                                                 expected_config_hash=digest)
         self.motion.reset(self.context)

@@ -13,7 +13,7 @@ from .storage import Store, dumps
 
 MAX_UPLOAD = 1024 * 1024 * 1024
 STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css",
-    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js", "/js/live-coach.js":"js/live-coach.js",
+    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js", "/js/voice-control.js":"js/voice-control.js", "/js/voice-worklet.js":"js/voice-worklet.js", "/js/review-insights.js":"js/review-insights.js", "/js/live-coach.js":"js/live-coach.js",
     "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
 
 
@@ -26,6 +26,8 @@ class LocalServer(ThreadingHTTPServer):
         self.store=store
         self.controller=TrainingController(store,model,**runtime_options)
         self.web_root=Path(web_root).resolve()
+        from .local_asr import LocalASR, MODEL_NAME
+        self.asr=LocalASR(self.web_root.parent/"models"/MODEL_NAME)
         self.token=secrets.token_urlsafe(32)
         super().__init__(address,Handler)
 
@@ -97,6 +99,8 @@ class Handler(BaseHTTPRequestHandler):
                     active=self.server.controller.snapshot(),uploads=self.server.store.uploads(),
                     synthetic_fixture=self.server.controller.run_options.get("synthetic",False),
                     supported_exercises=["squat","pushup"],recording_available=True))
+            elif path=="/api/voice/status":
+                self._json(self.server.asr.status())
             elif path=="/api/state":
                 self._json(self.server.controller.snapshot())
             elif path=="/api/v1/capabilities":
@@ -194,7 +198,19 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             path=urlsplit(self.path).path
-            if path=="/api/uploads":
+            if path=="/api/voice/recognize":
+                from .local_asr import MAX_BYTES
+                if self.headers.get("Content-Type")!="application/octet-stream":
+                    raise ValueError("Expected PCM audio")
+                length=int(self.headers.get("Content-Length","0"))
+                if not 3200<=length<=MAX_BYTES or length%2:
+                    raise ValueError("Invalid audio length")
+                self.connection.settimeout(10)
+                pcm=self.rfile.read(length)
+                if len(pcm)!=length:
+                    raise ValueError("Incomplete audio")
+                self._json(self.server.asr.decode(pcm))
+            elif path=="/api/uploads":
                 self._upload()
             elif path=="/api/sessions/start":
                 self._json(self.server.controller.start(self._body()),201)
