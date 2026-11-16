@@ -78,6 +78,32 @@ class ApplicationTests(unittest.TestCase):
         record=self.store.record(run.sid)
         self.assertNotEqual(record["status"],"error",record.get("detail"))
         return run,record,fixture
+    def test_exact_camera_preview_ownership_and_handoff(self):
+        from movesight.application.runtime import TrainingController
+        fixture=Fixture(delay=.01)
+        ctl=TrainingController(self.store,"unused",source_factory=fixture.source,pose_factory=fixture.pose,realtime=False)
+        try:
+            ctl.preview_action(dict(action="start",lease="a",camera=2))
+            deadline=monotonic()+3
+            while monotonic()<deadline:
+                state=ctl.preview_action(dict(action="state",lease="a"))
+                if state["status"]=="ready": break
+                sleep(.01)
+            self.assertEqual(state["status"],"ready")
+            self.assertEqual(state["camera"],2)
+            self.assertTrue(state["jpeg"])
+            self.assertEqual(self.store.records(),[])
+            with self.assertRaises(ValueError): ctl.preview_action(dict(action="start",lease="b",camera=1))
+            self.assertEqual(ctl.preview_action(dict(action="stop",lease="b"))["status"],"closed")
+            self.assertTrue(ctl.preview.thread.is_alive())
+            ctl.start(config())
+            self.assertIsNone(ctl.preview)
+            self.assertIn("source",fixture.closed)
+            ctl.current.thread.join(5)
+            self.assertFalse(ctl.current.thread.is_alive())
+        finally:
+            ctl.close()
+
     def test_observation_diagnostics_are_bounded_read_only_and_persisted(self):
         run,record,_=self.run_fixture()
         trace=run.observation_trace.export()

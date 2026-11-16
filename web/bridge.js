@@ -153,6 +153,56 @@
     ui.recordsChanged();
     return rows;
   }
+  const previewLease=crypto.randomUUID();
+  let previewGeneration=0,previewActive=false,previewTimer=null,previewState=null;
+  let previewQueue=Promise.resolve();
+  const previewPost=(action,camera,keepalive=false)=>api('/api/camera-preview',{method:'POST',json:{action,camera,lease:previewLease},keepalive});
+  function paintPreview(){
+    if(!previewActive)return;
+    const s=previewState||{status:'opening',detail:'正在连接摄像头'},ready=!!s.jpeg&&s.status==='ready';
+    for(const [img,placeholder] of [['cameraExactPreview','camPlaceholder'],['deviceExactPreview','devicePlaceholder'],['preflightExactPreview','preflightPlaceholder']]){
+      const el=$(img);el.hidden=!ready;if(ready){const url='data:image/jpeg;base64,'+s.jpeg;if(el.src!==url)el.src=url;}else el.removeAttribute('src');
+      el.style.transform=window.MoveSightDevices.get().mirror?'scaleX(-1)':'none';$(placeholder).hidden=ready;
+    }
+    $('camStatus').textContent=s.detail;$('deviceStatus').textContent=s.detail;
+    $('camStatus').className=ready?'tag good':'tag';$('deviceStatus').className=ready?'tag good':'tag';
+    $('cameraBtn').textContent='关闭摄像头预览';$('devicePreview').textContent='关闭预览';$('preflightPreview').textContent='关闭预览';
+  }
+  function clearPreview(){
+    for(const id of ['cameraExactPreview','deviceExactPreview','preflightExactPreview']){$(id).hidden=true;$(id).removeAttribute('src');}
+    ui.syncCamera();
+  }
+  function queuePreview(action,camera){
+    const job=previewQueue.catch(()=>{}).then(()=>previewPost(action,camera));
+    previewQueue=job;
+    return job;
+  }
+  async function stopExactPreview(){
+    ++previewGeneration;clearTimeout(previewTimer);previewTimer=null;const was=previewActive;previewActive=false;previewState=null;
+    if(was){clearPreview();await queuePreview('stop').catch(()=>{});}
+    else await previewQueue.catch(()=>{});
+  }
+  async function exactPreview(replace=false){
+    if(!connected||ui.current)return;
+    if(previewActive&&!replace){await stopExactPreview();return;}
+    if(previewActive)await stopExactPreview();
+    if(ui.current||!['prepare','settings'].includes(ui.lastRoute))return;
+    ui.stopCamera();const generation=++previewGeneration;previewActive=true;previewState={status:'opening',detail:'正在连接摄像头'};paintPreview();
+    const camera=window.MoveSightDevices.get().camera;
+    try{
+      const first=await queuePreview('start',camera);
+      if(generation!==previewGeneration)return;
+      previewState=first;paintPreview();
+      const pollFrame=async()=>{if(generation!==previewGeneration||!previewActive)return;try{
+        const state=await previewPost('state');
+        if(generation!==previewGeneration)return;
+        previewState=state;paintPreview();
+        if(['error','closed'].includes(state.status)){const message=state.detail;await stopExactPreview();ui.toast(message);return;}
+        previewTimer=setTimeout(pollFrame,150);
+      }catch(e){if(generation===previewGeneration){await stopExactPreview();ui.toast(e.message);}}};
+      previewTimer=setTimeout(pollFrame,100);
+    }catch(e){if(generation===previewGeneration){await stopExactPreview();ui.toast(e.message);}}
+  }
   function liveSelected(){return $('sessionInput').value==='live';}
   function realCurrent(){return ui.current?.source==='live';}
   function makeCurrent(rec,s) {
@@ -174,7 +224,7 @@
     document.querySelector('.demo-indicator').innerHTML=live?'<i></i> 真实识别 · 本地服务':'<i></i> 演示模式';
     if(live){$('prepVoice').checked=false;$('modeDesc').textContent=ui.mode==='auto'?'按计划自动推进组次':'由你决定何时进入下一组';}
     $('cameraBtn').disabled=!!ui.current||(live&&$('liveInput').value==='video');
-    if(live)$('cameraBtn').textContent=$('cameraVideo').srcObject?'关闭机位预览':'开启机位预览';
+    if(live)$('cameraBtn').textContent=previewActive?'关闭摄像头预览':$('cameraVideo').srcObject?'关闭机位预览':'开启机位预览';
     const locked=realCurrent();
     for(const id of ['sessionInput','modeAuto','modeManual','restSeconds'])$(id).disabled=locked;
     document.querySelectorAll('#liveBridge input,#liveBridge select').forEach(e=>e.disabled=locked);
@@ -208,7 +258,7 @@
     const cap=window.MoveSightDevices.capability($('liveView').value,ui.plan);
     if(cap.count&&window.MoveSightDevices.get().skipPreflight)return start();
     ui.devicePrefs();$('preflightSkip').checked=false;updatePreflight();
-    $('preflightDialog').showModal();ui.syncCamera();
+    $('preflightDialog').showModal();ui.syncCamera();paintPreview();
   }
   async function start() {
     if(ui.current){ui.route('training');return;}
@@ -225,7 +275,7 @@
       const conf={plan:ui.plan.map(p=>({exercise:p.exercise,sets:+p.sets,target:+p.target,view:p.view==='front'?'front':p.view==='oblique'?'unknown':chosenView})),
         input_kind:input,upload_id:selectedUpload,camera:+$('liveCamera').value,mode:ui.mode,
         rest_seconds:+$('restSeconds').value,experimental:$('liveExperimental').checked,recording:$('liveRecording').checked,feedback_text:$('liveFeedbackText').checked,feedback_voice:input==='camera'&&$('liveFeedbackVoice').checked};
-      ui.stopCamera();
+      await stopExactPreview();ui.stopCamera();
       snapshot=await api('/api/sessions/start',{method:'POST',json:conf});activeSid=snapshot.session_id;setFlow($('liveFlowVoice').checked);correctionEnabled=!!snapshot.feedback_voice;$('liveCorrectionVoice').checked=correctionEnabled;
       const rec=await api(`/api/sessions/${activeSid}`);
       ui.begin(makeCurrent(rec,snapshot));
@@ -282,6 +332,7 @@
   }
   function afterTraining() {
     if(!realCurrent()){
+      if(previewActive)paintPreview();
       if(ui?.lastRoute==='prepare'&&$('sessionInput')?.value==='live'&&$('livePrepMirror')){$('cameraVideo').style.transform=$('livePrepMirror').checked?'scaleX(-1)':'none';}
       if($('liveFrame')){$('liveFrame').hidden=true;$('liveFrame').removeAttribute('src');}
       if($('liveStale'))$('liveStale').hidden=true;
@@ -521,26 +572,31 @@
     $('liveFlowToggle').onchange=()=>setFlow($('liveFlowToggle').checked);
     $('liveCorrectionVoice').onchange=()=>{correctionEnabled=$('liveCorrectionVoice').checked;if(!correctionEnabled)stopCorrectionVoice('USER_CANCELLED');};
     const correction=document.createElement('div');correction.id='liveCorrection';correction.className='live-correction';correction.hidden=true;correction.setAttribute('role','status');correction.innerHTML='<small>动作提示</small><strong></strong><button type="button" aria-label="收起动作提示">×</button>';coach.after(correction);correction.querySelector('button').onclick=hideCorrection;
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice('页面隐藏，麦克风已关闭');cancelFlow();cancelCorrection('PAGE_HIDDEN');flowPrevious=null;}});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){stopExactPreview();stopVoice('页面隐藏，麦克风已关闭');cancelFlow();cancelCorrection('PAGE_HIDDEN');flowPrevious=null;}});
 
     const bar=document.createElement('div');bar.id='liveRunningBar';bar.className='live-running-bar';bar.hidden=true;
     bar.innerHTML='<span id="liveRunningText">真实训练进行中</span><button id="liveReturn">返回训练</button><button id="liveEnd">结束并保存</button>';document.body.append(bar);
     $('liveReturn').onclick=()=>ui.route('training');$('liveEnd').onclick=()=>command('stop',true);
-    $('liveInput').onchange=()=>{if($('liveInput').value==='video')ui.stopCamera();$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';$('liveFeedbackVoice').disabled=$('liveInput').value==='video'||syntheticService;modeChanged();};
+    $('liveInput').onchange=()=>{if($('liveInput').value==='video'){stopExactPreview();ui.stopCamera();}$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';$('liveFeedbackVoice').disabled=$('liveInput').value==='video'||syntheticService;modeChanged();};
     $('liveView').onchange=()=>{window.MoveSightDevices.set({view:$('liveView').value});ui.devicePrefs();modeChanged();};
-    $('liveCamera').onchange=()=>{window.MoveSightDevices.set({camera:+$('liveCamera').value});ui.devicePrefs();};
+    $('liveCamera').onchange=()=>{window.MoveSightDevices.set({camera:+$('liveCamera').value});ui.devicePrefs();if(previewActive)exactPreview(true);};
     for(const [id,key] of [['liveRecording','recording'],['liveFeedbackText','feedbackText'],['liveFeedbackVoice','feedbackVoice'],['liveFlowVoice','flowVoice']])$(id).onchange=()=>{window.MoveSightDevices.set({[key]:$(id).checked});ui.devicePrefs();};
     $('livePrepMirror').onchange=()=>{window.MoveSightDevices.set({mirror:$('livePrepMirror').checked});ui.devicePrefs();ui.syncCamera();};
     ui.devicePrefs();
     $('liveVideoFile').onchange=()=>importVideo().catch(e=>ui.toast(e.message));
     $('liveUploaded').onchange=()=>{uploadId=$('liveUploaded').value;uploadFile=null;$('liveVideoFile').value='';};
     $('preflightClose').onclick=()=>$('preflightDialog').close();
-    $('preflightPreview').onclick=()=>ui.previewCamera();
+    $('preflightPreview').onclick=()=>exactPreview();
+    const originalCamera=$('cameraBtn').onclick;$('cameraBtn').onclick=()=>liveSelected()&&connected?exactPreview():originalCamera?.();
+    const originalDevice=$('devicePreview').onclick;$('devicePreview').onclick=()=>connected?exactPreview():originalDevice?.();
+    $('deviceTrainingCamera').addEventListener('change',()=>{if(previewActive)exactPreview(true)});
+    $('deviceMirror').addEventListener('change',paintPreview);$('deviceReset').addEventListener('click',()=>stopExactPreview());
+    document.querySelectorAll('[data-settings-tab]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.settingsTab!=='camera')stopExactPreview()}));
     $('preflightView').onchange=()=>{$('liveView').value=$('preflightView').value;$('liveView').dispatchEvent(new Event('change'));updatePreflight();};
     $('preflightCamera').onchange=()=>{$('liveCamera').value=$('preflightCamera').value;$('liveCamera').dispatchEvent(new Event('change'));};
     $('preflightMirror').onchange=()=>{window.MoveSightDevices.set({mirror:$('preflightMirror').checked});ui.devicePrefs();ui.syncCamera();};
     $('preflightStart').onclick=()=>{if($('preflightSkip').checked&&!$('preflightSkip').disabled)window.MoveSightDevices.set({skipPreflight:true});$('preflightDialog').close();start();};
-    const oldInput=$('sessionInput').onchange;$('sessionInput').onchange=()=>{oldInput?.();modeChanged();};
+    const oldInput=$('sessionInput').onchange;$('sessionInput').onchange=()=>{stopExactPreview();oldInput?.();modeChanged();};
     const handlers={startDemo:()=>liveSelected()?preflight():false,pauseBtn:()=>realCurrent()?command(snapshot.status==='paused'?'resume':'pause'):false,
       manualTakeover:()=>realCurrent()?command((snapshot.mode||ui.current.mode)==='auto'?'manual_progression':'auto_progression'):false,
       nextSet:()=>realCurrent()?command('next_set',snapshot.status==='running'||snapshot.status==='paused'):false,
@@ -548,7 +604,7 @@
       playReplay:()=>ui.activeRecord?.source==='live'?playReplay():false,trainingAdvice:()=>realCurrent()?showAdvice():false};
     for(const [id,handler] of Object.entries(handlers)){const old=$(id).onclick;$(id).onclick=e=>{const result=handler();if(result===false)old?.call($(id),e);};}
     $('filterSource').add(new Option('真实检测','live'));
-    window.addEventListener('pagehide',()=>{stopVoice();cancelFlow();cancelCorrection('PAGE_HIDDEN');if(activeSid&&snapshot)fetch(`/api/sessions/${activeSid}/control`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MoveSight-Token':token},body:JSON.stringify({action:'stop',command_id:crypto.randomUUID(),expected_context_rev:snapshot.context_rev})}).catch(()=>{});});
+    window.addEventListener('pagehide',()=>{if(previewActive)previewPost('stop',null,true).catch(()=>{});stopVoice();cancelFlow();cancelCorrection('PAGE_HIDDEN');if(activeSid&&snapshot)fetch(`/api/sessions/${activeSid}/control`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MoveSight-Token':token},body:JSON.stringify({action:'stop',command_id:crypto.randomUUID(),expected_context_rev:snapshot.context_rev})}).catch(()=>{});});
     try{
       const boot=await api('/api/bootstrap');token=boot.token;connected=boot.service==='MoveSightLocal';
       if(!connected)throw Error('本地服务版本不匹配');
@@ -561,5 +617,5 @@
     afterHome();
   }
   window.MoveSightBridge={attach,modeChanged,afterTraining,afterAnalysis,afterHistory,afterHome,afterReplay,updateReplay,resetReplay,
-    end:()=>command('stop',true),quality,realCurrent,onRoute:(from,to)=>{if(to!=='training'){stopVoice();cancelFlow();cancelCorrection('PAGE_CHANGED');flowPrevious=null;}if(realCurrent()&&from==='training'&&to!=='training'&&snapshot?.status==='running')command('pause');if(to==='prepare')modeChanged();if(to!=='replay')resetReplay();if($('liveRunningBar'))$('liveRunningBar').hidden=!realCurrent()||to==='training';}};
+    end:()=>command('stop',true),quality,realCurrent,onRoute:(from,to)=>{if(from!==to)stopExactPreview();if(to!=='training'){stopVoice();cancelFlow();cancelCorrection('PAGE_CHANGED');flowPrevious=null;}if(realCurrent()&&from==='training'&&to!=='training'&&snapshot?.status==='running')command('pause');if(to==='prepare')modeChanged();if(to!=='replay')resetReplay();if($('liveRunningBar'))$('liveRunningBar').hidden=!realCurrent()||to==='training';}};
 })();

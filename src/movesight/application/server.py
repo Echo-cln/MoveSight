@@ -208,7 +208,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             path=urlsplit(self.path).path
-            if path=="/api/voice/prepare":
+            if path=="/api/camera-preview":
+                self._json(self.server.controller.preview_action(self._body()))
+            elif path=="/api/voice/prepare":
                 self._body()
                 self._json(self.server.asr.prepare())
             elif path=="/api/voice/recognize":

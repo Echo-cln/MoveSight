@@ -31,7 +31,7 @@ function applyDevicePrefs(){
  for(const id of ['deviceTrainingCamera','liveCamera','preflightCamera'])if($(id))$(id).value=String(d.camera);
  for(const [id,key] of [['deviceFrameGuide','guide'],['deviceRecording','recording'],['liveRecording','recording'],['deviceFeedbackText','feedbackText'],['liveFeedbackText','feedbackText'],['deviceFeedbackVoice','feedbackVoice'],['liveFeedbackVoice','feedbackVoice'],['deviceFlowVoice','flowVoice'],['liveFlowVoice','flowVoice']])if($(id))$(id).checked=d[key];
  document.querySelectorAll('#cameraPreview .frame-guide,#deviceGuide,#preflightDialog .frame-guide').forEach(e=>e.hidden=!d.guide);
- for(const id of ['cameraVideo','deviceVideo','preflightVideo','trainVideo'])$(id).style.transform=d.mirror?'scaleX(-1)':'none';
+ for(const id of ['cameraVideo','deviceVideo','preflightVideo','trainVideo','cameraExactPreview','deviceExactPreview','preflightExactPreview'])$(id).style.transform=d.mirror?'scaleX(-1)':'none';
  const selected=$('deviceCamera');if(d.deviceId&&!Array.from(selected.options).some(o=>o.value===d.deviceId))selected.add(new Option('已保存的摄像头',d.deviceId));selected.value=d.deviceId;
  $('deviceBusy').hidden=!current;$('devicePreview').disabled=!!current;$('deviceMic').disabled=!!current;
 }

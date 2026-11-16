@@ -19,6 +19,7 @@ from movesight.vision import RGBFrameSource, MediaPipePoseEngine, PoseSettings
 from .recording import LocalRecording
 from .feedback_delivery import FeedbackDelivery
 from .observation import ObservationTrace
+from .camera_preview import CameraPreview
 from .storage import dumps, utc_now
 
 
@@ -415,11 +416,42 @@ class TrainingController:
         self.store,self.model,self.run_options=store,model,run_options
         self.lock=RLock()
         self.current=None
+        self.preview=None
+
+    def _stop_preview(self):
+        if self.preview and not self.preview.stop():
+            raise ValueError('摄像头预览仍在释放，请稍后重试')
+        self.preview=None
+
+    def preview_action(self,data):
+        with self.lock:
+            lease=data.get('lease')
+            if not isinstance(lease,str) or not 1<=len(lease)<=100:
+                raise ValueError('无效预览会话')
+            action=data.get('action')
+            if action=='start':
+                if self.current and self.current.thread.is_alive():
+                    raise ValueError('训练正在使用摄像头，请先结束训练')
+                camera=integer(data.get('camera'),0,15,'摄像头编号')
+                if self.preview and self.preview.thread.is_alive() and self.preview.lease!=lease:
+                    raise ValueError('另一页面正在预览摄像头，请先关闭预览')
+                self._stop_preview()
+                self.preview=CameraPreview(self.run_options.get('source_factory',RGBFrameSource),camera,lease)
+                self.preview.start()
+                return self.preview.snapshot()
+            if not self.preview or self.preview.lease!=lease:
+                return {'status':'closed','jpeg':None,'detail':'预览已关闭'}
+            if action=='state': return self.preview.snapshot()
+            if action=='stop':
+                self._stop_preview()
+                return {'status':'closed','jpeg':None,'detail':'预览已关闭'}
+            raise ValueError('无效预览操作')
 
     def start(self,config):
         with self.lock:
             if self.current and self.current.thread.is_alive():
                 raise ValueError("已有训练正在进行，请先结束当前训练")
+            self._stop_preview()
             run=TrainingRun(self.store,self.model,config,**self.run_options)
             self.current=run
             run.start()
@@ -460,6 +492,8 @@ class TrainingController:
 
     def close(self):
         with self.lock:
+            if self.preview:
+                self.preview.stop()
             run=self.current
         if run:
             run.stop_event.set()
