@@ -1,0 +1,1052 @@
+{
+  "date": "2026-11-17",
+  "baseline_ref": "295bfaefbdc1d79abb6c80a0a912dc893c425984",
+  "evaluated_code_ref": "b6b68286c80a64f386ffea49e999099557731f56",
+  "label_type": "assistant_visual_review",
+  "human_verified": false,
+  "human_rater": null,
+  "synthetic": false,
+  "local_tests": {
+    "total": 338,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "sources": [
+    {
+      "id": "side-squat-trainer.mp4",
+      "repo": "mahimabejoy/AI-SQUAT-TRAINER",
+      "commit": "71fe5507541d4c0ae1572f15bcf3a25eee34acd4",
+      "path": "squat.mp4",
+      "url": "https://raw.githubusercontent.com/mahimabejoy/AI-SQUAT-TRAINER/71fe5507541d4c0ae1572f15bcf3a25eee34acd4/squat.mp4",
+      "sha256": "f9dedee1c818af39f4ee4e8970316805399f24f96d387dfee72b59cc51e86b9e",
+      "size": 11373545
+    },
+    {
+      "id": "stock-squat.mp4",
+      "repo": "Shalbulov/exercise_counter",
+      "commit": "07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79",
+      "path": "videos/squat.mp4",
+      "url": "https://raw.githubusercontent.com/Shalbulov/exercise_counter/07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79/videos/squat.mp4",
+      "sha256": "03e706e97258b811381a090c7d140cc7cadc4193e1bcf1eba98f088eec423ade",
+      "size": 947049
+    },
+    {
+      "id": "stock-pushup.mp4",
+      "repo": "Shalbulov/exercise_counter",
+      "commit": "07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79",
+      "path": "videos/pushup_full.mp4",
+      "url": "https://raw.githubusercontent.com/Shalbulov/exercise_counter/07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79/videos/pushup_full.mp4",
+      "sha256": "052b0e1de94744fcc3183c4f550ca74ca337f86431f5380582abbf3f059d4a18",
+      "size": 28163954
+    },
+    {
+      "id": "barbell-side.mov",
+      "repo": "NeythonLecStreitz/BarbellTrackingCode",
+      "commit": "dcf717db235354134044fbd32c16867100a05800",
+      "path": "neython_test_squat.MOV",
+      "url": "https://raw.githubusercontent.com/NeythonLecStreitz/BarbellTrackingCode/dcf717db235354134044fbd32c16867100a05800/neython_test_squat.MOV",
+      "sha256": "81c169e6b6937b52d042b186f2ab1b0bb56328196005de223c2af25b9e3deb20",
+      "size": 24960407
+    }
+  ],
+  "clips": [
+    {
+      "case": {
+        "id": "side-squat-trainer",
+        "exercise": "squat",
+        "view": "left_side",
+        "expected_count": 8,
+        "reps": [
+          [
+            200,
+            1800
+          ],
+          [
+            2160,
+            3800
+          ],
+          [
+            4120,
+            5760
+          ],
+          [
+            6120,
+            7760
+          ],
+          [
+            8120,
+            9760
+          ],
+          [
+            10160,
+            11760
+          ],
+          [
+            12160,
+            13760
+          ],
+          [
+            14120,
+            15680
+          ]
+        ],
+        "use": "development",
+        "poses": "side-squat-trainer-near-poses.jsonl",
+        "poses_sha256": "78884bdeb097a500c18576d48bd90ebb007344c80a46feab66c6b7c7120c0f82",
+        "video_sha256": "f9dedee1c818af39f4ee4e8970316805399f24f96d387dfee72b59cc51e86b9e",
+        "source_url": "https://raw.githubusercontent.com/mahimabejoy/AI-SQUAT-TRAINER/71fe5507541d4c0ae1572f15bcf3a25eee34acd4/squat.mp4",
+        "human_count": null
+      },
+      "frames": 395,
+      "A_status": {
+        "low_quality": 104,
+        "tracked": 291
+      },
+      "A_reasons": {
+        "OUT_OF_FRAME": 104
+      },
+      "before": {
+        "completed": 6,
+        "attempts": 6,
+        "reason_frames": {
+          "LOW_VISIBILITY": 104,
+          "INITIAL_POSITION_REQUIRED": 11
+        },
+        "phase_frames": {
+          "unknown": 115,
+          "ready": 72,
+          "lowering": 26,
+          "turning": 81,
+          "rising": 101
+        },
+        "candidate_frames": {
+          "none": 395
+        },
+        "first_candidate_ms": null,
+        "closures": [
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "7e9fa46d-ab00-49ca-8f16-0cb48ccaf2fc",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 5840,
+              "emitted_mono_ns": 6840001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "88706a3f-0e3e-4bbf-8f40-6888b9dc9192",
+            "exercise_id": "squat",
+            "attempt_index": 1,
+            "status": "completed",
+            "start_ms": 4200,
+            "end_ms": 5840,
+            "start_frame_id": 105,
+            "end_frame_id": 146,
+            "completed_index": 1,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "54044c3e-1370-4333-84da-cfb81e9d3e21",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 7720,
+              "emitted_mono_ns": 8720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "cdd9095a-d4f3-475b-a1a0-471f5f547961",
+            "exercise_id": "squat",
+            "attempt_index": 2,
+            "status": "completed",
+            "start_ms": 6160,
+            "end_ms": 7720,
+            "start_frame_id": 154,
+            "end_frame_id": 193,
+            "completed_index": 2,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "46cd3bce-dd12-42f2-aa96-86bc5f7910a0",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 9720,
+              "emitted_mono_ns": 10720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "1d28fbc6-c4d3-4c8b-8246-df11f32878c7",
+            "exercise_id": "squat",
+            "attempt_index": 3,
+            "status": "completed",
+            "start_ms": 8160,
+            "end_ms": 9720,
+            "start_frame_id": 204,
+            "end_frame_id": 243,
+            "completed_index": 3,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "817fcab7-202f-4394-aa40-cc0598e20964",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 11760,
+              "emitted_mono_ns": 12760001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "321139be-10c1-43f6-9653-fb1baa4538a0",
+            "exercise_id": "squat",
+            "attempt_index": 4,
+            "status": "completed",
+            "start_ms": 10200,
+            "end_ms": 11760,
+            "start_frame_id": 255,
+            "end_frame_id": 294,
+            "completed_index": 4,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "80b98b37-5e99-418f-b2fe-35fa35b3b7d8",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 13720,
+              "emitted_mono_ns": 14720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "62159afc-3688-41b8-a399-f07351d8f97c",
+            "exercise_id": "squat",
+            "attempt_index": 5,
+            "status": "completed",
+            "start_ms": 12160,
+            "end_ms": 13720,
+            "start_frame_id": 304,
+            "end_frame_id": 343,
+            "completed_index": 5,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "33690c47-5c61-4c7e-bb91-22606dbaaaac",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 15680,
+              "emitted_mono_ns": 16680001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "221e8240-37b9-4797-84b5-301d184f5564",
+            "exercise_id": "squat",
+            "attempt_index": 6,
+            "status": "completed",
+            "start_ms": 14120,
+            "end_ms": 15680,
+            "start_frame_id": 353,
+            "end_frame_id": 392,
+            "completed_index": 6,
+            "reason_code": null
+          }
+        ],
+        "motion_config": {
+          "squat": {
+            "start_deg": 150,
+            "turning_region_deg": 100,
+            "return_deg": 165
+          },
+          "pushup": {
+            "start_deg": 140,
+            "turning_region_deg": 95,
+            "return_deg": 155
+          },
+          "visibility_min": 0.5,
+          "presence_min": 0.5,
+          "min_segment_ratio": 0.02,
+          "suggest_actions": false,
+          "ready_hold_ms": 200,
+          "start_hold_ms": 80,
+          "min_cycle_ms": 800,
+          "max_cycle_ms": 30000,
+          "max_gap_ms": 500,
+          "reversal_deg": 10,
+          "shallow_reversal_deg": 15,
+          "supported_views": [
+            "left_side",
+            "right_side"
+          ]
+        },
+        "quality_final": {},
+        "reference_count": 8,
+        "absolute_count_error": 2,
+        "matched_cycles": 6,
+        "unmatched_predictions": 0,
+        "missed_reference_cycles": 2,
+        "mean_start_error_ms": 33.333333333333336,
+        "mean_end_error_ms": 33.333333333333336
+      },
+      "after": {
+        "completed": 8,
+        "attempts": 8,
+        "reason_frames": {
+          "INITIAL_POSITION_REQUIRED": 5
+        },
+        "phase_frames": {
+          "unknown": 5,
+          "ready": 99,
+          "lowering": 33,
+          "turning": 123,
+          "rising": 135
+        },
+        "candidate_frames": {
+          "none": 34,
+          "squat": 361
+        },
+        "first_candidate_ms": 1360,
+        "closures": [
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "4ba89263-9ac9-4195-82c7-81462091dd40",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 1800,
+              "emitted_mono_ns": 2800001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "bcdc9837-cf86-40e6-93e6-f8810e978154",
+            "exercise_id": "squat",
+            "attempt_index": 1,
+            "status": "completed",
+            "start_ms": 320,
+            "end_ms": 1800,
+            "start_frame_id": 8,
+            "end_frame_id": 45,
+            "completed_index": 1,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "d927842b-df39-47bb-b5d5-de588574eee9",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 3760,
+              "emitted_mono_ns": 4760001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "cd2fba72-deee-4609-839e-d3b5da2d54ec",
+            "exercise_id": "squat",
+            "attempt_index": 2,
+            "status": "completed",
+            "start_ms": 2240,
+            "end_ms": 3760,
+            "start_frame_id": 56,
+            "end_frame_id": 94,
+            "completed_index": 2,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "032bc9d4-afda-461f-bb9d-057617d59bfc",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 5720,
+              "emitted_mono_ns": 6720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "0dd67900-2024-4cba-a84c-44ec917108cf",
+            "exercise_id": "squat",
+            "attempt_index": 3,
+            "status": "completed",
+            "start_ms": 4200,
+            "end_ms": 5720,
+            "start_frame_id": 105,
+            "end_frame_id": 143,
+            "completed_index": 3,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "7dbdf825-3a94-413a-b876-2444f5462b8c",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 7720,
+              "emitted_mono_ns": 8720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "d92d725d-1379-48f3-89a0-3fe329f41731",
+            "exercise_id": "squat",
+            "attempt_index": 4,
+            "status": "completed",
+            "start_ms": 6160,
+            "end_ms": 7720,
+            "start_frame_id": 154,
+            "end_frame_id": 193,
+            "completed_index": 4,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "519d6da3-fa96-4e73-a0f2-71e44c98a533",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 9720,
+              "emitted_mono_ns": 10720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "6df46645-c13f-4d3f-910f-d012ec3b03bc",
+            "exercise_id": "squat",
+            "attempt_index": 5,
+            "status": "completed",
+            "start_ms": 8160,
+            "end_ms": 9720,
+            "start_frame_id": 204,
+            "end_frame_id": 243,
+            "completed_index": 5,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "dea1a35a-9282-4a6e-a05f-c29866219fbb",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 11720,
+              "emitted_mono_ns": 12720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "0a93dc94-dcd1-4561-9506-f6093fe6b641",
+            "exercise_id": "squat",
+            "attempt_index": 6,
+            "status": "completed",
+            "start_ms": 10200,
+            "end_ms": 11720,
+            "start_frame_id": 255,
+            "end_frame_id": 293,
+            "completed_index": 6,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "069d3cf9-09bd-4d75-b789-490d649874bb",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 13720,
+              "emitted_mono_ns": 14720001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "d2899f56-48ae-4938-9da5-e8e93ea5e708",
+            "exercise_id": "squat",
+            "attempt_index": 7,
+            "status": "completed",
+            "start_ms": 12160,
+            "end_ms": 13720,
+            "start_frame_id": 304,
+            "end_frame_id": 343,
+            "completed_index": 7,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "348edf80-a2f9-4933-aedc-a9aa3f3bf811",
+              "session_id": "2933c637-f76c-45bc-89a8-08334d530be6",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 15680,
+              "emitted_mono_ns": 16680001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "9b13d492-e738-496e-82af-997e29510eab",
+            "exercise_id": "squat",
+            "attempt_index": 8,
+            "status": "completed",
+            "start_ms": 14120,
+            "end_ms": 15680,
+            "start_frame_id": 353,
+            "end_frame_id": 392,
+            "completed_index": 8,
+            "reason_code": null
+          }
+        ],
+        "motion_config": {
+          "squat": {
+            "start_deg": 150,
+            "turning_region_deg": 100,
+            "return_deg": 165
+          },
+          "pushup": {
+            "start_deg": 140,
+            "turning_region_deg": 95,
+            "return_deg": 155
+          },
+          "visibility_min": 0.5,
+          "presence_min": 0.5,
+          "min_segment_ratio": 0.02,
+          "suggest_actions": true,
+          "adaptive_range": true,
+          "squat_ready_floor_deg": 145,
+          "pushup_ready_floor_deg": 140,
+          "ready_spread_deg": 10,
+          "start_excursion_deg": 18,
+          "return_tolerance_deg": 7,
+          "min_excursion_deg": 20,
+          "adaptive_min_cycle_ms": 500,
+          "ready_hold_ms": 200,
+          "start_hold_ms": 80,
+          "min_cycle_ms": 800,
+          "max_cycle_ms": 30000,
+          "max_gap_ms": 500,
+          "reversal_deg": 10,
+          "shallow_reversal_deg": 15,
+          "supported_views": [
+            "left_side",
+            "right_side"
+          ]
+        },
+        "quality_final": {
+          "unknown": 8
+        },
+        "reference_count": 8,
+        "absolute_count_error": 0,
+        "matched_cycles": 8,
+        "unmatched_predictions": 0,
+        "missed_reference_cycles": 0,
+        "mean_start_error_ms": 50,
+        "mean_end_error_ms": 30
+      },
+      "before_candidate_explicitly_enabled": {
+        "candidate_frames": {
+          "none": 333,
+          "squat": 62
+        },
+        "first_candidate_ms": 8720
+      },
+      "sampling_stress": {
+        "2": {
+          "count": 8,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 3
+          }
+        },
+        "3": {
+          "count": 8,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 2
+          }
+        },
+        "5": {
+          "count": 7,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 1
+          }
+        },
+        "10": {
+          "count": 0,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 40
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "stock-pushup",
+        "exercise": "pushup",
+        "view": "right_side",
+        "expected_count": 3,
+        "reps": [
+          [
+            880,
+            3120
+          ],
+          [
+            4480,
+            7120
+          ],
+          [
+            8080,
+            11320
+          ]
+        ],
+        "use": "development",
+        "note": "Repository README states 8, but this 11.64s asset visibly contains 3 complete cycles; do not inherit that claim.",
+        "poses": "stock-pushup-near-poses.jsonl",
+        "poses_sha256": "a15f17323f4da43455b5be74ca0e87d2830b3b4590a0353524e03eb8b3e8eb0d",
+        "video_sha256": "052b0e1de94744fcc3183c4f550ca74ca337f86431f5380582abbf3f059d4a18",
+        "source_url": "https://raw.githubusercontent.com/Shalbulov/exercise_counter/07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79/videos/pushup_full.mp4",
+        "human_count": null
+      },
+      "frames": 291,
+      "A_status": {
+        "tracked": 291
+      },
+      "A_reasons": {},
+      "before": {
+        "completed": 0,
+        "attempts": 0,
+        "reason_frames": {
+          "INITIAL_POSITION_REQUIRED": 291
+        },
+        "phase_frames": {
+          "unknown": 291
+        },
+        "candidate_frames": {
+          "none": 291
+        },
+        "first_candidate_ms": null,
+        "closures": [],
+        "motion_config": {
+          "squat": {
+            "start_deg": 150,
+            "turning_region_deg": 100,
+            "return_deg": 165
+          },
+          "pushup": {
+            "start_deg": 140,
+            "turning_region_deg": 95,
+            "return_deg": 155
+          },
+          "visibility_min": 0.5,
+          "presence_min": 0.5,
+          "min_segment_ratio": 0.02,
+          "suggest_actions": false,
+          "ready_hold_ms": 200,
+          "start_hold_ms": 80,
+          "min_cycle_ms": 800,
+          "max_cycle_ms": 30000,
+          "max_gap_ms": 500,
+          "reversal_deg": 10,
+          "shallow_reversal_deg": 15,
+          "supported_views": [
+            "left_side",
+            "right_side"
+          ]
+        },
+        "quality_final": {},
+        "reference_count": 3,
+        "absolute_count_error": 3,
+        "matched_cycles": 0,
+        "unmatched_predictions": 0,
+        "missed_reference_cycles": 3,
+        "mean_start_error_ms": null,
+        "mean_end_error_ms": null
+      },
+      "after": {
+        "completed": 3,
+        "attempts": 3,
+        "reason_frames": {
+          "INITIAL_POSITION_REQUIRED": 5
+        },
+        "phase_frames": {
+          "unknown": 5,
+          "ready": 97,
+          "lowering": 43,
+          "turning": 98,
+          "rising": 48
+        },
+        "candidate_frames": {
+          "none": 36,
+          "pushup": 255
+        },
+        "first_candidate_ms": 1440,
+        "closures": [
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "47b0d213-621a-4ece-8f50-7ee9c53f0f67",
+              "session_id": "4b3787e8-9e0a-44e2-82ab-b675622d502b",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 3160,
+              "emitted_mono_ns": 4160001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "828277a7-cc47-473c-a4b7-c055e53fbd36",
+            "exercise_id": "pushup",
+            "attempt_index": 1,
+            "status": "completed",
+            "start_ms": 880,
+            "end_ms": 3160,
+            "start_frame_id": 22,
+            "end_frame_id": 79,
+            "completed_index": 1,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "afeffee8-aaba-4a96-87d7-1523053c4cf7",
+              "session_id": "4b3787e8-9e0a-44e2-82ab-b675622d502b",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 7160,
+              "emitted_mono_ns": 8160001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "ba155c67-31fa-4671-b95e-f9cbd4caf4e3",
+            "exercise_id": "pushup",
+            "attempt_index": 2,
+            "status": "completed",
+            "start_ms": 4640,
+            "end_ms": 7160,
+            "start_frame_id": 116,
+            "end_frame_id": 179,
+            "completed_index": 2,
+            "reason_code": null
+          },
+          {
+            "meta": {
+              "schema_version": "2.0.0",
+              "event_id": "ffead14e-7421-43b5-b568-727e8bd11c2e",
+              "session_id": "4b3787e8-9e0a-44e2-82ab-b675622d502b",
+              "set_id": "real-evaluation",
+              "context_rev": 1,
+              "source_t_ms": 11200,
+              "emitted_mono_ns": 12200001000,
+              "producer": "motion"
+            },
+            "event_type": "rep.closed",
+            "rep_id": "b4c48021-98eb-4ed9-b7f8-95f64b2473b2",
+            "exercise_id": "pushup",
+            "attempt_index": 3,
+            "status": "completed",
+            "start_ms": 8200,
+            "end_ms": 11200,
+            "start_frame_id": 205,
+            "end_frame_id": 280,
+            "completed_index": 3,
+            "reason_code": null
+          }
+        ],
+        "motion_config": {
+          "squat": {
+            "start_deg": 150,
+            "turning_region_deg": 100,
+            "return_deg": 165
+          },
+          "pushup": {
+            "start_deg": 140,
+            "turning_region_deg": 95,
+            "return_deg": 155
+          },
+          "visibility_min": 0.5,
+          "presence_min": 0.5,
+          "min_segment_ratio": 0.02,
+          "suggest_actions": true,
+          "adaptive_range": true,
+          "squat_ready_floor_deg": 145,
+          "pushup_ready_floor_deg": 140,
+          "ready_spread_deg": 10,
+          "start_excursion_deg": 18,
+          "return_tolerance_deg": 7,
+          "min_excursion_deg": 20,
+          "adaptive_min_cycle_ms": 500,
+          "ready_hold_ms": 200,
+          "start_hold_ms": 80,
+          "min_cycle_ms": 800,
+          "max_cycle_ms": 30000,
+          "max_gap_ms": 500,
+          "reversal_deg": 10,
+          "shallow_reversal_deg": 15,
+          "supported_views": [
+            "left_side",
+            "right_side"
+          ]
+        },
+        "quality_final": {
+          "unknown": 3
+        },
+        "reference_count": 3,
+        "absolute_count_error": 0,
+        "matched_cycles": 3,
+        "unmatched_predictions": 0,
+        "missed_reference_cycles": 0,
+        "mean_start_error_ms": 93.33333333333333,
+        "mean_end_error_ms": 66.66666666666667
+      },
+      "before_candidate_explicitly_enabled": {
+        "candidate_frames": {
+          "none": 137,
+          "pushup": 154
+        },
+        "first_candidate_ms": 1840
+      },
+      "sampling_stress": {
+        "2": {
+          "count": 3,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 3
+          }
+        },
+        "3": {
+          "count": 3,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 2
+          }
+        },
+        "5": {
+          "count": 3,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 1
+          }
+        },
+        "10": {
+          "count": 3,
+          "reason_frames": {
+            "INITIAL_POSITION_REQUIRED": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "barbell-side",
+        "exercise": "squat",
+        "view": "left_side",
+        "expected_count": 3,
+        "reps": [
+          [
+            4300,
+            7000
+          ],
+          [
+            7600,
+            10300
+          ],
+          [
+            11000,
+            14100
+          ]
+        ],
+        "use": "held_out_failure_audit",
+        "note": "Racking/unracking and approach steps excluded. Source has rotation metadata; A applies it.",
+        "poses": "barbell-side-poses.jsonl",
+        "poses_sha256": "fcbbcba45fd628fd2d22aa0b6f51e418c52e97349b1356600f4ca09017811d91",
+        "video_sha256": "81c169e6b6937b52d042b186f2ab1b0bb56328196005de223c2af25b9e3deb20",
+        "source_url": "https://raw.githubusercontent.com/NeythonLecStreitz/BarbellTrackingCode/dcf717db235354134044fbd32c16867100a05800/neython_test_squat.MOV",
+        "human_count": null
+      },
+      "frames": 1000,
+      "A_status": {
+        "no_person": 194,
+        "low_quality": 465,
+        "tracked": 341
+      },
+      "A_reasons": {
+        "NO_PERSON": 194,
+        "LOW_VISIBILITY": 269,
+        "SMALL_SUBJECT": 411,
+        "OUT_OF_FRAME": 1
+      },
+      "before": {
+        "completed": 0,
+        "attempts": 0,
+        "reason_frames": {
+          "NO_PERSON": 194,
+          "LOW_VISIBILITY": 468,
+          "INITIAL_POSITION_REQUIRED": 320
+        },
+        "phase_frames": {
+          "unknown": 982,
+          "ready": 18
+        },
+        "candidate_frames": {
+          "none": 1000
+        },
+        "first_candidate_ms": null,
+        "closures": [],
+        "motion_config": {
+          "squat": {
+            "start_deg": 150,
+            "turning_region_deg": 100,
+            "return_deg": 165
+          },
+          "pushup": {
+            "start_deg": 140,
+            "turning_region_deg": 95,
+            "return_deg": 155
+          },
+          "visibility_min": 0.5,
+          "presence_min": 0.5,
+          "min_segment_ratio": 0.02,
+          "suggest_actions": false,
+          "ready_hold_ms": 200,
+          "start_hold_ms": 80,
+          "min_cycle_ms": 800,
+          "max_cycle_ms": 30000,
+          "max_gap_ms": 500,
+          "reversal_deg": 10,
+          "shallow_reversal_deg": 15,
+          "supported_views": [
+            "left_side",
+            "right_side"
+          ]
+        },
+        "quality_final": {},
+        "reference_count": 3,
+        "absolute_count_error": 3,
+        "matched_cycles": 0,
+        "unmatched_predictions": 0,
+        "missed_reference_cycles": 3,
+        "mean_start_error_ms": null,
+        "mean_end_error_ms": null
+      },
+      "after": {
+        "completed": 0,
+        "attempts": 0,
+        "reason_frames": {
+          "NO_PERSON": 194,
+          "LOW_VISIBILITY": 321,
+          "INITIAL_POSITION_REQUIRED": 412
+        },
+        "phase_frames": {
+          "unknown": 927,
+          "ready": 73
+        },
+        "candidate_frames": {
+          "none": 1000
+        },
+        "first_candidate_ms": null,
+        "closures": [],
+        "motion_config": {
+          "squat": {
+            "start_deg": 150,
+            "turning_region_deg": 100,
+            "return_deg": 165
+          },
+          "pushup": {
+            "start_deg": 140,
+            "turning_region_deg": 95,
+            "return_deg": 155
+          },
+          "visibility_min": 0.5,
+          "presence_min": 0.5,
+          "min_segment_ratio": 0.02,
+          "suggest_actions": true,
+          "adaptive_range": true,
+          "squat_ready_floor_deg": 145,
+          "pushup_ready_floor_deg": 140,
+          "ready_spread_deg": 10,
+          "start_excursion_deg": 18,
+          "return_tolerance_deg": 7,
+          "min_excursion_deg": 20,
+          "adaptive_min_cycle_ms": 500,
+          "ready_hold_ms": 200,
+          "start_hold_ms": 80,
+          "min_cycle_ms": 800,
+          "max_cycle_ms": 30000,
+          "max_gap_ms": 500,
+          "reversal_deg": 10,
+          "shallow_reversal_deg": 15,
+          "supported_views": [
+            "left_side",
+            "right_side"
+          ]
+        },
+        "quality_final": {},
+        "reference_count": 3,
+        "absolute_count_error": 3,
+        "matched_cycles": 0,
+        "unmatched_predictions": 0,
+        "missed_reference_cycles": 3,
+        "mean_start_error_ms": null,
+        "mean_end_error_ms": null
+      },
+      "before_candidate_explicitly_enabled": {
+        "candidate_frames": {
+          "none": 1000
+        },
+        "first_candidate_ms": null
+      },
+      "sampling_stress": {
+        "2": {
+          "count": 0,
+          "reason_frames": {
+            "NO_PERSON": 98,
+            "LOW_VISIBILITY": 160,
+            "INITIAL_POSITION_REQUIRED": 202
+          }
+        },
+        "3": {
+          "count": 0,
+          "reason_frames": {
+            "NO_PERSON": 70,
+            "LOW_VISIBILITY": 100,
+            "INITIAL_POSITION_REQUIRED": 139
+          }
+        },
+        "5": {
+          "count": 0,
+          "reason_frames": {
+            "NO_PERSON": 44,
+            "LOW_VISIBILITY": 63,
+            "INITIAL_POSITION_REQUIRED": 76
+          }
+        },
+        "10": {
+          "count": 0,
+          "reason_frames": {
+            "NO_PERSON": 24,
+            "LOW_VISIBILITY": 29,
+            "INITIAL_POSITION_REQUIRED": 44
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "User original machine input unavailable; same-scene acceptance pending.",
+    "Assistant visual counts are NOT independent human labels. Human count fields remain null.",
+    "First two videos are development inputs, not held-out accuracy validation.",
+    "Held-out occluded barbell failure remains 0/3; do not hide it.",
+    "Sampling stress is derived from the same observations, not additional independent videos."
+  ],
+  "D_compatibility": {
+    "tested_D_ref": "f183815",
+    "overlay_B_ref": "b6b6828",
+    "test_count": 350,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "merge_tree_conflicts": false,
+    "note": "Isolated D source archive with current B motion package/tests; no changes pushed to D branch."
+  }
+}

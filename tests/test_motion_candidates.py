@@ -14,6 +14,10 @@ def observation(exercise, n, t=None):
     ctx = demo_context()  # Execution intentionally stays squat for both suggestions.
     pose = synthetic_pose(angle if exercise=='squat' else 170, n*100 if t is None else t, n, ctx)
     points = list(pose.landmarks)
+    if exercise=='squat':
+        # Actual squat evidence includes hip descent, not knee rotation alone.
+        shift=.06*(1-math.cos(n*.3))
+        points=[None if p is None else replace(p,y=p.y+shift) for p in points]
     for shoulder, elbow, wrist, hip in ((11,13,15,23), (12,14,16,24)):
         h = points[hip]
         x = h.x if exercise=='squat' else h.x-.25
@@ -57,9 +61,9 @@ class CandidateTests(unittest.TestCase):
         self.assertIn('pushup',suggestions)
         self.assertEqual(engine.completed_reps,0)
 
-    def test_default_is_manual_and_static_pose_is_not_a_candidate(self):
+    def test_explicit_opt_out_and_static_pose_are_not_candidates(self):
         ctx = demo_context()
-        engine = BaselineMotionEngine()
+        engine = BaselineMotionEngine(MotionConfig(suggest_actions=False))
         engine.reset(ctx)
         detector = ActionCandidateDetector()
         base = observation('squat',0)

@@ -1,0 +1,109 @@
+{
+  "label_type": "assistant_visual_review",
+  "human_verified": false,
+  "reviewer": "assistant",
+  "synthetic": false,
+  "notes": "Counts reviewed from timestamped unannotated source-video contact sheets; not independent human ground truth.",
+  "clips": [
+    {
+      "id": "side-squat-trainer",
+      "exercise": "squat",
+      "view": "left_side",
+      "expected_count": 8,
+      "reps": [
+        [
+          200,
+          1800
+        ],
+        [
+          2160,
+          3800
+        ],
+        [
+          4120,
+          5760
+        ],
+        [
+          6120,
+          7760
+        ],
+        [
+          8120,
+          9760
+        ],
+        [
+          10160,
+          11760
+        ],
+        [
+          12160,
+          13760
+        ],
+        [
+          14120,
+          15680
+        ]
+      ],
+      "use": "development",
+      "poses": "side-squat-trainer-near-poses.jsonl",
+      "poses_sha256": "78884bdeb097a500c18576d48bd90ebb007344c80a46feab66c6b7c7120c0f82",
+      "video_sha256": "f9dedee1c818af39f4ee4e8970316805399f24f96d387dfee72b59cc51e86b9e",
+      "source_url": "https://raw.githubusercontent.com/mahimabejoy/AI-SQUAT-TRAINER/71fe5507541d4c0ae1572f15bcf3a25eee34acd4/squat.mp4",
+      "human_count": null
+    },
+    {
+      "id": "stock-pushup",
+      "exercise": "pushup",
+      "view": "right_side",
+      "expected_count": 3,
+      "reps": [
+        [
+          880,
+          3120
+        ],
+        [
+          4480,
+          7120
+        ],
+        [
+          8080,
+          11320
+        ]
+      ],
+      "use": "development",
+      "note": "Repository README states 8, but this 11.64s asset visibly contains 3 complete cycles; do not inherit that claim.",
+      "poses": "stock-pushup-near-poses.jsonl",
+      "poses_sha256": "a15f17323f4da43455b5be74ca0e87d2830b3b4590a0353524e03eb8b3e8eb0d",
+      "video_sha256": "052b0e1de94744fcc3183c4f550ca74ca337f86431f5380582abbf3f059d4a18",
+      "source_url": "https://raw.githubusercontent.com/Shalbulov/exercise_counter/07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79/videos/pushup_full.mp4",
+      "human_count": null
+    },
+    {
+      "id": "barbell-side",
+      "exercise": "squat",
+      "view": "left_side",
+      "expected_count": 3,
+      "reps": [
+        [
+          4300,
+          7000
+        ],
+        [
+          7600,
+          10300
+        ],
+        [
+          11000,
+          14100
+        ]
+      ],
+      "use": "held_out_failure_audit",
+      "note": "Racking/unracking and approach steps excluded. Source has rotation metadata; A applies it.",
+      "poses": "barbell-side-poses.jsonl",
+      "poses_sha256": "fcbbcba45fd628fd2d22aa0b6f51e418c52e97349b1356600f4ca09017811d91",
+      "video_sha256": "81c169e6b6937b52d042b186f2ab1b0bb56328196005de223c2af25b9e3deb20",
+      "source_url": "https://raw.githubusercontent.com/NeythonLecStreitz/BarbellTrackingCode/dcf717db235354134044fbd32c16867100a05800/neython_test_squat.MOV",
+      "human_count": null
+    }
+  ]
+}
