@@ -40,7 +40,10 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, help="New output JSONL file; refuses to overwrite")
     parser.add_argument("--format", choices=("motion", "c-replay"), default="motion")
     parser.add_argument("--coaching-config", type=Path, help="C config JSON, required for c-replay")
-    parser.add_argument("--suggest", action="store_true", help="Experimental action candidates; never auto-switches the set")
+    parser.add_argument("--suggest", action=argparse.BooleanOptionalAction, default=True,
+                        help="Advisory candidates enabled by default; never auto-switches the set")
+    parser.add_argument("--legacy", action="store_true", help="Replay the fixed-threshold baseline for comparison")
+    parser.add_argument("--diagnostics", action="store_true", help="Attach frame-bound B diagnostics to motion rows")
     args = parser.parse_args(argv)
     if args.poses and not args.context:
         parser.error("--poses requires --context")
@@ -55,7 +58,7 @@ def main(argv=None):
             data["required_check_ids"] = tuple(data["required_check_ids"])
             context = SetContext(**data)
             poses = read_poses(args.poses)
-        config = MotionConfig(suggest_actions=args.suggest)
+        config = MotionConfig(suggest_actions=args.suggest,adaptive_range=not args.legacy)
         engine = BaselineMotionEngine(config)
         engine.reset(context)
         destination = atomic_output(args.output) if args.output else nullcontext(sys.stdout)
@@ -75,7 +78,10 @@ def main(argv=None):
             for pose in poses:
                 result = engine.process(pose, context)
                 last = pose.meta
-                write({"kind": "motion", "result": asdict(result)})
+                row={"kind":"motion","result":asdict(result)}
+                if args.diagnostics:
+                    row["diagnostics"]=engine.diagnostics()
+                write(row)
             events = engine.flush(Boundary(context.context_rev, context.set_id,
                                           last.t_ms if last else 0,
                                           last.frame_id if last else None, "stop"), context)
