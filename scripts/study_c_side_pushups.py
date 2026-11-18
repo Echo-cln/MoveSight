@@ -207,7 +207,7 @@ def side_and_turn(frames, clip, settings):
     return side, min(candidates)[1] if candidates else None, observations
 
 
-def score_rep(frames, clip, first, last, context, cfg, index):
+def rep_inputs(frames, clip, first, last, context, cfg, index):
     selected = frames[first:last+1]
     side, turn, observed = side_and_turn(selected, clip, cfg.rules)
     analysis = AnalysisContext(context)
@@ -231,11 +231,15 @@ def score_rep(frames, clip, first, last, context, cfg, index):
     end = frames[last+1][1]
     meta = EventMeta("1.0.1", rep_id+"-end", context.session_id, context.set_id, 1, end, end*1_000_000, "motion")
     rep = RepEvent(meta, "rep.closed", rep_id, "pushup", index, "completed", selected[0][1], end, first, last+1, index, None)
-    checks = evaluate_checks(samples, rep, context, cfg.rules)
     return {"side":SIDES[side], "measured_turn_frame":turn, "start_end_ms":[selected[0][1],end],
-            "associated_frames":sum(bool(p) for p in observed), "frames":len(selected),
-            "checks":{c.check_id: {"verdict":c.verdict,"reason":c.reason_code,"evidence_ms":[c.start_ms,c.end_ms],
-                                   "metrics":{m.code:m.value for m in c.metrics}} for c in checks}}
+            "associated_frames":sum(bool(p) for p in observed), "frames":len(selected)}, samples, rep
+
+
+def score_rep(frames, clip, first, last, context, cfg, index):
+    detail, samples, rep = rep_inputs(frames, clip, first, last, context, cfg, index)
+    checks = evaluate_checks(samples, rep, context, cfg.rules)
+    return dict(detail, checks={c.check_id: {"verdict":c.verdict,"reason":c.reason_code,"evidence_ms":[c.start_ms,c.end_ms],
+                                 "metrics":{m.code:m.value for m in c.metrics}} for c in checks})
 
 
 def summarize(rows):
@@ -325,10 +329,10 @@ def association_pages(args, *, labels_path=LABELS, sources_path=SOURCES):
         page.save(args.out / f"association_{start//6+1:02d}.jpg",quality=88)
 
 
-def examples(args):
+def examples(args, *, labels_path=LABELS, sources_path=SOURCES):
     """Export the frozen positive instances as individually playable, silent RGB excerpts."""
     import av
-    labels, sources = locked_inputs()
+    labels, sources = locked_inputs(labels_path, sources_path)
     clips = inventory()
     rows = []
     selected = list(positive_reps(labels))

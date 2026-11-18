@@ -53,6 +53,21 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(first.channels, ("voice",))
         self.assertEqual(self.propose(), ())
 
+    def test_directional_trunk_cue_respects_reason_and_abstention(self):
+        self.context = replace(self.context,exercise_id="pushup",assessment_profile_id="pushup_side_v1",
+                               required_check_ids=("pushup_range","pushup_trunk_control"))
+        for reason,template in (("EXPERIMENTAL_PROJECTED_PELVIS_DROP","pushup_pelvis_drop_v1"),
+                                ("EXPERIMENTAL_PROJECTION_DEVIATION","pushup_alignment_v1")):
+            policy = self.make_policy(text_enabled=True,voice_enabled=False)
+            q = self.quality(check="pushup_trunk_control")
+            q = replace(q,checks=(replace(q.checks[0],reason_code=reason),*q.checks[1:]))
+            event, = policy.propose(q,self.context)
+            self.assertEqual(event.template_id,template)
+            self.assertEqual(policy.propose(q,self.context),())
+        policy = self.make_policy(text_enabled=True,voice_enabled=False)
+        self.assertEqual(policy.propose(self.quality(check="pushup_trunk_control",verdict="unknown",
+                                                    overall="unknown"),self.context),())
+
     def test_voice_reservation_and_cooldown_apply_across_different_errors(self):
         self.context=replace(self.context,exercise_id="pushup",assessment_profile_id="pushup_side_v1",
                              required_check_ids=("pushup_range","pushup_trunk_control"))

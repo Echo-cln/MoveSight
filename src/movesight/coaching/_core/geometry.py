@@ -7,6 +7,9 @@ from math import acos, degrees, hypot, isfinite
 
 from movesight.coaching._core.contracts.reference import Landmark
 
+HIP_DROP_MIN_HORIZONTAL = .70
+HIP_DROP_MIN_ALONG, HIP_DROP_MAX_ALONG = .15, .75
+
 
 def pixel_point(landmark: Landmark, width: int, height: int) -> tuple[float, float] | None:
     if width <= 0 or height <= 0:
@@ -73,11 +76,11 @@ def projected_hip_drop(shoulder, hip, ankle, min_length):
         return None
     dx, dy = ankle[0] - shoulder[0], ankle[1] - shoulder[1]
     length = hypot(dx, dy)
-    if length < min_length or not length or abs(dx) < .7 * length:
+    if length < min_length or not length or abs(dx) < HIP_DROP_MIN_HORIZONTAL * length:
         return None
     hx, hy = hip[0] - shoulder[0], hip[1] - shoulder[1]
     along = (hx * dx + hy * dy) / length**2
-    if not .15 <= along <= .75:
+    if not HIP_DROP_MIN_ALONG <= along <= HIP_DROP_MAX_ALONG:
         return None
     direction = 1 if dx > 0 else -1
     return direction * (dx * hy - dy * hx) / length**2

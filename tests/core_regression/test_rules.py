@@ -8,7 +8,7 @@ from movesight.coaching._core.contracts.reference import (
     EventMeta, FrameMeta, Landmark, MotionFrame, PoseFrame, RepEvent, SetContext,
 )
 from movesight.coaching._core.config import RuleSettings
-from movesight.coaching._core.geometry import angle_degrees, landmark_angle_degrees
+from movesight.coaching._core.geometry import angle_degrees, landmark_angle_degrees, projected_hip_drop
 from movesight.coaching._core.rules import evaluate_checks
 
 
@@ -61,6 +61,13 @@ def mutate_point(samples, joint_id, change):
 
 
 class GeometryTests(unittest.TestCase):
+    def test_signed_hip_offset_is_mirror_and_scale_invariant(self):
+        for shoulder,hip,ankle in [((0,0),(4,1),(10,0)),((30,5),(22,7),(10,5))]:
+            self.assertAlmostEqual(projected_hip_drop(shoulder,hip,ankle,1),.1)
+        self.assertLess(projected_hip_drop((0,0),(5,-1),(10,0),1),0)
+        for points in (((0,0),(0,4),(0,10)),((0,0),(11,0),(10,0)),((0,0),(1,1),(0,0))):
+            self.assertIsNone(projected_hip_drop(*points,1))
+
     def test_rectangular_image_uses_pixel_geometry(self):
         a = Landmark(.25, .5, 0., .9, .9)
         b = Landmark(.5, .5, 0., .9, .9)

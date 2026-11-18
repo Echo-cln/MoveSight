@@ -7,6 +7,7 @@ from pathlib import Path
 import study_c_side_pushups as floor
 from fetch_c_symmetry_floor import floor_names
 from movesight.coaching.io import write_json, write_jsonl
+from movesight.coaching._core.rules.side_view import _observe
 
 ROOT = floor.ROOT
 EVIDENCE = ROOT / "docs/C/evidence/v090"
@@ -59,12 +60,20 @@ def develop(out):
     print([(v["threshold"], v["sag_hits"], v["straight_false"]) for v in options], "selected", chosen["threshold"])
 
 
-def compare(panel, out):
-    labels, sources = floor.locked_inputs() if panel == "development" else floor.locked_inputs(LABELS, SOURCES)
-    pose_file = floor.POSES if panel == "development" else EVIDENCE / "floor_poses.jsonl.gz"
+def panel_paths(panel):
+    folder = {"development":floor.EVIDENCE,"transfer":EVIDENCE,"later":EVIDENCE/"later"}[panel]
+    return folder/"floor_labels.json", folder/"floor_sources.json", folder/"floor_poses.jsonl.gz"
+
+
+def compare(panel, out, caution=False):
+    label_file, source_file, pose_file = panel_paths(panel)
+    labels, sources = floor.locked_inputs(label_file,source_file)
     poses = floor.load_poses(pose_file, labels, sources)
     reports, detailed = {}, {}
-    for variant, path in (("baseline", BASE), ("directional", PROFILE)):
+    profiles = [("baseline", BASE), ("directional", PROFILE)]
+    if caution:
+        profiles.append(("caution",ROOT/"configs/experimental_floor_caution.json"))
+    for variant, path in profiles:
         cfg = floor.load_config(path)
         rows = floor.score_rows(labels, sources, poses, cfg)
         primary = [r for r in rows if r["variant"] == "palms_toes_floor"]
@@ -80,17 +89,52 @@ def compare(panel, out):
     write_jsonl(out/"repetitions.jsonl", detailed.values())
     write_json(out/"report.json", dict(panel=panel, members=len(sources), unique_clips=len(labels),
                                       pose_sha256=floor.sha256(pose_file), **reports))
-    print(panel, reports["directional"]["primary"]["trunk"])
+    print(panel, reports[profiles[-1][0]]["primary"]["trunk"])
+
+
+def diagnose(out):
+    """Exact per-frame measurements underlying held-out misses, including invalid frames."""
+    labels, sources = floor.locked_inputs(LABELS,SOURCES)
+    poses = floor.load_poses(EVIDENCE/"floor_poses.jsonl.gz", labels, sources)
+    cfg = floor.load_config(PROFILE)
+    rows = []
+    for key, clip in labels.items():
+        context = floor.SetContext(key,"set",1,"pushup","manual","pushup_side_v1",floor.CHECKS,cfg.digest(),"offline")
+        for index, r in enumerate(clip["reps"],1):
+            meta, samples, rep = floor.rep_inputs(poses[key],clip,r["first"],r["last"],context,cfg,index)
+            frames = []
+            run_start, longest, previous = None, 0, None
+            for i,(pose,motion) in enumerate(samples):
+                trunk = _observe(i,pose,motion,floor.CHECKS[1],cfg.rules)
+                arm = _observe(i,pose,motion,floor.CHECKS[0],cfg.rules)
+                t = pose.meta.t_ms
+                if trunk.hip_drop is None or trunk.hip_drop < cfg.rules.pushup_trunk_sag_min_ratio:
+                    run_start = None
+                else:
+                    if run_start is None or t-previous > min(100,cfg.rules.max_gap_ms):
+                        run_start = t
+                    longest = max(longest,t-run_start)
+                previous = t
+                frames.append(dict(frame=pose.meta.frame_id,t_ms=t,phase=motion.phase,hip_drop=trunk.hip_drop,
+                                   trunk_reason=trunk.reason, elbow_angle=arm.angle,arm_reason=arm.reason))
+            rows.append(dict(clip=key,rep=index,subject=sources[key]["person_group"],variant=clip["variant"],
+                reference={k:r[k] for k in ("trunk","range")},side=meta["side"],measured_turn=meta["measured_turn_frame"],
+                visual_turn=r["bottom"],max_drop=max((f["hip_drop"] for f in frames if f["hip_drop"] is not None),default=None),
+                longest_above_threshold_ms=longest,frames=frames))
+    write_jsonl(out,rows)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("sources", "develop", "capture", "association", "compare"))
+    parser.add_argument("task", choices=("sources", "develop", "capture", "association", "compare","diagnose","examples"))
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--panel", choices=("development", "transfer"), default="transfer")
+    parser.add_argument("--panel", choices=("development", "transfer","later"), default="transfer")
+    parser.add_argument("--caution", action="store_true")
     parser.add_argument("--model", type=Path)
-    parser.add_argument("--poses", type=Path, default=EVIDENCE / "floor_poses.jsonl.gz")
+    parser.add_argument("--poses", type=Path)
     args = parser.parse_args()
+    label_file,source_file,pose_file = panel_paths(args.panel)
+    args.poses = args.poses or pose_file
     if args.task == "sources":
         accepted, excluded = source_panel()
         args.out.mkdir(exist_ok=True, parents=True)
@@ -99,8 +143,12 @@ if __name__ == "__main__":
     elif args.task == "develop":
         develop(args.out)
     elif args.task == "capture":
-        floor.capture(args, labels_path=LABELS, sources_path=SOURCES)
+        floor.capture(args, labels_path=label_file, sources_path=source_file)
     elif args.task == "association":
-        floor.association_pages(args, labels_path=LABELS, sources_path=SOURCES)
+        floor.association_pages(args, labels_path=label_file, sources_path=source_file)
+    elif args.task == "diagnose":
+        diagnose(args.out)
+    elif args.task == "examples":
+        floor.examples(args, labels_path=label_file, sources_path=source_file)
     else:
-        compare(args.panel, args.out)
+        compare(args.panel, args.out,args.caution)

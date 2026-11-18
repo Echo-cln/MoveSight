@@ -76,6 +76,7 @@ def run(out):
                                       expected[key(meta)]["baseline"] != original["agreement_guard"]):
                 raise ValueError("Unmatched baseline or geometry reference")
             results.append(dict(meta,panel=panel,baseline=original["agreement_guard"],reference_3d=original["reference_3d"],
+                                raw_projected_angles=original["previous"],raw_shortening=original["candidate"],
                                 hinge=estimate(xy,meta["first"],cfg)))
     if {key(r) for r in results if r["panel"]=="reused"} != set(expected):
         raise ValueError("Reused query set changed")
@@ -83,7 +84,9 @@ def run(out):
               "pm126":[r for r in results if r["group"]=="exposed_pm126"],
               "ui_s01_s04":[r for r in results if r["panel"]=="reused" and r["group"].startswith("ui_")],
               "ui_s05_s08":[r for r in results if r["panel"]=="unseen_s05_s08"]}
-    report = {k:dict(**summarize(v,"hinge"),by_person={p:summarize([r for r in v if r["person"]==p],"hinge")
+    comparators = ("baseline","raw_projected_angles","raw_shortening")
+    report = {k:dict(**summarize(v,"hinge",comparators=comparators),
+                    by_person={p:summarize([r for r in v if r["person"]==p],"hinge",comparators=comparators)
                     for p in sorted({r["person"] for r in v})}) for k,v in groups.items()}
     out.mkdir(parents=True,exist_ok=False)
     write_json(out/"report.json",report)

@@ -10,6 +10,9 @@ from ._core.contracts.checks import CHECKS as _CHECKS, PROFILES, PROFILE_VERSION
 from .config import CoachingConfig
 from .version import VERSION
 from ._core.rules.side_view import SHORTENING_FAIL, SHORTENING_LOAD, SHORTENING_PASS
+from ._core.rules.side_view import (FLOOR_EVIDENCE_GAP_MS, SAG_CAUTION_FRACTION, SAG_CAUTION_WINDOW_MS,
+    SAG_WINDOW_MS, SHORT_EXCURSION_MAX_DEG, SHORT_EXCURSION_MIN_TURN_DEG)
+from ._core.geometry import HIP_DROP_MIN_HORIZONTAL, HIP_DROP_MIN_ALONG, HIP_DROP_MAX_ALONG
 
 
 def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
@@ -63,6 +66,24 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                            unknown_conditions=item.unknown_conditions+("unresolved trunk view or missing far shoulder",))
             side_note = " Compare the two shoulders in pixels against the matching-side shoulder-to-hip length."
             thresholds["pushup_trunk_max_shoulder_span_ratio"] = config.rules.pushup_trunk_max_shoulder_span_ratio
+        if key == "pushup_trunk_control" and config.rules.pushup_trunk_sag_min_ratio is not None:
+            item = replace(item, check_version="1.5.0",
+                metric_definition=item.metric_definition+" Also measures signed downward hip displacement divided by shoulder-ankle length.",
+                fail_semantics=item.fail_semantics+" A sustained downward displacement can also flag a deviation.")
+            thresholds.update(pushup_trunk_sag_min_ratio=config.rules.pushup_trunk_sag_min_ratio,
+                sag_window_ms=SAG_WINDOW_MS, floor_evidence_gap_ms=FLOOR_EVIDENCE_GAP_MS,
+                min_horizontal_fraction=HIP_DROP_MIN_HORIZONTAL, min_longitudinal_fraction=HIP_DROP_MIN_ALONG,
+                max_longitudinal_fraction=HIP_DROP_MAX_ALONG)
+            if config.rules.pushup_floor_caution_enabled:
+                item = replace(item, check_version="1.6.0",
+                    unknown_conditions=item.unknown_conditions+("sustained smaller downward displacement",))
+                thresholds.update(caution_fraction=SAG_CAUTION_FRACTION,caution_window_ms=SAG_CAUTION_WINDOW_MS)
+        if key == "pushup_range" and config.rules.pushup_floor_caution_enabled:
+            item = replace(item, check_version="1.4.0",
+                metric_definition=item.metric_definition+" Also measures whole-cycle elbow excursion in degrees.",
+                fail_semantics=item.fail_semantics+" A complete short excursion with an open turning elbow can resolve a borderline repetition.")
+            thresholds.update(short_excursion_max_deg=SHORT_EXCURSION_MAX_DEG,short_excursion_min_turn_deg=SHORT_EXCURSION_MIN_TURN_DEG,
+                              floor_evidence_gap_ms=FLOOR_EVIDENCE_GAP_MS)
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,
             item.fail_semantics, item.unknown_conditions,

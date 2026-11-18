@@ -98,6 +98,19 @@ class TrunkViewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 RuleSettings(pushup_trunk_max_shoulder_span_ratio=limit)
 
+    def test_public_check_versions_and_thresholds_follow_selected_profile(self):
+        directional = load_config(ROOT / "configs/experimental_directional_trunk.json")
+        caution = load_config(ROOT / "configs/experimental_floor_caution.json")
+        first, second = definitions(directional), definitions(caution)
+        self.assertEqual(first["pushup_trunk_control"].check_version,"1.5.0")
+        self.assertEqual(second["pushup_trunk_control"].check_version,"1.6.0")
+        self.assertEqual(second["pushup_range"].check_version,"1.4.0")
+        self.assertEqual(first["pushup_range"].check_version,"1.3.0")
+        self.assertEqual(second["pushup_trunk_control"].threshold_config["pushup_trunk_sag_min_ratio"],.045)
+        self.assertEqual(second["pushup_range"].threshold_config["short_excursion_max_deg"],30)
+        self.assertNotIn("pushup_floor_caution_enabled",directional.to_dict()["rules"])
+        self.assertNotIn("pushup_trunk_sag_min_ratio",CoachingConfig().to_dict()["rules"])
+
     def test_portable_real_floor_trace_keeps_range_and_suppresses_trunk_requests(self):
         from compare_c_trunk_views import floor_scores, PORTABLE_FLOOR
         configs = {v: load_config(ROOT / "configs" / f) for v, f in (

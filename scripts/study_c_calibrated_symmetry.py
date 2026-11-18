@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from dataclasses import replace
+from itertools import chain
 import json
 from pathlib import Path
 from statistics import median
@@ -153,9 +154,9 @@ def classify_loaded(residuals, cfg, reason, detail):
                 evidence_ms=[window[0].t_ms,window[-1].t_ms+1], **detail)
 
 
-def summarize(rows, candidate="personal"):
+def summarize(rows, candidate="personal", *, comparators=("baseline",)):
     result = {}
-    for name in ("baseline", candidate):
+    for name in (*comparators, candidate):
         table = {v: {q:0 for q in ("pass","fail","unknown")} for v in ("pass","fail","unknown")}
         for r in rows:
             table[r["reference_3d"]["verdict"]][r[name]["verdict"]] += 1
@@ -167,7 +168,7 @@ def summarize(rows, candidate="personal"):
 def run(out):
     cfg = load_config(ROOT/"configs/experimental_bilateral_shortening.json").rules
     groups = defaultdict(list)
-    for meta, xy, xyz in (*rehab_segments(), *ui_segments()):
+    for meta, xy, xyz in chain(rehab_segments(), ui_segments()):
         stage = score(xy, xyz, meta["first"], cfg)
         record = dict(meta, reference_3d=stage["reference_3d"], baseline=stage["agreement_guard"])
         groups[meta["recording"]].append((record,*sample_trace(xy, meta["first"], cfg)))

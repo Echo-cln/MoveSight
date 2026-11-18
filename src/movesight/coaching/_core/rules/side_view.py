@@ -7,6 +7,7 @@ trunk alignment may yield a stable local failure before the rep closes.
 """
 from collections import Counter
 from dataclasses import dataclass, replace
+from itertools import groupby
 from math import isfinite, atan2, degrees, hypot
 from statistics import median
 from typing import Callable, Sequence
@@ -22,6 +23,12 @@ from movesight.coaching._core.geometry import (
 from movesight.coaching._core.contracts.checks import CHECKS
 
 Sample = tuple[PoseFrame, MotionFrame]
+SAG_WINDOW_MS = 200
+FLOOR_EVIDENCE_GAP_MS = 100
+SAG_CAUTION_FRACTION = .5
+SAG_CAUTION_WINDOW_MS = 100
+SHORT_EXCURSION_MAX_DEG = 30
+SHORT_EXCURSION_MIN_TURN_DEG = 110
 _JOINTS = {
     "squat_depth": {"left_side": (23, 25, 27), "right_side": (24, 26, 28)},
     "pushup_range": {"left_side": (11, 13, 15), "right_side": (12, 14, 16)},
@@ -418,7 +425,7 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         valid=[r for r in rows if r.angle is not None]
     if depth_rule:
         whole_cycle = valid
-        phases = {r.phase for r in valid}
+        observed_phases = tuple(phase for phase, _ in groupby(valid, key=lambda r:r.phase))
         # Retain the bounds of every turning run, including missing joints and
         # dropped frames. A blind interval long enough to hide a stable good
         # window cannot establish that the target was never reached.
@@ -446,11 +453,11 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
             return _unknown(check_id, start, end, _reason(rows), report_metrics(rows))
         prefix = "squat_depth" if check_id == "squat_depth" else "pushup_range"
         if (check_id == "pushup_range" and settings.pushup_floor_caution_enabled
-                and {"lowering","turning","rising"} <= phases and max(valid_gaps) <= 100
-                and turning_blind_gap <= 100 and _stable(rows,lambda _:True,settings)):
+                and observed_phases == ("lowering","turning","rising") and max(valid_gaps) <= FLOOR_EVIDENCE_GAP_MS
+                and turning_blind_gap <= FLOOR_EVIDENCE_GAP_MS and _stable(rows,lambda _:True,settings)):
             excursion = max(r.angle for r in whole_cycle) - min(r.angle for r in whole_cycle)
             turning_median = median(r.angle for r in valid)
-            if excursion <= 30 and turning_median >= 110:
+            if excursion <= SHORT_EXCURSION_MAX_DEG and turning_median >= SHORT_EXCURSION_MIN_TURN_DEG:
                 short_excursion = (whole_cycle,excursion,turning_median)
         pass_bound = getattr(settings, prefix + "_pass_max_deg")
         fail_bound = getattr(settings, prefix + "_fail_min_deg")
@@ -463,7 +470,8 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         threshold = settings.pushup_trunk_sag_min_ratio
         if threshold is not None:
             offsets = [replace(r, angle=r.hip_drop) for r in rows]
-            downward = _stable(offsets, lambda value: value >= threshold, settings, min_ms=200, max_gap_ms=100)
+            downward = _stable(offsets, lambda value: value >= threshold, settings, min_ms=SAG_WINDOW_MS,
+                               max_gap_ms=FLOOR_EVIDENCE_GAP_MS)
             if downward:
                 confidence = (None if any(r.confidence is None for r in downward)
                               else min(r.confidence for r in downward))
@@ -473,7 +481,8 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
                                        Metric("minimum_sustained_downward_hip_offset", min(r.angle for r in downward),
                                               "ratio", downward[0].joints),))
             if settings.pushup_floor_caution_enabled:
-                possible_drop = _stable(offsets, lambda value:value >= threshold/2, settings, min_ms=100, max_gap_ms=100)
+                possible_drop = _stable(offsets, lambda value:value >= threshold*SAG_CAUTION_FRACTION, settings,
+                                        min_ms=SAG_CAUTION_WINDOW_MS, max_gap_ms=FLOOR_EVIDENCE_GAP_MS)
         good = lambda value: value >= settings.pushup_trunk_pass_min_deg
         bad = lambda value: value <= settings.pushup_trunk_fail_max_deg
     else:
@@ -517,8 +526,8 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
             confidence = None if any(r.confidence is None for r in cycle) else min(r.confidence for r in cycle)
             return CheckResult(check_id,"fail","EXPERIMENTAL_SHORT_ELBOW_EXCURSION",start,end,confidence,"medium",
                                report_metrics(rows) + (
-                                   Metric("whole_cycle_elbow_excursion",excursion,"deg",cycle[0].joints),
-                                   Metric("median_turning_elbow_angle",turning_median,"deg",cycle[0].joints)))
+                                   Metric("whole_cycle_elbow_excursion",excursion,"degree",cycle[0].joints),
+                                   Metric("median_turning_elbow_angle",turning_median,"degree",cycle[0].joints)))
         return _unknown(check_id, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", report_metrics(rows))
     confidence = None if any(row.confidence is None for row in window) else min(
         row.confidence for row in window
