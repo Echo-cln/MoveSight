@@ -54,12 +54,15 @@ class RuleSettings:
     squat_symmetry_mode: str = "projected_knee_angles"
     pushup_trunk_sag_min_ratio: float | None = None
     pushup_floor_caution_enabled: bool = False
+    pushup_range_conflict_travel_ratio: float | None = None
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
         _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
         _bool(self.projection_observability_enabled, "projection_observability_enabled")
         _bool(self.pushup_floor_caution_enabled, "pushup_floor_caution_enabled")
+        if self.pushup_range_conflict_travel_ratio is not None:
+            _number(self.pushup_range_conflict_travel_ratio, "pushup_range_conflict_travel_ratio", .05, 1.)
         if self.pushup_floor_caution_enabled and self.pushup_trunk_sag_min_ratio is None:
             raise ValueError("pushup_floor_caution_enabled requires a directional trunk threshold")
         if self.squat_symmetry_mode not in ("projected_knee_angles", "bilateral_shortening"):
@@ -133,9 +136,10 @@ class FeedbackSettings:
     ttl_ms: int = 2500
     delivery_timeout_ms: int = 15000
     max_history: int = 1024
+    text_once_per_rep: bool = False
 
     def __post_init__(self) -> None:
-        for name in ("enabled", "text_enabled", "voice_enabled"):
+        for name in ("enabled", "text_enabled", "voice_enabled", "text_once_per_rep"):
             _bool(getattr(self, name), name)
         for name in ("text_cooldown_ms", "voice_cooldown_ms", "retry_backoff_ms",
                      "ttl_ms", "delivery_timeout_ms", "max_history"):
@@ -180,6 +184,10 @@ class CoachingConfig:
             del data["rules"]["pushup_trunk_sag_min_ratio"]
         if not self.rules.pushup_floor_caution_enabled:
             del data["rules"]["pushup_floor_caution_enabled"]
+        if self.rules.pushup_range_conflict_travel_ratio is None:
+            del data["rules"]["pushup_range_conflict_travel_ratio"]
+        if not self.feedback.text_once_per_rep:
+            del data["feedback"]["text_once_per_rep"]
         return data
 
     def digest(self) -> str:

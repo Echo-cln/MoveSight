@@ -21,6 +21,7 @@ from movesight.coaching._core.geometry import (
     shoulder_span_to_torso,
 )
 from movesight.coaching._core.contracts.checks import CHECKS
+from .floor_motion import shoulder_travel
 
 Sample = tuple[PoseFrame, MotionFrame]
 SAG_WINDOW_MS = 200
@@ -520,6 +521,17 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
             return _unknown(check_id,start,end,"OBSERVATION_WINDOW_UNOBSERVED",_metrics(check_id,rows)+(
                 Metric("maximum_observation_blind_gap",float(max(valid_gaps)),"ms",()),))
         verdict, window = "pass", good_window
+    threshold = settings.pushup_range_conflict_travel_ratio
+    if (check_id == "pushup_range" and threshold is not None
+            and (verdict == "fail" or (verdict == "unknown" and short_excursion is not None))
+            and max(valid_gaps) <= FLOOR_EVIDENCE_GAP_MS and turning_blind_gap <= FLOOR_EVIDENCE_GAP_MS):
+        travel = shoulder_travel(selected, whole_cycle, settings, gap_ms=FLOOR_EVIDENCE_GAP_MS)
+        if travel is not None and min(travel) >= threshold:
+            joints = whole_cycle[0].joints
+            return _unknown(check_id, start, end, "CONFLICTING_SHOULDER_AND_ELBOW_RANGE",
+                            report_metrics(rows, window) + (
+                                Metric("shoulder_descent_in_arm_lengths", travel[0], "ratio", joints),
+                                Metric("shoulder_ascent_in_arm_lengths", travel[1], "ratio", joints)))
     if verdict == "unknown":
         if short_excursion is not None:
             cycle,excursion,turning_median = short_excursion

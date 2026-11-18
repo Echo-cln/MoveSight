@@ -61,6 +61,7 @@ class FeedbackPolicy:
         self._reserved = {}
         self._not_before = {}
         self._voice_not_before = {}
+        self._displayed_templates: OrderedDict[str, set[str]] = OrderedDict()
 
     def reset(self, context: SetContext) -> None:
         if context == self._context:
@@ -68,6 +69,7 @@ class FeedbackPolicy:
         if self._context is not None:
             self.cancel_context(self._context)
         self._context = context
+        self._displayed_templates.clear()
         # A same-set resume retains existing cooldowns, not old reservations.
         self._not_before = {k: v for k, v in self._not_before.items()
                             if k[:2] == (context.session_id, context.set_id)}
@@ -157,8 +159,12 @@ class FeedbackPolicy:
             for r in self._requests.values()))
         for check in candidates:
             dedupe = f"{context.set_id}:{check.check_id}"
+            priority, template, text = _TEMPLATES[check.check_id]
+            if check.check_id == "pushup_trunk_control" and check.reason_code == "EXPERIMENTAL_PROJECTED_PELVIS_DROP":
+                template, text = "pushup_pelvis_drop_v1", "下一次抬稳髋部，让肩、髋和踝保持一线。"
+            text_ready = self.settings.text_enabled and template not in self._displayed_templates.get(quality.rep_id, ())
             channels = []
-            for channel, enabled in (("text", self.settings.text_enabled),
+            for channel, enabled in (("text", text_ready),
                                      ("voice", self.settings.voice_enabled and context.mode == "live" and voice_ready)):
                 key = (context.session_id, context.set_id, dedupe, channel)
                 if enabled and key not in self._reserved and now >= self._not_before.get(key, 0):
@@ -171,9 +177,6 @@ class FeedbackPolicy:
                 if removable is None:
                     return ()  # Never evict a still-reserved request to make room.
                 self._requests.pop(removable)
-            priority, template, text = _TEMPLATES[check.check_id]
-            if check.check_id == "pushup_trunk_control" and check.reason_code == "EXPERIMENTAL_PROJECTED_PELVIS_DROP":
-                template, text = "pushup_pelvis_drop_v1", "下一次抬稳髋部，让肩、髋和踝保持一线。"
             event = FeedbackEvent(
                 meta=EventMeta("1.0.1", self.ids.new("event"), context.session_id,
                                context.set_id, context.context_rev, quality.meta.source_t_ms,
@@ -241,6 +244,12 @@ class FeedbackPolicy:
             record.started_ns[channel] = ack.delivered_mono_ns
         if live:
             key = self._key(event, channel)
+            if (self.settings.text_once_per_rep and channel == "text" and ack.status == "displayed"
+                    and event.rep_id is not None):
+                templates = self._displayed_templates.setdefault(event.rep_id, set())
+                templates.add(event.template_id)
+                if len(self._displayed_templates) > self.settings.max_history:
+                    self._displayed_templates.popitem(last=False)
             if ack.status in ("started", "displayed"):
                 cooldown = (self.settings.voice_cooldown_ms if channel == "voice"
                             else self.settings.text_cooldown_ms)

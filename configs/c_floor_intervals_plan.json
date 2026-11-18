@@ -1,0 +1,9 @@
+{
+  "profile": "configs/experimental_shoulder_travel.json",
+  "source": "The nine original RGB videos with a v090/later pose fixture. Use the original ROI and timestamps.",
+  "interval": [65, 160],
+  "selection": "Take the first two complete top-bottom-top cycles fully visible in the interval. Keep one or zero when fewer are complete; record the reason. Use nonoverlapping inclusive intervals. Do not substitute later or easier clips.",
+  "reference": "Review raw RGB without pose or scores. Assign range pass/shallow/unknown and trunk straight/sag/pike/unknown separately using the v090 rubric, and record visual evidence frames. Keep obscured or ambiguous endpoints unknown.",
+  "interpretation": "Source people and videos have already been used. These are additional cycles, not independent-person validation. Body support remains as annotated in the source; exclude any change of support from standard floor counts.",
+  "comparisons": "Use v091 and the frozen v092 profile, inspect every range change, the fixed 0.01/0.02/0.03 lag operating points, and continuous C requests under immediate simulated display or no acknowledgement."
+}
