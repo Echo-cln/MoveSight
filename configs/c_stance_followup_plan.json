@@ -1,0 +1,44 @@
+{
+  "base": "4f9b03b2911552af37d65926db36f90cf01f41ac",
+  "squat": {
+    "reviewed_people": [
+      "s05",
+      "s06",
+      "s07",
+      "s08"
+    ],
+    "new_people": [
+      "s09",
+      "s10"
+    ],
+    "episodes": {
+      "correct": [
+        3,
+        4,
+        5
+      ],
+      "incorrect": [
+        1,
+        2,
+        3
+      ]
+    },
+    "reference": "Use the existing independent Vicon pelvis/knee/ankle marker definition. Small means the maximum difference is at most 8 degrees. Error requires at least 15 degrees for 100 ms. Keep intermediate and missing separate.",
+    "comparisons": [
+      "Current frontal angle-confirmed shortening rule.",
+      "Use each ankle's two standing intervals to fix its position for the repetition. Compare the unrestricted substitution with a variant requiring observed foot contact consistency. Use the same shortening rule and angle confirmation.",
+      "Run the original rule on a frontal projection of the optical markers as a measurement-quality control. This shares its source with the optical reference and is reported separately."
+    ],
+    "freeze": "The four existing people are development cases. Lock code before measuring either new person's outcomes. Keep original rule decisions and score any fallback independently on the sustained-difference cases. Do not promote a substitution that incorrectly passes a sustained difference or lacks evidence for stationary feet."
+  },
+  "pushups": {
+    "dataset": "MM-Fit",
+    "sessions": [
+      "w00",
+      "w01"
+    ],
+    "reason": "Existing official set annotations for both sessions; the author notebook maps the workouts to participant 2 and participant 0 respectively.",
+    "selection": "For each recording start with the closing 5 seconds of its third published push-up set (an opportunity to observe fatigue). If needed inspect the opening 5 seconds of the same set for a same-person comparison, then an additional session from an unused author participant ID. Keep a common window per selection, including uncertain footage.",
+    "labels": "Screen anonymous source RGB, verify palm/toe support and side projection, record each complete repetition and separate range and trunk labels before reading detector outputs. Do not label a generic bad clip as mild sag. Record source frame numbers and video timing explicitly."
+  }
+}
