@@ -8,6 +8,11 @@
     "selection": "One round-number hypothesis motivated by the previously exposed three floor repetitions. Do not select a new threshold on the transfer clips.",
     "comparisons": "Reuse the frozen 3 floor and 18 incline references. Also compare matching camera 17/18 projections and the existing 3D geometry for PM_031, all usable incline repetitions in that recording. Report loss of coverage, changes to resolved errors and preservation of range. Camera views of the same action count as one action."
   },
+  "raw_mocap_secondary": {
+    "timing": "Specified after the EC3D tilt result and the primary push-up comparison, before viewing PM_126 3D or cam17 results.",
+    "squat": "Use the already studied PM_126 recording. For author-front view retain all 10 source repetitions; reserve the first two confirmed correct repetitions for fixed subject-plane axes and exclude them from all denominators. Report the 10 half-profile repetitions as unsupported. Compare cam18 sagittal within-rep torso tilt change against unstandardized 3D sagittal tilt change, and cam17 projected bilateral knee-angle difference against 3D bilateral knee-angle difference. Use existing 25/40 and 8/15 degree thresholds and time rules. Image projection adapters have no detector confidence. Overall correctness is not an item label.",
+    "pushup_range": "Supplement the primary PM_031 trunk comparison with bilateral 3D elbow angles on the same 10 repetitions and the same two camera projections, existing 100/120 degree thresholds, unchanged range calculation."
+  },
   "ec3d_torso_secondary": {
     "timing": "Added after reading the source label names and file schema, before computing any EC3D predictions. Uses the same fixed reference pools and planes as the primary comparison.",
     "selection": "Instruction 1 versus squat instruction 5 (front bent). Exclude the same two correct reference identifiers per person. Count any squat instruction 9 before claiming an asymmetry error label exists.",
