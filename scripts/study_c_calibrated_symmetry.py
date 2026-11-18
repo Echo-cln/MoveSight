@@ -47,11 +47,12 @@ def kinect_legs(positions, angles):
     return np.stack([leg[j] for j in range(3) for leg in legs], axis=1)
 
 
-def ui_segments():
-    frozen = json.loads((EVIDENCE/"v090/ui_sources.json").read_text(encoding="utf8"))
+def ui_segments(*, transfer=False):
+    lock = "ui_transfer_sources.json" if transfer else "ui_sources.json"
+    frozen = json.loads((EVIDENCE/"v090"/lock).read_text(encoding="utf8"))
     for form in ("correct", "incorrect"):
-        folder = CACHE / ("ui_" + form)
-        paths = members(form == "incorrect")
+        folder = CACHE / (("ui_transfer_" if transfer else "ui_") + form)
+        paths = members(form == "incorrect", transfer=transfer)
         for pos in range(0, len(paths), 2):
             a, p = paths[pos:pos+2]
             prefix = Path(a).stem.split("_")
@@ -129,9 +130,13 @@ def personal_score(trace, supports, cfg):
                 else:
                     counts["reference_disagreement"] += 1
         residuals.append(replace(row,angle=value))
+    detail = dict(unmatched=dict(counts), maximum_residual_deg=max((r.angle for r in residuals if r.angle is not None),default=None))
+    return classify_loaded(residuals,cfg,"PERSONAL_DEPTH_MATCHED_RESIDUAL",detail)
+
+
+def classify_loaded(residuals, cfg, reason, detail):
     valid = [r for r in residuals if r.angle is not None]
-    detail = dict(loaded_interval_frames=len(residuals), supported_frames=len(valid), unmatched=dict(counts),
-                  maximum_residual_deg=max((r.angle for r in valid),default=None))
+    detail = dict(loaded_interval_frames=len(residuals), supported_frames=len(valid), **detail)
     if len(valid) < cfg.min_valid_coverage*len(residuals) or not _stable(residuals,lambda _:True,cfg):
         return abstain("INSUFFICIENT_MATCHED_DEPTH_COVERAGE", **detail)
     times = [residuals[0].t_ms,*[r.t_ms for r in valid],residuals[-1].t_ms]
@@ -144,13 +149,13 @@ def personal_score(trace, supports, cfg):
                     or sum(r.angle <= cfg.squat_symmetry_pass_max_deg for r in valid) < cfg.min_valid_coverage*len(valid)
                     or _stable(residuals, lambda v:v > cfg.squat_symmetry_pass_max_deg, cfg)):
         return abstain("BORDERLINE_OR_UNOBSERVED_RESIDUAL", **detail)
-    return dict(verdict="fail" if bad else "pass", reason="PERSONAL_DEPTH_MATCHED_RESIDUAL",
+    return dict(verdict="fail" if bad else "pass", reason=reason,
                 evidence_ms=[window[0].t_ms,window[-1].t_ms+1], **detail)
 
 
-def summarize(rows):
+def summarize(rows, candidate="personal"):
     result = {}
-    for name in ("baseline", "personal"):
+    for name in ("baseline", candidate):
         table = {v: {q:0 for q in ("pass","fail","unknown")} for v in ("pass","fail","unknown")}
         for r in rows:
             table[r["reference_3d"]["verdict"]][r[name]["verdict"]] += 1
