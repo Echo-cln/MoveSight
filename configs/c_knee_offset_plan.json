@@ -1,0 +1,8 @@
+{
+  "status": "Defined after seeing the EC3D frozen comparison and its exploratory raw spacing counts. Defined before scoring REHAB26 10/80-degree query intervals in this study.",
+  "source": "The ten existing REHAB26 ex6 MediaPipe arrays and author segmentation from the five previously studied people.",
+  "groups": {"1": 10, "3": 80},
+  "selection": "For each person and physical camera select every correct squat without a named error and every ERR_KNEES_INSIDE squat at the indicated body orientation. The two lowest chronological correct IDs in the same group supply the reference and are excluded. Do not replace an unusable support with a later passing example. Count missing and ambiguous geometry in all query denominators.",
+  "feature": "Use the five-frame mean peak of hip descent relative to ankles. Use median horizontal knee-to-ankle spacing at this fixed window, with a relative shortfall threshold of 0.175. Reject if a hip or ankle needed to locate the bottom is off-image, missing or below 0.6 confidence at any frame. Require a resolved bilateral hip and ankle span, consistent left/right ordering, at least 75 percent complete six-joint frames and a fully observed bottom window. Do not require the knee to lie vertically between its hip and ankle for this spacing measurement.",
+  "output": "Fail cue only. Report per-person trigger, no-trigger and unavailable counts, including true failures that do not trigger; no pass may be issued by this cue. These are new view intervals from familiar people, not independent subjects or a new allowed camera profile."
+}
