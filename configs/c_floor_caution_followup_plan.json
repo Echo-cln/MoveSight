@@ -1,0 +1,8 @@
+{
+  "timing": "After the v090 transfer results. The first two cycles of each source have been scored. RGB contact sheets through frame 162 have been seen. No later frames, later-cycle labels or later predictions have been inspected. All first-panel outcomes hereafter are reused.",
+  "fixed_changes": [
+    "When an otherwise passing trunk has a contiguous downward hip displacement at least half the locked sag threshold for 100 ms but lacks the existing 200 ms full-threshold evidence for failure, abstain with a specific reason and issue no sag correction. Require individual timestamp gaps <=100 ms.",
+    "On a completed floor-profile push-up with lowering, turning and rising phases, consider a small total near-elbow excursion (max minus min no more than 30 degrees), a median turning angle of at least 110 degrees and a fully observed whole-cycle and turning timeline (largest gaps <=100 ms). With an existing sustained turning window, this can mark a previously unresolved shallow cycle. Preserve prior decisive results. These cutoffs were informed by the exposed results; retain their comparison separately."
+  ],
+  "repeat_panel": "For all ten eligible ordinary-floor source clips in the initial v090 independent comparison, retain at most the first complete top-down-top cycle beginning strictly after frame 162. Use the frozen crop, head direction and same original-RGB rubric, collect range and trunk labels before new inference. Record clips with no later full cycle. This holdout has new repetitions of already examined people and is not another participant-independent test. Compare both experimental profiles and keep all straight controls, false alarms and abstentions."
+}
