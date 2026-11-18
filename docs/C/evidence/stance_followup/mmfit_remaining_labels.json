@@ -1,0 +1,270 @@
+{
+  "review": "One original-RGB visual reviewer (model), before C outputs. Complete cycles bounded at extension. Same criteria as mmfit_first_labels.json; all four planned windows retained.",
+  "sessions": {
+    "w12": {
+      "person": 3,
+      "status": "excluded",
+      "reason": "The subject faces the camera at an oblique angle, knees are near the floor, and the near hand crosses the original lower image edge. A strict palms-and-toes side view is unresolved.",
+      "review_frames": [
+        14050,
+        14090,
+        14130,
+        14170
+      ]
+    },
+    "w13": {
+      "person": 4,
+      "status": "excluded",
+      "reason": "Nearly head-on. The elbows separate laterally but the trunk, hips and rear support overlap in this view.",
+      "review_frames": [
+        15537,
+        15577,
+        15617,
+        15657
+      ]
+    },
+    "w11": {
+      "person": 1,
+      "status": "diagnostic",
+      "head_side": "right",
+      "roi": [
+        320,
+        300,
+        1130,
+        720
+      ],
+      "support": "palms_and_toes_oblique_camera",
+      "range_note": "The near forearm and wrist and both support ends are visible. Shoulder approaches the elbow and upper arm reaches depth in both full repetitions. Rear-to-front shortening and shoulder separation make this a secondary, oblique-view control.",
+      "trunk_note": "Visible belt and hips sit toward camera; substantial obliquity prevents a mild sagittal displacement label.",
+      "windows": [
+        {
+          "first": 14972,
+          "last": 15121,
+          "reps": [
+            {
+              "first": 15011,
+              "bottom": 15037,
+              "last": 15061,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                15035,
+                15037,
+                15039
+              ],
+              "trunk_frames": [
+                15011,
+                15037,
+                15051
+              ]
+            },
+            {
+              "first": 15062,
+              "bottom": 15089,
+              "last": 15117,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                15087,
+                15089,
+                15091
+              ],
+              "trunk_frames": [
+                15062,
+                15089,
+                15103
+              ]
+            }
+          ],
+          "partial": "First descent started outside the window."
+        }
+      ]
+    },
+    "w18": {
+      "person": 7,
+      "status": "primary",
+      "head_side": "left",
+      "roi": [
+        350,
+        260,
+        1035,
+        700
+      ],
+      "support": "palms_toes_floor",
+      "range_note": "Near shoulder reaches the flexed elbow at both bottom reversals. Palms and feet remain planted, knees are extended during the movements; the later explicit transition to knee support is excluded.",
+      "trunk_note": "The hips look slightly low near the reversal and early rise. Loose dark clothing conceals the hip centre; the visible shoulder/ankle line can intersect the plausible hip area. Keep both as possible mild sag with unknown reference. Visible anatomy bounds for six source frames are provided independently of pose predictions.",
+      "windows": [
+        {
+          "first": 17861,
+          "last": 18010,
+          "reps": [
+            {
+              "first": 17861,
+              "bottom": 17884,
+              "last": 17912,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                17882,
+                17884,
+                17886
+              ],
+              "trunk_frames": [
+                17883,
+                17895,
+                17899
+              ]
+            },
+            {
+              "first": 17920,
+              "bottom": 17949,
+              "last": 17980,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                17947,
+                17949,
+                17951
+              ],
+              "trunk_frames": [
+                17948,
+                17960,
+                17964
+              ]
+            }
+          ],
+          "partial": "Knee transition and getting up after the second cycle."
+        }
+      ],
+      "visual_bounds": {
+        "interpretation": "Independent approximate bounding boxes for plausible joint centres as seen in original RGB. Each array is [xmin,ymin,xmax,ymax] relative to the native crop origin, in pixels. These are visual sensitivity ranges, not calibrated errors. Image y increases down the frame.",
+        "crop_origin": [
+          435,
+          370
+        ],
+        "frames": {
+          "17883": {
+            "shoulder": [
+              102,
+              177,
+              137,
+              201
+            ],
+            "hip": [
+              228,
+              181,
+              272,
+              218
+            ],
+            "ankle": [
+              451,
+              165,
+              484,
+              200
+            ]
+          },
+          "17895": {
+            "shoulder": [
+              103,
+              129,
+              137,
+              154
+            ],
+            "hip": [
+              232,
+              145,
+              273,
+              187
+            ],
+            "ankle": [
+              454,
+              158,
+              485,
+              193
+            ]
+          },
+          "17899": {
+            "shoulder": [
+              107,
+              115,
+              140,
+              144
+            ],
+            "hip": [
+              235,
+              135,
+              276,
+              174
+            ],
+            "ankle": [
+              454,
+              157,
+              486,
+              192
+            ]
+          },
+          "17948": {
+            "shoulder": [
+              102,
+              177,
+              137,
+              202
+            ],
+            "hip": [
+              228,
+              181,
+              272,
+              218
+            ],
+            "ankle": [
+              451,
+              165,
+              484,
+              199
+            ]
+          },
+          "17960": {
+            "shoulder": [
+              102,
+              131,
+              136,
+              158
+            ],
+            "hip": [
+              232,
+              147,
+              274,
+              189
+            ],
+            "ankle": [
+              453,
+              159,
+              486,
+              193
+            ]
+          },
+          "17964": {
+            "shoulder": [
+              105,
+              119,
+              140,
+              148
+            ],
+            "hip": [
+              234,
+              138,
+              276,
+              178
+            ],
+            "ankle": [
+              454,
+              158,
+              487,
+              192
+            ]
+          }
+        }
+      }
+    }
+  }
+}
