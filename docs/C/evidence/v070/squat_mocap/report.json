@@ -1,0 +1,115 @@
+{
+  "excluded": [
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 11
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 12
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 13
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 14
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 15
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 16
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 17
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 18
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 19
+    },
+    {
+      "mocap_erroneous": "0",
+      "orientation": "half-profile",
+      "rep": 20
+    }
+  ],
+  "projection": "Cam18 side torso and cam17 front knee-angle difference; geometric adapter, no detector visibility or image-bound claims.",
+  "query_actions": 8,
+  "reference": "3D sagittal within-rep torso tilt and bilateral 3D knee-angle difference with fixed temporal rules.",
+  "source": "REHAB24-6 synchronized projected mocap and original 3D. Subject 7, recording PM_126.",
+  "sources": {
+    "3d": {
+      "bytes": 2831424,
+      "sha256": "280a0aa0819c25180bf2e8a25c31fc7ee55f68ea839f15afbe1146f15a320d05",
+      "zip_crc32": "51e2b4b7"
+    },
+    "cam17": {
+      "bytes": 1415776,
+      "sha256": "a42bdab006483e68aaf6ea441af3ada0bafe122ce2574f5121b6ca23ba9bcbdc",
+      "zip_crc32": "2fbb1e0d"
+    },
+    "cam18": {
+      "bytes": 1415776,
+      "sha256": "12ef64c5a0bb8d777b4a5e1c8ada5baf38232ea294c79fe08df7aba8b53c53dc",
+      "zip_crc32": "0f9fec95"
+    }
+  },
+  "support": [
+    1,
+    2
+  ],
+  "tables_3d_reference_then_2d_prediction": {
+    "symmetry": {
+      "fail": {
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      },
+      "pass": {
+        "fail": 6,
+        "pass": 1,
+        "unknown": 1
+      },
+      "unknown": {
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      }
+    },
+    "torso": {
+      "fail": {
+        "fail": 3,
+        "pass": 0,
+        "unknown": 1
+      },
+      "pass": {
+        "fail": 0,
+        "pass": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "fail": 0,
+        "pass": 0,
+        "unknown": 4
+      }
+    }
+  }
+}

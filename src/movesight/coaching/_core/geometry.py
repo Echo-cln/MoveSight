@@ -55,3 +55,13 @@ def projected_angle_observable(first, vertex, last, *, min_length=5.0, min_ratio
     lengths=(hypot(first[0]-vertex[0],first[1]-vertex[1]),
              hypot(last[0]-vertex[0],last[1]-vertex[1]))
     return min(lengths)>=min_length and max(lengths)>0 and min(lengths)/max(lengths)>=min_ratio
+
+
+def shoulder_span_to_torso(near, far, hip, min_length):
+    """Pixel-space shoulder separation divided by the near shoulder-to-hip length."""
+    if any(p is None for p in (near, far, hip)) or not all(isfinite(v) for p in (near, far, hip) for v in p):
+        return None
+    length = hypot(near[0] - hip[0], near[1] - hip[1])
+    if length <= 0 or length < min_length:
+        return None
+    return hypot(near[0] - far[0], near[1] - far[1]) / length

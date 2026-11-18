@@ -1,0 +1,684 @@
+{
+  "author_squat_reps_by_code": {
+    "1": 41,
+    "2": 23,
+    "3": 23,
+    "4": 21,
+    "5": 24,
+    "10": 9
+  },
+  "bytes": 21448352,
+  "cohort": "EC3D author instructions; fixed constructed planes, no image visibility or individual camera. Authors centered on the hip and rotated each pose to a vertical spine.",
+  "known_correct_support_excluded": 8,
+  "missing_frames_in_queries": 0,
+  "per_person": {
+    "Hugues": {
+      "depth": {
+        "angle": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 5,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 13,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        },
+        "personal": {
+          "coverage": 0.6153846153846154,
+          "decided_error_f1": null,
+          "decided_error_recall": null,
+          "error_precision": null,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 13,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 5,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 5
+        }
+      },
+      "knee": {
+        "augmented": {
+          "coverage": 0.07142857142857142,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 6,
+          "n": 14,
+          "operational_error_f1": 0.2857142857142857,
+          "operational_error_recall": 0.16666666666666666,
+          "tp": 1,
+          "unknown": 13,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 5
+        },
+        "cue_only": {
+          "fail": {
+            "trigger": 1,
+            "unavailable": 5
+          },
+          "pass": {
+            "unavailable": 8
+          }
+        },
+        "line": {
+          "coverage": 0.07142857142857142,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 6,
+          "n": 14,
+          "operational_error_f1": 0.2857142857142857,
+          "operational_error_recall": 0.16666666666666666,
+          "tp": 1,
+          "unknown": 13,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 5
+        }
+      },
+      "torso": {
+        "verdict": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 5,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 13,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        }
+      }
+    },
+    "Isinsu": {
+      "depth": {
+        "angle": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 7,
+          "fp": 0,
+          "gt_fail": 7,
+          "n": 15,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        },
+        "personal": {
+          "coverage": 0.8666666666666667,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 7,
+          "n": 15,
+          "operational_error_f1": 0.9230769230769231,
+          "operational_error_recall": 0.8571428571428571,
+          "tp": 6,
+          "unknown": 2,
+          "unknown_on_correct": 1,
+          "unknown_on_error": 1
+        }
+      },
+      "knee": {
+        "augmented": {
+          "coverage": 0.06666666666666667,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 7,
+          "n": 15,
+          "operational_error_f1": 0.25,
+          "operational_error_recall": 0.14285714285714285,
+          "tp": 1,
+          "unknown": 14,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 6
+        },
+        "cue_only": {
+          "fail": {
+            "trigger": 1,
+            "unavailable": 6
+          },
+          "pass": {
+            "unavailable": 8
+          }
+        },
+        "line": {
+          "coverage": 0.06666666666666667,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 7,
+          "n": 15,
+          "operational_error_f1": 0.25,
+          "operational_error_recall": 0.14285714285714285,
+          "tp": 1,
+          "unknown": 14,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 6
+        }
+      },
+      "torso": {
+        "verdict": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 6,
+          "fp": 0,
+          "gt_fail": 6,
+          "n": 14,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        }
+      }
+    },
+    "Sena": {
+      "depth": {
+        "angle": {
+          "coverage": 0.9285714285714286,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 4,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 14,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 1,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 1
+        },
+        "personal": {
+          "coverage": 0.5714285714285714,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 14,
+          "operational_error_f1": 1.0,
+          "operational_error_recall": 1.0,
+          "tp": 5,
+          "unknown": 6,
+          "unknown_on_correct": 6,
+          "unknown_on_error": 0
+        }
+      },
+      "knee": {
+        "augmented": {
+          "coverage": 0.2857142857142857,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 14,
+          "operational_error_f1": 0.75,
+          "operational_error_recall": 0.6,
+          "tp": 3,
+          "unknown": 10,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 2
+        },
+        "cue_only": {
+          "fail": {
+            "trigger": 3,
+            "unavailable": 2
+          },
+          "pass": {
+            "no_trigger": 1,
+            "unavailable": 8
+          }
+        },
+        "line": {
+          "coverage": 0.2857142857142857,
+          "decided_error_f1": 1.0,
+          "decided_error_recall": 1.0,
+          "error_precision": 1.0,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 14,
+          "operational_error_f1": 0.75,
+          "operational_error_recall": 0.6,
+          "tp": 3,
+          "unknown": 10,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 2
+        }
+      },
+      "torso": {
+        "verdict": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 6,
+          "fp": 0,
+          "gt_fail": 6,
+          "n": 15,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        }
+      }
+    },
+    "Vidit": {
+      "depth": {
+        "angle": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 4,
+          "fp": 0,
+          "gt_fail": 4,
+          "n": 12,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        },
+        "personal": {
+          "coverage": 0.75,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 1,
+          "fp": 0,
+          "gt_fail": 4,
+          "n": 12,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 3,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 3
+        }
+      },
+      "knee": {
+        "augmented": {
+          "coverage": 0.0,
+          "decided_error_f1": null,
+          "decided_error_recall": null,
+          "error_precision": null,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 13,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 13,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 5
+        },
+        "cue_only": {
+          "fail": {
+            "unavailable": 5
+          },
+          "pass": {
+            "unavailable": 8
+          }
+        },
+        "line": {
+          "coverage": 0.0,
+          "decided_error_f1": null,
+          "decided_error_recall": null,
+          "error_precision": null,
+          "fn_pass": 0,
+          "fp": 0,
+          "gt_fail": 5,
+          "n": 13,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 13,
+          "unknown_on_correct": 8,
+          "unknown_on_error": 5
+        }
+      },
+      "torso": {
+        "verdict": {
+          "coverage": 1.0,
+          "decided_error_f1": 0.0,
+          "decided_error_recall": 0.0,
+          "error_precision": null,
+          "fn_pass": 7,
+          "fp": 0,
+          "gt_fail": 7,
+          "n": 15,
+          "operational_error_f1": 0.0,
+          "operational_error_recall": 0.0,
+          "tp": 0,
+          "unknown": 0,
+          "unknown_on_correct": 0,
+          "unknown_on_error": 0
+        }
+      }
+    }
+  },
+  "post_hoc_spacing_only": {
+    "fail": {
+      "trigger": 23
+    },
+    "pass": {
+      "no_trigger": 33
+    }
+  },
+  "references": [
+    {
+      "axis_columns_scaled": [
+        [
+          1049.1995537825364,
+          -1.5717402674338256e-14,
+          52.028680339650435
+        ],
+        [
+          1.617716046315631,
+          -1049.9808765194755,
+          -32.62252555438598
+        ],
+        [
+          52.003524617847006,
+          32.66261132783283,
+          -1048.6922687251617
+        ]
+      ],
+      "correct_rep_ids": [
+        1,
+        2
+      ],
+      "excursion": {
+        "left": 0.4917146190952445,
+        "right": 0.48946760322351407
+      },
+      "frame_ranges": [
+        [
+          123,
+          177
+        ],
+        [
+          178,
+          241
+        ]
+      ],
+      "person": "Hugues",
+      "spacing": 1.2337434820510447
+    },
+    {
+      "axis_columns_scaled": [
+        [
+          1057.1042518000518,
+          -2.3156976190535062e-14,
+          -22.956941546309803
+        ],
+        [
+          1.4484905796425187,
+          -1055.2466833263782,
+          66.69902205150603
+        ],
+        [
+          -22.911199012739857,
+          -66.7147485012617,
+          -1054.9979334724405
+        ]
+      ],
+      "correct_rep_ids": [
+        1,
+        2
+      ],
+      "excursion": {
+        "left": 0.5584992561487765,
+        "right": 0.5218274948724415
+      },
+      "frame_ranges": [
+        [
+          15322,
+          15424
+        ],
+        [
+          15425,
+          15511
+        ]
+      ],
+      "person": "Isinsu",
+      "spacing": 1.3157921801482253
+    },
+    {
+      "axis_columns_scaled": [
+        [
+          1056.1919109572286,
+          -5.51267785841253e-15,
+          80.83612102003467
+        ],
+        [
+          -5.344078723169814,
+          -1056.9634609218276,
+          69.82488332822982
+        ],
+        [
+          80.65927897127679,
+          -70.0290904496149,
+          -1053.88132085149
+        ]
+      ],
+      "correct_rep_ids": [
+        1,
+        2
+      ],
+      "excursion": {
+        "left": 0.4369029200568563,
+        "right": 0.505765298347161
+      },
+      "frame_ranges": [
+        [
+          7777,
+          7891
+        ],
+        [
+          7892,
+          7975
+        ]
+      ],
+      "person": "Sena",
+      "spacing": 1.0815316887948618
+    },
+    {
+      "axis_columns_scaled": [
+        [
+          1052.519090720459,
+          -1.182511734013211e-14,
+          1.8354033456113417
+        ],
+        [
+          0.05400833385053052,
+          -1052.0649131809391,
+          -30.971286268831427
+        ],
+        [
+          1.834608552513586,
+          30.97133335918929,
+          -1052.0633135690437
+        ]
+      ],
+      "correct_rep_ids": [
+        1,
+        2
+      ],
+      "excursion": {
+        "left": 0.5304366302427593,
+        "right": 0.5765541392604574
+      },
+      "frame_ranges": [
+        [
+          12067,
+          12116
+        ],
+        [
+          12117,
+          12170
+        ]
+      ],
+      "person": "Vidit",
+      "spacing": 1.1461362409347151
+    }
+  ],
+  "results": {
+    "depth": {
+      "angle": {
+        "coverage": 0.9814814814814815,
+        "decided_error_f1": 0.0,
+        "decided_error_recall": 0.0,
+        "error_precision": null,
+        "fn_pass": 20,
+        "fp": 0,
+        "gt_fail": 21,
+        "n": 54,
+        "operational_error_f1": 0.0,
+        "operational_error_recall": 0.0,
+        "tp": 0,
+        "unknown": 1,
+        "unknown_on_correct": 0,
+        "unknown_on_error": 1
+      },
+      "personal": {
+        "coverage": 0.7037037037037037,
+        "decided_error_f1": 0.9565217391304348,
+        "decided_error_recall": 0.9166666666666666,
+        "error_precision": 1.0,
+        "fn_pass": 1,
+        "fp": 0,
+        "gt_fail": 21,
+        "n": 54,
+        "operational_error_f1": 0.6875,
+        "operational_error_recall": 0.5238095238095238,
+        "tp": 11,
+        "unknown": 16,
+        "unknown_on_correct": 7,
+        "unknown_on_error": 9
+      }
+    },
+    "knee": {
+      "augmented": {
+        "coverage": 0.10714285714285714,
+        "decided_error_f1": 1.0,
+        "decided_error_recall": 1.0,
+        "error_precision": 1.0,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 23,
+        "n": 56,
+        "operational_error_f1": 0.35714285714285715,
+        "operational_error_recall": 0.21739130434782608,
+        "tp": 5,
+        "unknown": 50,
+        "unknown_on_correct": 32,
+        "unknown_on_error": 18
+      },
+      "cue_only": {
+        "fail": {
+          "trigger": 5,
+          "unavailable": 18
+        },
+        "pass": {
+          "no_trigger": 1,
+          "unavailable": 32
+        }
+      },
+      "line": {
+        "coverage": 0.10714285714285714,
+        "decided_error_f1": 1.0,
+        "decided_error_recall": 1.0,
+        "error_precision": 1.0,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 23,
+        "n": 56,
+        "operational_error_f1": 0.35714285714285715,
+        "operational_error_recall": 0.21739130434782608,
+        "tp": 5,
+        "unknown": 50,
+        "unknown_on_correct": 32,
+        "unknown_on_error": 18
+      }
+    },
+    "torso": {
+      "verdict": {
+        "coverage": 1.0,
+        "decided_error_f1": 0.0,
+        "decided_error_recall": 0.0,
+        "error_precision": null,
+        "fn_pass": 24,
+        "fp": 0,
+        "gt_fail": 24,
+        "n": 57,
+        "operational_error_f1": 0.0,
+        "operational_error_recall": 0.0,
+        "tp": 0,
+        "unknown": 0,
+        "unknown_on_correct": 0,
+        "unknown_on_error": 0
+      }
+    }
+  },
+  "sha256": "a05c8b4f55f2f43637d2d6cbf40722807ea780f47e84090470bd100c927ebbdf",
+  "source_blob": "6f8e4f94fbab92b6168534ad8edba492b76caabf",
+  "source_commit": "1c8d28ddc8a346634f9c86335e3a261f90d6b9b2",
+  "unique_queries": 101,
+  "within_rep_torso_span": {
+    "fail": {
+      "maximum_deg": 7.361629156080112,
+      "median_deg": 3.6913809819573054,
+      "n": 24
+    },
+    "pass": {
+      "maximum_deg": 6.867997420159036,
+      "median_deg": 2.88768087935857,
+      "n": 33
+    }
+  }
+}

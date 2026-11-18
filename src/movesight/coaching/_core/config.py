@@ -50,12 +50,15 @@ class RuleSettings:
     min_hip_width_ratio: float = 0.02
     projection_observability_enabled: bool = False
     min_angle_segment_ratio: float = 0.25
+    pushup_trunk_max_shoulder_span_ratio: float | None = None
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
         _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
         _bool(self.projection_observability_enabled, "projection_observability_enabled")
         _number(self.min_angle_segment_ratio, "min_angle_segment_ratio", .001, 1)
+        if self.pushup_trunk_max_shoulder_span_ratio is not None:
+            _number(self.pushup_trunk_max_shoulder_span_ratio, "pushup_trunk_max_shoulder_span_ratio", .01, 10)
         if self.squat_depth_mode not in ("knee_angle", "personal_excursion"):
             raise ValueError("unsupported squat_depth_mode")
         if self.squat_depth_reference_ratio is not None:
@@ -156,7 +159,12 @@ class CoachingConfig:
             raise ValueError("config_version is required")
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        data = asdict(self)
+        # Archived schema-1 configs predate this optional measurement. Preserve
+        # their exact wire snapshot and digest when it is not requested.
+        if self.rules.pushup_trunk_max_shoulder_span_ratio is None:
+            del data["rules"]["pushup_trunk_max_shoulder_span_ratio"]
+        return data
 
     def digest(self) -> str:
         data = json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True,

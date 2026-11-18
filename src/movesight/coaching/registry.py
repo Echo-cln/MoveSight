@@ -45,6 +45,11 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                 unknown_conditions=item.unknown_conditions+("unresolved projected angle segments",))
             thresholds['min_angle_segment_ratio']=config.rules.min_angle_segment_ratio
             thresholds['projection_observability_enabled']=1.0
+        if key == "pushup_trunk_control" and config.rules.pushup_trunk_max_shoulder_span_ratio is not None:
+            item = replace(item, check_version="1.4.0",
+                           unknown_conditions=item.unknown_conditions+("unresolved trunk view or missing far shoulder",))
+            side_note = " Compare the two shoulders in pixels against the matching-side shoulder-to-hip length."
+            thresholds["pushup_trunk_max_shoulder_span_ratio"] = config.rules.pushup_trunk_max_shoulder_span_ratio
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,
             item.fail_semantics, item.unknown_conditions,

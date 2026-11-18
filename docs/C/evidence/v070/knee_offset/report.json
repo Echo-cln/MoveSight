@@ -1,0 +1,386 @@
+{
+  "author_csv_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+  "by_person": {
+    "Honza": {
+      "fail": {
+        "no_trigger": 0,
+        "trigger": 2,
+        "unavailable": 0
+      },
+      "pass": {
+        "no_trigger": 6,
+        "trigger": 0,
+        "unavailable": 0
+      }
+    },
+    "Mima": {
+      "fail": {
+        "no_trigger": 0,
+        "trigger": 2,
+        "unavailable": 0
+      },
+      "pass": {
+        "no_trigger": 6,
+        "trigger": 0,
+        "unavailable": 0
+      }
+    },
+    "Petra": {
+      "fail": {
+        "no_trigger": 0,
+        "trigger": 2,
+        "unavailable": 0
+      },
+      "pass": {
+        "no_trigger": 6,
+        "trigger": 0,
+        "unavailable": 0
+      }
+    },
+    "Terka": {
+      "fail": {
+        "no_trigger": 0,
+        "trigger": 1,
+        "unavailable": 1
+      },
+      "pass": {
+        "no_trigger": 6,
+        "trigger": 0,
+        "unavailable": 0
+      }
+    },
+    "Vasil": {
+      "fail": {
+        "no_trigger": 0,
+        "trigger": 2,
+        "unavailable": 0
+      },
+      "pass": {
+        "no_trigger": 7,
+        "trigger": 0,
+        "unavailable": 0
+      }
+    }
+  },
+  "counts": {
+    "fail": {
+      "no_trigger": 0,
+      "trigger": 9,
+      "unavailable": 1
+    },
+    "pass": {
+      "no_trigger": 31,
+      "trigger": 0,
+      "unavailable": 0
+    }
+  },
+  "query_count": 41,
+  "reference": "REHAB26 ERR_KNEES_INSIDE includes ankle or knee moving inwards.",
+  "references": [
+    {
+      "camera": 1,
+      "first": 1603,
+      "last": 1687,
+      "orientation": 10,
+      "person": "Petra",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.9687836935138413,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Petra",
+      "window_first": 1641,
+      "window_last": 1645
+    },
+    {
+      "camera": 1,
+      "first": 1710,
+      "last": 1800,
+      "orientation": 10,
+      "person": "Petra",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.909405400407541,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Petra",
+      "window_first": 1753,
+      "window_last": 1757
+    },
+    {
+      "camera": 3,
+      "first": 12928,
+      "last": 13012,
+      "orientation": 80,
+      "person": "Petra",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.796114204345937,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Petra",
+      "window_first": 12971,
+      "window_last": 12975
+    },
+    {
+      "camera": 3,
+      "first": 13040,
+      "last": 13134,
+      "orientation": 80,
+      "person": "Petra",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.8559506798931048,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Petra",
+      "window_first": 13082,
+      "window_last": 13086
+    },
+    {
+      "camera": 1,
+      "first": 1232,
+      "last": 1292,
+      "orientation": 10,
+      "person": "Terka",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.969154402195897,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Terka",
+      "window_first": 1255,
+      "window_last": 1259
+    },
+    {
+      "camera": 1,
+      "first": 1303,
+      "last": 1363,
+      "orientation": 10,
+      "person": "Terka",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.8868048280110737,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Terka",
+      "window_first": 1328,
+      "window_last": 1332
+    },
+    {
+      "camera": 3,
+      "first": 9877,
+      "last": 9931,
+      "orientation": 80,
+      "person": "Terka",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.9196922577546226,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Terka",
+      "window_first": 9900,
+      "window_last": 9904
+    },
+    {
+      "camera": 3,
+      "first": 9942,
+      "last": 9997,
+      "orientation": 80,
+      "person": "Terka",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.9773934451688012,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Terka",
+      "window_first": 9965,
+      "window_last": 9969
+    },
+    {
+      "camera": 1,
+      "first": 1744,
+      "last": 1840,
+      "orientation": 10,
+      "person": "Honza",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.8606236686108105,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Honza",
+      "window_first": 1791,
+      "window_last": 1795
+    },
+    {
+      "camera": 1,
+      "first": 1872,
+      "last": 1971,
+      "orientation": 10,
+      "person": "Honza",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.8456491847045137,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Honza",
+      "window_first": 1921,
+      "window_last": 1925
+    },
+    {
+      "camera": 3,
+      "first": 14218,
+      "last": 14317,
+      "orientation": 80,
+      "person": "Honza",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.8735545827984028,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Honza",
+      "window_first": 14271,
+      "window_last": 14275
+    },
+    {
+      "camera": 3,
+      "first": 14355,
+      "last": 14457,
+      "orientation": 80,
+      "person": "Honza",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.9101200397908668,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Honza",
+      "window_first": 14411,
+      "window_last": 14415
+    },
+    {
+      "camera": 1,
+      "first": 1183,
+      "last": 1255,
+      "orientation": 10,
+      "person": "Mima",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.9570188895946554,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Mima",
+      "window_first": 1211,
+      "window_last": 1215
+    },
+    {
+      "camera": 1,
+      "first": 1275,
+      "last": 1345,
+      "orientation": 10,
+      "person": "Mima",
+      "reason": null,
+      "rep": 2,
+      "spacing": 0.9178602111222651,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Mima",
+      "window_first": 1306,
+      "window_last": 1310
+    },
+    {
+      "camera": 3,
+      "first": 11113,
+      "last": 11196,
+      "orientation": 80,
+      "person": "Mima",
+      "reason": null,
+      "rep": 1,
+      "spacing": 0.9771916705675445,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Mima",
+      "window_first": 11152,
+      "window_last": 11156
+    },
+    {
+      "camera": 3,
+      "first": 11208,
+      "last": 11282,
+      "orientation": 80,
+      "person": "Mima",
+      "reason": null,
+      "rep": 2,
+      "spacing": 1.0794243410555875,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Mima",
+      "window_first": 11238,
+      "window_last": 11242
+    },
+    {
+      "camera": 1,
+      "first": 1484,
+      "last": 1530,
+      "orientation": 10,
+      "person": "Vasil",
+      "reason": null,
+      "rep": 1,
+      "spacing": 1.6420551804673122,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Vasil",
+      "window_first": 1501,
+      "window_last": 1505
+    },
+    {
+      "camera": 1,
+      "first": 1536,
+      "last": 1582,
+      "orientation": 10,
+      "person": "Vasil",
+      "reason": null,
+      "rep": 2,
+      "spacing": 1.602711841970252,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Vasil",
+      "window_first": 1552,
+      "window_last": 1556
+    },
+    {
+      "camera": 3,
+      "first": 9808,
+      "last": 9849,
+      "orientation": 80,
+      "person": "Vasil",
+      "reason": null,
+      "rep": 1,
+      "spacing": 1.3278318025856872,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Vasil",
+      "window_first": 9823,
+      "window_last": 9827
+    },
+    {
+      "camera": 3,
+      "first": 9856,
+      "last": 9897,
+      "orientation": 80,
+      "person": "Vasil",
+      "reason": null,
+      "rep": 2,
+      "spacing": 1.3198751808924571,
+      "truth": "pass",
+      "valid_fraction": 1.0,
+      "video_id": "ex6_Vasil",
+      "window_first": 9871,
+      "window_last": 9875
+    }
+  ],
+  "study": "Post-EC3D, fixed rule, additional nearby body orientations, previously studied people.",
+  "subject_disjoint": false,
+  "unavailable_reasons": {
+    "UNRESOLVED_FRONTAL_SPACING": 1
+  }
+}

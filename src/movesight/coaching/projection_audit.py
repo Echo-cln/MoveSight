@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from .geometry import angle_degrees, projected_angle_observable
+from .geometry import angle_degrees, projected_angle_observable, shoulder_span_to_torso
 from .config import RuleSettings
 from ._core.rules.side_view import _Observation, _stable
 from .evaluation import evaluate_csv
@@ -38,6 +38,10 @@ def _decision(values, first, *, range_rule, settings, phase_values=None):
     valid=[r for r in rows if r.angle is not None]
     if len(valid)<settings.min_valid_samples or len(valid)/len(rows)<settings.min_valid_coverage:
         return {"verdict":"unknown","reason":"INSUFFICIENT_GEOMETRY"}
+    if not range_rule and settings.pushup_trunk_max_shoulder_span_ratio is not None:
+        times = [rows[0].t_ms, *[r.t_ms for r in valid], rows[-1].t_ms + round(1000/30)]
+        if max(b-a for a,b in zip(times,times[1:])) > settings.max_gap_ms:
+            return {"verdict":"unknown","reason":"TRACKING_GAP"}
     good_window=_stable(rows,good,settings); bad_window=_stable(rows,bad,settings)
     verdict="unknown"; evidence=()
     if range_rule and good_window:
@@ -49,7 +53,8 @@ def _decision(values, first, *, range_rule, settings, phase_values=None):
         verdict,evidence="fail",bad_window
     elif not range_rule and good_window and sum(good(r.angle) for r in valid)/len(valid)>=settings.min_valid_coverage:
         boundaries=[rows[0].t_ms,*[r.t_ms for r in valid],rows[-1].t_ms+round(1000/30)]
-        if settings.projection_observability_enabled and max(b-a for a,b in zip(boundaries,boundaries[1:]))>settings.stable_window_ms:
+        guarded = settings.projection_observability_enabled or settings.pushup_trunk_max_shoulder_span_ratio is not None
+        if guarded and max(b-a for a,b in zip(boundaries,boundaries[1:]))>settings.stable_window_ms:
             return {"verdict":"unknown","reason":"OBSERVATION_WINDOW_UNOBSERVED"}
         verdict,evidence="pass",good_window
     return {"verdict":verdict,"reason":"BORDERLINE_OR_UNSTABLE" if verdict=="unknown" else None,
@@ -71,6 +76,15 @@ def assess_projection(frames,first,settings=None):
                     if not projected_angle_observable(*(tuple(f[j]) for j in joints),
                             min_length=settings.min_reference_length_px,min_ratio=settings.min_angle_segment_ratio):
                         values[i]=None;rejected[name]+=1
+        limit = settings.pushup_trunk_max_shoulder_span_ratio
+        view_rejections = 0
+        if limit is not None:
+            far_shoulder = 12 if side == "left" else 7
+            for i, f in enumerate(frames):
+                ratio = shoulder_span_to_torso(f[shoulder], f[far_shoulder], f[hip], settings.min_reference_length_px)
+                if ratio is None or ratio >= limit:
+                    trunks[i] = None
+                    view_rejections += 1
         checks={"range":_decision(ranges,first,range_rule=True,settings=settings,phase_values=raw_ranges),
                 "trunk":_decision(trunks,first,range_rule=False,settings=settings)}
         if settings.projection_observability_enabled:
@@ -78,6 +92,11 @@ def assess_projection(frames,first,settings=None):
                 result['unresolved_segment_frames']=rejected[name]
                 if result['verdict']=='unknown' and rejected[name] and result['reason'] in ('NO_GEOMETRY','INSUFFICIENT_GEOMETRY'):
                     result['reason']='UNRESOLVED_PROJECTED_SEGMENT'
+        if limit is not None:
+            trunk = checks["trunk"]
+            trunk["unresolved_trunk_view_frames"] = view_rejections
+            if view_rejections > rejected["trunk"] and trunk["reason"] in ("INSUFFICIENT_GEOMETRY", "UNRESOLVED_PROJECTED_SEGMENT"):
+                trunk["reason"] = "UNRESOLVED_TRUNK_PROJECTION"
         results=[v["verdict"] for v in checks.values()]
         overall="fail" if "fail" in results else "pass" if all(v=="pass" for v in results) else "unknown"
         sides[side]={"checks":checks,"screening_verdict":overall}

@@ -1,0 +1,179 @@
+[
+  {
+    "guarded": {
+      "checks": {
+        "range": {
+          "coverage": 1.0,
+          "end_ms": 1521,
+          "maximum_shoulder_span_ratio": null,
+          "reason": null,
+          "start_ms": 1400,
+          "verdict": "pass"
+        },
+        "trunk": {
+          "coverage": 0.03636363636363636,
+          "end_ms": 3160,
+          "maximum_shoulder_span_ratio": 1.4175655078765548,
+          "reason": "UNRESOLVED_TRUNK_PROJECTION",
+          "start_ms": 880,
+          "verdict": "unknown"
+        }
+      },
+      "feedback_requests": [],
+      "overall": "unknown",
+      "provisional_trunk_fails": 0
+    },
+    "model_reference": {
+      "range": "pass",
+      "trunk": "unknown"
+    },
+    "previous": {
+      "checks": {
+        "range": {
+          "coverage": 1.0,
+          "end_ms": 1521,
+          "maximum_shoulder_span_ratio": null,
+          "reason": null,
+          "start_ms": 1400,
+          "verdict": "pass"
+        },
+        "trunk": {
+          "coverage": 1.0,
+          "end_ms": 1081,
+          "maximum_shoulder_span_ratio": null,
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "start_ms": 960,
+          "verdict": "fail"
+        }
+      },
+      "feedback_requests": [
+        "pushup_alignment_v1"
+      ],
+      "overall": "fail",
+      "provisional_trunk_fails": 1
+    },
+    "rep_id": "bb119506-135b-581b-8ea5-bb92ae28e308",
+    "source_frames": [
+      22,
+      79
+    ]
+  },
+  {
+    "guarded": {
+      "checks": {
+        "range": {
+          "coverage": 1.0,
+          "end_ms": 5401,
+          "maximum_shoulder_span_ratio": null,
+          "reason": null,
+          "start_ms": 5280,
+          "verdict": "pass"
+        },
+        "trunk": {
+          "coverage": 0.13114754098360656,
+          "end_ms": 7160,
+          "maximum_shoulder_span_ratio": 1.3285114508661864,
+          "reason": "UNRESOLVED_TRUNK_PROJECTION",
+          "start_ms": 4640,
+          "verdict": "unknown"
+        }
+      },
+      "feedback_requests": [],
+      "overall": "unknown",
+      "provisional_trunk_fails": 0
+    },
+    "model_reference": {
+      "range": "pass",
+      "trunk": "unknown"
+    },
+    "previous": {
+      "checks": {
+        "range": {
+          "coverage": 1.0,
+          "end_ms": 5401,
+          "maximum_shoulder_span_ratio": null,
+          "reason": null,
+          "start_ms": 5280,
+          "verdict": "pass"
+        },
+        "trunk": {
+          "coverage": 1.0,
+          "end_ms": 4841,
+          "maximum_shoulder_span_ratio": null,
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "start_ms": 4720,
+          "verdict": "fail"
+        }
+      },
+      "feedback_requests": [
+        "pushup_alignment_v1"
+      ],
+      "overall": "fail",
+      "provisional_trunk_fails": 1
+    },
+    "rep_id": "fde93a8f-5183-5b53-aaa9-5834b85ca1a4",
+    "source_frames": [
+      116,
+      179
+    ]
+  },
+  {
+    "guarded": {
+      "checks": {
+        "range": {
+          "coverage": 1.0,
+          "end_ms": 9121,
+          "maximum_shoulder_span_ratio": null,
+          "reason": null,
+          "start_ms": 9000,
+          "verdict": "pass"
+        },
+        "trunk": {
+          "coverage": 0.0136986301369863,
+          "end_ms": 11200,
+          "maximum_shoulder_span_ratio": 1.397564433138157,
+          "reason": "UNRESOLVED_TRUNK_PROJECTION",
+          "start_ms": 8200,
+          "verdict": "unknown"
+        }
+      },
+      "feedback_requests": [],
+      "overall": "unknown",
+      "provisional_trunk_fails": 0
+    },
+    "model_reference": {
+      "range": "pass",
+      "trunk": "unknown"
+    },
+    "previous": {
+      "checks": {
+        "range": {
+          "coverage": 1.0,
+          "end_ms": 9121,
+          "maximum_shoulder_span_ratio": null,
+          "reason": null,
+          "start_ms": 9000,
+          "verdict": "pass"
+        },
+        "trunk": {
+          "coverage": 1.0,
+          "end_ms": 8401,
+          "maximum_shoulder_span_ratio": null,
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "start_ms": 8280,
+          "verdict": "fail"
+        }
+      },
+      "feedback_requests": [
+        "pushup_alignment_v1"
+      ],
+      "overall": "fail",
+      "provisional_trunk_fails": 1
+    },
+    "rep_id": "bc226820-548d-5d08-938d-fbc4c8b9bd73",
+    "source_frames": [
+      205,
+      280
+    ]
+  }
+]

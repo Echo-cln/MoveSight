@@ -1,0 +1,139 @@
+{
+  "baseline_commit": "1399f2bdb8e3210d13397240fc0e18c2a4315683",
+  "checks_run": "C only; offline frozen cues, canonical C events and geometric projections",
+  "evidence_sha256": {
+    "ec3d/repetitions.jsonl": "bdc64569c7b3630ab5fc609e5297ce20e5d8d8321c7413c124c2b9391ad4d9d5",
+    "ec3d/report.json": "2dd4508879a5745b17160f019b58dc2385dd1b1ffd12d571d18156e86480251a",
+    "floor_c_inputs.jsonl.gz": "09de376dd49c12f15321808b6378792c1e3f27f909762ff7afe0f38f2e2ec42d",
+    "knee_offset/repetitions.jsonl": "4736a01585fe20fa3be7e377bceba72aa2259a29bf641a4499080a619faa8c91",
+    "knee_offset/report.json": "a07be3056c9905a7eb5a33a1f3fe21fe6704fd5da3c74d4fbcdd7dbb4cb35219",
+    "squat_mocap/repetitions.jsonl": "e1b3af326517c254f78907c63f15b5076bc880fb47d6fa66659b63716d2a629e",
+    "squat_mocap/report.json": "f96071ba1386f57f327edcf5e44ed95a68ef5e4d9a4cdbf454d532547453dea0",
+    "trunk_views/floor.json": "947d2d94b76aa9669dfdd175793bdaf23ca0f1942a18168930cc7394bb62474b",
+    "trunk_views/incline.jsonl": "63cc5699b16363ba21ae78cf657e46f48ac78e909d2e145bd66a4be32204021e",
+    "trunk_views/paired_cameras.jsonl": "b2b1fbd0200b706f64fd5353aaf623bcbffd02662755f28292cf362bf4b4b85c",
+    "trunk_views/report.json": "8cb06d08c847d700304dcf0ff2ae8535c2db8d611531d3fb96c42bb6e71d6177"
+  },
+  "floor_trace": {
+    "archived_input_sha256": "3c72e991f98da6d07b2c331b6854c7c642a06e191a4dddddcce0f6c5e0d0703f",
+    "depth_set_to_zero": true,
+    "identical_complete_event_objects_with_full_input": {
+      "guarded": {
+        "delivery_acks": 0,
+        "feedback_requests": 0,
+        "quality_events": 3,
+        "rep_events": 6
+      },
+      "previous": {
+        "delivery_acks": 0,
+        "feedback_requests": 3,
+        "quality_events": 6,
+        "rep_events": 6
+      }
+    },
+    "raw_frames": 291,
+    "retained_landmarks": [
+      11,
+      12,
+      14,
+      16,
+      24,
+      28
+    ],
+    "stdlib_replay": "python -S scripts/compare_c_trunk_views.py --floor-only --out outputs/my_floor_view",
+    "subset_gzip_sha256": "09de376dd49c12f15321808b6378792c1e3f27f909762ff7afe0f38f2e2ec42d",
+    "subset_payload_sha256": "b1897eac5e079bb31bab43dae61895e849b58d7941d08d0a70f2a1f1718fb2fc"
+  },
+  "independently_checked_counts": [
+    "EC3D unique identities and support exclusion, error and coverage counts from rows",
+    "41 distinct near-front query rows with separate known-correct supports",
+    "10 paired camera IDs with identical 3D references for both cameras",
+    "reduced and original floor C events and feedback agree under both configs"
+  ],
+  "new_source_bytes": 26375008,
+  "new_sources": {
+    "PM_031-c18-30fps.npy": {
+      "bytes": 679456,
+      "sha256": "2ed878ac0f8ca1df80bf63de01ab5beca6f55f64a7c54df9bf2f8ecff1e8d94f"
+    },
+    "PM_126-30fps.npy": {
+      "bytes": 2831424,
+      "sha256": "280a0aa0819c25180bf2e8a25c31fc7ee55f68ea839f15afbe1146f15a320d05"
+    },
+    "PM_126-c17-30fps.npy": {
+      "bytes": 1415776,
+      "sha256": "a42bdab006483e68aaf6ea441af3ada0bafe122ce2574f5121b6ca23ba9bcbdc"
+    },
+    "data_3D.pickle": {
+      "bytes": 21448352,
+      "sha256": "a05c8b4f55f2f43637d2d6cbf40722807ea780f47e84090470bd100c927ebbdf"
+    }
+  },
+  "normalized_lf_source_sha256": {
+    "configs/c_knee_offset_plan.json": "7352277e963becc8e2fb7b97d6e214eccdf092b6092ff34bb3b29eafe3711095",
+    "configs/c_view_transfer_plan.json": "4d4a7a0bbfa8361fd4dcb4e1680e854d3a4ac77246a506523c49f4694e0ca92d",
+    "configs/experimental_projection_research.json": "76db3a082431986d501363a7a8d943b5f17c8aac3ad38fd673841dd62efc9ce2",
+    "configs/experimental_trunk_view.json": "575046a240b13cfe7b445aa63de28ac993c8fa35b1d8293551dd3e3abf02f980",
+    "scripts/audit_c_squat_mocap.py": "6891b41e94e98c5318e3de3d97283ff60cd6444ae1a7bee901ebef30a2434ecd",
+    "scripts/compare_c_trunk_views.py": "d8ea0d22d4461e9e3f9ef6d8fc946aa6bd31f1fccf9d9d9cbcbedfe4ec00f65c",
+    "scripts/run_c_transfer_probe.py": "883f61cca9ce0d7b09642d7020062283689d8b394c2bdbb15e3ab201ba88531b",
+    "scripts/study_c_knee_view_offset.py": "5cc8153563d0311b1cbec874cf0ceace318dfbbd5c8e7feefbbd76678e80fd1a",
+    "scripts/validate_c_ec3d.py": "e1e8f37966f4d8849db0fb17b1487ec1225393ec1907ec7b606d1451a5403b50",
+    "src/movesight/coaching/_core/config.py": "994092d263a2ed75a580019732501e0e12947f8256a06f9e644a8932fa223356",
+    "src/movesight/coaching/_core/geometry.py": "f258fc175b8cdcb6d1b3d367c1c1a47f55d8406620ef9ba870c96406884b8889",
+    "src/movesight/coaching/_core/rules/side_view.py": "9a5fd09e841eb08f53457465739014d8e4e34aecef2ca8eee301cdc0e6615052",
+    "src/movesight/coaching/knee_spacing.py": "96c63b64970ba99c05333cbee6958f9573424ce3166924282bcee8d1e7780e65",
+    "src/movesight/coaching/projection_audit.py": "066ff987cf22bdbbdb71c01cb17064dc420fe1cbb0b203a8ffc1bd7f55011a08"
+  },
+  "numpy": "2.4.4",
+  "protocol_commits": [
+    "4e6eac2",
+    "baaeea6",
+    "b3a77d4",
+    "3ea2e77"
+  ],
+  "python": "3.13.5",
+  "repeated_outputs_byte_equal": [
+    "ec3d/repetitions.jsonl",
+    "ec3d/report.json",
+    "knee_offset/repetitions.jsonl",
+    "knee_offset/report.json",
+    "squat_mocap/repetitions.jsonl",
+    "squat_mocap/report.json",
+    "trunk_views/floor.json",
+    "trunk_views/incline.jsonl",
+    "trunk_views/paired_cameras.jsonl",
+    "trunk_views/report.json"
+  ],
+  "tests": {
+    "command": "python scripts/run_c_tests.py --c-only",
+    "counts": {
+      "core_regression.test_cli": 8,
+      "core_regression.test_contracts_v101": 21,
+      "core_regression.test_engine": 23,
+      "core_regression.test_evaluation": 11,
+      "core_regression.test_evaluation_extensions": 3,
+      "core_regression.test_feedback": 21,
+      "core_regression.test_rules": 33,
+      "core_regression.test_squat_extensions": 12,
+      "test_c_knee_reference_study": 3,
+      "test_c_personal_depth": 14,
+      "test_c_projection_observability": 10,
+      "test_c_transfer_geometry": 6,
+      "test_c_trunk_view_gate": 8,
+      "test_c_visual_annotations": 12,
+      "test_feedback_evaluation": 15,
+      "test_label_recovery": 9,
+      "test_projection_audit": 4
+    },
+    "errors": 0,
+    "failures": 0,
+    "run": 213,
+    "skipped": 0,
+    "without_site_packages": {
+      "passed": 206,
+      "run": 213,
+      "skipped_optional_numpy": 7
+    }
+  }
+}

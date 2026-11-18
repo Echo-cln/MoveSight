@@ -1,0 +1,331 @@
+{
+  "config_hash": {
+    "guarded": "9f86b705118c61b184890b0bc9d5db924ced01ff9aeacda0f927d02575585d3e",
+    "previous": "42f434d27b7c02ff3e6cd9219a5bd0424492c84f85227e7780d395db03f334cd"
+  },
+  "excluded_mocap_error_reps": [],
+  "extra_camera": {
+    "archive_bytes": 693401748,
+    "member_bytes": 679456,
+    "zip_crc32": "c88dcf97",
+    "zip_member": "Ex3/PM_031-c18-30fps.npy"
+  },
+  "floor_coverage_note": "Cached C inputs only; no detector, motion or delivery execution.",
+  "floor_input_sha256": "09de376dd49c12f15321808b6378792c1e3f27f909762ff7afe0f38f2e2ec42d",
+  "floor_provisional_trunk_fails": {
+    "guarded": 0,
+    "previous": 3
+  },
+  "floor_reps": 3,
+  "floor_requests": {
+    "guarded": {},
+    "previous": {
+      "pushup_alignment_v1": 3
+    }
+  },
+  "incline_people": 9,
+  "incline_reference": "Previously exposed model-labelled 2D skeletons. Unknown annotations retained.",
+  "incline_reps": 18,
+  "matched_3d_def": "Bilateral sustained 155/165 degree geometric proxy. Two simultaneous camera columns share the same person and action.",
+  "paired_actions": 10,
+  "range_preserved": true,
+  "source_sha256": {
+    "3d": "334d73ec41da573833c7a2371e3c67577bd2d0fffd504e887ce6840e10d62c98",
+    "cam17": "0de9f1575bb77ef0f4610ff9eee04fa18292caf1aa9f91bfaeb032740fc66365",
+    "cam18": "2ed878ac0f8ca1df80bf63de01ab5beca6f55f64a7c54df9bf2f8ecff1e8d94f"
+  },
+  "tables_reference_then_prediction": {
+    "guarded": {
+      "floor_model": {
+        "range": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          }
+        },
+        "trunk": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 3
+          }
+        }
+      },
+      "incline_model": {
+        "range": {
+          "fail": {
+            "fail": 1,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 9,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 1,
+            "unknown": 7
+          }
+        },
+        "trunk": {
+          "fail": {
+            "fail": 6,
+            "pass": 0,
+            "unknown": 1
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 6,
+            "unknown": 4
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 1
+          }
+        }
+      },
+      "paired_3d": {
+        "cam17": {
+          "fail": {
+            "fail": 6,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 1,
+            "unknown": 0
+          }
+        },
+        "cam18": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 6
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 3
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 1
+          }
+        }
+      },
+      "paired_3d_range": {
+        "cam17": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 9,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          }
+        },
+        "cam18": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 5,
+            "unknown": 5
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "previous": {
+      "floor_model": {
+        "range": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          }
+        },
+        "trunk": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 3,
+            "pass": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "incline_model": {
+        "range": {
+          "fail": {
+            "fail": 1,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 9,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 1,
+            "unknown": 7
+          }
+        },
+        "trunk": {
+          "fail": {
+            "fail": 6,
+            "pass": 0,
+            "unknown": 1
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 6,
+            "unknown": 4
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 1
+          }
+        }
+      },
+      "paired_3d": {
+        "cam17": {
+          "fail": {
+            "fail": 6,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 3,
+            "unknown": 0
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 1,
+            "unknown": 0
+          }
+        },
+        "cam18": {
+          "fail": {
+            "fail": 1,
+            "pass": 0,
+            "unknown": 5
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 3
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 1
+          }
+        }
+      },
+      "paired_3d_range": {
+        "cam17": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 9,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          }
+        },
+        "cam18": {
+          "fail": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "fail": 0,
+            "pass": 5,
+            "unknown": 5
+          },
+          "unknown": {
+            "fail": 0,
+            "pass": 0,
+            "unknown": 0
+          }
+        }
+      }
+    }
+  }
+}

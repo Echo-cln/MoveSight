@@ -15,7 +15,9 @@ from movesight.coaching._core.contracts.reference import (
     CheckResult, Metric, MotionFrame, PoseFrame, RepEvent, SetContext,
 )
 from movesight.coaching._core.config import RuleSettings
-from movesight.coaching._core.geometry import landmark_angle_degrees, pixel_point, projected_angle_observable
+from movesight.coaching._core.geometry import (
+    landmark_angle_degrees, pixel_point, projected_angle_observable, shoulder_span_to_torso,
+)
 from movesight.coaching._core.contracts.checks import CHECKS
 
 Sample = tuple[PoseFrame, MotionFrame]
@@ -39,6 +41,7 @@ class _Observation:
     reason: str | None
     joints: tuple[int, ...]
     confidence: float | None
+    trunk_span_ratio: float | None = None
 
 
 def _bounds(rep: RepEvent, samples: Sequence[Sample]) -> tuple[int, int]:
@@ -68,9 +71,15 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
             return invalid("UNCERTAIN_VIEW")
     joints = _JOINTS[check_id][pose.view]
     points = tuple(pose.landmarks[i] for i in joints)
-    if any(p is None for p in points):
+    limit = settings.pushup_trunk_max_shoulder_span_ratio if check_id == "pushup_trunk_control" else None
+    required = points
+    ratio = None
+    if limit is not None:
+        far_shoulder = pose.landmarks[12 if pose.view == "left_side" else 11]
+        required = (*points, far_shoulder)
+    if any(p is None for p in required):
         return invalid("LOW_VISIBILITY", joints)
-    for point in points:
+    for point in required:
         if not all(isfinite(v) for v in (point.x, point.y, point.z, point.visibility)):
             return invalid("NONFINITE_LANDMARK", joints)
         if not (0 <= point.x <= 1 and 0 <= point.y <= 1):
@@ -82,6 +91,12 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
         ):
             return invalid("LOW_PRESENCE", joints)
     width,height=pose.meta.width,pose.meta.height
+    if limit is not None:
+        ratio = shoulder_span_to_torso(
+            pixel_point(points[0], width, height), pixel_point(far_shoulder, width, height),
+            pixel_point(points[1], width, height), settings.min_reference_length_px)
+        if ratio is None or ratio >= limit:
+            return replace(invalid("UNRESOLVED_TRUNK_PROJECTION", joints), trunk_span_ratio=ratio)
     if settings.projection_observability_enabled and not (
             check_id=="squat_depth" and settings.squat_depth_mode=="personal_excursion"):
         groups=(points[:],) if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else (
@@ -123,10 +138,10 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
         return invalid("DEGENERATE_GEOMETRY", joints)
     # Unknown presence is not replaced with confidence=1. Visibility can still
     # provide a usable measurement, but there is no combined confidence claim.
-    confidence = None if any(p.presence is None for p in points) else min(
-        min(p.visibility, p.presence) for p in points
+    confidence = None if any(p.presence is None for p in required) else min(
+        min(p.visibility, p.presence) for p in required
     )
-    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence)
+    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence, ratio)
 
 
 def _stable(rows: Sequence[_Observation], predicate: Callable[[float], bool],
@@ -158,7 +173,7 @@ def _metrics(check_id: str, rows: Sequence[_Observation],
     joints = valid[0].joints if valid else ()
     unit = unit or CHECKS[check_id].unit
     feature = feature or ("angle_2d" if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else "feature_2d")
-    return (
+    metrics = (
         Metric(f"{check_id}_minimum_{feature}", min((r.angle for r in valid), default=None), unit, joints),
         Metric(f"{check_id}_maximum_{feature}", max((r.angle for r in valid), default=None), unit, joints),
         Metric("valid_sample_coverage", len(valid) / len(rows) if rows else 0.0, "ratio", ()),
@@ -166,6 +181,13 @@ def _metrics(check_id: str, rows: Sequence[_Observation],
         Metric("stable_evidence_duration", float(window[-1].t_ms - window[0].t_ms)
                if window else None, "ms", joints),
     )
+    if check_id == "pushup_trunk_control":
+        measured = [r for r in rows if r.trunk_span_ratio is not None]
+        if measured:
+            hip = measured[0].joints[1]
+            metrics += (Metric("maximum_projected_shoulder_span_to_near_torso",
+                               max(r.trunk_span_ratio for r in measured), "ratio", (11, 12, hip)),)
+    return metrics
 
 
 def _sustained_extreme(rows, settings, *, mode):

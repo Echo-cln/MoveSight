@@ -1,12 +1,28 @@
-from pathlib import Path
-import json, sys, unittest
+import argparse
 from collections import Counter
+import json
+from pathlib import Path
+import sys
+import unittest
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 sys.path.insert(0,str(ROOT/'tests/core_regression'))
 if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr,'reconfigure'): sys.stderr.reconfigure(encoding='utf-8')
-suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'))
+parser = argparse.ArgumentParser(description="Run MoveSight regressions")
+parser.add_argument("--c-only", action="store_true", help="Only C unit, geometry, research and offline feedback tests")
+args = parser.parse_args()
+tests = ROOT / "tests"
+if args.c_only:
+    sys.path.insert(0, str(tests))
+    names = ["core_regression." + p.stem for p in sorted((tests / "core_regression").glob("test_*.py"))]
+    names += [p.stem for p in sorted(tests.glob("test_c_*.py")) if p.stem != "test_c_schema2"]
+    names += ["test_feedback_evaluation", "test_label_recovery", "test_projection_audit"]
+    suite = unittest.defaultTestLoader.loadTestsFromNames(names)
+else:
+    suite = unittest.defaultTestLoader.discover(str(tests))
+
 def cases(item):
     if isinstance(item,unittest.TestSuite):
         for child in item: yield from cases(child)
