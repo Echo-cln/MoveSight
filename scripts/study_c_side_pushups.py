@@ -73,8 +73,8 @@ def lock_sources(clips):
     return rows
 
 
-def locked_inputs():
-    labels, sources = read(LABELS)["clips"], read(SOURCES)
+def locked_inputs(labels_path=LABELS, sources_path=SOURCES):
+    labels, sources = read(labels_path)["clips"], read(sources_path)
     if {key for key, row in sources.items() if key == row["representative"]} != set(labels):
         raise ValueError("Frozen labels do not cover every unique source")
     for key, clip in labels.items():
@@ -108,12 +108,12 @@ def pose_output(path):
         os.link(partial, path)
 
 
-def capture(args):
+def capture(args, *, labels_path=LABELS, sources_path=SOURCES):
     import mediapipe as mp
     import numpy as np
     if sha256(args.model) != MODEL_SHA:
         raise ValueError("Unexpected MediaPipe Lite model")
-    labels, sources = locked_inputs()
+    labels, sources = locked_inputs(labels_path, sources_path)
     clips = inventory()
     options = mp.tasks.vision.PoseLandmarkerOptions(
         base_options=mp.tasks.BaseOptions(model_asset_path=str(args.model)),
@@ -252,10 +252,7 @@ def summarize(rows):
     return {"reps":len(rows), "person_groups": sorted({r["person_group"] for r in rows}), **tables}
 
 
-def score(args):
-    labels, sources = locked_inputs()
-    poses = load_poses(args.poses, labels, sources)
-    cfg = load_config(ROOT/"configs/experimental_trunk_view.json")
+def score_rows(labels, sources, poses, cfg):
     rows = []
     for key, clip in sorted(labels.items()):
         src = sources[key]
@@ -265,6 +262,14 @@ def score(args):
             rows.append(dict(clip=key, person_group=src["person_group"], source_subject=src["subject"],
                              variant=clip["variant"], panel=src["panel"], rep=index, first=rep["first"], last=rep["last"],
                              reference={k:rep[k] for k in ("bottom","range","trunk")}, **result))
+    return rows
+
+
+def score(args):
+    labels, sources = locked_inputs()
+    poses = load_poses(args.poses, labels, sources)
+    cfg = load_config(ROOT/"configs/experimental_trunk_view.json")
+    rows = score_rows(labels, sources, poses, cfg)
     ordinary = [r for r in rows if r["variant"] == "palms_toes_floor"]
     report = {"source_members":len(sources), "unique_clips":len(labels), "config_hash":cfg.digest(),
               "pose_fixture_sha256":sha256(args.poses), "all_unique":summarize(rows), "ordinary_floor":summarize(ordinary),
@@ -276,10 +281,10 @@ def score(args):
     print(json.dumps(report["ordinary_floor"]))
 
 
-def association_pages(args):
+def association_pages(args, *, labels_path=LABELS, sources_path=SOURCES):
     """Show the tracked shoulder/arm/hip/ankle on the RGB subject at both ends and the bottom."""
     from PIL import Image, ImageDraw
-    labels, sources = locked_inputs()
+    labels, sources = locked_inputs(labels_path, sources_path)
     poses = load_poses(args.poses, labels, sources)
     clips = inventory()
     args.out.mkdir(parents=True, exist_ok=False)

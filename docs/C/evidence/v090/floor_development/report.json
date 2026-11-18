@@ -1,0 +1,3006 @@
+{
+  "baseline": {
+    "all": {
+      "person_groups": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17
+      ],
+      "range": {
+        "pass": {
+          "person_groups": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 31,
+            "unknown": 8
+          },
+          "reps": 39
+        },
+        "shallow": {
+          "person_groups": [
+            4,
+            9,
+            16
+          ],
+          "predictions": {
+            "fail": 4,
+            "pass": 0,
+            "unknown": 2
+          },
+          "reps": 6
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14,
+            17
+          ],
+          "predictions": {
+            "fail": 1,
+            "pass": 8,
+            "unknown": 12
+          },
+          "reps": 21
+        }
+      },
+      "reps": 66,
+      "trunk": {
+        "pike": {
+          "person_groups": [
+            1,
+            6,
+            9
+          ],
+          "predictions": {
+            "fail": 3,
+            "pass": 1,
+            "unknown": 0
+          },
+          "reps": 4
+        },
+        "sag": {
+          "person_groups": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 9,
+            "unknown": 3
+          },
+          "reps": 12
+        },
+        "straight": {
+          "person_groups": [
+            2,
+            3,
+            5,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 29,
+            "unknown": 2
+          },
+          "reps": 31
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 12,
+            "unknown": 7
+          },
+          "reps": 19
+        }
+      }
+    },
+    "by_person": {
+      "1": {
+        "person_groups": [
+          1
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 0
+            },
+            "reps": 3
+          }
+        }
+      },
+      "10": {
+        "person_groups": [
+          10
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          }
+        },
+        "reps": 6,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          }
+        }
+      },
+      "11": {
+        "person_groups": [
+          11
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              11
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 3
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              11
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [
+              11
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "12": {
+        "person_groups": [
+          12
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              12
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              12
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              12
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          }
+        }
+      },
+      "14": {
+        "person_groups": [
+          14
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              14
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 2
+            },
+            "reps": 4
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              14
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "15": {
+        "person_groups": [
+          15
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              15
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              15
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 1
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "16": {
+        "person_groups": [
+          16
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              16
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [
+              16
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              16
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "17": {
+        "person_groups": [
+          17
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              17
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              17
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              17
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "2": {
+        "person_groups": [
+          2
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              2
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              2
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [
+              2
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "4": {
+        "person_groups": [
+          4
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              4
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        },
+        "reps": 2,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              4
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "5": {
+        "person_groups": [
+          5
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        }
+      },
+      "6": {
+        "person_groups": [
+          6
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 2
+            },
+            "reps": 3
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            },
+            "reps": 1
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "unknown": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          }
+        }
+      },
+      "7": {
+        "person_groups": [
+          7
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              7
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 1
+            },
+            "reps": 3
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              7
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            },
+            "reps": 1
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              7
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "reps": 4
+          }
+        }
+      },
+      "8": {
+        "person_groups": [
+          8
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          }
+        }
+      },
+      "9": {
+        "person_groups": [
+          9
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "shallow": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 1,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 0
+            },
+            "reps": 3
+          }
+        }
+      }
+    },
+    "config_digest": "ce52b09479d7e16a81893a2a6f455c97ea8344be0ef644590cced4250552ac7b",
+    "directed_failures": {},
+    "primary": {
+      "person_groups": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17
+      ],
+      "range": {
+        "pass": {
+          "person_groups": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 29,
+            "unknown": 8
+          },
+          "reps": 37
+        },
+        "shallow": {
+          "person_groups": [
+            9,
+            16
+          ],
+          "predictions": {
+            "fail": 4,
+            "pass": 0,
+            "unknown": 0
+          },
+          "reps": 4
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 7,
+            "unknown": 12
+          },
+          "reps": 19
+        }
+      },
+      "reps": 60,
+      "trunk": {
+        "pike": {
+          "person_groups": [
+            1,
+            6,
+            9
+          ],
+          "predictions": {
+            "fail": 3,
+            "pass": 1,
+            "unknown": 0
+          },
+          "reps": 4
+        },
+        "sag": {
+          "person_groups": [
+            2,
+            4,
+            10,
+            11
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 5,
+            "unknown": 3
+          },
+          "reps": 8
+        },
+        "straight": {
+          "person_groups": [
+            2,
+            5,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 27,
+            "unknown": 2
+          },
+          "reps": 29
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 12,
+            "unknown": 7
+          },
+          "reps": 19
+        }
+      }
+    }
+  },
+  "directional": {
+    "all": {
+      "person_groups": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17
+      ],
+      "range": {
+        "pass": {
+          "person_groups": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 31,
+            "unknown": 8
+          },
+          "reps": 39
+        },
+        "shallow": {
+          "person_groups": [
+            4,
+            9,
+            16
+          ],
+          "predictions": {
+            "fail": 4,
+            "pass": 0,
+            "unknown": 2
+          },
+          "reps": 6
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14,
+            17
+          ],
+          "predictions": {
+            "fail": 1,
+            "pass": 8,
+            "unknown": 12
+          },
+          "reps": 21
+        }
+      },
+      "reps": 66,
+      "trunk": {
+        "pike": {
+          "person_groups": [
+            1,
+            6,
+            9
+          ],
+          "predictions": {
+            "fail": 3,
+            "pass": 1,
+            "unknown": 0
+          },
+          "reps": 4
+        },
+        "sag": {
+          "person_groups": [
+            2,
+            3,
+            4,
+            10,
+            11
+          ],
+          "predictions": {
+            "fail": 9,
+            "pass": 1,
+            "unknown": 2
+          },
+          "reps": 12
+        },
+        "straight": {
+          "person_groups": [
+            2,
+            3,
+            5,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 29,
+            "unknown": 2
+          },
+          "reps": 31
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 12,
+            "unknown": 7
+          },
+          "reps": 19
+        }
+      }
+    },
+    "by_person": {
+      "1": {
+        "person_groups": [
+          1
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              1
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 0
+            },
+            "reps": 3
+          }
+        }
+      },
+      "10": {
+        "person_groups": [
+          10
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          }
+        },
+        "reps": 6,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              10
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          }
+        }
+      },
+      "11": {
+        "person_groups": [
+          11
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              11
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 3
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              11
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [
+              11
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "12": {
+        "person_groups": [
+          12
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              12
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              12
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              12
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          }
+        }
+      },
+      "14": {
+        "person_groups": [
+          14
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              14
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 2
+            },
+            "reps": 4
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              14
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "15": {
+        "person_groups": [
+          15
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              15
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              15
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 1
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "16": {
+        "person_groups": [
+          16
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              16
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [
+              16
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              16
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "17": {
+        "person_groups": [
+          17
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              17
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              17
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              17
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "2": {
+        "person_groups": [
+          2
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              2
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 0
+            },
+            "reps": 4
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              2
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [
+              2
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "4": {
+        "person_groups": [
+          4
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              4
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        },
+        "reps": 2,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [
+              4
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          }
+        }
+      },
+      "5": {
+        "person_groups": [
+          5
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              5
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "reps": 2
+          }
+        }
+      },
+      "6": {
+        "person_groups": [
+          6
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 2
+            },
+            "reps": 3
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            },
+            "reps": 1
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "unknown": {
+            "person_groups": [
+              6
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          }
+        }
+      },
+      "7": {
+        "person_groups": [
+          7
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              7
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 1
+            },
+            "reps": 3
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              7
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            },
+            "reps": 1
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              7
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "reps": 4
+          }
+        }
+      },
+      "8": {
+        "person_groups": [
+          8
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "shallow": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              8
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 1
+            },
+            "reps": 2
+          }
+        }
+      },
+      "9": {
+        "person_groups": [
+          9
+        ],
+        "range": {
+          "pass": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "shallow": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 2
+          },
+          "unknown": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 0
+            },
+            "reps": 1
+          }
+        },
+        "reps": 4,
+        "trunk": {
+          "pike": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 1,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 1
+          },
+          "sag": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "straight": {
+            "person_groups": [],
+            "predictions": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "reps": 0
+          },
+          "unknown": {
+            "person_groups": [
+              9
+            ],
+            "predictions": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 0
+            },
+            "reps": 3
+          }
+        }
+      }
+    },
+    "config_digest": "3c8e9e2e037950594d113c8e6c64b738140d8e42116ffca2a5cdbf194c36dfa5",
+    "directed_failures": {
+      "sag": 6
+    },
+    "primary": {
+      "person_groups": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17
+      ],
+      "range": {
+        "pass": {
+          "person_groups": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 29,
+            "unknown": 8
+          },
+          "reps": 37
+        },
+        "shallow": {
+          "person_groups": [
+            9,
+            16
+          ],
+          "predictions": {
+            "fail": 4,
+            "pass": 0,
+            "unknown": 0
+          },
+          "reps": 4
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 7,
+            "unknown": 12
+          },
+          "reps": 19
+        }
+      },
+      "reps": 60,
+      "trunk": {
+        "pike": {
+          "person_groups": [
+            1,
+            6,
+            9
+          ],
+          "predictions": {
+            "fail": 3,
+            "pass": 1,
+            "unknown": 0
+          },
+          "reps": 4
+        },
+        "sag": {
+          "person_groups": [
+            2,
+            4,
+            10,
+            11
+          ],
+          "predictions": {
+            "fail": 6,
+            "pass": 0,
+            "unknown": 2
+          },
+          "reps": 8
+        },
+        "straight": {
+          "person_groups": [
+            2,
+            5,
+            6,
+            8,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 27,
+            "unknown": 2
+          },
+          "reps": 29
+        },
+        "unknown": {
+          "person_groups": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "predictions": {
+            "fail": 0,
+            "pass": 12,
+            "unknown": 7
+          },
+          "reps": 19
+        }
+      }
+    }
+  },
+  "members": 34,
+  "panel": "development",
+  "pose_sha256": "66552e99fe37d719392d3601dc2f5f48f824db70fd99e2a812914c89b9990479",
+  "unique_clips": 33
+}

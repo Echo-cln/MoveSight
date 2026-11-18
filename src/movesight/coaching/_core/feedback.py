@@ -172,6 +172,8 @@ class FeedbackPolicy:
                     return ()  # Never evict a still-reserved request to make room.
                 self._requests.pop(removable)
             priority, template, text = _TEMPLATES[check.check_id]
+            if check.check_id == "pushup_trunk_control" and check.reason_code == "EXPERIMENTAL_PROJECTED_PELVIS_DROP":
+                template, text = "pushup_pelvis_drop_v1", "下一次抬稳髋部，让肩、髋和踝保持一线。"
             event = FeedbackEvent(
                 meta=EventMeta("1.0.1", self.ids.new("event"), context.session_id,
                                context.set_id, context.context_rev, quality.meta.source_t_ms,

@@ -67,6 +67,22 @@ def shoulder_span_to_torso(near, far, hip, min_length):
     return hypot(near[0] - far[0], near[1] - far[1]) / length
 
 
+def projected_hip_drop(shoulder, hip, ankle, min_length):
+    """Signed perpendicular distance / shoulder-ankle length. Image y grows down."""
+    if any(p is None or not all(isfinite(v) for v in p) for p in (shoulder, hip, ankle)):
+        return None
+    dx, dy = ankle[0] - shoulder[0], ankle[1] - shoulder[1]
+    length = hypot(dx, dy)
+    if length < min_length or not length or abs(dx) < .7 * length:
+        return None
+    hx, hy = hip[0] - shoulder[0], hip[1] - shoulder[1]
+    along = (hx * dx + hy * dy) / length**2
+    if not .15 <= along <= .75:
+        return None
+    direction = 1 if dx > 0 else -1
+    return direction * (dx * hy - dy * hx) / length**2
+
+
 def frontal_leg_spans(points, min_length, min_hip_width):
     """Return ipsilateral hip-to-ankle chord lengths in the input's isotropic units."""
     if any(p is None or not all(isfinite(v) for v in p) for p in points):

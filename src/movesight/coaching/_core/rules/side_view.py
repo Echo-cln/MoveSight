@@ -16,7 +16,8 @@ from movesight.coaching._core.contracts.reference import (
 )
 from movesight.coaching._core.config import RuleSettings
 from movesight.coaching._core.geometry import (
-    frontal_leg_spans, landmark_angle_degrees, pixel_point, projected_angle_observable, shoulder_span_to_torso,
+    frontal_leg_spans, landmark_angle_degrees, pixel_point, projected_angle_observable, projected_hip_drop,
+    shoulder_span_to_torso,
 )
 from movesight.coaching._core.contracts.checks import CHECKS
 
@@ -43,6 +44,7 @@ class _Observation:
     confidence: float | None
     trunk_span_ratio: float | None = None
     leg_spans: tuple[float, float] | None = None
+    hip_drop: float | None = None
 
 
 def _bounds(rep: RepEvent, samples: Sequence[Sample]) -> tuple[int, int]:
@@ -152,22 +154,26 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
     confidence = None if any(p.presence is None for p in required) else min(
         min(p.visibility, p.presence) for p in required
     )
-    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence, ratio, spans)
+    drop = None
+    if check_id == "pushup_trunk_control" and settings.pushup_trunk_sag_min_ratio is not None:
+        drop = projected_hip_drop(*(pixel_point(p, width, height) for p in points), settings.min_reference_length_px)
+    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence, ratio, spans, drop)
 
 
 def _stable(rows: Sequence[_Observation], predicate: Callable[[float], bool],
-            settings: RuleSettings) -> tuple[_Observation, ...]:
+            settings: RuleSettings, *, min_ms: int = 0, max_gap_ms: int | None = None) -> tuple[_Observation, ...]:
     run: list[_Observation] = []
+    gap_limit = settings.max_gap_ms if max_gap_ms is None else min(settings.max_gap_ms, max_gap_ms)
     for row in rows:
         if row.angle is None or not predicate(row.angle):
             run = []
             continue
         if run and (row.index != run[-1].index + 1 or
-                    row.t_ms - run[-1].t_ms > settings.max_gap_ms):
+                    row.t_ms - run[-1].t_ms > gap_limit):
             run = []
         run.append(row)
         if len(run) >= settings.min_valid_samples and (
-            run[-1].t_ms - run[0].t_ms >= settings.stable_window_ms
+            run[-1].t_ms - run[0].t_ms >= max(min_ms, settings.stable_window_ms)
         ):
             return tuple(run)
     return ()
@@ -443,6 +449,18 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         good = lambda value: value <= pass_bound
         bad = lambda value: value >= fail_bound
     elif check_id == "pushup_trunk_control":
+        threshold = settings.pushup_trunk_sag_min_ratio
+        if threshold is not None:
+            offsets = [replace(r, angle=r.hip_drop) for r in rows]
+            downward = _stable(offsets, lambda value: value >= threshold, settings, min_ms=200, max_gap_ms=100)
+            if downward:
+                confidence = (None if any(r.confidence is None for r in downward)
+                              else min(r.confidence for r in downward))
+                return CheckResult(check_id, "fail", "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+                                   downward[0].t_ms, min(end, downward[-1].t_ms + 1), confidence, "medium",
+                                   report_metrics(rows, downward) + (
+                                       Metric("minimum_sustained_downward_hip_offset", min(r.angle for r in downward),
+                                              "ratio", downward[0].joints),))
         good = lambda value: value >= settings.pushup_trunk_pass_min_deg
         bad = lambda value: value <= settings.pushup_trunk_fail_max_deg
     else:
