@@ -8,6 +8,11 @@
     "selection": "One round-number hypothesis motivated by the previously exposed three floor repetitions. Do not select a new threshold on the transfer clips.",
     "comparisons": "Reuse the frozen 3 floor and 18 incline references. Also compare matching camera 17/18 projections and the existing 3D geometry for PM_031, all usable incline repetitions in that recording. Report loss of coverage, changes to resolved errors and preservation of range. Camera views of the same action count as one action."
   },
+  "ec3d_torso_secondary": {
+    "timing": "Added after reading the source label names and file schema, before computing any EC3D predictions. Uses the same fixed reference pools and planes as the primary comparison.",
+    "selection": "Instruction 1 versus squat instruction 5 (front bent). Exclude the same two correct reference identifiers per person. Count any squat instruction 9 before claiming an asymmetry error label exists.",
+    "torso": "Use the current experimental within-repetition shoulder-to-hip tilt change on sagittal projections, 25 degrees pass and 40 degrees fail, stable starting baseline (5 degrees), compare both sides by consensus. Report unknowns and false alarms. The author instruction covers forward lean; a static offset already present at onset can be missed by this relative feature."
+  },
   "ec3d": {
     "source_commit": "1c8d28ddc8a346634f9c86335e3a261f90d6b9b2",
     "source_blob": "6f8e4f94fbab92b6168534ad8edba492b76caabf",
