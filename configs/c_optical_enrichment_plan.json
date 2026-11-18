@@ -1,0 +1,34 @@
+{
+  "dataset": "UI-PRMD m01 incorrect, Vicon and Kinect from the same segmented trial",
+  "question": "Can the archive supply sustained optical asymmetries outside previously positive person s07?",
+  "people": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s08",
+    "s09",
+    "s10"
+  ],
+  "episode_batches": [
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      8,
+      9,
+      10
+    ]
+  ],
+  "stop_after_distinct_positive_people": 2,
+  "max_source_bytes": 40000000,
+  "selection": "At the end of each full batch count distinct people with a sustained difference. Continue until two additional positive people, all batches exhausted or size budget reached. Stop only between complete batches. Use the original 15 degree / 100 ms reference. Select the earliest positive and earliest small-difference control per positive person in these screened episodes when available. Compare the already frozen current, fixed-foot and conflict variants; no tuning. Keep all screened negatives/intermediate and all person IDs. This is an enriched search in already known subjects and does not estimate prevalence.",
+  "traces": "Publish time traces for the selected positive and matched low-difference control trials."
+}
