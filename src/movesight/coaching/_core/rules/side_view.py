@@ -16,7 +16,7 @@ from movesight.coaching._core.contracts.reference import (
 )
 from movesight.coaching._core.config import RuleSettings
 from movesight.coaching._core.geometry import (
-    landmark_angle_degrees, pixel_point, projected_angle_observable, shoulder_span_to_torso,
+    frontal_leg_spans, landmark_angle_degrees, pixel_point, projected_angle_observable, shoulder_span_to_torso,
 )
 from movesight.coaching._core.contracts.checks import CHECKS
 
@@ -42,6 +42,7 @@ class _Observation:
     joints: tuple[int, ...]
     confidence: float | None
     trunk_span_ratio: float | None = None
+    leg_spans: tuple[float, float] | None = None
 
 
 def _bounds(rep: RepEvent, samples: Sequence[Sample]) -> tuple[int, int]:
@@ -97,7 +98,8 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
             pixel_point(points[1], width, height), settings.min_reference_length_px)
         if ratio is None or ratio >= limit:
             return replace(invalid("UNRESOLVED_TRUNK_PROJECTION", joints), trunk_span_ratio=ratio)
-    if settings.projection_observability_enabled and not (
+    shortening = check_id == "squat_symmetry" and settings.squat_symmetry_mode == "bilateral_shortening"
+    if settings.projection_observability_enabled and not shortening and not (
             check_id=="squat_depth" and settings.squat_depth_mode=="personal_excursion"):
         groups=(points[:],) if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else (
             ((points[0],points[2],points[4]),(points[1],points[3],points[5]))
@@ -106,7 +108,16 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
                 min_length=settings.min_reference_length_px,min_ratio=settings.min_angle_segment_ratio)
                for group in groups):
             return invalid("UNRESOLVED_PROJECTED_SEGMENT",joints)
-    if check_id == "squat_torso_control":
+    spans = None
+    if shortening:
+        lengths = frontal_leg_spans(tuple(pixel_point(p, width, height) for p in points),
+                                    settings.min_reference_length_px,
+                                    max(settings.min_reference_length_px, settings.min_hip_width_ratio*width))
+        if lengths is None:
+            return invalid("DEGENERATE_FRONTAL_REFERENCE", joints)
+        spans = tuple(value / height for value in lengths)
+        value = None  # The completed cycle supplies the two standing references.
+    elif check_id == "squat_torso_control":
         shoulder,hip=points
         dx,dy=(shoulder.x-hip.x)*width,(shoulder.y-hip.y)*height
         value=degrees(atan2(dx,-dy)) if hypot(dx,dy) >= settings.min_reference_length_px else None
@@ -134,14 +145,14 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
             value=max(0.0,*inward)
     else:
         value = landmark_angle_degrees(*points, width, height)
-    if value is None:
+    if value is None and spans is None:
         return invalid("DEGENERATE_GEOMETRY", joints)
     # Unknown presence is not replaced with confidence=1. Visibility can still
     # provide a usable measurement, but there is no combined confidence claim.
     confidence = None if any(p.presence is None for p in required) else min(
         min(p.visibility, p.presence) for p in required
     )
-    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence, ratio)
+    return _Observation(index, pose.meta.t_ms, motion.phase, value, None, joints, confidence, ratio, spans)
 
 
 def _stable(rows: Sequence[_Observation], predicate: Callable[[float], bool],
@@ -206,6 +217,71 @@ def _sustained_extreme(rows, settings, *, mode):
     return (max(values) if mode == "max" else min(values)) if values else None
 
 
+SHORTENING_PASS, SHORTENING_FAIL, SHORTENING_LOAD = .04, .09, .10
+
+
+def _confirm_shortening(result, angle_verdict):
+    if result.verdict == "unknown" or result.verdict == angle_verdict:
+        return result
+    reason = "INSUFFICIENT_ANGLE_CONFIRMATION" if angle_verdict == "unknown" else "FRONTAL_FEATURES_DISAGREE"
+    return replace(result, verdict="unknown", reason_code=reason, confidence=None, severity=None)
+
+
+def _shortening_check(rows, start, end, settings):
+    """Compare projected leg shortening during loading using same-cycle standing evidence."""
+    check = "squat_symmetry"
+    seen = [r for r in rows if r.leg_spans is not None]
+    metrics = (Metric("bilateral_leg_observation_coverage", len(seen)/len(rows) if rows else 0., "ratio", ()),)
+    if len(seen) < settings.min_valid_samples or len(seen)/len(rows) < settings.min_valid_coverage:
+        return _unknown(check, start, end, _reason(rows), metrics)
+    times = [start, *[r.t_ms for r in seen], end]
+    if max(b-a for a,b in zip(times,times[1:])) > settings.max_gap_ms:
+        return _unknown(check, start, end, "TRACKING_GAP", metrics)
+    edge_width = (end-start)*.2
+    edges = ([r for r in rows if r.t_ms < start+edge_width], [r for r in rows if r.t_ms >= end-edge_width])
+    references = []
+    for side in (0, 1):
+        maxima = []
+        for edge in edges:
+            lengths = [replace(r, angle=r.leg_spans[side] if r.leg_spans is not None else None) for r in edge]
+            maximum = _sustained_extreme(lengths, settings, mode="max")
+            if maximum is None or maximum <= 0:
+                return _unknown(check, start, end, "INSUFFICIENT_EXTENSION_REFERENCE", metrics)
+            maxima.append(maximum)
+        references.append(max(maxima))
+    loaded = []
+    for r in rows:
+        gap = None
+        if r.leg_spans is not None:
+            left, right = (v/ref for v,ref in zip(r.leg_spans, references))
+            if min(left,right) <= 1-SHORTENING_LOAD:
+                gap = abs(left-right)
+        loaded.append(replace(r, angle=gap))
+    positions = [i for i,r in enumerate(loaded) if r.angle is not None]
+    if not positions:
+        return _unknown(check, start, end, "INSUFFICIENT_LOADED_EVIDENCE", metrics)
+    region = loaded[positions[0]:positions[-1]+1]
+    valid = [r for r in region if r.angle is not None]
+    metrics += (Metric("loaded_sample_coverage", len(valid)/len(region), "ratio", ()),
+                Metric("maximum_bilateral_shortening_difference", max(r.angle for r in valid), "ratio", valid[0].joints))
+    if len(valid)/len(region) < settings.min_valid_coverage or not _stable(region, lambda _: True, settings):
+        return _unknown(check, start, end, "INSUFFICIENT_LOADED_EVIDENCE", metrics)
+    bad = _stable(region, lambda v: v >= SHORTENING_FAIL, settings)
+    if bad:
+        verdict, window, reason, severity = "fail", bad, "EXPERIMENTAL_PROJECTION_DEVIATION", "medium"
+    else:
+        good = _stable(region, lambda v: v <= SHORTENING_PASS, settings)
+        if not good or sum(r.angle <= SHORTENING_PASS for r in valid)/len(valid) < settings.min_valid_coverage or (
+                _stable(region, lambda v: v > SHORTENING_PASS, settings)):
+            return _unknown(check, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", metrics)
+        if max(b-a for a,b in zip(times,times[1:])) > settings.stable_window_ms:
+            return _unknown(check, start, end, "OBSERVATION_WINDOW_UNOBSERVED", metrics)
+        verdict, window, reason, severity = "pass", good, None, None
+    confidence = None if any(r.confidence is None for r in window) else min(r.confidence for r in window)
+    return CheckResult(check, verdict, reason, window[0].t_ms, min(end,window[-1].t_ms+1), confidence,
+                       severity, metrics + (Metric("stable_evidence_duration", window[-1].t_ms-window[0].t_ms, "ms", window[0].joints),))
+
+
 def _relative_depth_rows(rows, selected, settings):
     if any(value is None for value in (settings.squat_depth_reference_ratio,
             settings.squat_depth_reference_id, settings.squat_depth_reference_view,
@@ -252,9 +328,10 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
     if not settings.experimental_rules_enabled:
         return _unknown(check_id, start, end, "RULE_NOT_VALIDATED")
     depth_rule = check_id in ("squat_depth", "pushup_range")
-    if depth_rule and not final:
+    shortening = check_id == "squat_symmetry" and settings.squat_symmetry_mode == "bilateral_shortening"
+    if (depth_rule or shortening) and not final:
         return _unknown(check_id, start, end, "WAITING_FOR_REP_END")
-    if depth_rule and rep.status != "completed":
+    if (depth_rule or shortening) and rep.status != "completed":
         return _unknown(check_id, start, end, "EVALUATION_INCOMPLETE")
     selected = [(p, m) for p, m in samples if start <= p.meta.t_ms < end]
     if not selected:
@@ -269,6 +346,13 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
     if len(known_views) > 1:
         return _unknown(check_id, start, end, "VIEW_CHANGED")
     rows = [_observe(i, p, m, check_id, settings) for i, (p, m) in enumerate(selected)]
+    if shortening:
+        if len({p.meta.width / p.meta.height for p, _ in selected}) != 1:
+            return _unknown(check_id, start, end, "VIEW_GEOMETRY_CHANGED")
+        ordering = {p.landmarks[23].x < p.landmarks[24].x for (p,_), r in zip(selected, rows) if r.leg_spans is not None}
+        if len(ordering) > 1:
+            return _unknown(check_id, start, end, "FRONTAL_ORIENTATION_CHANGED")
+        return _shortening_check(rows, start, end, settings)
     valid = [row for row in rows if row.angle is not None]
     if len({row.joints for row in valid}) > 1:
         return _unknown(check_id, start, end, "VIEW_CHANGED")
@@ -424,5 +508,13 @@ def evaluate_checks(
             context.session_id, context.context_rev, context.set_id, context.exercise_id
         ):
             raise ValueError("CONTEXT_MISMATCH")
-    return tuple(_evaluate(check_id, samples, rep, context, settings, final)
-                 for check_id in context.required_check_ids)
+    results = []
+    for check_id in context.required_check_ids:
+        result = _evaluate(check_id, samples, rep, context, settings, final)
+        if (check_id == "squat_symmetry" and settings.squat_symmetry_mode == "bilateral_shortening"
+                and result.verdict != "unknown"):
+            angle_settings = replace(settings, squat_symmetry_mode="projected_knee_angles")
+            angles = _evaluate(check_id, samples, rep, context, angle_settings, final)
+            result = _confirm_shortening(result, angles.verdict)
+        results.append(result)
+    return tuple(results)

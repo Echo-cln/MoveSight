@@ -9,6 +9,7 @@ from movesight.contracts.validation import validate
 from ._core.contracts.checks import CHECKS as _CHECKS, PROFILES, PROFILE_VERSIONS
 from .config import CoachingConfig
 from .version import VERSION
+from ._core.rules.side_view import SHORTENING_FAIL, SHORTENING_LOAD, SHORTENING_PASS
 
 
 def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
@@ -40,11 +41,23 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
             thresholds['squat_knee_conservative_pass'] = 1.0
         if config.rules.projection_observability_enabled and key in (
                 "squat_depth","pushup_range","pushup_trunk_control","squat_symmetry") and not (
-                key=="squat_depth" and config.rules.squat_depth_mode=="personal_excursion"):
+                (key=="squat_depth" and config.rules.squat_depth_mode=="personal_excursion") or
+                (key=="squat_symmetry" and config.rules.squat_symmetry_mode=="bilateral_shortening")):
             item=replace(item,check_version="1.3.0",
                 unknown_conditions=item.unknown_conditions+("unresolved projected angle segments",))
             thresholds['min_angle_segment_ratio']=config.rules.min_angle_segment_ratio
             thresholds['projection_observability_enabled']=1.0
+        if key == "squat_symmetry" and config.rules.squat_symmetry_mode == "bilateral_shortening":
+            item = replace(item, check_version="1.5.0", unit="ratio",
+                metric_definition="Absolute difference of bilateral projected hip-to-ankle length fractions relative to sustained cycle-edge extension.",
+                pass_semantics="Similar loaded shortening with a corroborating bilateral knee-angle verdict.",
+                fail_semantics="Sustained unequal shortening with a corroborating bilateral knee-angle verdict.",
+                unknown_conditions=item.unknown_conditions+("missing extension, loaded motion or stable frontal projection",
+                                                          "projected knee-angle verdict missing or discordant"))
+            thresholds.update(shortening_pass_max=SHORTENING_PASS, shortening_fail_min=SHORTENING_FAIL,
+                              shortening_load_min=SHORTENING_LOAD)
+            if config.rules.projection_observability_enabled:
+                thresholds["min_angle_segment_ratio"] = config.rules.min_angle_segment_ratio
         if key == "pushup_trunk_control" and config.rules.pushup_trunk_max_shoulder_span_ratio is not None:
             item = replace(item, check_version="1.4.0",
                            unknown_conditions=item.unknown_conditions+("unresolved trunk view or missing far shoulder",))

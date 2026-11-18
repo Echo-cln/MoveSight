@@ -65,3 +65,16 @@ def shoulder_span_to_torso(near, far, hip, min_length):
     if length <= 0 or length < min_length:
         return None
     return hypot(near[0] - far[0], near[1] - far[1]) / length
+
+
+def frontal_leg_spans(points, min_length, min_hip_width):
+    """Return ipsilateral hip-to-ankle chord lengths in the input's isotropic units."""
+    if any(p is None or not all(isfinite(v) for v in p) for p in points):
+        return None
+    lh, rh, _, _, la, ra = points
+    hip_width, ankle_width = rh[0] - lh[0], ra[0] - la[0]
+    if abs(hip_width) < min_hip_width or abs(ankle_width) < min_length or hip_width * ankle_width <= 0:
+        return None
+    if min(la[1] - lh[1], ra[1] - rh[1]) < min_length:
+        return None
+    return hypot(lh[0]-la[0], lh[1]-la[1]), hypot(rh[0]-ra[0], rh[1]-ra[1])

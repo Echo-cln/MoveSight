@@ -1,0 +1,73 @@
+{
+  "skill": "experiment-audit",
+  "requested_reviewer_model": "gpt-6-astra",
+  "requested_reasoning": "ultra",
+  "reported_reviewer_model": null,
+  "reviewer_model_source": "requested",
+  "reviewer_family": "openai",
+  "executor_model": null,
+  "executor_model_source": "unavailable",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "backend_attestation_available": false,
+  "backend": "codex",
+  "tool": "collaboration.spawn_agent",
+  "agent_id": "/root/v080_integrity",
+  "trace_policy": "full",
+  "status": "completed",
+  "snapshot_at": "2026-11-18T10:41:02.609851+00:00",
+  "completed_at": "2026-11-18T10:52:14.219657+00:00",
+  "overall_verdict": "WARN",
+  "verdict_id": "/root/v080_integrity",
+  "public_report": "docs/C/evidence/v080/EXPERIMENT_AUDIT.md",
+  "audit_skill": "experiment-audit",
+  "integrity_status": "warn",
+  "verdict": "WARN",
+  "date": "2026-11-18",
+  "reason_code": "targeted_small_model_annotated_offline_panel",
+  "trace_path": ".aris/traces/experiment-audit/2026-11-18_run01",
+  "checks": {
+    "A": "WARN",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "WARN",
+    "E": "WARN",
+    "F": "PASS"
+  },
+  "evidence_types": {
+    "floor": "model_visual_proxy_on_real_rgb",
+    "rehab24": "thresholded_real_optical_mocap_geometry",
+    "ec3d": "geometric_proxy_on_reconstructed_normalized_multiview_OpenPose",
+    "unit_tests": "simulation_only"
+  },
+  "claims": {
+    "pilot_results": "supported",
+    "independent_ground_truth_validity": "unsupported",
+    "production_accuracy": "unsupported"
+  },
+  "reports": [
+    {
+      "call": 1,
+      "purpose": "audit",
+      "response_sha256": "c98a797484568013fad52ecd73f2ea3cfe3f8c3cea6c5915ecc074404542c4e3"
+    },
+    {
+      "call": 2,
+      "purpose": "provenance",
+      "response_sha256": "5d8a4274f842dba5f8286ba17c9d96918f7bbcddd9769756b75ba3d6a3bb7efe"
+    }
+  ],
+  "audited_result_hashes": {
+    "docs/C/evidence/v080/floor/repetitions.jsonl": "ce16e1c2bac16972b3f76a2e4c0080ea0b8353f2acd0377343a59bf5d24c3302",
+    "docs/C/evidence/v080/floor/report.json": "0f47d0b0eb7bc1d993563d4dcd7b89126ac42f7137f5ef6bb327809b6d9c1042",
+    "docs/C/evidence/v080/floor_examples.csv": "73ea2be6c8c8b1d55b34b98e3c7744d64b8a56a9b1d8946235cca79521c4a160",
+    "docs/C/evidence/v080/floor_labels.json": "7e27151ab28b73ed6c8e6dd13070666b16648c84ac959aeab06052dbdae62353",
+    "docs/C/evidence/v080/floor_poses.jsonl.gz": "66552e99fe37d719392d3601dc2f5f48f824db70fd99e2a812914c89b9990479",
+    "docs/C/evidence/v080/floor_sources.json": "fc3d5e58e20fe36a2003a298a265f6c706a7f6f529a882176e5a597d63201966",
+    "docs/C/evidence/v080/symmetry/repetitions.jsonl": "fb34c4d46aee55e64bfc9fb0cc883c03ffa027a3134e118a405b525cf859d4a7",
+    "docs/C/evidence/v080/symmetry/report.json": "38104b8e7627676411c61aaaf56cfdb1f9226689f100d5cbf9f77473456ed252",
+    "docs/C/evidence/v080/symmetry_sources.json": "0e87a6bb997849bd74c89f2fc2a3ed2ea249ca541bf5eef7f085fbd6ebb8972c"
+  },
+  "verification_manifest_sha256": "e73cef3f97c7124d11a3ddafe766241286ab0ad41728a6e385cfb28095ed58a2",
+  "verification_note": "After review of the two score pipelines and clip exports, the executor repeated RGB capture once. The verification manifest records that separate check."
+}

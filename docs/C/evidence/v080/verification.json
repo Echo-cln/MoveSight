@@ -1,0 +1,117 @@
+{
+  "verification": "Two fresh output directories; all four reports/row files byte-identical within this environment.",
+  "repeat_result_sha256": {
+    "floor/repetitions.jsonl": "ce16e1c2bac16972b3f76a2e4c0080ea0b8353f2acd0377343a59bf5d24c3302",
+    "floor/report.json": "0f47d0b0eb7bc1d993563d4dcd7b89126ac42f7137f5ef6bb327809b6d9c1042",
+    "symmetry/repetitions.jsonl": "fb34c4d46aee55e64bfc9fb0cc883c03ffa027a3134e118a405b525cf859d4a7",
+    "symmetry/report.json": "38104b8e7627676411c61aaaf56cfdb1f9226689f100d5cbf9f77473456ed252"
+  },
+  "c_only_regressions": {
+    "command": "py -3.13 scripts/run_c_tests.py --c-only",
+    "passed": 223,
+    "by_module": {
+      "core_regression.test_cli": 8,
+      "core_regression.test_contracts_v101": 21,
+      "core_regression.test_engine": 23,
+      "core_regression.test_evaluation": 11,
+      "core_regression.test_evaluation_extensions": 3,
+      "core_regression.test_feedback": 21,
+      "core_regression.test_rules": 33,
+      "core_regression.test_squat_extensions": 12,
+      "test_c_bilateral_shortening": 6,
+      "test_c_floor_panel": 4,
+      "test_c_knee_reference_study": 3,
+      "test_c_personal_depth": 14,
+      "test_c_projection_observability": 10,
+      "test_c_transfer_geometry": 6,
+      "test_c_trunk_view_gate": 8,
+      "test_c_visual_annotations": 12,
+      "test_feedback_evaluation": 15,
+      "test_label_recovery": 9,
+      "test_projection_audit": 4
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "mediapipe": "1.2.3",
+    "av": "18.1.0",
+    "Pillow": "12.2.0",
+    "numpy": "2.4.4"
+  },
+  "identity_review": {
+    "method": "Model inspection of all annotated first/bottom/last anchors over original RGB with confidence-filtered shoulder/elbow/wrist and hip/ankle links.",
+    "anchors": 198,
+    "foreground_subject_associated": 187,
+    "no_associated_pose": 11,
+    "missing": {
+      "ccb1a329": [
+        7,
+        17,
+        26,
+        28,
+        35
+      ],
+      "40a87958": [
+        14,
+        24,
+        34,
+        35,
+        43,
+        52
+      ]
+    },
+    "limits": "Foreground identity at anchors only; privacy masks and occasional far-side limb drift remain. No joint-position or per-frame certification."
+  },
+  "data_bytes": {
+    "new_squat_2d": 11079520,
+    "new_squat_3d": 22158016,
+    "selected_floor_archive_members": 120120080,
+    "distinct_floor_video_content": 115969096,
+    "total_selected_source_member_bytes": 153357616
+  },
+  "label_lock": "ef64c39",
+  "original_plan": "974dfb5",
+  "floor_continuation_plan": "138209f",
+  "additional_squat_transfer_plan": "485cb2b",
+  "posthoc_squat_agreement": "04d59d7",
+  "source_and_fixture_sha256": {
+    "floor_labels.json": "7e27151ab28b73ed6c8e6dd13070666b16648c84ac959aeab06052dbdae62353",
+    "floor_sources.json": "fc3d5e58e20fe36a2003a298a265f6c706a7f6f529a882176e5a597d63201966",
+    "floor_poses.jsonl.gz": "66552e99fe37d719392d3601dc2f5f48f824db70fd99e2a812914c89b9990479",
+    "symmetry_sources.json": "0e87a6bb997849bd74c89f2fc2a3ed2ea249ca541bf5eef7f085fbd6ebb8972c"
+  },
+  "positive_examples": {
+    "unique_originals": 6,
+    "raw_member_bytes": 18669188,
+    "exported_mp4": 12,
+    "exact_frame_pts_redecoded": true,
+    "index_sha256": "73ea2be6c8c8b1d55b34b98e3c7744d64b8a56a9b1d8946235cca79521c4a160"
+  },
+  "standalone_synthetic_demo_and_replay": {
+    "identical_rep_results_and_counts": true,
+    "distinct_origin": [
+      "synthetic_demo",
+      "offline_protocol_replay"
+    ],
+    "config": "configs/experimental_bilateral_shortening.json",
+    "counts": {
+      "aborted_count": 1,
+      "completed_count": 12,
+      "fail_count": 5,
+      "incomplete_count": 0,
+      "not_scored_count": 1,
+      "pass_count": 2,
+      "pending_quality_count": 0,
+      "unknown_count": 5
+    }
+  },
+  "repeat_from_rgb": {
+    "independent_new_detector_instances": true,
+    "archived_pose_gzip": "66552e99fe37d719392d3601dc2f5f48f824db70fd99e2a812914c89b9990479",
+    "reextracted_pose_gzip": "66552e99fe37d719392d3601dc2f5f48f824db70fd99e2a812914c89b9990479",
+    "same_compressed_payload": true,
+    "reps_with_any_changed_output_field": 0,
+    "changed_verdicts": [],
+    "comparisons": 132
+  }
+}

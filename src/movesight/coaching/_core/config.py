@@ -51,11 +51,14 @@ class RuleSettings:
     projection_observability_enabled: bool = False
     min_angle_segment_ratio: float = 0.25
     pushup_trunk_max_shoulder_span_ratio: float | None = None
+    squat_symmetry_mode: str = "projected_knee_angles"
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
         _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
         _bool(self.projection_observability_enabled, "projection_observability_enabled")
+        if self.squat_symmetry_mode not in ("projected_knee_angles", "bilateral_shortening"):
+            raise ValueError("unsupported squat_symmetry_mode")
         _number(self.min_angle_segment_ratio, "min_angle_segment_ratio", .001, 1)
         if self.pushup_trunk_max_shoulder_span_ratio is not None:
             _number(self.pushup_trunk_max_shoulder_span_ratio, "pushup_trunk_max_shoulder_span_ratio", .01, 10)
@@ -164,6 +167,8 @@ class CoachingConfig:
         # their exact wire snapshot and digest when it is not requested.
         if self.rules.pushup_trunk_max_shoulder_span_ratio is None:
             del data["rules"]["pushup_trunk_max_shoulder_span_ratio"]
+        if self.rules.squat_symmetry_mode == "projected_knee_angles":
+            del data["rules"]["squat_symmetry_mode"]
         return data
 
     def digest(self) -> str:
