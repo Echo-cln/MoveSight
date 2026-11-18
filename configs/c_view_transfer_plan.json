@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "1399f2bdb8e3210d13397240fc0e18c2a4315683",
+  "status": "Fixed before viewing new comparison predictions. The previous floor-video disagreements and REHAB26 knee misses are known.",
+  "pushup_trunk": {
+    "config_base": "configs/experimental_projection_research.json",
+    "max_projected_shoulder_span_to_near_torso": 1.0,
+    "measurement": "In image pixels, divide the distance between the two shoulder landmarks by the distance from the nominated near shoulder to its hip. Reject a frame at or above the limit, or when reliable geometry for this check is missing. Apply to both provisional and final trunk judgments only.",
+    "selection": "One round-number hypothesis motivated by the previously exposed three floor repetitions. Do not select a new threshold on the transfer clips.",
+    "comparisons": "Reuse the frozen 3 floor and 18 incline references. Also compare matching camera 17/18 projections and the existing 3D geometry for PM_031, all usable incline repetitions in that recording. Report loss of coverage, changes to resolved errors and preservation of range. Camera views of the same action count as one action."
+  },
+  "ec3d": {
+    "source_commit": "1c8d28ddc8a346634f9c86335e3a261f90d6b9b2",
+    "source_blob": "6f8e4f94fbab92b6168534ad8edba492b76caabf",
+    "source_bytes": 21448352,
+    "selection": "All squat sequences across all subjects with author instruction 1 (correct), 3 (knees inward) or 4 (not low enough). Use label 1 for controls and only the matching specific instruction for each error. Reserve the first two correct rep identifiers per subject as references, exclude both from every denominator. No fitting to any EC3D subject.",
+    "plane": "Use the first and last 10 percent of the two reference sequences to form a fixed upright axis from ankle midpoint to shoulder midpoint and an orthogonal left-right shoulder axis. Reuse that basis for the subject's other repetitions. Project onto frontal and sagittal planes. Geometry only, with no camera confidence or physical image resolution.",
+    "knees": "Five-frame mean hip descent relative to ankles locates the bottom independently of knee spacing. Compare median horizontal knee/ankle span ratio there against the mean of the two correct references. Fire only for a relative shortfall of at least 0.175. A non-trigger is not an observed quality pass. Report a 2D line-displacement comparison separately where applicable.",
+    "depth": "Use the prior bilateral sagittal research adapter and its original angle pass/fail thresholds 115/130 degrees, then the personal excursion deficit thresholds 0.10/0.40. Both sides must agree. Use actual 30 FPS sequence frame indices and exclude unusable geometry from decisions while retaining abstentions in denominators.",
+    "scale": "For geometry adapters express a reference standing height as 500 nominal units in a 1000-unit square, fixed across each subject. Report these as constructed orthographic projections. EC3D does not measure image visibility or the C capture pipeline.",
+    "disclosures": "Author instruction labels describe a repetition. EC3D is a distinct public cohort and its publisher reports standardized 3D poses. Material previously used in this project came from other sources. Do not claim independently proven identities across providers, source error onset times, or original-camera accuracy."
+  }
+}
