@@ -1,0 +1,968 @@
+{
+  "config": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+  "diagnostic": {
+    "person_groups": [
+      1,
+      6
+    ],
+    "range": {
+      "pass": {
+        "person_groups": [
+          1
+        ],
+        "predictions": {
+          "fail": 0,
+          "pass": 2,
+          "unknown": 0
+        },
+        "reps": 2
+      },
+      "shallow": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "unknown": {
+        "person_groups": [
+          6
+        ],
+        "predictions": {
+          "fail": 4,
+          "pass": 0,
+          "unknown": 2
+        },
+        "reps": 6
+      }
+    },
+    "reps": 8,
+    "trunk": {
+      "pike": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "sag": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "straight": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "unknown": {
+        "person_groups": [
+          1,
+          6
+        ],
+        "predictions": {
+          "fail": 6,
+          "pass": 2,
+          "unknown": 0
+        },
+        "reps": 8
+      }
+    }
+  },
+  "identity": {
+    "joints": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      23,
+      24,
+      27,
+      28
+    ],
+    "labels": "70ec7df2cf5e53888ef595acdcc7d7cfe25280c0a20432b9024dfa1fb43ffd6c",
+    "model": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "schema": 1,
+    "sources": "949f2de19856ead491ff53184e0f1cb6e7cedab498aa428142b573497e500bd5"
+  },
+  "mediapipe": "1.2.3",
+  "poses_sha256": "bb33d22af613c255b2d4395498fb1ca50298817c73aff231dc259055a26f25bb",
+  "primary": {
+    "person_groups": [
+      5,
+      7
+    ],
+    "range": {
+      "pass": {
+        "person_groups": [
+          5,
+          7
+        ],
+        "predictions": {
+          "fail": 0,
+          "pass": 6,
+          "unknown": 0
+        },
+        "reps": 6
+      },
+      "shallow": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "unknown": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      }
+    },
+    "reps": 6,
+    "trunk": {
+      "pike": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "sag": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "straight": {
+        "person_groups": [],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "reps": 0
+      },
+      "unknown": {
+        "person_groups": [
+          5,
+          7
+        ],
+        "predictions": {
+          "fail": 1,
+          "pass": 0,
+          "unknown": 5
+        },
+        "reps": 6
+      }
+    }
+  },
+  "repetitions": [
+    {
+      "associated_frames": 51,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            500900,
+            501001
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 74.46079232357553,
+            "pushup_range_minimum_angle_2d": 69.21257781708027,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            500367,
+            500468
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.32630960361635797,
+            "pushup_trunk_control_maximum_angle_2d": 179.98901481264767,
+            "pushup_trunk_control_minimum_angle_2d": 174.0066507211752,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 51.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "frames": 51,
+      "measured_turn_source_frame": 15030,
+      "person_group": 1,
+      "reference": {
+        "bottom": 15037,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w11",
+      "side": "right_side",
+      "source_first": 15011,
+      "source_last": 15061,
+      "start_end_ms": [
+        500367,
+        502067
+      ],
+      "stratum": "diagnostic",
+      "support": "palms_and_toes_oblique_camera",
+      "window_first": 14972
+    },
+    {
+      "associated_frames": 56,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            502633,
+            502734
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 75.87872217342216,
+            "pushup_range_minimum_angle_2d": 68.97851819005209,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            502067,
+            502168
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.32033377556418346,
+            "pushup_trunk_control_maximum_angle_2d": 179.99628249502803,
+            "pushup_trunk_control_minimum_angle_2d": 173.38164278936725,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 56.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "frames": 56,
+      "measured_turn_source_frame": 15082,
+      "person_group": 1,
+      "reference": {
+        "bottom": 15089,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w11",
+      "side": "right_side",
+      "source_first": 15062,
+      "source_last": 15117,
+      "start_end_ms": [
+        502067,
+        503933
+      ],
+      "stratum": "diagnostic",
+      "support": "palms_and_toes_oblique_camera",
+      "window_first": 14972
+    },
+    {
+      "associated_frames": 57,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            520100,
+            520201
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 77.4977491728164,
+            "pushup_range_minimum_angle_2d": 71.4129083371216,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            519200,
+            521100
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.18386890902768066,
+            "minimum_sustained_downward_hip_offset": 0.03251571754302021,
+            "pushup_trunk_control_maximum_angle_2d": 177.97468460665775,
+            "pushup_trunk_control_minimum_angle_2d": 169.48504011997866,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 57.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "frames": 57,
+      "measured_turn_source_frame": 15606,
+      "person_group": 5,
+      "reference": {
+        "bottom": 15607,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w16",
+      "side": "left_side",
+      "source_first": 15576,
+      "source_last": 15632,
+      "start_end_ms": [
+        519200,
+        521100
+      ],
+      "stratum": "primary",
+      "support": "palms_toes_floor",
+      "window_first": 15543
+    },
+    {
+      "associated_frames": 57,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            522167,
+            522268
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 83.25088854463559,
+            "pushup_range_minimum_angle_2d": 73.21966370441015,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            521167,
+            523067
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.185795961468927,
+            "minimum_sustained_downward_hip_offset": 0.02629572688707571,
+            "pushup_trunk_control_maximum_angle_2d": 177.73470350404412,
+            "pushup_trunk_control_minimum_angle_2d": 170.1938371445982,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 57.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "frames": 57,
+      "measured_turn_source_frame": 15668,
+      "person_group": 5,
+      "reference": {
+        "bottom": 15671,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w16",
+      "side": "left_side",
+      "source_first": 15635,
+      "source_last": 15691,
+      "start_end_ms": [
+        521167,
+        523067
+      ],
+      "stratum": "primary",
+      "support": "palms_toes_floor",
+      "window_first": 15543
+    },
+    {
+      "associated_frames": 53,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            535433,
+            535534
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 92.54028168007422,
+            "pushup_range_minimum_angle_2d": 76.39055516959672,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            534733,
+            536500
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.16315264289971856,
+            "minimum_sustained_downward_hip_offset": 0.0448890413411465,
+            "pushup_trunk_control_maximum_angle_2d": 175.13132660756384,
+            "pushup_trunk_control_minimum_angle_2d": 167.75855159044013,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 53.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "frames": 53,
+      "measured_turn_source_frame": 16066,
+      "person_group": 5,
+      "reference": {
+        "bottom": 16067,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w16",
+      "side": "left_side",
+      "source_first": 16042,
+      "source_last": 16094,
+      "start_end_ms": [
+        534733,
+        536500
+      ],
+      "stratum": "primary",
+      "support": "palms_toes_floor",
+      "window_first": 16040
+    },
+    {
+      "associated_frames": 66,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            537733,
+            537834
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 87.69529422914428,
+            "pushup_range_minimum_angle_2d": 70.95378512690918,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            537133,
+            537334
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.173097407945993,
+            "minimum_sustained_downward_hip_offset": 0.04525844159411713,
+            "pushup_trunk_control_maximum_angle_2d": 177.8719044790284,
+            "pushup_trunk_control_minimum_angle_2d": 167.88790206398053,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 66.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 66,
+      "measured_turn_source_frame": 16135,
+      "person_group": 5,
+      "reference": {
+        "bottom": 16136,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w16",
+      "side": "left_side",
+      "source_first": 16097,
+      "source_last": 16162,
+      "start_end_ms": [
+        536567,
+        538767
+      ],
+      "stratum": "primary",
+      "support": "palms_toes_floor",
+      "window_first": 16040
+    },
+    {
+      "associated_frames": 37,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            430600,
+            431833
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 130.807213615771,
+            "pushup_range_minimum_angle_2d": 117.09762369876749,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            431133,
+            431334
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2138054844600874,
+            "minimum_sustained_downward_hip_offset": 0.04921295468198013,
+            "pushup_trunk_control_maximum_angle_2d": 172.26777988025339,
+            "pushup_trunk_control_minimum_angle_2d": 167.05781590362355,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 37.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 37,
+      "measured_turn_source_frame": 12941,
+      "person_group": 6,
+      "reference": {
+        "bottom": 12936,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "session": "w17",
+      "side": "right_side",
+      "source_first": 12918,
+      "source_last": 12954,
+      "start_end_ms": [
+        430600,
+        431833
+      ],
+      "stratum": "diagnostic",
+      "support": "uncertain_knee_contact",
+      "window_first": 12902
+    },
+    {
+      "associated_frames": 36,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            432467,
+            432568
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 142.12466152613408,
+            "pushup_range_minimum_angle_2d": 131.25654486571892,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            432267,
+            432468
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.22090201908952645,
+            "minimum_sustained_downward_hip_offset": 0.045379279697649516,
+            "pushup_trunk_control_maximum_angle_2d": 172.0628378607426,
+            "pushup_trunk_control_minimum_angle_2d": 167.1777306162827,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 36.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 36,
+      "measured_turn_source_frame": 12977,
+      "person_group": 6,
+      "reference": {
+        "bottom": 12972,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "session": "w17",
+      "side": "right_side",
+      "source_first": 12955,
+      "source_last": 12990,
+      "start_end_ms": [
+        431833,
+        433033
+      ],
+      "stratum": "diagnostic",
+      "support": "uncertain_knee_contact",
+      "window_first": 12902
+    },
+    {
+      "associated_frames": 38,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            433800,
+            433901
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 135.45113104000646,
+            "pushup_range_minimum_angle_2d": 119.98304050643715,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            433333,
+            433534
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.18820337128202083,
+            "minimum_sustained_downward_hip_offset": 0.04518415173947795,
+            "pushup_trunk_control_maximum_angle_2d": 170.80489449798694,
+            "pushup_trunk_control_minimum_angle_2d": 165.76912819650317,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 38.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 38,
+      "measured_turn_source_frame": 13014,
+      "person_group": 6,
+      "reference": {
+        "bottom": 13010,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "session": "w17",
+      "side": "right_side",
+      "source_first": 12991,
+      "source_last": 13028,
+      "start_end_ms": [
+        433033,
+        434300
+      ],
+      "stratum": "diagnostic",
+      "support": "uncertain_knee_contact",
+      "window_first": 12902
+    },
+    {
+      "associated_frames": 38,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            441200,
+            441301
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 147.03255553413538,
+            "pushup_range_minimum_angle_2d": 131.16372574508486,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            440467,
+            440668
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.20801264219201876,
+            "minimum_sustained_downward_hip_offset": 0.057229770090619234,
+            "pushup_trunk_control_maximum_angle_2d": 168.43670956091168,
+            "pushup_trunk_control_minimum_angle_2d": 164.0922454162024,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 38.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 38,
+      "measured_turn_source_frame": 13239,
+      "person_group": 6,
+      "reference": {
+        "bottom": 13233,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "session": "w17",
+      "side": "right_side",
+      "source_first": 13214,
+      "source_last": 13251,
+      "start_end_ms": [
+        440467,
+        441733
+      ],
+      "stratum": "diagnostic",
+      "support": "uncertain_knee_contact",
+      "window_first": 13196
+    },
+    {
+      "associated_frames": 34,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            441733,
+            442867
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 142.21177091371112,
+            "pushup_range_minimum_angle_2d": 119.23517618790734,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            441733,
+            441934
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.1985097155467286,
+            "minimum_sustained_downward_hip_offset": 0.05242285370255417,
+            "pushup_trunk_control_maximum_angle_2d": 167.86333835307846,
+            "pushup_trunk_control_minimum_angle_2d": 164.7416615680016,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 34.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 34,
+      "measured_turn_source_frame": 13265,
+      "person_group": 6,
+      "reference": {
+        "bottom": 13270,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "session": "w17",
+      "side": "right_side",
+      "source_first": 13252,
+      "source_last": 13285,
+      "start_end_ms": [
+        441733,
+        442867
+      ],
+      "stratum": "diagnostic",
+      "support": "uncertain_knee_contact",
+      "window_first": 13196
+    },
+    {
+      "associated_frames": 39,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            443233,
+            443334
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 151.45148880434243,
+            "pushup_range_minimum_angle_2d": 128.22832998531095,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            442867,
+            443068
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.20219160453276963,
+            "minimum_sustained_downward_hip_offset": 0.053109280204980625,
+            "pushup_trunk_control_maximum_angle_2d": 175.75934870040913,
+            "pushup_trunk_control_minimum_angle_2d": 164.9634629760486,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 39.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "frames": 39,
+      "measured_turn_source_frame": 13300,
+      "person_group": 6,
+      "reference": {
+        "bottom": 13305,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "session": "w17",
+      "side": "right_side",
+      "source_first": 13286,
+      "source_last": 13324,
+      "start_end_ms": [
+        442867,
+        444167
+      ],
+      "stratum": "diagnostic",
+      "support": "uncertain_knee_contact",
+      "window_first": 13196
+    },
+    {
+      "associated_frames": 52,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            595933,
+            596034
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 64.30769890698384,
+            "pushup_range_minimum_angle_2d": 55.35232749726554,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            595367,
+            597100
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.1615228368178226,
+            "minimum_sustained_downward_hip_offset": 0.03335143981366951,
+            "pushup_trunk_control_maximum_angle_2d": 176.62394460239815,
+            "pushup_trunk_control_minimum_angle_2d": 169.05685763387967,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 52.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "frames": 52,
+      "measured_turn_source_frame": 17881,
+      "person_group": 7,
+      "reference": {
+        "bottom": 17884,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w18",
+      "side": "left_side",
+      "source_first": 17861,
+      "source_last": 17912,
+      "start_end_ms": [
+        595367,
+        597100
+      ],
+      "stratum": "primary",
+      "support": "palms_toes_floor",
+      "window_first": 17861
+    },
+    {
+      "associated_frames": 61,
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            598100,
+            598201
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 60.85833238579446,
+            "pushup_range_minimum_angle_2d": 54.14472352405988,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            597333,
+            599367
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.16080672672564256,
+            "minimum_sustained_downward_hip_offset": 0.02911133795699342,
+            "pushup_trunk_control_maximum_angle_2d": 176.67857419198856,
+            "pushup_trunk_control_minimum_angle_2d": 169.75652712889115,
+            "stable_evidence_duration": 100.0,
+            "valid_sample_count": 61.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "frames": 61,
+      "measured_turn_source_frame": 17946,
+      "person_group": 7,
+      "reference": {
+        "bottom": 17949,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "session": "w18",
+      "side": "left_side",
+      "source_first": 17920,
+      "source_last": 17980,
+      "start_end_ms": [
+        597333,
+        599367
+      ],
+      "stratum": "primary",
+      "support": "palms_toes_floor",
+      "window_first": 17861
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "counts": {
+    "error": 2,
+    "intermediate": 1,
+    "small": 15
+  },
+  "paired": [
+    {
+      "author_form": "incorrect",
+      "checked_fixed_feet": {
+        "reason": "FOOT_CONTACT_UNCONFIRMED",
+        "verdict": "unknown"
+      },
+      "confirmed_conflict": "unknown",
+      "current": {
+        "reason": "DEGENERATE_FRONTAL_REFERENCE",
+        "verdict": "unknown"
+      },
+      "fallback": {
+        "reason": "FOOT_CONTACT_UNCONFIRMED",
+        "verdict": "unknown"
+      },
+      "fixed_feet": {
+        "reason": "FRONTAL_FEATURES_DISAGREE",
+        "verdict": "unknown"
+      },
+      "includes_unresolved": "unknown",
+      "optical": {
+        "above_threshold_duration_ms": 450,
+        "flexion_at_peak_deg": {
+          "left": 114.371,
+          "right": 131.656
+        },
+        "frames": 336,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 530,
+            "max_difference_deg": 19.043
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 350,
+            "max_difference_deg": 16.049
+          }
+        },
+        "longest_above_threshold_frames": [
+          156,
+          201
+        ],
+        "lowest_pelvis_frame": 178,
+        "max_difference_deg": 17.285,
+        "peak_frame": 179,
+        "sustained_difference": true,
+        "usable_frames": 336
+      },
+      "optical_band": "error",
+      "optical_projection_control": {
+        "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+        "stance": {
+          "contact_supported": true,
+          "endpoint_drift_ratio": 0.0046,
+          "foot_motion_p90_ratio": 0.0527,
+          "frames": 101,
+          "frames_with_both_feet_near_anchor": 101,
+          "maximum_unconfirmed_gap_ms": 34
+        },
+        "verdict": "unknown"
+      },
+      "person": "s02",
+      "rep": 5,
+      "stance": {
+        "contact_supported": false,
+        "endpoint_drift_ratio": 0.09,
+        "foot_motion_p90_ratio": 0.9356,
+        "frames": 94,
+        "frames_with_both_feet_near_anchor": 37,
+        "maximum_unconfirmed_gap_ms": 1900
+      }
+    },
+    {
+      "author_form": "incorrect",
+      "checked_fixed_feet": {
+        "reason": "FOOT_CONTACT_UNCONFIRMED",
+        "verdict": "unknown"
+      },
+      "confirmed_conflict": "unknown",
+      "current": {
+        "reason": "DEGENERATE_FRONTAL_REFERENCE",
+        "verdict": "unknown"
+      },
+      "fallback": {
+        "reason": "FOOT_CONTACT_UNCONFIRMED",
+        "verdict": "unknown"
+      },
+      "fixed_feet": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "verdict": "fail"
+      },
+      "includes_unresolved": "unknown",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 310,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.888,
+        "peak_frame": 309,
+        "sustained_difference": false,
+        "usable_frames": 310
+      },
+      "optical_band": "small",
+      "optical_projection_control": {
+        "reason": "FRONTAL_FEATURES_DISAGREE",
+        "stance": {
+          "contact_supported": true,
+          "endpoint_drift_ratio": 0.0229,
+          "foot_motion_p90_ratio": 0.0365,
+          "frames": 93,
+          "frames_with_both_feet_near_anchor": 93,
+          "maximum_unconfirmed_gap_ms": 34
+        },
+        "verdict": "unknown"
+      },
+      "person": "s02",
+      "rep": 4,
+      "stance": {
+        "contact_supported": false,
+        "endpoint_drift_ratio": 0.0226,
+        "foot_motion_p90_ratio": 0.7365,
+        "frames": 104,
+        "frames_with_both_feet_near_anchor": 32,
+        "maximum_unconfirmed_gap_ms": 2433
+      }
+    },
+    {
+      "author_form": "incorrect",
+      "checked_fixed_feet": {
+        "reason": "FOOT_CONTACT_UNCONFIRMED",
+        "verdict": "unknown"
+      },
+      "confirmed_conflict": "fail",
+      "current": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "verdict": "fail"
+      },
+      "fallback": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "verdict": "fail"
+      },
+      "fixed_feet": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "verdict": "fail"
+      },
+      "includes_unresolved": "fail",
+      "optical": {
+        "above_threshold_duration_ms": 410,
+        "flexion_at_peak_deg": {
+          "left": 84.12,
+          "right": 101.075
+        },
+        "frames": 393,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 0,
+            "max_difference_deg": 14.401
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 730,
+            "max_difference_deg": 18.459
+          }
+        },
+        "longest_above_threshold_frames": [
+          228,
+          269
+        ],
+        "lowest_pelvis_frame": 265,
+        "max_difference_deg": 16.956,
+        "peak_frame": 249,
+        "sustained_difference": true,
+        "usable_frames": 393
+      },
+      "optical_band": "error",
+      "optical_projection_control": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "stance": {
+          "contact_supported": true,
+          "endpoint_drift_ratio": 0.0159,
+          "foot_motion_p90_ratio": 0.01,
+          "frames": 118,
+          "frames_with_both_feet_near_anchor": 118,
+          "maximum_unconfirmed_gap_ms": 34
+        },
+        "verdict": "fail"
+      },
+      "person": "s04",
+      "rep": 5,
+      "stance": {
+        "contact_supported": false,
+        "endpoint_drift_ratio": 0.0249,
+        "foot_motion_p90_ratio": 0.6113,
+        "frames": 125,
+        "frames_with_both_feet_near_anchor": 47,
+        "maximum_unconfirmed_gap_ms": 2633
+      }
+    },
+    {
+      "author_form": "incorrect",
+      "checked_fixed_feet": {
+        "reason": "FOOT_CONTACT_UNCONFIRMED",
+        "verdict": "unknown"
+      },
+      "confirmed_conflict": "unknown",
+      "current": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "verdict": "fail"
+      },
+      "fallback": {
+        "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+        "verdict": "fail"
+      },
+      "fixed_feet": {
+        "reason": null,
+        "verdict": "pass"
+      },
+      "includes_unresolved": "unknown",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 274,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.939,
+        "peak_frame": 44,
+        "sustained_difference": false,
+        "usable_frames": 274
+      },
+      "optical_band": "small",
+      "optical_projection_control": {
+        "reason": null,
+        "stance": {
+          "contact_supported": true,
+          "endpoint_drift_ratio": 0.0048,
+          "foot_motion_p90_ratio": 0.0066,
+          "frames": 82,
+          "frames_with_both_feet_near_anchor": 82,
+          "maximum_unconfirmed_gap_ms": 34
+        },
+        "verdict": "pass"
+      },
+      "person": "s04",
+      "rep": 4,
+      "stance": {
+        "contact_supported": false,
+        "endpoint_drift_ratio": 0.0178,
+        "foot_motion_p90_ratio": 0.6234,
+        "frames": 85,
+        "frames_with_both_feet_near_anchor": 37,
+        "maximum_unconfirmed_gap_ms": 1633
+      }
+    }
+  ],
+  "positive_people": [
+    "s02",
+    "s04"
+  ],
+  "screening": [
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 253,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.184,
+        "peak_frame": 237,
+        "sustained_difference": false,
+        "usable_frames": 253
+      },
+      "person": "s01",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 249,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.004,
+        "peak_frame": 234,
+        "sustained_difference": false,
+        "usable_frames": 249
+      },
+      "person": "s01",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 310,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.888,
+        "peak_frame": 309,
+        "sustained_difference": false,
+        "usable_frames": 310
+      },
+      "person": "s02",
+      "rep": 4
+    },
+    {
+      "band": "error",
+      "optical": {
+        "above_threshold_duration_ms": 450,
+        "flexion_at_peak_deg": {
+          "left": 114.371,
+          "right": 131.656
+        },
+        "frames": 336,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 530,
+            "max_difference_deg": 19.043
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 350,
+            "max_difference_deg": 16.049
+          }
+        },
+        "longest_above_threshold_frames": [
+          156,
+          201
+        ],
+        "lowest_pelvis_frame": 178,
+        "max_difference_deg": 17.285,
+        "peak_frame": 179,
+        "sustained_difference": true,
+        "usable_frames": 336
+      },
+      "person": "s02",
+      "rep": 5
+    },
+    {
+      "band": "intermediate",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 411,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 8.563,
+        "peak_frame": 78,
+        "sustained_difference": false,
+        "usable_frames": 411
+      },
+      "person": "s03",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 410,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.805,
+        "peak_frame": 303,
+        "sustained_difference": false,
+        "usable_frames": 410
+      },
+      "person": "s03",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 274,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.939,
+        "peak_frame": 44,
+        "sustained_difference": false,
+        "usable_frames": 274
+      },
+      "person": "s04",
+      "rep": 4
+    },
+    {
+      "band": "error",
+      "optical": {
+        "above_threshold_duration_ms": 410,
+        "flexion_at_peak_deg": {
+          "left": 84.12,
+          "right": 101.075
+        },
+        "frames": 393,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 0,
+            "max_difference_deg": 14.401
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 730,
+            "max_difference_deg": 18.459
+          }
+        },
+        "longest_above_threshold_frames": [
+          228,
+          269
+        ],
+        "lowest_pelvis_frame": 265,
+        "max_difference_deg": 16.956,
+        "peak_frame": 249,
+        "sustained_difference": true,
+        "usable_frames": 393
+      },
+      "person": "s04",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 314,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 7.404,
+        "peak_frame": 277,
+        "sustained_difference": false,
+        "usable_frames": 314
+      },
+      "person": "s05",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 316,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.057,
+        "peak_frame": 13,
+        "sustained_difference": false,
+        "usable_frames": 316
+      },
+      "person": "s05",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 257,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 3.621,
+        "peak_frame": 215,
+        "sustained_difference": false,
+        "usable_frames": 257
+      },
+      "person": "s06",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 331,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.167,
+        "peak_frame": 150,
+        "sustained_difference": false,
+        "usable_frames": 331
+      },
+      "person": "s06",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 233,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.937,
+        "peak_frame": 98,
+        "sustained_difference": false,
+        "usable_frames": 233
+      },
+      "person": "s08",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 196,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.049,
+        "peak_frame": 144,
+        "sustained_difference": false,
+        "usable_frames": 196
+      },
+      "person": "s08",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 290,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.447,
+        "peak_frame": 89,
+        "sustained_difference": false,
+        "usable_frames": 290
+      },
+      "person": "s09",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 210,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.808,
+        "peak_frame": 85,
+        "sustained_difference": false,
+        "usable_frames": 210
+      },
+      "person": "s09",
+      "rep": 5
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 231,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.28,
+        "peak_frame": 118,
+        "sustained_difference": false,
+        "usable_frames": 231
+      },
+      "person": "s10",
+      "rep": 4
+    },
+    {
+      "band": "small",
+      "optical": {
+        "above_threshold_duration_ms": 0,
+        "frames": 228,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.127,
+        "peak_frame": 46,
+        "sustained_difference": false,
+        "usable_frames": 228
+      },
+      "person": "s10",
+      "rep": 5
+    }
+  ],
+  "source_bytes": 7548089
+}
