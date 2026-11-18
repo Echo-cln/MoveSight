@@ -53,11 +53,15 @@ class RuleSettings:
     pushup_trunk_max_shoulder_span_ratio: float | None = None
     squat_symmetry_mode: str = "projected_knee_angles"
     pushup_trunk_sag_min_ratio: float | None = None
+    pushup_floor_caution_enabled: bool = False
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
         _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
         _bool(self.projection_observability_enabled, "projection_observability_enabled")
+        _bool(self.pushup_floor_caution_enabled, "pushup_floor_caution_enabled")
+        if self.pushup_floor_caution_enabled and self.pushup_trunk_sag_min_ratio is None:
+            raise ValueError("pushup_floor_caution_enabled requires a directional trunk threshold")
         if self.squat_symmetry_mode not in ("projected_knee_angles", "bilateral_shortening"):
             raise ValueError("unsupported squat_symmetry_mode")
         _number(self.min_angle_segment_ratio, "min_angle_segment_ratio", .001, 1)
@@ -174,6 +178,8 @@ class CoachingConfig:
             del data["rules"]["squat_symmetry_mode"]
         if self.rules.pushup_trunk_sag_min_ratio is None:
             del data["rules"]["pushup_trunk_sag_min_ratio"]
+        if not self.rules.pushup_floor_caution_enabled:
+            del data["rules"]["pushup_floor_caution_enabled"]
         return data
 
     def digest(self) -> str:
