@@ -1,0 +1,499 @@
+{
+  "candidate": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+  "legacy": "543aee74b82b684f66f38f52c153e850b03509bc9d0ba1c609d286df1ba092bb",
+  "panels": {
+    "development": {
+      "range": {
+        "pass": {
+          "candidate": {
+            "pass": 29,
+            "unknown": 8
+          },
+          "legacy": {
+            "pass": 29,
+            "unknown": 8
+          }
+        },
+        "shallow": {
+          "candidate": {
+            "fail": 4
+          },
+          "legacy": {
+            "fail": 4
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 7,
+            "unknown": 12
+          },
+          "legacy": {
+            "pass": 7,
+            "unknown": 12
+          }
+        }
+      },
+      "standard_floor_reps": 60,
+      "trunk": {
+        "pike": {
+          "candidate": {
+            "fail": 3,
+            "pass": 1
+          },
+          "lag": {
+            "above": {
+              "0.01": 3,
+              "0.02": 2,
+              "0.03": 1
+            },
+            "measured": 4,
+            "min_max": [
+              -0.017221416043955474,
+              0.08670752305822983
+            ],
+            "reps": 4
+          },
+          "legacy": {
+            "fail": 3,
+            "pass": 1
+          }
+        },
+        "sag": {
+          "candidate": {
+            "fail": 6,
+            "unknown": 2
+          },
+          "lag": {
+            "above": {
+              "0.01": 3,
+              "0.02": 3,
+              "0.03": 0
+            },
+            "measured": 5,
+            "min_max": [
+              -0.011080381946958075,
+              0.028543950676093166
+            ],
+            "reps": 8
+          },
+          "legacy": {
+            "fail": 6,
+            "unknown": 2
+          }
+        },
+        "straight": {
+          "candidate": {
+            "pass": 23,
+            "unknown": 6
+          },
+          "lag": {
+            "above": {
+              "0.01": 9,
+              "0.02": 2,
+              "0.03": 1
+            },
+            "measured": 27,
+            "min_max": [
+              -0.04127779267047868,
+              0.03221118083644882
+            ],
+            "reps": 29
+          },
+          "legacy": {
+            "pass": 23,
+            "unknown": 6
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 11,
+            "unknown": 8
+          },
+          "lag": {
+            "above": {
+              "0.01": 6,
+              "0.02": 4,
+              "0.03": 0
+            },
+            "measured": 17,
+            "min_max": [
+              -0.040909281548868914,
+              0.029889484302033486
+            ],
+            "reps": 19
+          },
+          "legacy": {
+            "pass": 11,
+            "unknown": 8
+          }
+        }
+      }
+    },
+    "later": {
+      "range": {
+        "pass": {
+          "candidate": {
+            "pass": 4,
+            "unknown": 2
+          },
+          "legacy": {
+            "fail": 1,
+            "pass": 4,
+            "unknown": 1
+          }
+        },
+        "shallow": {
+          "candidate": {},
+          "legacy": {}
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 1,
+            "unknown": 2
+          },
+          "legacy": {
+            "pass": 1,
+            "unknown": 2
+          }
+        }
+      },
+      "standard_floor_reps": 9,
+      "trunk": {
+        "pike": {
+          "candidate": {
+            "fail": 1
+          },
+          "lag": {
+            "above": {
+              "0.01": 1,
+              "0.02": 0,
+              "0.03": 0
+            },
+            "measured": 1,
+            "min_max": [
+              0.019459908485914987,
+              0.019459908485914987
+            ],
+            "reps": 1
+          },
+          "legacy": {
+            "fail": 1
+          }
+        },
+        "sag": {
+          "candidate": {
+            "unknown": 2
+          },
+          "lag": {
+            "above": {
+              "0.01": 0,
+              "0.02": 0,
+              "0.03": 0
+            },
+            "measured": 2,
+            "min_max": [
+              -0.005317188088564503,
+              0.004270670314044881
+            ],
+            "reps": 2
+          },
+          "legacy": {
+            "unknown": 2
+          }
+        },
+        "straight": {
+          "candidate": {
+            "pass": 3,
+            "unknown": 1
+          },
+          "lag": {
+            "above": {
+              "0.01": 1,
+              "0.02": 1,
+              "0.03": 1
+            },
+            "measured": 4,
+            "min_max": [
+              -0.03148826112781604,
+              0.030832934397819846
+            ],
+            "reps": 4
+          },
+          "legacy": {
+            "pass": 3,
+            "unknown": 1
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 2
+          },
+          "lag": {
+            "above": {
+              "0.01": 0,
+              "0.02": 0,
+              "0.03": 0
+            },
+            "measured": 2,
+            "min_max": [
+              -0.007529902269054405,
+              -0.006644839534929473
+            ],
+            "reps": 2
+          },
+          "legacy": {
+            "pass": 2
+          }
+        }
+      }
+    },
+    "middle": {
+      "range": {
+        "pass": {
+          "candidate": {
+            "fail": 1,
+            "pass": 8,
+            "unknown": 3
+          },
+          "legacy": {
+            "fail": 2,
+            "pass": 8,
+            "unknown": 2
+          }
+        },
+        "shallow": {
+          "candidate": {
+            "unknown": 2
+          },
+          "legacy": {
+            "unknown": 2
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "fail": 1,
+            "unknown": 3
+          },
+          "legacy": {
+            "fail": 1,
+            "unknown": 3
+          }
+        }
+      },
+      "standard_floor_reps": 18,
+      "trunk": {
+        "pike": {
+          "candidate": {
+            "fail": 2
+          },
+          "lag": {
+            "above": {
+              "0.01": 2,
+              "0.02": 1,
+              "0.03": 1
+            },
+            "measured": 2,
+            "min_max": [
+              0.01680017771476619,
+              0.04157080069927939
+            ],
+            "reps": 2
+          },
+          "legacy": {
+            "fail": 2
+          }
+        },
+        "sag": {
+          "candidate": {
+            "unknown": 4
+          },
+          "lag": {
+            "above": {
+              "0.01": 1,
+              "0.02": 0,
+              "0.03": 0
+            },
+            "measured": 4,
+            "min_max": [
+              -0.00651209930823058,
+              0.012289032667784146
+            ],
+            "reps": 4
+          },
+          "legacy": {
+            "unknown": 4
+          }
+        },
+        "straight": {
+          "candidate": {
+            "pass": 6
+          },
+          "lag": {
+            "above": {
+              "0.01": 0,
+              "0.02": 0,
+              "0.03": 0
+            },
+            "measured": 6,
+            "min_max": [
+              -0.02522941109789277,
+              0.006706896031352301
+            ],
+            "reps": 6
+          },
+          "legacy": {
+            "pass": 6
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "lag": {
+            "above": {
+              "0.01": 2,
+              "0.02": 2,
+              "0.03": 0
+            },
+            "measured": 6,
+            "min_max": [
+              -0.008327837686980673,
+              0.029265899332362323
+            ],
+            "reps": 6
+          },
+          "legacy": {
+            "pass": 5,
+            "unknown": 1
+          }
+        }
+      }
+    },
+    "transfer": {
+      "range": {
+        "pass": {
+          "candidate": {
+            "pass": 13,
+            "unknown": 2
+          },
+          "legacy": {
+            "fail": 2,
+            "pass": 13
+          }
+        },
+        "shallow": {
+          "candidate": {
+            "fail": 2
+          },
+          "legacy": {
+            "fail": 2
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 1,
+            "unknown": 2
+          },
+          "legacy": {
+            "pass": 1,
+            "unknown": 2
+          }
+        }
+      },
+      "standard_floor_reps": 20,
+      "trunk": {
+        "pike": {
+          "candidate": {
+            "fail": 2,
+            "pass": 2
+          },
+          "lag": {
+            "above": {
+              "0.01": 4,
+              "0.02": 3,
+              "0.03": 3
+            },
+            "measured": 4,
+            "min_max": [
+              0.019831320075967593,
+              0.054927600785172656
+            ],
+            "reps": 4
+          },
+          "legacy": {
+            "fail": 2,
+            "pass": 2
+          }
+        },
+        "sag": {
+          "candidate": {
+            "unknown": 4
+          },
+          "lag": {
+            "above": {
+              "0.01": 1,
+              "0.02": 0,
+              "0.03": 0
+            },
+            "measured": 4,
+            "min_max": [
+              -0.008286000850018578,
+              0.013019951852904029
+            ],
+            "reps": 4
+          },
+          "legacy": {
+            "unknown": 4
+          }
+        },
+        "straight": {
+          "candidate": {
+            "pass": 7,
+            "unknown": 1
+          },
+          "lag": {
+            "above": {
+              "0.01": 2,
+              "0.02": 2,
+              "0.03": 1
+            },
+            "measured": 8,
+            "min_max": [
+              -0.028113793346686664,
+              0.033461575311235905
+            ],
+            "reps": 8
+          },
+          "legacy": {
+            "pass": 7,
+            "unknown": 1
+          }
+        },
+        "unknown": {
+          "candidate": {
+            "pass": 1,
+            "unknown": 3
+          },
+          "lag": {
+            "above": {
+              "0.01": 1,
+              "0.02": 1,
+              "0.03": 0
+            },
+            "measured": 4,
+            "min_max": [
+              -0.01591577474637303,
+              0.02792424320334419
+            ],
+            "reps": 4
+          },
+          "legacy": {
+            "pass": 1,
+            "unknown": 3
+          }
+        }
+      }
+    }
+  }
+}

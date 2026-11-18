@@ -1,0 +1,81 @@
+{
+  "s01_s04": {
+    "author_max_abs_error": 5.684341886080802e-14,
+    "blocked_frames": 1301,
+    "frames": 1965,
+    "frames_with_flags": {
+      "crossed_horizontal_order": 168,
+      "narrow_ankles": 10,
+      "short_or_inverted_vertical_span": 391
+    },
+    "hinge_reasons": {
+      "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 4,
+      "INSUFFICIENT_FRONTAL_OBSERVATION": 15,
+      "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 3,
+      "SINGLE_REP_HINGE_DIFFERENCE": 2
+    },
+    "invalid_frames": 428,
+    "invalid_in_lowest_quarter": 224,
+    "over_gap": 13,
+    "reps": 24,
+    "reps_with_ankle_above_hip": 15,
+    "reps_with_flags": {
+      "crossed_horizontal_order": 11,
+      "narrow_ankles": 7,
+      "short_or_inverted_vertical_span": 15
+    },
+    "total_lowest_quarter": 331,
+    "whole_cycle_blocked": 15,
+    "whole_cycle_under_coverage": 10,
+    "world_ankle_at_or_above_hip_frames": 373,
+    "yaw_results": {
+      "fail": {
+        "unknown": 14
+      },
+      "pass": {
+        "pass": 1,
+        "unknown": 9
+      },
+      "unknown": {}
+    }
+  },
+  "s05_s08": {
+    "author_max_abs_error": 5.684341886080802e-14,
+    "blocked_frames": 1873,
+    "frames": 2018,
+    "frames_with_flags": {
+      "crossed_horizontal_order": 371,
+      "narrow_ankles": 11,
+      "short_or_inverted_vertical_span": 620
+    },
+    "hinge_reasons": {
+      "INSUFFICIENT_FRONTAL_OBSERVATION": 22,
+      "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 2
+    },
+    "invalid_frames": 636,
+    "invalid_in_lowest_quarter": 433,
+    "over_gap": 22,
+    "reps": 24,
+    "reps_with_ankle_above_hip": 22,
+    "reps_with_flags": {
+      "crossed_horizontal_order": 18,
+      "narrow_ankles": 7,
+      "short_or_inverted_vertical_span": 22
+    },
+    "total_lowest_quarter": 475,
+    "whole_cycle_blocked": 22,
+    "whole_cycle_under_coverage": 19,
+    "world_ankle_at_or_above_hip_frames": 603,
+    "yaw_results": {
+      "fail": {
+        "unknown": 17
+      },
+      "pass": {
+        "unknown": 6
+      },
+      "unknown": {
+        "unknown": 1
+      }
+    }
+  }
+}

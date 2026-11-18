@@ -48,7 +48,7 @@ def kinect_legs(positions, angles):
     return np.stack([leg[j] for j in range(3) for leg in legs], axis=1)
 
 
-def ui_segments(*, transfer=False):
+def ui_inputs(*, transfer=False):
     lock = "ui_transfer_sources.json" if transfer else "ui_sources.json"
     frozen = json.loads((EVIDENCE/"v090"/lock).read_text(encoding="utf8"))
     for form in ("correct", "incorrect"):
@@ -59,13 +59,17 @@ def ui_segments(*, transfer=False):
             prefix = Path(a).stem.split("_")
             person, rep = prefix[1], int(prefix[2][1:])
             angles, positions = [np.loadtxt(verify(folder / n, frozen[n]["sha256"]), delimiter=",") for n in (a, p)]
-            xyz = kinect_legs(positions, angles)
-            # Fixed orthographic camera: +X right, +Y up in source; screen Y grows down.
-            # Ten virtual image units per file unit, no per-person/per-trial rescaling.
-            front = xyz[:, :, :2] * np.array([10., -10.])
-            xyz_h = np.concatenate((xyz, np.ones((*xyz.shape[:-1], 1))), axis=-1)
             yield dict(group="ui_prmd_constructed_front", recording="m01_"+person, person=person,
-                       rep=rep, author_form=form, first=0, last=len(xyz)-1), front, xyz_h
+                       rep=rep, author_form=form, first=0, last=len(angles)-1), positions, angles
+
+
+def ui_segments(*, transfer=False):
+    for meta, positions, angles in ui_inputs(transfer=transfer):
+        xyz = kinect_legs(positions, angles)
+        # Fixed orthographic camera: +X right, +Y up; ten virtual units per file unit.
+        front = xyz[:, :, :2] * np.array([10., -10.])
+        xyz_h = np.concatenate((xyz, np.ones((*xyz.shape[:-1], 1))), axis=-1)
+        yield meta, front, xyz_h
 
 
 def sample_trace(xy, first, cfg):

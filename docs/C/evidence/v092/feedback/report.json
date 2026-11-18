@@ -1,0 +1,185 @@
+{
+  "excluded": [
+    {
+      "clip": "40a87958",
+      "panel": "development",
+      "reps": 2,
+      "untracked_closing_frames": [
+        35,
+        53
+      ]
+    },
+    {
+      "clip": "ccb1a329",
+      "panel": "development",
+      "reps": 2,
+      "untracked_closing_frames": [
+        27,
+        44
+      ]
+    }
+  ],
+  "profiles": {
+    "candidate": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+    "legacy": "543aee74b82b684f66f38f52c153e850b03509bc9d0ba1c609d286df1ba092bb",
+    "travel_only": "9d38fa68c1ecb7547e256ce3a7b348b41d94be9f0db3c851fe55746c6cf1be0f"
+  },
+  "scenarios": {
+    "candidate": {
+      "displayed": {
+        "by_stage": {
+          "final": 10,
+          "provisional": 15
+        },
+        "counts": {
+          "added": 2,
+          "continuous": 25,
+          "isolated": 26,
+          "suppressed": 3
+        },
+        "provisional_lead_ms": {
+          "maximum": 1867,
+          "median": 1267,
+          "minimum": 467
+        },
+        "reps": 111,
+        "same_check_reissued_on_next_rep": 9,
+        "sets": 60,
+        "suppression_reasons": {
+          "text_cooldown": 3
+        },
+        "two_rep_sets": 51,
+        "within_rep_repeated_requests": 0
+      },
+      "no_ack": {
+        "by_stage": {
+          "final": 9,
+          "provisional": 10
+        },
+        "counts": {
+          "added": 3,
+          "continuous": 19,
+          "isolated": 26,
+          "suppressed": 10
+        },
+        "provisional_lead_ms": {
+          "maximum": 1867,
+          "median": 1199.5,
+          "minimum": 467
+        },
+        "reps": 111,
+        "same_check_reissued_on_next_rep": 3,
+        "sets": 60,
+        "suppression_reasons": {
+          "pending_text_request": 10
+        },
+        "two_rep_sets": 51,
+        "within_rep_repeated_requests": 0
+      }
+    },
+    "legacy": {
+      "displayed": {
+        "by_stage": {
+          "final": 19,
+          "provisional": 12
+        },
+        "counts": {
+          "added": 1,
+          "continuous": 31,
+          "isolated": 37,
+          "suppressed": 7
+        },
+        "provisional_lead_ms": {
+          "maximum": 1867,
+          "median": 1199.5,
+          "minimum": 467
+        },
+        "reps": 111,
+        "same_check_reissued_on_next_rep": 10,
+        "sets": 60,
+        "suppression_reasons": {
+          "text_cooldown": 7
+        },
+        "two_rep_sets": 51,
+        "within_rep_repeated_requests": 3
+      },
+      "no_ack": {
+        "by_stage": {
+          "final": 11,
+          "provisional": 10
+        },
+        "counts": {
+          "added": 3,
+          "continuous": 21,
+          "isolated": 30,
+          "suppressed": 12
+        },
+        "provisional_lead_ms": {
+          "maximum": 1867,
+          "median": 1199.5,
+          "minimum": 467
+        },
+        "reps": 111,
+        "same_check_reissued_on_next_rep": 3,
+        "sets": 60,
+        "suppression_reasons": {
+          "pending_text_request": 12
+        },
+        "two_rep_sets": 51,
+        "within_rep_repeated_requests": 0
+      }
+    },
+    "travel_only": {
+      "displayed": {
+        "by_stage": {
+          "final": 16,
+          "provisional": 12
+        },
+        "counts": {
+          "added": 1,
+          "continuous": 28,
+          "isolated": 33,
+          "suppressed": 6
+        },
+        "provisional_lead_ms": {
+          "maximum": 1867,
+          "median": 1199.5,
+          "minimum": 467
+        },
+        "reps": 111,
+        "same_check_reissued_on_next_rep": 9,
+        "sets": 60,
+        "suppression_reasons": {
+          "text_cooldown": 6
+        },
+        "two_rep_sets": 51,
+        "within_rep_repeated_requests": 3
+      },
+      "no_ack": {
+        "by_stage": {
+          "final": 9,
+          "provisional": 10
+        },
+        "counts": {
+          "added": 3,
+          "continuous": 19,
+          "isolated": 26,
+          "suppressed": 10
+        },
+        "provisional_lead_ms": {
+          "maximum": 1867,
+          "median": 1199.5,
+          "minimum": 467
+        },
+        "reps": 111,
+        "same_check_reissued_on_next_rep": 3,
+        "sets": 60,
+        "suppression_reasons": {
+          "pending_text_request": 10
+        },
+        "two_rep_sets": 51,
+        "within_rep_repeated_requests": 0
+      }
+    }
+  }
+}

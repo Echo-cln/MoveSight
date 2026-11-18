@@ -84,6 +84,12 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                 fail_semantics=item.fail_semantics+" A complete short excursion with an open turning elbow can resolve a borderline repetition.")
             thresholds.update(short_excursion_max_deg=SHORT_EXCURSION_MAX_DEG,short_excursion_min_turn_deg=SHORT_EXCURSION_MIN_TURN_DEG,
                               floor_evidence_gap_ms=FLOOR_EVIDENCE_GAP_MS)
+        if key == "pushup_range" and config.rules.pushup_range_conflict_travel_ratio is not None:
+            item = replace(item, check_version="1.5.0",
+                metric_definition=item.metric_definition+" Measures shoulder descent and ascent relative to the wrist in projected arm lengths.",
+                unknown_conditions=item.unknown_conditions+("large shoulder travel conflicts with shallow elbow evidence",))
+            thresholds.update(pushup_range_conflict_travel_ratio=config.rules.pushup_range_conflict_travel_ratio,
+                              floor_evidence_gap_ms=FLOOR_EVIDENCE_GAP_MS)
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,
             item.fail_semantics, item.unknown_conditions,

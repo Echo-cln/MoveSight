@@ -106,6 +106,37 @@ class FeedbackTests(unittest.TestCase):
         self.clock.advance_ms(1500)
         self.assertEqual(len(self.propose(policy)), 1)
 
+    def test_text_once_per_rep_needs_display_and_keeps_voice_independent(self):
+        policy = self.make_policy(text_once_per_rep=True, text_enabled=True, voice_enabled=True)
+        first, = self.propose(policy)
+        policy.on_ack(self.ack(first, "failed", channel="text", reason="DISPLAY_FAILED"))
+        self.clock.advance_ms(1000)
+        retry, = self.propose(policy)
+        self.assertEqual(retry.channels, ("text",))
+        policy.on_ack(self.ack(retry, "displayed", channel="text"))
+        policy.on_ack(self.ack(first, "failed", channel="voice", reason="TTS_FAILED"))
+        self.clock.advance_ms(1510)
+        voice, = self.propose(policy)
+        self.assertEqual(voice.channels, ("voice",))
+        following = replace(self.quality(), rep_id="next-rep")
+        next_event, = policy.propose(following, self.context)
+        self.assertEqual(next_event.channels, ("text",))
+
+    def test_displayed_trunk_template_can_change_with_evidence(self):
+        self.context = replace(self.context, exercise_id="pushup", assessment_profile_id="pushup_side_v1",
+                               required_check_ids=("pushup_range", "pushup_trunk_control"))
+        policy = self.make_policy(text_once_per_rep=True)
+        q = self.quality(check="pushup_trunk_control", stage="provisional", overall="unknown")
+        first, = policy.propose(q, self.context)
+        policy.on_ack(self.ack(first, "displayed", channel="text"))
+        self.clock.advance_ms(1600)
+        final = self.quality(check="pushup_trunk_control")
+        self.assertEqual(policy.propose(final, self.context), ())
+        q = self.quality(check="pushup_trunk_control")
+        changed = replace(q, checks=(replace(q.checks[0], reason_code="EXPERIMENTAL_PROJECTED_PELVIS_DROP"), *q.checks[1:]))
+        specific, = policy.propose(changed, self.context)
+        self.assertNotEqual(specific.template_id, first.template_id)
+
     def test_channel_reservations_are_independent(self):
         policy = self.make_policy(text_enabled=True, voice_enabled=True)
         request, = self.propose(policy)
