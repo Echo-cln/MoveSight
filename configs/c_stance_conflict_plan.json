@@ -1,0 +1,25 @@
+{
+  "base": "ff67439",
+  "derivation": "The two-subject transfer had five false asymmetric cues in s10. Treat all s05-s10 outcomes as reviewed for this follow-up. The fixed-foot score can inform sensitivity to foot motion but cannot by itself certify a pass.",
+  "primary": "When the existing rule says fail, two upright endpoint anchors agree within 10% of standing leg length, the observed feet spend a prolonged interval away from the anchor (over 100 ms and P90 displacement greater than 10%), and the fixed-foot comparator explicitly passes, change only the fail to unknown.",
+  "sensitivity": "Also count a more aggressive variant that withdraws fail when the fixed-foot comparator abstains or passes. Report whether it removes sustained differences separately.",
+  "confirmation": {
+    "persons": [
+      "s01",
+      "s02",
+      "s03",
+      "s04"
+    ],
+    "episodes": {
+      "correct": [
+        3
+      ],
+      "incorrect": [
+        1,
+        2
+      ]
+    },
+    "independence": "These people's Kinect inputs have been examined in historical research. Their independent Vicon labels for these queries have not been viewed. The four subjects are disjoint from s05-s10, the pool used to propose this conflict check.",
+    "release": "Keep a new rule in offline research unless the independent optical review supports the change. No optical measurements may enter the candidate predictor."
+  }
+}

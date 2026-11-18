@@ -58,7 +58,7 @@ def names(form):
             for sensor, kind in (("Kinect", "Angles"), ("Kinect", "Positions"), ("Vicon", "Positions"))]
 
 
-def discover(form):
+def discover(form, selected=None):
     folder, size = ARCHIVES[form]
     urls = urls_for(23104965, folder + ".zip")
     # The release uses a conventional single-disk ZIP and no directory comment.
@@ -70,7 +70,7 @@ def discover(form):
     with ZipFile(BytesIO(directory + tail)) as archive:
         offsets = sorted([i.header_offset + start for i in archive.infolist()] + [start])
         rows = {}
-        for name in names(form):
+        for name in names(form) if selected is None else selected:
             info = archive.getinfo(name)
             offset = info.header_offset + start
             end = offsets[offsets.index(offset) + 1] - 1
