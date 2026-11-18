@@ -1,0 +1,285 @@
+{
+  "source": "MM-Fit v2, Zenodo 7672767, frames start at zero (30 Hz)",
+  "review": "Single model visual reading of original RGB, before landmark capture or C scoring. Small head-motion extrema were used only to locate visibly complete cycles. No human adjudication.",
+  "reference": {
+    "range": "Mark shallow only when the near elbow is visibly open at the reversal and the upper arm is not directed toward the camera; pass requires clear flexion at the actual lower reversal.",
+    "trunk": "Subtle sag requires a persistent dip below the shoulder-to-ankle line with a discernible pelvis. Mark unknown when clothing, projection or support prevents this reading.",
+    "primary": "Both palms and toes on the floor with no evident knee-supported pivot. Keep uncertain support separate even when a partial feature is visible.",
+    "boundary": "Record complete cycles, give start and end on adjoining top frames if needed. Edge fragments and the switch to kneeling are not scored."
+  },
+  "sessions": {
+    "w00": {
+      "person": 2,
+      "status": "excluded",
+      "reason": "Oblique framing and the original lower image edge cut off hand support. The two set windows cannot establish a strict side-view ground comparison.",
+      "review_frames": [
+        13650,
+        13700,
+        13880,
+        13960
+      ]
+    },
+    "w01": {
+      "person": 0,
+      "status": "excluded",
+      "reason": "Oblique camera, foreground hand support clipped by the original lower edge. Shoulder/elbow depth or trunk sag cannot be verified as a standard side-view trial.",
+      "review_frames": [
+        18095,
+        18165,
+        18426,
+        18505
+      ]
+    },
+    "w19": {
+      "person": 8,
+      "status": "excluded",
+      "reason": "Knees provide the moving body's support and the feet rise off the floor in both sampled windows.",
+      "review_frames": [
+        11955,
+        12010,
+        12550,
+        12610
+      ]
+    },
+    "w20": {
+      "person": 9,
+      "status": "excluded",
+      "reason": "Front-oblique view, lower legs and rear support overlap, followed by standing up. No defensible side-view standard repetition.",
+      "review_frames": [
+        16210,
+        16260,
+        16310
+      ]
+    },
+    "w16": {
+      "person": 5,
+      "status": "primary",
+      "head_side": "left",
+      "roi": [
+        340,
+        300,
+        1200,
+        720
+      ],
+      "support": "palms_toes_floor",
+      "range_note": "Near wrist, elbow and upper arm are visible. The upper arm reaches roughly floor-parallel or beyond at the lower reversal. Knees extend behind the hips and toes stay planted.",
+      "trunk_note": "A bulky garment tied around the waist moves over the pelvis at the bottom. It obscures the small displacement needed to assign mild sag or straight as a reference.",
+      "windows": [
+        {
+          "first": 15543,
+          "last": 15692,
+          "reps": [
+            {
+              "first": 15576,
+              "bottom": 15607,
+              "last": 15632,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                15605,
+                15607,
+                15609
+              ],
+              "trunk_frames": [
+                15576,
+                15607,
+                15632
+              ]
+            },
+            {
+              "first": 15635,
+              "bottom": 15671,
+              "last": 15691,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                15669,
+                15671,
+                15673
+              ],
+              "trunk_frames": [
+                15635,
+                15671,
+                15691
+              ]
+            }
+          ],
+          "partial": "The initial upward movement started before the window."
+        },
+        {
+          "first": 16040,
+          "last": 16189,
+          "reps": [
+            {
+              "first": 16042,
+              "bottom": 16067,
+              "last": 16094,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                16065,
+                16067,
+                16069
+              ],
+              "trunk_frames": [
+                16042,
+                16067,
+                16094
+              ]
+            },
+            {
+              "first": 16097,
+              "bottom": 16136,
+              "last": 16162,
+              "range": "pass",
+              "trunk": "unknown",
+              "range_frames": [
+                16134,
+                16136,
+                16138
+              ],
+              "trunk_frames": [
+                16097,
+                16136,
+                16162
+              ]
+            }
+          ],
+          "partial": "Mat adjustment after the second return to extended arms."
+        }
+      ]
+    },
+    "w17": {
+      "person": 6,
+      "status": "diagnostic",
+      "head_side": "right",
+      "roi": [
+        190,
+        370,
+        955,
+        720
+      ],
+      "support": "uncertain_knee_contact",
+      "range_note": "At the bottom the front-facing part of the upper arm strongly foreshortens over the forearm. The chest descends, while the elbow projection alone could be read as shallow.",
+      "trunk_note": "Knees flex as hips lower. At the bottom the trouser outline approaches the knee-ground position seen at frame 13341. Ground loading and subtle pelvic sag cannot be resolved from this view.",
+      "windows": [
+        {
+          "first": 12902,
+          "last": 13051,
+          "reps": [
+            {
+              "first": 12918,
+              "bottom": 12936,
+              "last": 12954,
+              "range": "unknown",
+              "trunk": "unknown",
+              "range_frames": [
+                12934,
+                12936,
+                12938
+              ],
+              "trunk_frames": [
+                12918,
+                12936,
+                12954
+              ]
+            },
+            {
+              "first": 12955,
+              "bottom": 12972,
+              "last": 12990,
+              "range": "unknown",
+              "trunk": "unknown",
+              "range_frames": [
+                12970,
+                12972,
+                12974
+              ],
+              "trunk_frames": [
+                12955,
+                12972,
+                12990
+              ]
+            },
+            {
+              "first": 12991,
+              "bottom": 13010,
+              "last": 13028,
+              "range": "unknown",
+              "trunk": "unknown",
+              "range_frames": [
+                13008,
+                13010,
+                13012
+              ],
+              "trunk_frames": [
+                12991,
+                13010,
+                13028
+              ]
+            }
+          ],
+          "partial": "The initial rise and the next cycle after 13028 are truncated."
+        },
+        {
+          "first": 13196,
+          "last": 13345,
+          "reps": [
+            {
+              "first": 13214,
+              "bottom": 13233,
+              "last": 13251,
+              "range": "unknown",
+              "trunk": "unknown",
+              "range_frames": [
+                13231,
+                13233,
+                13235
+              ],
+              "trunk_frames": [
+                13214,
+                13233,
+                13251
+              ]
+            },
+            {
+              "first": 13252,
+              "bottom": 13270,
+              "last": 13285,
+              "range": "unknown",
+              "trunk": "unknown",
+              "range_frames": [
+                13268,
+                13270,
+                13272
+              ],
+              "trunk_frames": [
+                13252,
+                13270,
+                13285
+              ]
+            },
+            {
+              "first": 13286,
+              "bottom": 13305,
+              "last": 13324,
+              "range": "unknown",
+              "trunk": "unknown",
+              "range_frames": [
+                13303,
+                13305,
+                13307
+              ],
+              "trunk_frames": [
+                13286,
+                13305,
+                13324
+              ]
+            }
+          ],
+          "partial": "The initial rise is truncated. The subject switches to obvious knee rest after the final return."
+        }
+      ]
+    }
+  }
+}
