@@ -1,0 +1,434 @@
+{
+  "source_url": "https://raw.githubusercontent.com/Shalbulov/exercise_counter/07137adf3d5bc6f6ecbcb9ef12fb940f21eb1a79/videos/pushup_full.mp4",
+  "video_sha256": "052b0e1de94744fcc3183c4f550ca74ca337f86431f5380582abbf3f059d4a18",
+  "model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+  "mediapipe": "1.2.3",
+  "pose_settings": {
+    "exercise": "pushup",
+    "view": "right_side",
+    "min_visibility": 0.5,
+    "min_presence": 0.5,
+    "edge_margin": 0.015,
+    "min_span": 0.2,
+    "low_light_mean": 45.0,
+    "smoothing_ms": 35.0,
+    "reset_gap_ms": 250
+  },
+  "labels_sha256": "8ed63e29ed55b557c6e77cb207577ac6a19b717ffc3c2e301cc71d56bacf4622",
+  "config_sha256": "42f434d27b7c02ff3e6cd9219a5bd0424492c84f85227e7780d395db03f334cd",
+  "execution": "Local A video inference, real B and C, offline clocks, no D executor",
+  "paired_jsonl_sha256_this_run": "3c72e991f98da6d07b2c331b6854c7c642a06e191a4dddddcce0f6c5e0d0703f",
+  "frames": 291,
+  "matching": "B match_cycles, one-to-one using interval IoU >= 0.3",
+  "unmatched_reference_reps": [],
+  "events": [
+    {
+      "rep_id": "bb119506-135b-581b-8ea5-bb92ae28e308",
+      "b_frames": [
+        22,
+        79
+      ],
+      "b_interval_ms": [
+        880,
+        3160
+      ],
+      "overall": "fail",
+      "reference_rep": 1,
+      "trunk_evidence_projection": {
+        "frames": [
+          24,
+          25,
+          26,
+          27
+        ],
+        "shoulder_span_over_right_torso_median": 1.2037205535570867,
+        "far_left_shoulder_hip_ankle_min_visibility_range": [
+          0.30038586258888245,
+          0.3012005388736725
+        ]
+      },
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "verdict": "pass",
+          "reason_code": null,
+          "start_ms": 1400,
+          "end_ms": 1521,
+          "confidence": 0.9800631403923035,
+          "severity": null,
+          "metrics": [
+            {
+              "code": "pushup_range_minimum_angle_2d",
+              "value": 62.71914034036146,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            },
+            {
+              "code": "pushup_range_maximum_angle_2d",
+              "value": 92.35481808307965,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            },
+            {
+              "code": "valid_sample_coverage",
+              "value": 1.0,
+              "unit": "ratio",
+              "landmark_ids": []
+            },
+            {
+              "code": "valid_sample_count",
+              "value": 28.0,
+              "unit": "count",
+              "landmark_ids": []
+            },
+            {
+              "code": "stable_evidence_duration",
+              "value": 120.0,
+              "unit": "ms",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            }
+          ],
+          "model_reference": "pass"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "verdict": "fail",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "start_ms": 960,
+          "end_ms": 1081,
+          "confidence": 0.7874142527580261,
+          "severity": "medium",
+          "metrics": [
+            {
+              "code": "pushup_trunk_control_minimum_angle_2d",
+              "value": 138.80671758913027,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            },
+            {
+              "code": "pushup_trunk_control_maximum_angle_2d",
+              "value": 179.36986246288544,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            },
+            {
+              "code": "valid_sample_coverage",
+              "value": 1.0,
+              "unit": "ratio",
+              "landmark_ids": []
+            },
+            {
+              "code": "valid_sample_count",
+              "value": 55.0,
+              "unit": "count",
+              "landmark_ids": []
+            },
+            {
+              "code": "stable_evidence_duration",
+              "value": 120.0,
+              "unit": "ms",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            }
+          ],
+          "model_reference": "unknown"
+        }
+      ]
+    },
+    {
+      "rep_id": "fde93a8f-5183-5b53-aaa9-5834b85ca1a4",
+      "b_frames": [
+        116,
+        179
+      ],
+      "b_interval_ms": [
+        4640,
+        7160
+      ],
+      "overall": "fail",
+      "reference_rep": 2,
+      "trunk_evidence_projection": {
+        "frames": [
+          118,
+          119,
+          120,
+          121
+        ],
+        "shoulder_span_over_right_torso_median": 1.223528043175857,
+        "far_left_shoulder_hip_ankle_min_visibility_range": [
+          0.3195594549179077,
+          0.32207363843917847
+        ]
+      },
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "verdict": "pass",
+          "reason_code": null,
+          "start_ms": 5280,
+          "end_ms": 5401,
+          "confidence": 0.9760030508041382,
+          "severity": null,
+          "metrics": [
+            {
+              "code": "pushup_range_minimum_angle_2d",
+              "value": 65.97874394213457,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            },
+            {
+              "code": "pushup_range_maximum_angle_2d",
+              "value": 85.55466322596848,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            },
+            {
+              "code": "valid_sample_coverage",
+              "value": 1.0,
+              "unit": "ratio",
+              "landmark_ids": []
+            },
+            {
+              "code": "valid_sample_count",
+              "value": 30.0,
+              "unit": "count",
+              "landmark_ids": []
+            },
+            {
+              "code": "stable_evidence_duration",
+              "value": 120.0,
+              "unit": "ms",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            }
+          ],
+          "model_reference": "pass"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "verdict": "fail",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "start_ms": 4720,
+          "end_ms": 4841,
+          "confidence": 0.847339391708374,
+          "severity": "medium",
+          "metrics": [
+            {
+              "code": "pushup_trunk_control_minimum_angle_2d",
+              "value": 132.56895461754453,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            },
+            {
+              "code": "pushup_trunk_control_maximum_angle_2d",
+              "value": 174.92215798060502,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            },
+            {
+              "code": "valid_sample_coverage",
+              "value": 1.0,
+              "unit": "ratio",
+              "landmark_ids": []
+            },
+            {
+              "code": "valid_sample_count",
+              "value": 61.0,
+              "unit": "count",
+              "landmark_ids": []
+            },
+            {
+              "code": "stable_evidence_duration",
+              "value": 120.0,
+              "unit": "ms",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            }
+          ],
+          "model_reference": "unknown"
+        }
+      ]
+    },
+    {
+      "rep_id": "bc226820-548d-5d08-938d-fbc4c8b9bd73",
+      "b_frames": [
+        205,
+        280
+      ],
+      "b_interval_ms": [
+        8200,
+        11200
+      ],
+      "overall": "fail",
+      "reference_rep": 3,
+      "trunk_evidence_projection": {
+        "frames": [
+          207,
+          208,
+          209,
+          210
+        ],
+        "shoulder_span_over_right_torso_median": 1.2326293805363637,
+        "far_left_shoulder_hip_ankle_min_visibility_range": [
+          0.3291432857513428,
+          0.33350446820259094
+        ]
+      },
+      "checks": [
+        {
+          "check_id": "pushup_range",
+          "verdict": "pass",
+          "reason_code": null,
+          "start_ms": 9000,
+          "end_ms": 9121,
+          "confidence": 0.9764876961708069,
+          "severity": null,
+          "metrics": [
+            {
+              "code": "pushup_range_minimum_angle_2d",
+              "value": 67.34879578067421,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            },
+            {
+              "code": "pushup_range_maximum_angle_2d",
+              "value": 91.67288816181058,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            },
+            {
+              "code": "valid_sample_coverage",
+              "value": 1.0,
+              "unit": "ratio",
+              "landmark_ids": []
+            },
+            {
+              "code": "valid_sample_count",
+              "value": 40.0,
+              "unit": "count",
+              "landmark_ids": []
+            },
+            {
+              "code": "stable_evidence_duration",
+              "value": 120.0,
+              "unit": "ms",
+              "landmark_ids": [
+                12,
+                14,
+                16
+              ]
+            }
+          ],
+          "model_reference": "pass"
+        },
+        {
+          "check_id": "pushup_trunk_control",
+          "verdict": "fail",
+          "reason_code": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "start_ms": 8280,
+          "end_ms": 8401,
+          "confidence": 0.8463711738586426,
+          "severity": "medium",
+          "metrics": [
+            {
+              "code": "pushup_trunk_control_minimum_angle_2d",
+              "value": 127.44903761629165,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            },
+            {
+              "code": "pushup_trunk_control_maximum_angle_2d",
+              "value": 175.77321157852097,
+              "unit": "degree",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            },
+            {
+              "code": "valid_sample_coverage",
+              "value": 1.0,
+              "unit": "ratio",
+              "landmark_ids": []
+            },
+            {
+              "code": "valid_sample_count",
+              "value": 73.0,
+              "unit": "count",
+              "landmark_ids": []
+            },
+            {
+              "code": "stable_evidence_duration",
+              "value": 120.0,
+              "unit": "ms",
+              "landmark_ids": [
+                12,
+                24,
+                28
+              ]
+            }
+          ],
+          "model_reference": "unknown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1151 @@
+{
+  "asset": "offline research with author rep intervals and two confirmed correct references per camera/person",
+  "author_csv_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+  "by_comparison_person": {
+    "Honza": {
+      "baseline": {
+        "coverage": 0.875,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 2,
+        "n": 8,
+        "operational_error_recall": 1.0,
+        "tp": 2,
+        "unknown": 1
+      },
+      "candidate": {
+        "coverage": 0.875,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 2,
+        "n": 8,
+        "operational_error_recall": 1.0,
+        "tp": 2,
+        "unknown": 1
+      }
+    },
+    "Mima": {
+      "baseline": {
+        "coverage": 0.75,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 2,
+        "n": 8,
+        "operational_error_recall": 0.0,
+        "tp": 0,
+        "unknown": 2
+      },
+      "candidate": {
+        "coverage": 1.0,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 2,
+        "n": 8,
+        "operational_error_recall": 1.0,
+        "tp": 2,
+        "unknown": 0
+      }
+    },
+    "Vasil": {
+      "baseline": {
+        "coverage": 1.0,
+        "fn_pass": 3,
+        "fp": 0,
+        "gt_fail": 3,
+        "n": 9,
+        "operational_error_recall": 0.0,
+        "tp": 0,
+        "unknown": 0
+      },
+      "candidate": {
+        "coverage": 1.0,
+        "fn_pass": 0,
+        "fp": 0,
+        "gt_fail": 3,
+        "n": 9,
+        "operational_error_recall": 1.0,
+        "tp": 3,
+        "unknown": 0
+      }
+    }
+  },
+  "calibration": {
+    "baseline": {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "tp": 4,
+      "unknown": 1
+    },
+    "candidate": {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "tp": 4,
+      "unknown": 1
+    }
+  },
+  "calibration_people": [
+    "Petra",
+    "Terka"
+  ],
+  "grid": [
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.016331350840508033,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.05,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.04133135084050803,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.075,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.06633135084050804,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.1,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.09133135084050803,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.125,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.11633135084050802,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.15,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.13612921064384703,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.175,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.11112921064384701,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.2,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.08612921064384702,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.225,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.06112921064384702,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.25,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.036129210643847,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.275,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.011129210643847032,
+      "n": 16,
+      "operational_error_recall": 1.0,
+      "threshold": 0.3,
+      "tp": 4,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 1,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.01387078935615299,
+      "n": 16,
+      "operational_error_recall": 0.75,
+      "threshold": 0.325,
+      "tp": 3,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 2,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.0008906500841973086,
+      "n": 16,
+      "operational_error_recall": 0.5,
+      "threshold": 0.35,
+      "tp": 2,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 2,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.02589065008419733,
+      "n": 16,
+      "operational_error_recall": 0.5,
+      "threshold": 0.375,
+      "tp": 2,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 2,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.00821374097466443,
+      "n": 16,
+      "operational_error_recall": 0.5,
+      "threshold": 0.4,
+      "tp": 2,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 3,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.016786259025335537,
+      "n": 16,
+      "operational_error_recall": 0.25,
+      "threshold": 0.425,
+      "tp": 1,
+      "unknown": 1
+    },
+    {
+      "coverage": 0.9375,
+      "fn_pass": 3,
+      "fp": 0,
+      "gt_fail": 4,
+      "margin": 0.04178625902533556,
+      "n": 16,
+      "operational_error_recall": 0.25,
+      "threshold": 0.45,
+      "tp": 1,
+      "unknown": 1
+    }
+  ],
+  "query_rows": [
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9647806069786443,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 295,
+      "last": 398,
+      "person": "Honza",
+      "reason": null,
+      "rep_id": "rehab-Honza-cam1-squat_knee_alignment-295",
+      "shortfall": -0.14855852404395198,
+      "truth": "pass",
+      "window_start_frame": 348
+    },
+    {
+      "baseline": "fail",
+      "bottom_knee_to_ankle_spacing": 0.4272123838928616,
+      "camera": 1,
+      "candidate": "fail",
+      "first": 502,
+      "last": 614,
+      "person": "Honza",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "rep_id": "rehab-Honza-cam1-squat_knee_alignment-502",
+      "shortfall": 0.49140931985157055,
+      "truth": "fail",
+      "window_start_frame": 556
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9245369637144781,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 1268,
+      "last": 1380,
+      "person": "Honza",
+      "reason": null,
+      "rep_id": "rehab-Honza-cam1-squat_knee_alignment-1268",
+      "shortfall": -0.10064900018402101,
+      "truth": "pass",
+      "window_start_frame": 1333
+    },
+    {
+      "baseline": "unknown",
+      "bottom_knee_to_ankle_spacing": 0.8331371189145591,
+      "camera": 1,
+      "candidate": "unknown",
+      "first": 1402,
+      "last": 1518,
+      "person": "Honza",
+      "reason": "UNRESOLVED_ALIGNMENT_DEVIATION",
+      "rep_id": "rehab-Honza-cam1-squat_knee_alignment-1402",
+      "shortfall": 0.008161303507712492,
+      "truth": "pass",
+      "window_start_frame": 1457
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9649327827234166,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 16102,
+      "last": 16206,
+      "person": "Honza",
+      "reason": null,
+      "rep_id": "rehab-Honza-cam3-squat_knee_alignment-16102",
+      "shortfall": -0.027669734055341344,
+      "truth": "pass",
+      "window_start_frame": 16150
+    },
+    {
+      "baseline": "fail",
+      "bottom_knee_to_ankle_spacing": 0.36560643866988146,
+      "camera": 3,
+      "candidate": "fail",
+      "first": 16231,
+      "last": 16333,
+      "person": "Honza",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "rep_id": "rehab-Honza-cam3-squat_knee_alignment-16231",
+      "shortfall": 0.6106229591077198,
+      "truth": "fail",
+      "window_start_frame": 16281
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.8418325146495979,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 16957,
+      "last": 17054,
+      "person": "Honza",
+      "reason": null,
+      "rep_id": "rehab-Honza-cam3-squat_knee_alignment-16957",
+      "shortfall": 0.10343413350786046,
+      "truth": "pass",
+      "window_start_frame": 17003
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.8906692766188417,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 17084,
+      "last": 17187,
+      "person": "Honza",
+      "reason": null,
+      "rep_id": "rehab-Honza-cam3-squat_knee_alignment-17084",
+      "shortfall": 0.0514221560067889,
+      "truth": "pass",
+      "window_start_frame": 17139
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9974881499160382,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 265,
+      "last": 337,
+      "person": "Mima",
+      "reason": null,
+      "rep_id": "rehab-Mima-cam1-squat_knee_alignment-265",
+      "shortfall": 0.04174724755057646,
+      "truth": "pass",
+      "window_start_frame": 296
+    },
+    {
+      "baseline": "unknown",
+      "bottom_knee_to_ankle_spacing": 0.6118428856015982,
+      "camera": 1,
+      "candidate": "fail",
+      "first": 356,
+      "last": 434,
+      "person": "Mima",
+      "reason": "UNRESOLVED_ALIGNMENT_DEVIATION",
+      "rep_id": "rehab-Mima-cam1-squat_knee_alignment-356",
+      "shortfall": 0.4122234642650342,
+      "truth": "fail",
+      "window_start_frame": 396
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.0104397640921245,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 842,
+      "last": 912,
+      "person": "Mima",
+      "reason": null,
+      "rep_id": "rehab-Mima-cam1-squat_knee_alignment-842",
+      "shortfall": 0.029305074744872095,
+      "truth": "pass",
+      "window_start_frame": 871
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9497606919276058,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 924,
+      "last": 992,
+      "person": "Mima",
+      "reason": null,
+      "rep_id": "rehab-Mima-cam1-squat_knee_alignment-924",
+      "shortfall": 0.08759738420501118,
+      "truth": "pass",
+      "window_start_frame": 953
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9091660556294886,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 14547,
+      "last": 14622,
+      "person": "Mima",
+      "reason": null,
+      "rep_id": "rehab-Mima-cam3-squat_knee_alignment-14547",
+      "shortfall": 0.1139672357955499,
+      "truth": "pass",
+      "window_start_frame": 14583
+    },
+    {
+      "baseline": "unknown",
+      "bottom_knee_to_ankle_spacing": 0.6982937739443101,
+      "camera": 3,
+      "candidate": "fail",
+      "first": 14636,
+      "last": 14703,
+      "person": "Mima",
+      "reason": "UNRESOLVED_ALIGNMENT_DEVIATION",
+      "rep_id": "rehab-Mima-cam3-squat_knee_alignment-14636",
+      "shortfall": 0.31947397406269074,
+      "truth": "fail",
+      "window_start_frame": 14664
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9046891878016223,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 15040,
+      "last": 15117,
+      "person": "Mima",
+      "reason": null,
+      "rep_id": "rehab-Mima-cam3-squat_knee_alignment-15040",
+      "shortfall": 0.11833019188254967,
+      "truth": "pass",
+      "window_start_frame": 15078
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.888600733627719,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 15128,
+      "last": 15199,
+      "person": "Mima",
+      "reason": null,
+      "rep_id": "rehab-Mima-cam3-squat_knee_alignment-15128",
+      "shortfall": 0.13400928310600113,
+      "truth": "pass",
+      "window_start_frame": 15157
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.043595547183908,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 337,
+      "last": 428,
+      "person": "Petra",
+      "reason": null,
+      "rep_id": "rehab-Petra-cam1-squat_knee_alignment-337",
+      "shortfall": -0.05755339590708575,
+      "truth": "pass",
+      "window_start_frame": 370
+    },
+    {
+      "baseline": "fail",
+      "bottom_knee_to_ankle_spacing": 0.6797789039678015,
+      "camera": 1,
+      "candidate": "fail",
+      "first": 458,
+      "last": 548,
+      "person": "Petra",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "rep_id": "rehab-Petra-cam1-squat_knee_alignment-458",
+      "shortfall": 0.311129210643847,
+      "truth": "fail",
+      "window_start_frame": 496
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9535774730091888,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 1006,
+      "last": 1096,
+      "person": "Petra",
+      "reason": null,
+      "rep_id": "rehab-Petra-cam1-squat_knee_alignment-1006",
+      "shortfall": 0.03366864915949197,
+      "truth": "pass",
+      "window_start_frame": 1047
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.004061626647271,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 1117,
+      "last": 1210,
+      "person": "Petra",
+      "reason": null,
+      "rep_id": "rehab-Petra-cam1-squat_knee_alignment-1117",
+      "shortfall": -0.0174907183402242,
+      "truth": "pass",
+      "window_start_frame": 1160
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.8593171203092286,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 14485,
+      "last": 14580,
+      "person": "Petra",
+      "reason": null,
+      "rep_id": "rehab-Petra-cam3-squat_knee_alignment-14485",
+      "shortfall": 0.01634352691830665,
+      "truth": "pass",
+      "window_start_frame": 14531
+    },
+    {
+      "baseline": "fail",
+      "bottom_knee_to_ankle_spacing": 0.5169813627627993,
+      "camera": 3,
+      "candidate": "fail",
+      "first": 14604,
+      "last": 14680,
+      "person": "Petra",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "rep_id": "rehab-Petra-cam3-squat_knee_alignment-14604",
+      "shortfall": 0.40821374097466445,
+      "truth": "fail",
+      "window_start_frame": 14641
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9499779761430149,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 15177,
+      "last": 15268,
+      "person": "Petra",
+      "reason": null,
+      "rep_id": "rehab-Petra-cam3-squat_knee_alignment-15177",
+      "shortfall": -0.08743555019811189,
+      "truth": "pass",
+      "window_start_frame": 15219
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9297133405752059,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 15298,
+      "last": 15386,
+      "person": "Petra",
+      "reason": null,
+      "rep_id": "rehab-Petra-cam3-squat_knee_alignment-15298",
+      "shortfall": -0.06423871229065381,
+      "truth": "pass",
+      "window_start_frame": 15338
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.926522048497113,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 171,
+      "last": 238,
+      "person": "Terka",
+      "reason": null,
+      "rep_id": "rehab-Terka-cam1-squat_knee_alignment-171",
+      "shortfall": 0.004505446326727225,
+      "truth": "pass",
+      "window_start_frame": 202
+    },
+    {
+      "baseline": "fail",
+      "bottom_knee_to_ankle_spacing": 0.6057939104120477,
+      "camera": 1,
+      "candidate": "fail",
+      "first": 259,
+      "last": 338,
+      "person": "Terka",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "rep_id": "rehab-Terka-cam1-squat_knee_alignment-259",
+      "shortfall": 0.34910934991580267,
+      "truth": "fail",
+      "window_start_frame": 294
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9657288329602692,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 855,
+      "last": 930,
+      "person": "Terka",
+      "reason": null,
+      "rep_id": "rehab-Terka-cam1-squat_knee_alignment-855",
+      "shortfall": -0.03761998443169223,
+      "truth": "pass",
+      "window_start_frame": 892
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.0098430891858239,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 945,
+      "last": 1005,
+      "person": "Terka",
+      "reason": null,
+      "rep_id": "rehab-Terka-cam1-squat_knee_alignment-945",
+      "shortfall": -0.0850182108237365,
+      "truth": "pass",
+      "window_start_frame": 970
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.962341774398512,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 11210,
+      "last": 11262,
+      "person": "Terka",
+      "reason": null,
+      "rep_id": "rehab-Terka-cam3-squat_knee_alignment-11210",
+      "shortfall": -0.05065925166493068,
+      "truth": "pass",
+      "window_start_frame": 11229
+    },
+    {
+      "baseline": "fail",
+      "bottom_knee_to_ankle_spacing": 0.4504406415885232,
+      "camera": 3,
+      "candidate": "fail",
+      "first": 11302,
+      "last": 11370,
+      "person": "Terka",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "rep_id": "rehab-Terka-cam3-squat_knee_alignment-11302",
+      "shortfall": 0.5082208421154031,
+      "truth": "fail",
+      "window_start_frame": 11334
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9679500260878294,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 11775,
+      "last": 11830,
+      "person": "Terka",
+      "reason": null,
+      "rep_id": "rehab-Terka-cam3-squat_knee_alignment-11775",
+      "shortfall": -0.056782192266495723,
+      "truth": "pass",
+      "window_start_frame": 11800
+    },
+    {
+      "baseline": "unknown",
+      "bottom_knee_to_ankle_spacing": 0.7964236451099093,
+      "camera": 3,
+      "candidate": "unknown",
+      "first": 11846,
+      "last": 11893,
+      "person": "Terka",
+      "reason": "OBSERVATION_WINDOW_UNOBSERVED",
+      "rep_id": "rehab-Terka-cam3-squat_knee_alignment-11846",
+      "shortfall": 0.13048576582635008,
+      "truth": "pass",
+      "window_start_frame": 11864
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.6259708592882953,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 230,
+      "last": 294,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-230",
+      "shortfall": 0.028269954362351135,
+      "truth": "pass",
+      "window_start_frame": 258
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.0283864869567256,
+      "camera": 1,
+      "candidate": "fail",
+      "first": 440,
+      "last": 508,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-440",
+      "shortfall": 0.3854047000934502,
+      "truth": "fail",
+      "window_start_frame": 471
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 0.9614774165522261,
+      "camera": 1,
+      "candidate": "fail",
+      "first": 531,
+      "last": 607,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-531",
+      "shortfall": 0.4253916123227357,
+      "truth": "fail",
+      "window_start_frame": 563
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.7443362839329832,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 1174,
+      "last": 1220,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-1174",
+      "shortfall": -0.04246885306144699,
+      "truth": "pass",
+      "window_start_frame": 1193
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.7096469480270657,
+      "camera": 1,
+      "candidate": "pass",
+      "first": 1227,
+      "last": 1272,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam1-squat_knee_alignment-1227",
+      "shortfall": -0.021737442181333444,
+      "truth": "pass",
+      "window_start_frame": 1243
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.3938858188629968,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 10586,
+      "last": 10627,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam3-squat_knee_alignment-10586",
+      "shortfall": -0.018677135103227327,
+      "truth": "pass",
+      "window_start_frame": 10600
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.0310395689293383,
+      "camera": 3,
+      "candidate": "fail",
+      "first": 10656,
+      "last": 10701,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam3-squat_knee_alignment-10656",
+      "shortfall": 0.24649751074177684,
+      "truth": "fail",
+      "window_start_frame": 10672
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.389670441165152,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 10946,
+      "last": 10984,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam3-squat_knee_alignment-10946",
+      "shortfall": -0.015596460331658513,
+      "truth": "pass",
+      "window_start_frame": 10959
+    },
+    {
+      "baseline": "pass",
+      "bottom_knee_to_ankle_spacing": 1.3865309267996504,
+      "camera": 3,
+      "candidate": "pass",
+      "first": 10990,
+      "last": 11032,
+      "person": "Vasil",
+      "reason": null,
+      "rep_id": "rehab-Vasil-cam3-squat_knee_alignment-10990",
+      "shortfall": -0.013302046071763662,
+      "truth": "pass",
+      "window_start_frame": 11005
+    }
+  ],
+  "reference_pair_sensitivity": [
+    {
+      "author_errors": 1,
+      "camera": 1,
+      "pairs": 10,
+      "person": "Honza",
+      "query_reps_per_pair": 4,
+      "ranges": {
+        "fn_pass": [
+          0,
+          0
+        ],
+        "fp": [
+          0,
+          1
+        ],
+        "tp": [
+          1,
+          1
+        ],
+        "unknown": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "author_errors": 1,
+      "camera": 3,
+      "pairs": 10,
+      "person": "Honza",
+      "query_reps_per_pair": 4,
+      "ranges": {
+        "fn_pass": [
+          0,
+          0
+        ],
+        "fp": [
+          0,
+          0
+        ],
+        "tp": [
+          1,
+          1
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "author_errors": 1,
+      "camera": 1,
+      "pairs": 10,
+      "person": "Mima",
+      "query_reps_per_pair": 4,
+      "ranges": {
+        "fn_pass": [
+          0,
+          0
+        ],
+        "fp": [
+          0,
+          0
+        ],
+        "tp": [
+          1,
+          1
+        ],
+        "unknown": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "author_errors": 1,
+      "camera": 3,
+      "pairs": 10,
+      "person": "Mima",
+      "query_reps_per_pair": 4,
+      "ranges": {
+        "fn_pass": [
+          0,
+          0
+        ],
+        "fp": [
+          0,
+          0
+        ],
+        "tp": [
+          1,
+          1
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "author_errors": 2,
+      "camera": 1,
+      "pairs": 10,
+      "person": "Vasil",
+      "query_reps_per_pair": 5,
+      "ranges": {
+        "fn_pass": [
+          0,
+          0
+        ],
+        "fp": [
+          0,
+          0
+        ],
+        "tp": [
+          2,
+          2
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "author_errors": 1,
+      "camera": 3,
+      "pairs": 10,
+      "person": "Vasil",
+      "query_reps_per_pair": 4,
+      "ranges": {
+        "fn_pass": [
+          0,
+          0
+        ],
+        "fp": [
+          0,
+          0
+        ],
+        "tp": [
+          1,
+          1
+        ],
+        "unknown": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "camera": 1,
+      "person": "Honza",
+      "reference_rep_ids": [
+        "rehab-Honza-cam1-squat_knee_alignment-57",
+        "rehab-Honza-cam1-squat_knee_alignment-177"
+      ],
+      "reference_spacing": 0.8399925530845
+    },
+    {
+      "camera": 3,
+      "person": "Honza",
+      "reference_rep_ids": [
+        "rehab-Honza-cam3-squat_knee_alignment-15830",
+        "rehab-Honza-cam3-squat_knee_alignment-15967"
+      ],
+      "reference_spacing": 0.9389522243840391
+    },
+    {
+      "camera": 1,
+      "person": "Mima",
+      "reference_rep_ids": [
+        "rehab-Mima-cam1-squat_knee_alignment-76",
+        "rehab-Mima-cam1-squat_knee_alignment-180"
+      ],
+      "reference_spacing": 1.0409447271258274
+    },
+    {
+      "camera": 3,
+      "person": "Mima",
+      "reference_rep_ids": [
+        "rehab-Mima-cam3-squat_knee_alignment-14383",
+        "rehab-Mima-cam3-squat_knee_alignment-14463"
+      ],
+      "reference_spacing": 1.026108844231973
+    },
+    {
+      "camera": 1,
+      "person": "Petra",
+      "reference_rep_ids": [
+        "rehab-Petra-cam1-squat_knee_alignment-94",
+        "rehab-Petra-cam1-squat_knee_alignment-220"
+      ],
+      "reference_spacing": 0.9868017550913297
+    },
+    {
+      "camera": 3,
+      "person": "Petra",
+      "reference_rep_ids": [
+        "rehab-Petra-cam3-squat_knee_alignment-14239",
+        "rehab-Petra-cam3-squat_knee_alignment-14362"
+      ],
+      "reference_spacing": 0.8735947394491062
+    },
+    {
+      "camera": 1,
+      "person": "Terka",
+      "reference_rep_ids": [
+        "rehab-Terka-cam1-squat_knee_alignment-33",
+        "rehab-Terka-cam1-squat_knee_alignment-104"
+      ],
+      "reference_spacing": 0.9307153364911356
+    },
+    {
+      "camera": 3,
+      "person": "Terka",
+      "reference_rep_ids": [
+        "rehab-Terka-cam3-squat_knee_alignment-11080",
+        "rehab-Terka-cam3-squat_knee_alignment-11149"
+      ],
+      "reference_spacing": 0.9159408941324544
+    },
+    {
+      "camera": 1,
+      "person": "Vasil",
+      "reference_rep_ids": [
+        "rehab-Vasil-cam1-squat_knee_alignment-91",
+        "rehab-Vasil-cam1-squat_knee_alignment-166"
+      ],
+      "reference_spacing": 1.6732742458542937
+    },
+    {
+      "camera": 3,
+      "person": "Vasil",
+      "reference_rep_ids": [
+        "rehab-Vasil-cam3-squat_knee_alignment-10491",
+        "rehab-Vasil-cam3-squat_knee_alignment-10537"
+      ],
+      "reference_spacing": 1.368329346787339
+    }
+  ],
+  "reused_comparison": {
+    "baseline": {
+      "coverage": 0.88,
+      "fn_pass": 3,
+      "fp": 0,
+      "gt_fail": 7,
+      "n": 25,
+      "operational_error_recall": 0.2857142857142857,
+      "tp": 2,
+      "unknown": 3
+    },
+    "candidate": {
+      "coverage": 0.96,
+      "fn_pass": 0,
+      "fp": 0,
+      "gt_fail": 7,
+      "n": 25,
+      "operational_error_recall": 1.0,
+      "tp": 7,
+      "unknown": 1
+    }
+  },
+  "selected_threshold": 0.175,
+  "selection": "cue alone: fewest calibration false fails, most detected failures, largest margin, higher threshold",
+  "sensitivity_scope": "Retrospective reuse: each possible correct reference pair within a comparison block. Exclude its two members from that run. Pairs share queries and may use later references.",
+  "source_rows": 61,
+  "status": "post-hoc candidate, exposed people, matched reference labels required"
+}

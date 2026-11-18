@@ -1,0 +1,34 @@
+{
+  "source_id": "stock-pushup",
+  "video_sha256": "052b0e1de94744fcc3183c4f550ca74ca337f86431f5380582abbf3f059d4a18",
+  "pages_manifest_sha256": "0d41cc5e058704b1bedac0cb36356b4542f7d857947f7a7a8a75cb5dd7357e6e",
+  "rubric_sha256": "e1e14a3cb2c4107d95b658246258c1798d8d4e4bca83a90b7d2b8ba491e2df02",
+  "label_type": "model_visual_annotation",
+  "human_verified": false,
+  "review": "One assistant viewed all 12 RGB pages (206 frames). B's published visual count intervals and safe-mode result were known. Labels recorded before running C's experimental scoring on this video. Frames cited below illustrate the judgment, not exact error boundaries.",
+  "reported_view_in_b": "right_side",
+  "observed_camera": "头端偏右的斜侧机位。双手、双肘同时可见，身体纵轴明显朝远处延伸。三个动作来自同一人、同一录像。",
+  "reps": [
+    {
+      "rep": 1, "interval_ms": [880, 3120], "frames": [22, 78],
+      "checks": {
+        "pushup_range": {"verdict": "pass", "confidence": "medium", "evidence_frames": [39, 45, 56, 74, 78], "reason": "近侧肘在下降时明显折叠，胸部降到接近地面，低位连续保持，随后回到手臂伸展位。"},
+        "pushup_trunk_control": {"verdict": "unknown", "confidence": "low", "evidence_frames": [22, 45, 61, 78], "reason": "头端视角下髋部与上身投影挤在一起，宽松上衣遮住髋线，无法判断整次肩髋踝是否一致。"}
+      }
+    },
+    {
+      "rep": 2, "interval_ms": [4480, 7120], "frames": [112, 178],
+      "checks": {
+        "pushup_range": {"verdict": "pass", "confidence": "medium", "evidence_frames": [133, 141, 153, 174, 178], "reason": "由较高支撑位下降，近侧肩落到屈肘附近，胸部贴近地面后再次上推，两臂重新伸展。"},
+        "pushup_trunk_control": {"verdict": "unknown", "confidence": "low", "evidence_frames": [115, 141, 157, 177], "reason": "低位侧腰轮廓和腿在深度方向重叠，髋与肩相对于足踝的折角缺乏可靠侧面参考。"}
+      }
+    },
+    {
+      "rep": 3, "interval_ms": [8080, 11320], "frames": [202, 283],
+      "checks": {
+        "pushup_range": {"verdict": "pass", "confidence": "medium", "evidence_frames": [226, 236, 255, 278, 283], "reason": "可连续看到屈肘下放、低位停留及伸肘上推。低位胸部接近地面，近侧上臂与前臂明显折叠。"},
+        "pushup_trunk_control": {"verdict": "unknown", "confidence": "low", "evidence_frames": [204, 232, 256, 281], "reason": "机位使躯干纵轴缩短，底部与回程均看不清髋中心和踝的同侧连线。"}
+      }
+    }
+  ]
+}

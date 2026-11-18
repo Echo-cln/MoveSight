@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-18",
+  "base_commit": "2946646eea58027a3fb3c48fe761803bfc149570",
+  "python": "3.13.5",
+  "repository_tests_passed": 341,
+  "synthetic_handoff_scenarios": 8,
+  "checks": [
+    "Reference and query IDs disjoint; 25 matched queries recounted from per-rep truth and predictions; 60 alternate reference pairs checked.",
+    "Four camera blocks each run separately with B/C; 36 unique completed side cycles and finals, all 3458 front frames rejected by B.",
+    "All five RGB page hashes, 45 sampled frames, four video members and 339 decoded frames checked.",
+    "All sixteen paired 2D/3D elbow angles independently recomputed with atan2 and matched within 0.0001 degree.",
+    "Floor video: 206 source frames in 12 verified review sheets, 3 reference rep intervals. Label, rubric and file SHA-256 checked.",
+    "Two actual A inference runs on the same locked floor video returned identical per-rep events and numerical check outputs; clocks were local. The normal C replay CLI produced the same 3 rep IDs and final verdicts."
+  ],
+  "files": {
+    "floor_labels.json": "8ed63e29ed55b557c6e77cb207577ac6a19b717ffc3c2e301cc71d56bacf4622",
+    "floor_pages.json": "0d41cc5e058704b1bedac0cb36356b4542f7d857947f7a7a8a75cb5dd7357e6e",
+    "floor_replay.json": "e5e698a5411074f3a6dcc3619986f33fd7359609f03e358e6e432636101924aa",
+    "knees.json": "fbddd08a75d0df20c95fb4d5aacf0da3f92bac3a43673eed6ec6a44d8247fa5e",
+    "personal_knee.json": "a247d7864d96668faeebf7b21172300f9c2307c4b6fac80c93c1b33291019b68",
+    "pushup.json": "f21dee8b8d977ae1a3634a92cacd5ab7772b2f49a6355835140ebdb9312eecfa",
+    "views.json": "32a635e8f12e82d2b76ca90f7a310f902c939a7d94d7d7cb5c2c7ac8cd17533a"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "clip_id": "pose-028",
+  "first": 1071,
+  "last": 1212,
+  "input_3d": {
+    "source_url": "https://zenodo.org/api/records/13305826/files/3d_joints.zip/content",
+    "record": 13305826,
+    "member": "Ex3/PM_031-30fps.npy",
+    "stored_sha256": "334d73ec41da573833c7a2371e3c67577bd2d0fffd504e887ce6840e10d62c98",
+    "member_zip_crc32": "418e8e3e",
+    "archive_bytes": 551298977,
+    "network_bytes_this_extraction": 1049395,
+    "member_bytes": 1358784
+  },
+  "input_2d_sha256": "0de9f1575bb77ef0f4610ff9eee04fa18292caf1aa9f91bfaeb032740fc66365",
+  "fps": 30,
+  "reference": "synchronized motion-capture joint geometry",
+  "rule_prediction": "pass",
+  "frozen_model_reference": "unknown",
+  "sides": {
+    "left": [
+      {
+        "frame": 1150,
+        "projected_deg": 43.53801687516752,
+        "mocap_3d_deg": 39.81535213086036
+      },
+      {
+        "frame": 1151,
+        "projected_deg": 43.03673833330783,
+        "mocap_3d_deg": 39.40173063742674
+      },
+      {
+        "frame": 1152,
+        "projected_deg": 42.67172648931599,
+        "mocap_3d_deg": 39.12474234343635
+      },
+      {
+        "frame": 1153,
+        "projected_deg": 42.474105234900534,
+        "mocap_3d_deg": 38.918223374909495
+      }
+    ],
+    "right": [
+      {
+        "frame": 1150,
+        "projected_deg": 61.88047914481468,
+        "mocap_3d_deg": 42.78757217742217
+      },
+      {
+        "frame": 1151,
+        "projected_deg": 59.66412706369119,
+        "mocap_3d_deg": 42.7192092656649
+      },
+      {
+        "frame": 1152,
+        "projected_deg": 58.0928917809961,
+        "mocap_3d_deg": 42.733016831010474
+      },
+      {
+        "frame": 1153,
+        "projected_deg": 57.10573426721236,
+        "mocap_3d_deg": 42.82965417847488
+      }
+    ]
+  }
+}

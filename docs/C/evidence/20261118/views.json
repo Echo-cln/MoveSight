@@ -1,0 +1,995 @@
+{
+  "coaching_config_sha256": "42f434d27b7c02ff3e6cd9219a5bd0424492c84f85227e7780d395db03f334cd",
+  "motion_version": "0.4.0",
+  "pose_sha256": {
+    "data/public/rehab26/poses/mediapipe/ex6/ex6_Mima_cam1_2d.npy": "b701f60ab123731a9c40d9b9fcebd41fe72f272fc3962d699a3fd39ec823f468",
+    "data/public/rehab26/poses/mediapipe/ex6/ex6_Mima_cam3_2d.npy": "87d6dde6fd23531a199ced1ffb8a202c604ec04d3b5f6c53c4fe62479f75fd73",
+    "data/public/rehab26/poses/mediapipe/ex6/ex6_Vasil_cam1_2d.npy": "95da7a01c9cf2450b74a2a7e3024d4fb12756f0bc5539a6863ca6a916c275efc",
+    "data/public/rehab26/poses/mediapipe/ex6/ex6_Vasil_cam3_2d.npy": "38265aa5f34db5f378b9d9b17ec74a000b78c2f6f6dbc034b2a599685c3a1699"
+  },
+  "scope": "Exposed REHAB26 authors' poses, source role/view adapted locally; production B and C, offline clocks",
+  "selection": "All four complete person/orientation blocks containing the five V0.6 targets, two cameras separately",
+  "source_csv_sha256": "2b431fca60d0f722f47cb5de5844e5ff26203d6881a1cae4991cf79deb40e1e3",
+  "views": [
+    {
+      "author_repetitions_in_block": 10,
+      "b_closures": {},
+      "b_motion_reasons": {
+        "UNSUPPORTED_VIEW": 917
+      },
+      "c_finals": {},
+      "camera": 1,
+      "events": [],
+      "first": 76,
+      "frames": 917,
+      "last": 992,
+      "orientation": "0",
+      "person": "Mima",
+      "relative_view": "front"
+    },
+    {
+      "author_repetitions_in_block": 10,
+      "b_closures": {
+        "completed": 8
+      },
+      "b_motion_reasons": {
+        "INITIAL_POSITION_REQUIRED": 88
+      },
+      "c_finals": {
+        "pass": 5,
+        "unknown": 3
+      },
+      "camera": 3,
+      "events": [
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 6901,
+              "reason": null,
+              "start_ms": 6800,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 6201,
+              "reason": null,
+              "start_ms": 6100,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "e9c99f5b-5ced-5c79-a0cf-6e6475c18de4",
+          "source_first_frame": 180,
+          "source_last_frame": 241,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 9734,
+              "reason": null,
+              "start_ms": 9633,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 9101,
+              "reason": null,
+              "start_ms": 9000,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "7d7dd7ef-08f9-5b26-b597-7e59b964d0eb",
+          "source_first_frame": 267,
+          "source_last_frame": 330,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 12734,
+              "reason": null,
+              "start_ms": 12633,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 12201,
+              "reason": null,
+              "start_ms": 12100,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "7126f8b1-55a2-58fd-bd86-34aaab3b04bc",
+          "source_first_frame": 360,
+          "source_last_frame": 426,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 17133,
+              "reason": "INSUFFICIENT_PHASE_EVIDENCE",
+              "start_ms": 15167,
+              "verdict": "unknown"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 15368,
+              "reason": null,
+              "start_ms": 15267,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "4c72d8ac-da97-5d9f-bc3e-c225f9635bb8",
+          "source_first_frame": 455,
+          "source_last_frame": 514,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 20133,
+              "reason": "INSUFFICIENT_PHASE_EVIDENCE",
+              "start_ms": 18467,
+              "verdict": "unknown"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 18668,
+              "reason": null,
+              "start_ms": 18567,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "55543ed5-291a-5049-aac6-283fde9436b2",
+          "source_first_frame": 554,
+          "source_last_frame": 604,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 22501,
+              "reason": null,
+              "start_ms": 22400,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 21834,
+              "reason": null,
+              "start_ms": 21733,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "a76e8eba-9c8e-500b-a3d2-349878c31c1d",
+          "source_first_frame": 649,
+          "source_last_frame": 723,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 25701,
+              "reason": null,
+              "start_ms": 25600,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 25268,
+              "reason": null,
+              "start_ms": 25167,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "c5a37ed2-409a-5d26-b82d-b41e89206e90",
+          "source_first_frame": 752,
+          "source_last_frame": 817,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 29134,
+              "reason": null,
+              "start_ms": 29033,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 32967,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 28100,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "de43a33f-8fe1-5989-9ff2-b087d1a9da93",
+          "source_first_frame": 843,
+          "source_last_frame": 989,
+          "status": "completed"
+        }
+      ],
+      "first": 76,
+      "frames": 917,
+      "last": 992,
+      "orientation": "0",
+      "person": "Mima",
+      "relative_view": "right_side"
+    },
+    {
+      "author_repetitions_in_block": 10,
+      "b_closures": {},
+      "b_motion_reasons": {
+        "UNSUPPORTED_VIEW": 817
+      },
+      "c_finals": {},
+      "camera": 3,
+      "events": [],
+      "first": 14383,
+      "frames": 817,
+      "last": 15199,
+      "orientation": "90",
+      "person": "Mima",
+      "relative_view": "front"
+    },
+    {
+      "author_repetitions_in_block": 10,
+      "b_closures": {
+        "completed": 9
+      },
+      "b_motion_reasons": {
+        "INITIAL_POSITION_REQUIRED": 64
+      },
+      "c_finals": {
+        "pass": 5,
+        "unknown": 4
+      },
+      "camera": 1,
+      "events": [
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 482868,
+              "reason": null,
+              "start_ms": 482767,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 482468,
+              "reason": null,
+              "start_ms": 482367,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "fd117e50-ea0e-50fb-badf-491e83512a8d",
+          "source_first_frame": 14468,
+          "source_last_frame": 14526,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 485768,
+              "reason": null,
+              "start_ms": 485667,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 487133,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 485033,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "c96aee48-cce8-5952-8c15-c18fa988c6c7",
+          "source_first_frame": 14551,
+          "source_last_frame": 14614,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 488568,
+              "reason": null,
+              "start_ms": 488467,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 489833,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 488000,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "5b6f1035-58d9-562a-b722-1c8d0094e1f0",
+          "source_first_frame": 14640,
+          "source_last_frame": 14695,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 491334,
+              "reason": null,
+              "start_ms": 491233,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 490868,
+              "reason": null,
+              "start_ms": 490767,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "15cd3d97-f446-5200-bb02-200281bb0be0",
+          "source_first_frame": 14720,
+          "source_last_frame": 14770,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 494667,
+              "reason": "INSUFFICIENT_PHASE_EVIDENCE",
+              "start_ms": 493100,
+              "verdict": "unknown"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 493301,
+              "reason": null,
+              "start_ms": 493200,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "86c0b5ac-e13e-5590-91d7-4a841a31c9c3",
+          "source_first_frame": 14793,
+          "source_last_frame": 14840,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 495968,
+              "reason": null,
+              "start_ms": 495867,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 495601,
+              "reason": null,
+              "start_ms": 495500,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "ca50bfe0-ca36-5275-8056-c7e62813ea83",
+          "source_first_frame": 14862,
+          "source_last_frame": 14920,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 498734,
+              "reason": null,
+              "start_ms": 498633,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 498434,
+              "reason": null,
+              "start_ms": 498333,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "829b8774-9cf4-554d-916d-37aaa17ae1b8",
+          "source_first_frame": 14947,
+          "source_last_frame": 15005,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 502468,
+              "reason": null,
+              "start_ms": 502367,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 501568,
+              "reason": null,
+              "start_ms": 501467,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "54979e32-d386-5fdc-8f6a-1c8aabc0c741",
+          "source_first_frame": 15041,
+          "source_last_frame": 15109,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 505201,
+              "reason": null,
+              "start_ms": 505100,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 506233,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 504400,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "34bc65a0-1019-530e-9772-037ce5a0f09c",
+          "source_first_frame": 15132,
+          "source_last_frame": 15187,
+          "status": "completed"
+        }
+      ],
+      "first": 14383,
+      "frames": 817,
+      "last": 15199,
+      "orientation": "90",
+      "person": "Mima",
+      "relative_view": "left_side"
+    },
+    {
+      "author_repetitions_in_block": 11,
+      "b_closures": {},
+      "b_motion_reasons": {
+        "UNSUPPORTED_VIEW": 1182
+      },
+      "c_finals": {},
+      "camera": 1,
+      "events": [],
+      "first": 91,
+      "frames": 1182,
+      "last": 1272,
+      "orientation": "0",
+      "person": "Vasil",
+      "relative_view": "front"
+    },
+    {
+      "author_repetitions_in_block": 11,
+      "b_closures": {
+        "completed": 10
+      },
+      "b_motion_reasons": {
+        "INITIAL_POSITION_REQUIRED": 63
+      },
+      "c_finals": {
+        "pass": 8,
+        "unknown": 2
+      },
+      "camera": 3,
+      "events": [
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 6101,
+              "reason": null,
+              "start_ms": 6000,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 5834,
+              "reason": null,
+              "start_ms": 5733,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "f71f991d-adee-51ac-903c-aade337d26d9",
+          "source_first_frame": 169,
+          "source_last_frame": 217,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 8301,
+              "reason": null,
+              "start_ms": 8200,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 8034,
+              "reason": null,
+              "start_ms": 7933,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "cb8d07cc-7318-59f3-b57e-1fa5ac2cb4e5",
+          "source_first_frame": 235,
+          "source_last_frame": 289,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 15334,
+              "reason": null,
+              "start_ms": 15233,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 15001,
+              "reason": null,
+              "start_ms": 14900,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "9110bcc3-7f2d-559f-976f-a092df317dac",
+          "source_first_frame": 444,
+          "source_last_frame": 499,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 18234,
+              "reason": null,
+              "start_ms": 18133,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 17968,
+              "reason": null,
+              "start_ms": 17867,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "21cd228d-e322-5e20-ba02-40963e4f23d5",
+          "source_first_frame": 533,
+          "source_last_frame": 597,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 24201,
+              "reason": null,
+              "start_ms": 24100,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 23634,
+              "reason": null,
+              "start_ms": 23533,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "798b9684-ab3e-51c8-8287-79d5cc2d863d",
+          "source_first_frame": 703,
+          "source_last_frame": 775,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 28200,
+              "reason": "INSUFFICIENT_PHASE_EVIDENCE",
+              "start_ms": 26833,
+              "verdict": "unknown"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 27034,
+              "reason": null,
+              "start_ms": 26933,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "bec961e3-dec3-59d5-983a-8f16947fbefa",
+          "source_first_frame": 805,
+          "source_last_frame": 846,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 32834,
+              "reason": null,
+              "start_ms": 32733,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 32301,
+              "reason": null,
+              "start_ms": 32200,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "d4eb5cba-ab49-5ec8-ae35-d371854df6ac",
+          "source_first_frame": 963,
+          "source_last_frame": 1046,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 36668,
+              "reason": null,
+              "start_ms": 36567,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 36434,
+              "reason": null,
+              "start_ms": 36333,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "827ad995-3d3b-5c9d-956e-8af11169239d",
+          "source_first_frame": 1087,
+          "source_last_frame": 1150,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 39601,
+              "reason": null,
+              "start_ms": 39500,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 39368,
+              "reason": null,
+              "start_ms": 39267,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "b92c4015-d8d8-58cb-838d-1b7c5dea20e5",
+          "source_first_frame": 1175,
+          "source_last_frame": 1215,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 41268,
+              "reason": null,
+              "start_ms": 41167,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 42233,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 40900,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "2934905c-1712-59a2-8246-382f404b0172",
+          "source_first_frame": 1227,
+          "source_last_frame": 1267,
+          "status": "completed"
+        }
+      ],
+      "first": 91,
+      "frames": 1182,
+      "last": 1272,
+      "orientation": "0",
+      "person": "Vasil",
+      "relative_view": "right_side"
+    },
+    {
+      "author_repetitions_in_block": 10,
+      "b_closures": {},
+      "b_motion_reasons": {
+        "UNSUPPORTED_VIEW": 542
+      },
+      "c_finals": {},
+      "camera": 3,
+      "events": [],
+      "first": 10491,
+      "frames": 542,
+      "last": 11032,
+      "orientation": "90",
+      "person": "Vasil",
+      "relative_view": "front"
+    },
+    {
+      "author_repetitions_in_block": 10,
+      "b_closures": {
+        "completed": 9
+      },
+      "b_motion_reasons": {
+        "INITIAL_POSITION_REQUIRED": 42
+      },
+      "c_finals": {
+        "pass": 3,
+        "unknown": 6
+      },
+      "camera": 1,
+      "events": [
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 351634,
+              "reason": null,
+              "start_ms": 351533,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 352467,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 351300,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "5f5974cf-b0d0-5c00-97aa-9fc8468dab38",
+          "source_first_frame": 10539,
+          "source_last_frame": 10574,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 353201,
+              "reason": null,
+              "start_ms": 353100,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 354067,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 352867,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "b378142b-ac23-59c5-85a1-1d48bad8536d",
+          "source_first_frame": 10586,
+          "source_last_frame": 10622,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 355568,
+              "reason": null,
+              "start_ms": 355467,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 356500,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 355167,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "e1679950-0aef-51b1-9c7a-974766a887ae",
+          "source_first_frame": 10655,
+          "source_last_frame": 10695,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 357501,
+              "reason": null,
+              "start_ms": 357400,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 358600,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 357100,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "a43b9fe9-f960-5d54-9300-23fa43feb0b6",
+          "source_first_frame": 10713,
+          "source_last_frame": 10758,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 360167,
+              "reason": "INSUFFICIENT_PHASE_EVIDENCE",
+              "start_ms": 359300,
+              "verdict": "unknown"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 359501,
+              "reason": null,
+              "start_ms": 359400,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "d3797af7-9680-54c5-bbac-920b0cbbc7c1",
+          "source_first_frame": 10779,
+          "source_last_frame": 10805,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 361068,
+              "reason": null,
+              "start_ms": 360967,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 360834,
+              "reason": null,
+              "start_ms": 360733,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "03d9c43e-d426-5e95-b8ae-de37e4aa35cf",
+          "source_first_frame": 10819,
+          "source_last_frame": 10861,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 363168,
+              "reason": null,
+              "start_ms": 363067,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 362968,
+              "reason": null,
+              "start_ms": 362867,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "dc37482a-6256-52f7-bae9-0570ce468071",
+          "source_first_frame": 10883,
+          "source_last_frame": 10925,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 365201,
+              "reason": null,
+              "start_ms": 365100,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 365034,
+              "reason": null,
+              "start_ms": 364933,
+              "verdict": "pass"
+            }
+          ],
+          "overall": "pass",
+          "rep_id": "0d331e1b-ce3d-5792-9bb2-40762849fb59",
+          "source_first_frame": 10945,
+          "source_last_frame": 10980,
+          "status": "completed"
+        },
+        {
+          "checks": [
+            {
+              "check_id": "squat_depth",
+              "end_ms": 366701,
+              "reason": null,
+              "start_ms": 366600,
+              "verdict": "pass"
+            },
+            {
+              "check_id": "squat_torso_control",
+              "end_ms": 367600,
+              "reason": "UNSTABLE_BASELINE",
+              "start_ms": 366367,
+              "verdict": "unknown"
+            }
+          ],
+          "overall": "unknown",
+          "rep_id": "8965b664-1a6b-5d87-a776-79d92855a250",
+          "source_first_frame": 10991,
+          "source_last_frame": 11028,
+          "status": "completed"
+        }
+      ],
+      "first": 10491,
+      "frames": 542,
+      "last": 11032,
+      "orientation": "90",
+      "person": "Vasil",
+      "relative_view": "left_side"
+    }
+  ]
+}
