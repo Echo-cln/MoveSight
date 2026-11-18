@@ -1,0 +1,152 @@
+{
+  "source": "https://www.kaggle.com/datasets/mohamadashrafsalama/pushup",
+  "dataset": "mohamadashrafsalama/pushup",
+  "version": 1,
+  "license": "CC BY-NC-SA 4.0",
+  "participant_ids": "Unavailable in the file metadata.",
+  "selection": "Initial: one-third and two-thirds ranks in each of three filename groups (correct, wrong numeric, wrong prefixed). Discovery: first, quarter, middle, three-quarter and last ranks of the wrong prefixed group. Within-group order is numeric.",
+  "review": "Single-model visual screen from source RGB before pose scoring; zero-based decoded frames. Overall author folders are retained in member names. The two scored controls have separate item-level observations; the other nine received eligibility screening only.",
+  "clips": [
+    {
+      "clip": "50aa889eb",
+      "member": "Correct sequence/Copy of push up 113.mp4",
+      "bytes": 78732,
+      "sha256": "33398e7546f01668c14f6b463156df1bfcb9bad2dedfeb89cb2a8fd6ec240e6b",
+      "round": "initial",
+      "screen": "side_floor_control",
+      "note": "Visible palm and foot support through descent and return. The chest descends with clear elbow flexion.",
+      "head_side": "right",
+      "roi": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "reviewed_rep": {
+        "first": 4,
+        "visual_bottom": 34,
+        "last": 64,
+        "range": "pass",
+        "trunk": "unknown",
+        "visual_evidence_frames": [
+          9,
+          28,
+          36,
+          42,
+          63
+        ]
+      }
+    },
+    {
+      "clip": "ecde2ad4c",
+      "member": "Correct sequence/Copy of push up 144.mp4",
+      "bytes": 99637,
+      "sha256": "9e7ae7cffe031d0bb61b76bc065f0362a7b9f7ded8da4ed0162ad473eac1118e",
+      "round": "initial",
+      "screen": "oblique",
+      "note": "Camera is oblique, with the shoulders at different projected distances from the lens."
+    },
+    {
+      "clip": "28114088e",
+      "member": "Wrong sequence/8.mp4",
+      "bytes": 232153,
+      "sha256": "86e06da20f1cbd4bc9291e3ff3a309df5deaf87eeb2441717fe22eed975c7593",
+      "round": "initial",
+      "screen": "support_changes",
+      "note": "Knees or thighs reach the floor and contribute to the ascent."
+    },
+    {
+      "clip": "514bda568",
+      "member": "Wrong sequence/16.mp4",
+      "bytes": 248980,
+      "sha256": "a8d1dca38a6636d16f0d8e7cfc0326226e75f9bc5801835f54bcc3938628f5a7",
+      "round": "initial",
+      "screen": "support_changes",
+      "note": "The knees support the ascent; the room and framing also recur in 28114088e."
+    },
+    {
+      "clip": "db8c6e402",
+      "member": "Wrong sequence/Copy of push up 81.mp4",
+      "bytes": 193627,
+      "sha256": "67d5c4c422da284197ea68e0f0f00b64d1a764efaf24816b867ab80184f5fe70",
+      "round": "initial",
+      "screen": "support_changes",
+      "note": "Thighs or pelvis rest on the ground near reversal."
+    },
+    {
+      "clip": "b8cb1d800",
+      "member": "Wrong sequence/Copy of push up 152.mp4",
+      "bytes": 100546,
+      "sha256": "9bd5f3cba72097ffc42145cbe6a2200ccbc6974276e2de113a27cea746eacc65",
+      "round": "initial",
+      "screen": "severity_or_support_unclear",
+      "note": "Marked hip and thigh descent with flexed knees and possible floor contact. Mild unsupported sag cannot be established."
+    },
+    {
+      "clip": "f3948d001",
+      "member": "Wrong sequence/Copy of push up 36.mp4",
+      "bytes": 159289,
+      "sha256": "1b14b60be6ed551259d62aa4a963de7bb22387e7915f2a8857f48905bed7ff13",
+      "round": "discovery",
+      "screen": "variant_oblique",
+      "note": "Oblique camera and fingertip hand support."
+    },
+    {
+      "clip": "711ce0f46",
+      "member": "Wrong sequence/Copy of push up 56.mp4",
+      "bytes": 91904,
+      "sha256": "d07da9efe843ee91d86517318eae3bd6dde62d857e047f15e772d0723b8812e3",
+      "round": "discovery",
+      "screen": "feet_out_of_frame",
+      "note": "The ankles and feet are cropped out."
+    },
+    {
+      "clip": "0e866d6da",
+      "member": "Wrong sequence/Copy of push up 108.mp4",
+      "bytes": 152762,
+      "sha256": "1201a71e74b64cdc144fa3398068285c6618ab68bba6e4ed4a08dea5dd529f5c",
+      "round": "discovery",
+      "screen": "support_changes",
+      "note": "The knees are down during the ascent. Room, clothes and viewpoint also recur in 50aa889eb."
+    },
+    {
+      "clip": "54a915ac5",
+      "member": "Wrong sequence/Copy of push up 155.mp4",
+      "bytes": 77678,
+      "sha256": "be26a742674c34ff759c1d56ee88f907ca0a55075849503587ba414c6b7a01f9",
+      "round": "discovery",
+      "screen": "side_floor_control",
+      "note": "The pelvis remains visibly high during reversal; the elbows bend. The range boundary is ambiguous.",
+      "head_side": "right",
+      "roi": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "reviewed_rep": {
+        "first": 1,
+        "visual_bottom": 30,
+        "last": 54,
+        "range": "unknown",
+        "trunk": "pike",
+        "visual_evidence_frames": [
+          15,
+          27,
+          31,
+          37,
+          50
+        ]
+      }
+    },
+    {
+      "clip": "f9a6d4c26",
+      "member": "Wrong sequence/Copy of push up 198.mp4",
+      "bytes": 132757,
+      "sha256": "6180d8f7346f5b9e1103f83971346f49dac228da8d5750cc528225826e51161c",
+      "round": "discovery",
+      "screen": "feet_obscured",
+      "note": "A graphic covers the lower legs or foot contact in this framing."
+    }
+  ]
+}
