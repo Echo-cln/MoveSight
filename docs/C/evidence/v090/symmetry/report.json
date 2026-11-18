@@ -1,0 +1,1378 @@
+{
+  "additional_camera_subjects": {
+    "baseline": {
+      "reasons": {
+        "BORDERLINE_OR_UNSTABLE_EVIDENCE": 4,
+        "FRONTAL_FEATURES_DISAGREE": 28,
+        "INSUFFICIENT_ANGLE_CONFIRMATION": 1
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 7
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 20
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 6
+        }
+      }
+    },
+    "by_person": {
+      "5": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 1,
+            "FRONTAL_FEATURES_DISAGREE": 6,
+            "INSUFFICIENT_ANGLE_CONFIRMATION": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "people": [
+          "5"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "queries": 8
+      },
+      "6": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "people": [
+          "6"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "queries": 8
+      },
+      "8": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 2,
+            "FRONTAL_FEATURES_DISAGREE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 7
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "people": [
+          "8"
+        ],
+        "personal": {
+          "reasons": {
+            "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 1,
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 6
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "queries": 8
+      },
+      "9": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 1,
+            "FRONTAL_FEATURES_DISAGREE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 9
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "9"
+        ],
+        "personal": {
+          "reasons": {
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 5
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 5
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 9
+      }
+    },
+    "people": [
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "personal": {
+      "reasons": {
+        "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 1,
+        "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 11,
+        "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 16
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 1,
+          "unknown": 6
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 4,
+          "unknown": 16
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 6
+        }
+      }
+    },
+    "queries": 33
+  },
+  "exposed_pm126": {
+    "baseline": {
+      "reasons": {
+        "FRONTAL_FEATURES_DISAGREE": 6,
+        "INSUFFICIENT_ANGLE_CONFIRMATION": 1
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 1,
+          "unknown": 7
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "by_person": {
+      "7": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 6,
+            "INSUFFICIENT_ANGLE_CONFIRMATION": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "7"
+        ],
+        "personal": {
+          "reasons": {
+            "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 1,
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 5
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 2,
+              "unknown": 6
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 8
+      }
+    },
+    "people": [
+      "7"
+    ],
+    "personal": {
+      "reasons": {
+        "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 1,
+        "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 5
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 2,
+          "unknown": 6
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "queries": 8
+  },
+  "new_camera_subjects": {
+    "baseline": {
+      "reasons": {
+        "BORDERLINE_OR_UNSTABLE_EVIDENCE": 8,
+        "FRONTAL_FEATURES_DISAGREE": 28,
+        "INSUFFICIENT_ANGLE_CONFIRMATION": 3
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 31
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 8
+        }
+      }
+    },
+    "by_person": {
+      "1": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 15
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 15
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "1"
+        ],
+        "personal": {
+          "reasons": {
+            "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 2,
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 4,
+            "MATCHED_DEPTH_TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 7,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 15
+      },
+      "2": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 5,
+            "INSUFFICIENT_ANGLE_CONFIRMATION": 3
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "2"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 8
+      },
+      "3": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "3"
+        ],
+        "personal": {
+          "reasons": {
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 4,
+            "MATCHED_DEPTH_TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 5
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 8
+      },
+      "4": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            }
+          }
+        },
+        "people": [
+          "4"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            }
+          }
+        },
+        "queries": 8
+      }
+    },
+    "people": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "personal": {
+      "reasons": {
+        "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 2,
+        "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 8,
+        "MATCHED_DEPTH_TRACKING_GAP": 2,
+        "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 16
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 10,
+          "unknown": 20
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 8
+        }
+      }
+    },
+    "queries": 39
+  },
+  "rehab_previous_eight": {
+    "baseline": {
+      "reasons": {
+        "BORDERLINE_OR_UNSTABLE_EVIDENCE": 12,
+        "FRONTAL_FEATURES_DISAGREE": 56,
+        "INSUFFICIENT_ANGLE_CONFIRMATION": 4
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 7
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 51
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 14
+        }
+      }
+    },
+    "by_person": {
+      "1": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 15
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 15
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "1"
+        ],
+        "personal": {
+          "reasons": {
+            "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 2,
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 4,
+            "MATCHED_DEPTH_TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 7,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 15
+      },
+      "2": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 5,
+            "INSUFFICIENT_ANGLE_CONFIRMATION": 3
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "2"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 8
+      },
+      "3": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "3"
+        ],
+        "personal": {
+          "reasons": {
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 4,
+            "MATCHED_DEPTH_TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 3,
+              "unknown": 5
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 8
+      },
+      "4": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            }
+          }
+        },
+        "people": [
+          "4"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 8
+            }
+          }
+        },
+        "queries": 8
+      },
+      "5": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 1,
+            "FRONTAL_FEATURES_DISAGREE": 6,
+            "INSUFFICIENT_ANGLE_CONFIRMATION": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "people": [
+          "5"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "queries": 8
+      },
+      "6": {
+        "baseline": {
+          "reasons": {
+            "FRONTAL_FEATURES_DISAGREE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "people": [
+          "6"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            }
+          }
+        },
+        "queries": 8
+      },
+      "8": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 2,
+            "FRONTAL_FEATURES_DISAGREE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 7
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "people": [
+          "8"
+        ],
+        "personal": {
+          "reasons": {
+            "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 1,
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 1,
+              "unknown": 6
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 1
+            }
+          }
+        },
+        "queries": 8
+      },
+      "9": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 1,
+            "FRONTAL_FEATURES_DISAGREE": 8
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 9
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "9"
+        ],
+        "personal": {
+          "reasons": {
+            "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 5
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 4,
+              "unknown": 5
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 9
+      }
+    },
+    "people": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "personal": {
+      "reasons": {
+        "BORDERLINE_OR_UNOBSERVED_RESIDUAL": 3,
+        "INSUFFICIENT_MATCHED_DEPTH_COVERAGE": 19,
+        "MATCHED_DEPTH_TRACKING_GAP": 2,
+        "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 32
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 1,
+          "unknown": 6
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 14,
+          "unknown": 36
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 14
+        }
+      }
+    },
+    "queries": 72
+  },
+  "ui_prmd_constructed_front": {
+    "baseline": {
+      "reasons": {
+        "BORDERLINE_OR_UNSTABLE_EVIDENCE": 2,
+        "DEGENERATE_FRONTAL_REFERENCE": 10,
+        "INSUFFICIENT_ANGLE_CONFIRMATION": 1,
+        "INSUFFICIENT_LOADED_EVIDENCE": 3,
+        "TRACKING_GAP": 5
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 1,
+          "pass": 0,
+          "unknown": 13
+        },
+        "pass": {
+          "fail": 2,
+          "pass": 0,
+          "unknown": 8
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "by_person": {
+      "s01": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 1,
+            "DEGENERATE_FRONTAL_REFERENCE": 1,
+            "TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 1,
+              "pass": 0,
+              "unknown": 1
+            },
+            "pass": {
+              "fail": 2,
+              "pass": 0,
+              "unknown": 2
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "s01"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 6
+      },
+      "s02": {
+        "baseline": {
+          "reasons": {
+            "DEGENERATE_FRONTAL_REFERENCE": 4,
+            "INSUFFICIENT_LOADED_EVIDENCE": 1,
+            "TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 6
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "s02"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 6
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 6
+      },
+      "s03": {
+        "baseline": {
+          "reasons": {
+            "DEGENERATE_FRONTAL_REFERENCE": 3,
+            "INSUFFICIENT_ANGLE_CONFIRMATION": 1,
+            "INSUFFICIENT_LOADED_EVIDENCE": 1,
+            "TRACKING_GAP": 1
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "s03"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 6
+      },
+      "s04": {
+        "baseline": {
+          "reasons": {
+            "BORDERLINE_OR_UNSTABLE_EVIDENCE": 1,
+            "DEGENERATE_FRONTAL_REFERENCE": 2,
+            "INSUFFICIENT_LOADED_EVIDENCE": 1,
+            "TRACKING_GAP": 2
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "people": [
+          "s04"
+        ],
+        "personal": {
+          "reasons": {
+            "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 6
+          },
+          "reference_then_prediction": {
+            "fail": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 4
+            },
+            "unknown": {
+              "fail": 0,
+              "pass": 0,
+              "unknown": 0
+            }
+          }
+        },
+        "queries": 6
+      }
+    },
+    "people": [
+      "s01",
+      "s02",
+      "s03",
+      "s04"
+    ],
+    "personal": {
+      "reasons": {
+        "TWO_CONFIRMED_REFERENCES_UNAVAILABLE": 24
+      },
+      "reference_then_prediction": {
+        "fail": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 14
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 10
+        },
+        "unknown": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "queries": 24
+  }
+}

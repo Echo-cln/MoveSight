@@ -52,12 +52,11 @@ def score(xy, xyz_h, first, cfg, *, width=None):
     return {"previous": old, "candidate": candidate, "agreement_guard": guarded, "reference_3d": reference}
 
 
-def rehab(cfg):
+def rehab_segments():
     lock = json.loads((EVIDENCE/"v080/symmetry_sources.json").read_text(encoding="utf8"))
     segment_file = verify(REHAB/"Segmentation.csv", "72c70bc7e56eafb132452a850f7a56d21c3cb4a602bab1e98370f9b606567100")
     with segment_file.open(encoding="utf-8-sig", newline="") as stream:
         segments = list(csv.DictReader(stream, delimiter=";"))
-    rows = []
     for recording in ("PM_126", *RECORDINGS, *REMAINING):
         known = recording == "PM_126"
         ids = (16,21,17,22,18,23)
@@ -76,16 +75,17 @@ def rehab(cfg):
             if s["video_id"] != recording or s["cam17_orientation"] != "front" or s["mocap_erroneous"] != "0":
                 continue
             rep = int(s["repetition_number"])
-            if known and rep in (1,2):
-                continue
             first, last = int(s["first_frame"]), int(s["last_frame"])
             if not 0 <= first <= last < len(xy):
                 raise ValueError("Source frame range outside recording")
-            result = score(xy[first:last+1, ids], xyz[first:last+1, ids], first, cfg)
             group = "exposed_pm126" if known else ("additional_camera_subjects" if recording in REMAINING else "new_camera_subjects")
-            rows.append(dict(group=group, recording=recording,
-                             person=s["person_id"], rep=rep, first=first, last=last, **result))
-    return rows
+            meta = dict(group=group, recording=recording, person=s["person_id"], rep=rep, first=first, last=last)
+            yield meta, xy[first:last+1, ids], xyz[first:last+1, ids]
+
+
+def rehab(cfg):
+    return [dict(meta, **score(xy, xyz, meta["first"], cfg)) for meta, xy, xyz in rehab_segments()
+            if meta["group"] != "exposed_pm126" or meta["rep"] not in (1, 2)]
 
 
 def ec3d(cfg):
