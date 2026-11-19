@@ -367,6 +367,160 @@
     }
   },
   "supplementary": {
+    "pushup_trunk_expert_fms_keyframes": {
+      "methods": {
+        "left": {
+          "classes": {
+            "fail": {
+              "f1": 0.0,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 4,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 0.7272727272727273,
+              "fn_including_abstention": 0,
+              "fp": 3,
+              "n": 4,
+              "precision": 0.5714285714285714,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 3,
+              "unknown": 1
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.875,
+          "known": 8,
+          "macro_f1": 0.36363636363636365
+        },
+        "primary": {
+          "classes": {
+            "fail": {
+              "f1": 0.0,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 4,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 2,
+              "unknown": 2
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.75,
+          "known": 8,
+          "macro_f1": 0.4
+        },
+        "right": {
+          "classes": {
+            "fail": {
+              "f1": 0.0,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 4,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 2,
+              "unknown": 2
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.75,
+          "known": 8,
+          "macro_f1": 0.4
+        },
+        "view_and_support": {
+          "classes": {
+            "fail": {
+              "f1": 0.0,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 4,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 2,
+              "unknown": 2
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.75,
+          "known": 8,
+          "macro_f1": 0.4
+        }
+      },
+      "scope": "Eight expert FMS images. All show anatomically side-on palm/toe support. A one-frame geometric trunk angle confronts a generic alignment grade. Direction, severity and whole-repetition motion are not labeled.",
+      "source": "fms_trunk_frames.json"
+    },
     "pushup_trunk_external_fallback": {
       "blocks": {
         "external": {
@@ -551,6 +705,342 @@
       "meets_numeric_target_in_this_panel": true,
       "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",
       "source": "external_floor_hips.json"
+    },
+    "squat_depth_expert_kinect_episodes": {
+      "methods": {
+        "cycle": {
+          "consensus": {
+            "all_repetitions": 8,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.5,
+                "abstentions": 2,
+                "f1": 0.6666666666666666,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 0.5,
+                "support": 4
+              },
+              "pass": {
+                "abstention_rate": 0.25,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "support": 4
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 2,
+                "unknown": 2
+              },
+              "pass": {
+                "pass": 3,
+                "unknown": 1
+              },
+              "unknown": {}
+            },
+            "coverage": 0.625,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 10.033379,
+            "known_reference": 8,
+            "macro_f1": 0.7619047619047619,
+            "rejected_known": 3,
+            "subjects": 8,
+            "unknown_reference": 0,
+            "wrong_pass": 0
+          },
+          "left": {
+            "all_repetitions": 8,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 1.0,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4
+              },
+              "pass": {
+                "abstention_rate": 0.25,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "support": 4
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 4
+              },
+              "pass": {
+                "pass": 3,
+                "unknown": 1
+              },
+              "unknown": {}
+            },
+            "coverage": 0.875,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 10.033379,
+            "known_reference": 8,
+            "macro_f1": 0.9285714285714286,
+            "rejected_known": 1,
+            "subjects": 8,
+            "unknown_reference": 0,
+            "wrong_pass": 0
+          },
+          "primary": {
+            "all_repetitions": 8,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 1.0,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4
+              },
+              "pass": {
+                "abstention_rate": 0.25,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "support": 4
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 4
+              },
+              "pass": {
+                "pass": 3,
+                "unknown": 1
+              },
+              "unknown": {}
+            },
+            "coverage": 0.875,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 10.033379,
+            "known_reference": 8,
+            "macro_f1": 0.9285714285714286,
+            "rejected_known": 1,
+            "subjects": 8,
+            "unknown_reference": 0,
+            "wrong_pass": 0
+          },
+          "right": {
+            "all_repetitions": 8,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.5,
+                "abstentions": 2,
+                "f1": 0.6666666666666666,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 0.5,
+                "support": 4
+              },
+              "pass": {
+                "abstention_rate": 0.25,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "support": 4
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 2,
+                "unknown": 2
+              },
+              "pass": {
+                "pass": 3,
+                "unknown": 1
+              },
+              "unknown": {}
+            },
+            "coverage": 0.625,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 10.033379,
+            "known_reference": 8,
+            "macro_f1": 0.7619047619047619,
+            "rejected_known": 3,
+            "subjects": 8,
+            "unknown_reference": 0,
+            "wrong_pass": 0
+          }
+        },
+        "keyframe": {
+          "consensus": {
+            "classes": {
+              "fail": {
+                "f1": 0.8888888888888888,
+                "fn_including_abstention": 0,
+                "fp": 1,
+                "n": 4,
+                "precision": 0.8,
+                "recall": 1.0,
+                "tp": 4,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.8571428571428571,
+                "fn_including_abstention": 1,
+                "fp": 0,
+                "n": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "tp": 3,
+                "unknown": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 4
+              },
+              "pass": {
+                "fail": 1,
+                "pass": 3
+              },
+              "unknown": {}
+            },
+            "coverage": 1.0,
+            "known": 8,
+            "macro_f1": 0.873015873015873
+          },
+          "left": {
+            "classes": {
+              "fail": {
+                "f1": 0.8888888888888888,
+                "fn_including_abstention": 0,
+                "fp": 1,
+                "n": 4,
+                "precision": 0.8,
+                "recall": 1.0,
+                "tp": 4,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.8571428571428571,
+                "fn_including_abstention": 1,
+                "fp": 0,
+                "n": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "tp": 3,
+                "unknown": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 4
+              },
+              "pass": {
+                "fail": 1,
+                "pass": 3
+              },
+              "unknown": {}
+            },
+            "coverage": 1.0,
+            "known": 8,
+            "macro_f1": 0.873015873015873
+          },
+          "primary": {
+            "classes": {
+              "fail": {
+                "f1": 0.8888888888888888,
+                "fn_including_abstention": 0,
+                "fp": 1,
+                "n": 4,
+                "precision": 0.8,
+                "recall": 1.0,
+                "tp": 4,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.8571428571428571,
+                "fn_including_abstention": 1,
+                "fp": 0,
+                "n": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "tp": 3,
+                "unknown": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 4
+              },
+              "pass": {
+                "fail": 1,
+                "pass": 3
+              },
+              "unknown": {}
+            },
+            "coverage": 1.0,
+            "known": 8,
+            "macro_f1": 0.873015873015873
+          },
+          "right": {
+            "classes": {
+              "fail": {
+                "f1": 0.8888888888888888,
+                "fn_including_abstention": 0,
+                "fp": 1,
+                "n": 4,
+                "precision": 0.8,
+                "recall": 1.0,
+                "tp": 4,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.8571428571428571,
+                "fn_including_abstention": 1,
+                "fp": 0,
+                "n": 4,
+                "precision": 1.0,
+                "recall": 0.75,
+                "tp": 3,
+                "unknown": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 4
+              },
+              "pass": {
+                "fail": 1,
+                "pass": 3
+              },
+              "unknown": {}
+            },
+            "coverage": 1.0,
+            "known": 8,
+            "macro_f1": 0.873015873015873
+          }
+        }
+      },
+      "scope": "Native side-sensor complete second episodes in eight different people outside fitting. Four clear shallow and four expert normal selected by rating and compressed size. Figures on single frames and on complete episodes are separate.",
+      "source": "fms_timed_depth.json"
     },
     "squat_depth_previous_unadjusted_height": {
       "all_repetitions": 32,

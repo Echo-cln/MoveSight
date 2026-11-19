@@ -169,7 +169,10 @@ def header(data, pos=0):
     return kind, packed, extra, p, end
 
 
-def archive_index(cache):
+def archive_index(
+    cache,
+    filename_pattern=rb"FMS-Keyframes/m01/(side_s\d{2}_m01_\d{14}_e\d+_i\d+_r\d+\.jpg)",
+):
     def take(a, b):
         return obtain(cache / "ranges" / f"{a}-{b}.bin", KEYFRAMES, SIZE, (a, b))
 
@@ -201,9 +204,7 @@ def archive_index(cache):
             raise ValueError("Unsupported quick-open record")
         kind, nbytes, _, _, nheader = header(data)
         if kind == 2:
-            m = re.search(
-                rb"FMS-Keyframes/m01/(side_s\d{2}_m01_\d{14}_e\d+_i\d+_r\d+\.jpg)", data
-            )
+            m = re.search(filename_pattern, data)
             if m:
                 start = quick - distance
                 name = m[1].decode("ascii")
@@ -229,6 +230,21 @@ def net_bytes(ranges):
         length += max(0, b - max(a, stop + 1) + 1)
         stop = max(stop, b)
     return length
+
+
+def extract_rar_member(path, file_id, archive_size, bounds, header_sha, member_name):
+    data = obtain(path, file_id, archive_size, tuple(bounds))
+    kind, packed, _, _, used = header(data)
+    if kind != 2 or used + packed != len(data) or digest(data[:used]) != header_sha:
+        raise ValueError("Original member differs from the quick-open header")
+    small = (
+        SIG + minimal_block(bytes([1, 0, 0])) + data + minimal_block(bytes([5, 4, 0]))
+    )
+    # The RAR5 reader seeks during decompression, including on Windows.
+    with TemporaryDirectory() as tmp:
+        archive = Path(tmp) / "selected.rar"
+        archive.write_bytes(small)
+        return tar_output(archive, member_name), digest(data)
 
 
 def fetch(cache, out, initial=None):
@@ -299,28 +315,20 @@ def fetch(cache, out, initial=None):
 
     def extract(entry):
         row, start, end, hdr = entry
-        data = obtain(
-            cache / "ranges" / f"{start}-{end}.bin", KEYFRAMES, SIZE, (start, end)
+        jpg, packed_sha = extract_rar_member(
+            cache / "ranges" / f"{start}-{end}.bin",
+            KEYFRAMES,
+            SIZE,
+            (start, end),
+            digest(hdr),
+            "FMS-Keyframes/m01/" + row["image"],
         )
-        if not data.startswith(hdr):
-            raise ValueError("Original member header differs from the publisher index")
-        small = (
-            SIG
-            + minimal_block(bytes([1, 0, 0]))
-            + data
-            + minimal_block(bytes([5, 4, 0]))
-        )
-        # The RAR5 reader seeks during decoding, including on Windows.
-        with TemporaryDirectory() as tmp:
-            archive = Path(tmp) / "selected.rar"
-            archive.write_bytes(small)
-            jpg = tar_output(archive, "FMS-Keyframes/m01/" + row["image"])
         if not jpg.startswith(b"\xff\xd8") or not jpg.endswith(b"\xff\xd9"):
             raise ValueError("Expected a complete JPG")
         path = cache / "images" / row["image"]
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(jpg)
-        return (start, end), digest(data), digest(jpg)
+        return (start, end), packed_sha, digest(jpg)
 
     with ThreadPoolExecutor(3) as pool:
         for (row, _, _, _), (bounds, hsh, jpgsha) in zip(

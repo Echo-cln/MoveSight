@@ -118,6 +118,8 @@ def build(base=BASE):
     torso = read(e / "knee_torso.json")["torso"]["ui_native_pitch"]
     scan_replay = read(e / "move4d_public_torso.json")
     external_hips = read(e / "external_floor_hips.json")
+    timed_fms = read(e / "fms_timed_depth.json")
+    trunk_fms = read(e / "fms_trunk_frames.json")
     posture = read(e / "fms_posture_features.json")
     optical_transfer = read(e / "vicon_angle_transfer.json")
     sym = read(e / "symmetry_fit.json")
@@ -336,6 +338,16 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "squat_depth_expert_kinect_episodes": {
+                "source": "fms_timed_depth.json",
+                "scope": "Native side-sensor complete second episodes in eight different people outside fitting. Four clear shallow and four expert normal selected by rating and compressed size. Figures on single frames and on complete episodes are separate.",
+                "methods": timed_fms["metrics"],
+            },
+            "pushup_trunk_expert_fms_keyframes": {
+                "source": "fms_trunk_frames.json",
+                "scope": "Eight expert FMS images. All show anatomically side-on palm/toe support. A one-frame geometric trunk angle confronts a generic alignment grade. Direction, severity and whole-repetition motion are not labeled.",
+                "methods": trunk_fms["metrics"],
+            },
             "squat_depth_previous_unadjusted_height": previous_depth,
             "squat_depth_unseen_expert_keyframes": {
                 "source": "fms_confirmed_depth.json",

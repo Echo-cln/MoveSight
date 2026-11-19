@@ -112,6 +112,81 @@ class EffectivenessReportTests(unittest.TestCase):
             {"unknown": 3, "pass": 5, "fail": 5},
         )
 
+    def test_timed_fms_selection_clocks_and_multisubject_depth(self):
+        base = ROOT / "docs/C/evidence/effectiveness"
+
+        def read_fms(name):
+            return json.loads((base / (name + ".json")).read_bytes())
+
+        timed = read_fms("fms_timed_depth")
+        sources = read_fms("fms_timed_sources")
+        inventory = read_fms("fms_motion_inventory")
+        queries = {
+            (r["person"], r["image"]): r
+            for r in sources["rows"]
+            if r["task"] == "squat_expert"
+        }
+        fit_people = set(read_fms("fms_depth_band")["people"])
+        self.assertEqual(len(queries), 8)
+        self.assertFalse(fit_people & {p for p, _ in queries})
+        self.assertEqual(
+            sum(r["member"]["bytes"] for r in sources["rows"]),
+            sources["new_source_bytes"],
+        )
+        self.assertEqual(
+            inventory["counts"]["m11_reference"], {"pass": 115, "fail": 22}
+        )
+        self.assertEqual(len(inventory["counts"]["m11_error_people"]), 11)
+        for r in timed["rows"]:
+            agreed = queries.pop((r["person"], r["image"]))
+            self.assertEqual(agreed["reference"], r["reference"])
+            self.assertEqual(
+                r["ids"][r["episode_index_one_based"] - 1], r["take_frame"]
+            )
+            self.assertEqual(len(set(r["timestamp_usec"])), len(r["ids"]))
+            self.assertEqual(r["timestamp_usec"], sorted(r["timestamp_usec"]))
+            self.assertTrue(r["identity_constant"] and r["exact_native_keyframe_match"])
+        self.assertFalse(queries)
+        known = timed["metrics"]["cycle"]["primary"]
+        self.assertEqual(
+            (known["subjects"], known["false_positive"], known["rejected_known"]),
+            (8, 0, 1),
+        )
+        self.assertEqual(known["confusion"]["fail"], {"fail": 4})
+        screen = read_fms("fms_knee_screen")
+        self.assertEqual(
+            {r["person"] for r in screen["rows"]}, {r["person"] for r in timed["rows"]}
+        )
+        self.assertTrue(
+            all(
+                len(r["timestamp_usec"]) == len(r["signed_difference_deg"])
+                for r in screen["rows"]
+            )
+        )
+
+    def test_trunk_fms_pairs_the_original_camera_and_retains_abstentions(self):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        frames = json.loads((base / "fms_trunk_frames.json").read_bytes())
+        index = json.loads((base / "fms_trunk_frame_index.json").read_bytes())
+        archived = {r["image"]: r for r in index["selected_keyframes"]}
+        self.assertEqual(len({r["person"] for r in frames["rows"]}), 8)
+        for r in frames["rows"]:
+            expected = archived.pop(r["image"])
+            self.assertEqual(
+                (expected["source_view"], expected["image_sha256"]),
+                ("front", r["visual"]["image_sha256"]),
+            )
+            self.assertEqual(r["reference"], expected["reference"])
+        self.assertFalse(archived)
+        self.assertEqual(
+            frames["metrics"]["view_and_support"]["confusion"],
+            {
+                "fail": {"pass": 2, "unknown": 2},
+                "pass": {"pass": 4},
+                "unknown": {},
+            },
+        )
+
     def test_continuous_calibration_excludes_the_person_and_retains_every_reference(
         self,
     ):

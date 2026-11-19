@@ -1,0 +1,397 @@
+{
+  "metrics": {
+    "left": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 4,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.7272727272727273,
+          "fn_including_abstention": 0,
+          "fp": 3,
+          "n": 4,
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "tp": 4,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 3,
+          "unknown": 1
+        },
+        "pass": {
+          "pass": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 0.875,
+      "known": 8,
+      "macro_f1": 0.36363636363636365
+    },
+    "primary": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 4,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 2
+        },
+        "pass": {
+          "f1": 0.8,
+          "fn_including_abstention": 0,
+          "fp": 2,
+          "n": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "tp": 4,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2,
+          "unknown": 2
+        },
+        "pass": {
+          "pass": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 0.75,
+      "known": 8,
+      "macro_f1": 0.4
+    },
+    "right": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 4,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 2
+        },
+        "pass": {
+          "f1": 0.8,
+          "fn_including_abstention": 0,
+          "fp": 2,
+          "n": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "tp": 4,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2,
+          "unknown": 2
+        },
+        "pass": {
+          "pass": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 0.75,
+      "known": 8,
+      "macro_f1": 0.4
+    },
+    "view_and_support": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 4,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 2
+        },
+        "pass": {
+          "f1": 0.8,
+          "fn_including_abstention": 0,
+          "fp": 2,
+          "n": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "tp": 4,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2,
+          "unknown": 2
+        },
+        "pass": {
+          "pass": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 0.75,
+      "known": 8,
+      "macro_f1": 0.4
+    }
+  },
+  "plan_sha256": "79dbf4640e15fb7d53cb8847f67f1a3eb9f30d8008836220cb412eb78b81bad8",
+  "pose_sha256": "f27124823fd987be3bbf15c2628e0747e86299fbc2cd30017e0a26dc773ec4f4",
+  "review_sha256": "11d0b0ea869212317be2de6b12eb966fced4651f7c000540622120bda1cb7512",
+  "rows": [
+    {
+      "angles_deg": [
+        171.3348577615818,
+        167.57731408077086
+      ],
+      "image": "front_s11_m11_20210523180258_e2_i0030_r0133.jpg",
+      "image_sha256": "ab1572de56917665d9ad515c26df56ee54f89ad9624687ca6419b27cd873b7c3",
+      "left": "pass",
+      "packed_sha256": "87a5d530ec8639aa52f5103f169a5fdff55eac72fc82ea56122d503b31ba0169",
+      "person": "s11",
+      "primary": "pass",
+      "primary_side": 1,
+      "range": [
+        136554524,
+        136686275
+      ],
+      "reference": "pass",
+      "right": "pass",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "pass",
+      "visual": {
+        "alias": "F",
+        "clear_points": true,
+        "image_sha256": "ab1572de56917665d9ad515c26df56ee54f89ad9624687ca6419b27cd873b7c3",
+        "observation": "Hand below shoulder, toe contact and lifted knees visible. Trunk and thigh are both in profile.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        179.41572784979655,
+        172.59611078724436
+      ],
+      "image": "front_s15_m11_20210524081949_e2_i0030_r0127.jpg",
+      "image_sha256": "4b2427683d43c1ee63c64a516052c87ff8105468f94c59de58c0c7cf231d122b",
+      "left": "pass",
+      "packed_sha256": "0f5de6de0a7ba7b7faeab3ac505e1e05ef081f01e4b421685c4e633262a1758d",
+      "person": "s15",
+      "primary": "pass",
+      "primary_side": 1,
+      "range": [
+        138150786,
+        138281739
+      ],
+      "reference": "pass",
+      "right": "pass",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "pass",
+      "visual": {
+        "alias": "A",
+        "clear_points": true,
+        "image_sha256": "4b2427683d43c1ee63c64a516052c87ff8105468f94c59de58c0c7cf231d122b",
+        "observation": "Face to right; near arm and leg in profile. Knees clear of mat and toes planted.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        175.349698688937,
+        174.88329924891158
+      ],
+      "image": "front_s09_m11_20210523150411_e2_i0035_r0162.jpg",
+      "image_sha256": "97891207d4eb7f9f25fae24adf072d6793ccd8c9a5045837a71512b237d8b810",
+      "left": "pass",
+      "packed_sha256": "25e01a27ad4787ea25170a0bc6c1109806955f85e5beed5b042ab469fb40d3c0",
+      "person": "s09",
+      "primary": "pass",
+      "primary_side": 1,
+      "range": [
+        135804507,
+        135928323
+      ],
+      "reference": "pass",
+      "right": "pass",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "pass",
+      "visual": {
+        "alias": "D",
+        "clear_points": true,
+        "image_sha256": "97891207d4eb7f9f25fae24adf072d6793ccd8c9a5045837a71512b237d8b810",
+        "observation": "Torso low, elbows bent. Knees and hips hover; near palm and toes are visible at opposite ends.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        177.09159860555116,
+        178.66080944546735
+      ],
+      "image": "front_s22_m11_20210524192106_e2_i0035_r0125.jpg",
+      "image_sha256": "926561dba11f4be67b5ae6ab223935804fb8e4d21bd7f72caf639bfd4b5a5a71",
+      "left": "pass",
+      "packed_sha256": "573da7555b40bd3530649eea8b3660485ec9d10c7053fed27df5526db98ecdcf",
+      "person": "s22",
+      "primary": "pass",
+      "primary_side": 1,
+      "range": [
+        139774191,
+        139883823
+      ],
+      "reference": "pass",
+      "right": "pass",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "pass",
+      "visual": {
+        "alias": "C",
+        "clear_points": true,
+        "image_sha256": "926561dba11f4be67b5ae6ab223935804fb8e4d21bd7f72caf639bfd4b5a5a71",
+        "observation": "Near palm and toes on mat, with a visible space below the knees; lateral torso and whole near leg visible.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        167.4315041132446,
+        164.63013850661605
+      ],
+      "image": "front_s41_m11_20210527192457_e2_i0035_r0178.jpg",
+      "image_sha256": "761e5294f5cb285a55425860ee1c41ce3f8fd89d66786fcd35cf8005e7e66be4",
+      "left": "pass",
+      "packed_sha256": "c23bd094dd41645bfea7bb4f39a84eee5495289edd803a9591c36f84b4e8aa61",
+      "person": "s41",
+      "primary": "unknown",
+      "primary_side": 1,
+      "range": [
+        144396295,
+        144494907
+      ],
+      "reference": "fail",
+      "right": "unknown",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "unknown",
+      "visual": {
+        "alias": "B",
+        "clear_points": true,
+        "image_sha256": "761e5294f5cb285a55425860ee1c41ce3f8fd89d66786fcd35cf8005e7e66be4",
+        "observation": "Near hand and toes bear weight. Shorts and shirt overlap at the hip, but lateral leg and trunk outlines are visible.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        null,
+        166.361425200716
+      ],
+      "image": "front_s52_m11_20210529170944_e2_i0055_r0203.jpg",
+      "image_sha256": "c81ba083554649dd322581af0b66d6207d8e32d0ace0761ee74db8d8aea1dbd5",
+      "left": "unknown",
+      "packed_sha256": "6fd4637f420685dfffb301735f989644e829812d28628b3882d1641729a4150e",
+      "person": "s52",
+      "primary": "pass",
+      "primary_side": 1,
+      "range": [
+        147553732,
+        147659797
+      ],
+      "reference": "fail",
+      "right": "pass",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "pass",
+      "visual": {
+        "alias": "G",
+        "clear_points": true,
+        "image_sha256": "c81ba083554649dd322581af0b66d6207d8e32d0ace0761ee74db8d8aea1dbd5",
+        "observation": "Near forearm, hips, knee and toes visible in profile over mat. Dark shirt overlaps the hip region.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        176.71275421391977,
+        178.48203547260457
+      ],
+      "image": "front_s34_m11_20210526142514_e2_i0040_r0193.jpg",
+      "image_sha256": "a2e71d6a20acf0be4a88875b1c033553496b293baf17197df3557e454c3d6d95",
+      "left": "pass",
+      "packed_sha256": "32a059df594344a665cbaaf536ffbe351c3282c5bf244350ac18c541dab5ece2",
+      "person": "s34",
+      "primary": "pass",
+      "primary_side": 1,
+      "range": [
+        143194727,
+        143288140
+      ],
+      "reference": "fail",
+      "right": "pass",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "pass",
+      "visual": {
+        "alias": "E",
+        "clear_points": true,
+        "image_sha256": "a2e71d6a20acf0be4a88875b1c033553496b293baf17197df3557e454c3d6d95",
+        "observation": "Hand and toes at opposite ends of mat, knees above surface. Dark clothing still resolves the leg and hip outline.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    },
+    {
+      "angles_deg": [
+        166.56424633502974,
+        160.88828411318104
+      ],
+      "image": "front_s33_m11_20210526101109_e2_i0065_r0230.jpg",
+      "image_sha256": "d6b1b863e95ccc61192eb9a4c0bb6572585498b28d0efab9d4745db991411f43",
+      "left": "pass",
+      "packed_sha256": "13f8c768d995a90a6d9b6b9a2be696833e42e13dbfe4ee4f5eaaf3295ee57eec",
+      "person": "s33",
+      "primary": "unknown",
+      "primary_side": 1,
+      "range": [
+        142844353,
+        142972815
+      ],
+      "reference": "fail",
+      "right": "unknown",
+      "source_view": "front",
+      "status": "paired",
+      "view_and_support": "unknown",
+      "visual": {
+        "alias": "H",
+        "clear_points": true,
+        "image_sha256": "d6b1b863e95ccc61192eb9a4c0bb6572585498b28d0efab9d4745db991411f43",
+        "observation": "Near hand and feet visible in profile over the mat, with raised knees and hips.",
+        "support": "palms_toes",
+        "view": "side"
+      }
+    }
+  ]
+}

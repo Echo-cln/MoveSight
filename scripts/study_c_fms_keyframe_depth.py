@@ -88,7 +88,13 @@ def capture(cache, model_path, index, out):
     )
     rows = []
     with mp.tasks.vision.PoseLandmarker.create_from_options(options) as detector:
-        for member in read(index)["first_episode_per_person"]:
+        manifest = read(index)
+        members = (
+            manifest["selected_keyframes"]
+            if "selected_keyframes" in manifest
+            else manifest["first_episode_per_person"]
+        )
+        for member in members:
             if member["status"] != "paired":
                 continue
             path = cache / "images" / member["image"]
