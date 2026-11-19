@@ -1,0 +1,21 @@
+{
+  "source": {
+    "record": 19550070,
+    "url": "https://zenodo.org/records/19550070",
+    "paper": "https://doi.org/10.3390/computers15050293",
+    "archive": "01_Err_Shallow.zip",
+    "bytes": 32732769,
+    "zip_md5": "9a77b1856f0bd604421e9e40c640b8ec",
+    "reference": "Use only the explicitly named Standard and Shallow individual source clips for depth. GoodMorning is a separate class. The all-classes ZIP contains duplicates of two standalone ZIPs; use one copy. Local per-folder IDs may reset; never equate IDs across conditions or report an unsupported unique-person count. Keep matching numeric IDs together across classes for any study split."
+  },
+  "selection": {
+    "development": "For the first three Shallow subject code numbers p01,p02,p03, take source trials 01 and 02 in both Standard and Shallow. Results may be used for refinement, not subsequent independent validation.",
+    "confirmation": "Keep p04,p05,p06 completely unopened until final candidate code and threshold have been committed. Take trials 01,02,03 from both Standard and Shallow for each. Add the earliest Standard trial of p07,p08,p09,p10,p11,p12 as six additional control identities. Sequence/frame source overlaps and duplicates must be checked. Keep every selected case, even if unsuitable. Any tuning after this stage needs a further independent test.",
+    "size": "Fetch only listed compressed members. Target about 200 MB across the preceding collection and targeted follow-up; report added compressed and decoded bytes."
+  },
+  "candidates": {
+    "direct": "New vertical geometry score invariant to image aspect ratio. Use a single leg selected by source-recorded median hip/knee/ankle visibility for the development case where view is missing; also check both sides. Inside complete ordered source frames keep confidence >=0.6 and normalized points in frame. Estimate upright points from the top of both endpoint fifths. Find the lowest median vertical hip-to-ankle separation over a window spanning 8% of the rep (at least three samples) wholly inside the repetition with valid observations. Candidate score is the mean of 1) that window's signed vertical hip-to-knee span divided by its upright span and 2) twice the bottom-to-upright hip-to-ankle height ratio minus one. Greater means shallower. Require >=75% valid samples, an interior turn, >=5% descent/recovery on both sides of turn, and consistent standing endpoints within 25%.",
+    "fitting": "Fit pass/fail bands on the older five REHAB26 participants' side-depth data only, using 0.025 steps from -0.15 through 0.9. Choose the highest operational two-class macro-F1, then fewer false corrections, then coverage, then wider abstention band. Show external predictions independent of the new source's labels. Calibration on the first new-source IDs, if needed, is labelled development and must precede opening the held-out IDs.",
+    "time_and_view": "The published keypoint CSV header supplies Frame and 33 sets of x,y,z,v; image dimensions, frame rate and explicit camera orientation are absent. Preserve source frames; never assign real millisecond evidence or certified side views on this source. The new score depends on normalized y and a fraction of cycle length so it can be evaluated directly. Existing 0.9.2 is compared only as a sensitivity over portrait 9:16, square and landscape 16:9 and 24/30/60 fps, with the same observed side and input flags. Inconsistent verdicts are unknown. Report missing view/timing and conditions when interpreting real-runtime readiness."
+  }
+}
