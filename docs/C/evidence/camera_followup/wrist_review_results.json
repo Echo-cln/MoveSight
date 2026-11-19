@@ -1,0 +1,72 @@
+[
+  {
+    "clip": "15aaf44a",
+    "current": "unknown",
+    "diagnostic": {
+      "status": "incomplete_cycle"
+    },
+    "first": 223,
+    "last": 247,
+    "person": 24,
+    "reason": "LOW_VISIBILITY",
+    "reference": "unknown",
+    "side": "right_side",
+    "wrist_limited": "unknown",
+    "wrist_missing": 25
+  },
+  {
+    "clip": "15aaf44a",
+    "current": "unknown",
+    "diagnostic": {
+      "status": "incomplete_cycle"
+    },
+    "first": 249,
+    "last": 273,
+    "person": 24,
+    "reason": "LOW_VISIBILITY",
+    "reference": "unknown",
+    "side": "right_side",
+    "wrist_limited": "unknown",
+    "wrist_missing": 25
+  },
+  {
+    "clip": "b0cb41b2",
+    "current": "fail",
+    "diagnostic": {
+      "descent_ascent": [
+        0.527,
+        0.331
+      ],
+      "minimum_vertical_fraction": 0.9745,
+      "status": "does_not_match"
+    },
+    "first": 196,
+    "last": 222,
+    "person": 5,
+    "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+    "reference": "shallow",
+    "side": "left_side",
+    "wrist_limited": "fail",
+    "wrist_missing": 0
+  },
+  {
+    "clip": "9d38a6e2",
+    "current": "pass",
+    "diagnostic": {
+      "descent_ascent": [
+        1.3783,
+        1.0568
+      ],
+      "minimum_vertical_fraction": -0.2635,
+      "status": "does_not_match"
+    },
+    "first": 149,
+    "last": 179,
+    "person": 5,
+    "reason": null,
+    "reference": "pass",
+    "side": "left_side",
+    "wrist_limited": "pass",
+    "wrist_missing": 0
+  }
+]

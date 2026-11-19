@@ -1,0 +1,8538 @@
+{
+  "dual_sensor": [
+    {
+      "camera_first": 10,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.77,
+          "residual_p90_mm": 6.61,
+          "usable_frames": 192,
+          "verdict": {
+            "max_gap_deg": 3.57,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.25,
+          "residual_p90_mm": 3.22,
+          "usable_frames": 192,
+          "verdict": {
+            "max_gap_deg": 3.704,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.3,
+          "residual_p90_mm": 6.78,
+          "usable_frames": 192,
+          "verdict": {
+            "max_gap_deg": 3.674,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.99,
+          "residual_p90_mm": 3.43,
+          "usable_frames": 192,
+          "verdict": {
+            "max_gap_deg": 3.73,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.677,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 120,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          213.34,
+          221.47
+        ],
+        "LASI-RASI": [
+          243.9,
+          254.3
+        ],
+        "LASI-RPSI": [
+          255.59,
+          261.17
+        ],
+        "LPSI-RPSI": [
+          79.86,
+          83.3
+        ],
+        "RASI-LPSI": [
+          256.81,
+          263.72
+        ],
+        "RASI-RPSI": [
+          212.38,
+          220.09
+        ]
+      },
+      "template_local_frame": 178
+    },
+    {
+      "camera_first": 58,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.7,
+          "residual_p90_mm": 7.75,
+          "usable_frames": 212,
+          "verdict": {
+            "max_gap_deg": 3.159,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.47,
+          "residual_p90_mm": 3.32,
+          "usable_frames": 212,
+          "verdict": {
+            "max_gap_deg": 3.273,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.26,
+          "residual_p90_mm": 8.47,
+          "usable_frames": 212,
+          "verdict": {
+            "max_gap_deg": 3.202,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.41,
+          "residual_p90_mm": 4.74,
+          "usable_frames": 212,
+          "verdict": {
+            "max_gap_deg": 3.219,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.208,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 312,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.01,
+          220.95
+        ],
+        "LASI-RASI": [
+          244.42,
+          253.69
+        ],
+        "LASI-RPSI": [
+          256.37,
+          262.22
+        ],
+        "LPSI-RPSI": [
+          79.99,
+          83.46
+        ],
+        "RASI-LPSI": [
+          255.76,
+          263.05
+        ],
+        "RASI-RPSI": [
+          211.28,
+          220.3
+        ]
+      },
+      "template_local_frame": 203
+    },
+    {
+      "camera_first": 111,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.87,
+          "residual_p90_mm": 6.06,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 3.906,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.06,
+          "residual_p90_mm": 3.12,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.042,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.84,
+          "residual_p90_mm": 7.26,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 3.87,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.95,
+          "residual_p90_mm": 4.16,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.023,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.987,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 524,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.31,
+          220.12
+        ],
+        "LASI-RASI": [
+          244.02,
+          253.03
+        ],
+        "LASI-RPSI": [
+          254.63,
+          261.25
+        ],
+        "LPSI-RPSI": [
+          79.84,
+          83.53
+        ],
+        "RASI-LPSI": [
+          256.39,
+          263.94
+        ],
+        "RASI-RPSI": [
+          211.69,
+          219.92
+        ]
+      },
+      "template_local_frame": 231
+    },
+    {
+      "camera_first": 173,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.39,
+          "residual_p90_mm": 6.27,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.685,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.55,
+          "residual_p90_mm": 2.94,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.764,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.64,
+          "residual_p90_mm": 7.78,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.807,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.18,
+          "residual_p90_mm": 4.15,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.755,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.737,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 772,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          213.99,
+          219.79
+        ],
+        "LASI-RASI": [
+          244.27,
+          252.81
+        ],
+        "LASI-RPSI": [
+          255.13,
+          260.65
+        ],
+        "LPSI-RPSI": [
+          79.64,
+          83.21
+        ],
+        "RASI-LPSI": [
+          256.28,
+          263.15
+        ],
+        "RASI-RPSI": [
+          211.47,
+          219.8
+        ]
+      },
+      "template_local_frame": 12
+    },
+    {
+      "camera_first": 230,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.52,
+          "residual_p90_mm": 5.26,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 4.592,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.59,
+          "residual_p90_mm": 2.79,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 4.451,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.66,
+          "residual_p90_mm": 6.85,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 4.497,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.12,
+          "residual_p90_mm": 3.99,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 4.47,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.479,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1000,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.29,
+          219.79
+        ],
+        "LASI-RASI": [
+          244.73,
+          253.71
+        ],
+        "LASI-RPSI": [
+          255.33,
+          260.47
+        ],
+        "LPSI-RPSI": [
+          79.66,
+          83.18
+        ],
+        "RASI-LPSI": [
+          255.8,
+          263.84
+        ],
+        "RASI-RPSI": [
+          211.17,
+          220.11
+        ]
+      },
+      "template_local_frame": 3
+    },
+    {
+      "camera_first": 286,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.65,
+          "residual_p90_mm": 5.84,
+          "usable_frames": 216,
+          "verdict": {
+            "max_gap_deg": 3.481,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.79,
+          "residual_p90_mm": 2.84,
+          "usable_frames": 216,
+          "verdict": {
+            "max_gap_deg": 3.339,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.17,
+          "residual_p90_mm": 7.16,
+          "usable_frames": 216,
+          "verdict": {
+            "max_gap_deg": 3.429,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.72,
+          "residual_p90_mm": 3.58,
+          "usable_frames": 216,
+          "verdict": {
+            "max_gap_deg": 3.381,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.356,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1224,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.49,
+          219.64
+        ],
+        "LASI-RASI": [
+          243.15,
+          254.86
+        ],
+        "LASI-RPSI": [
+          255.76,
+          261.49
+        ],
+        "LPSI-RPSI": [
+          79.92,
+          83.33
+        ],
+        "RASI-LPSI": [
+          256.03,
+          263.43
+        ],
+        "RASI-RPSI": [
+          210.86,
+          219.84
+        ]
+      },
+      "template_local_frame": 13
+    },
+    {
+      "camera_first": 340,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.75,
+          "residual_p90_mm": 5.82,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 3.404,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.62,
+          "residual_p90_mm": 2.72,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 3.545,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.98,
+          "residual_p90_mm": 6.51,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 3.396,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.59,
+          "residual_p90_mm": 3.45,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 3.604,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.528,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1440,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.46,
+          220.01
+        ],
+        "LASI-RASI": [
+          243.79,
+          254.66
+        ],
+        "LASI-RPSI": [
+          256.6,
+          261.77
+        ],
+        "LPSI-RPSI": [
+          79.88,
+          83.51
+        ],
+        "RASI-LPSI": [
+          256.1,
+          263.45
+        ],
+        "RASI-RPSI": [
+          211.0,
+          219.87
+        ]
+      },
+      "template_local_frame": 209
+    },
+    {
+      "camera_first": 398,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.11,
+          "residual_p90_mm": 6.09,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 4.011,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.61,
+          "residual_p90_mm": 2.77,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 3.961,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.8,
+          "residual_p90_mm": 7.36,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 4.064,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.57,
+          "residual_p90_mm": 3.47,
+          "usable_frames": 232,
+          "verdict": {
+            "max_gap_deg": 3.966,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.963,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1672,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.9,
+          220.36
+        ],
+        "LASI-RASI": [
+          243.95,
+          254.28
+        ],
+        "LASI-RPSI": [
+          255.73,
+          261.01
+        ],
+        "LPSI-RPSI": [
+          79.92,
+          83.18
+        ],
+        "RASI-LPSI": [
+          256.64,
+          263.76
+        ],
+        "RASI-RPSI": [
+          211.67,
+          219.94
+        ]
+      },
+      "template_local_frame": 221
+    },
+    {
+      "camera_first": 456,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.5,
+          "residual_p90_mm": 5.81,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.228,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.64,
+          "residual_p90_mm": 2.85,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.245,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.16,
+          "residual_p90_mm": 7.55,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.218,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.8,
+          "residual_p90_mm": 3.8,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 4.235,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.222,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1904,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.66,
+          219.33
+        ],
+        "LASI-RASI": [
+          243.92,
+          255.31
+        ],
+        "LASI-RPSI": [
+          254.9,
+          260.44
+        ],
+        "LPSI-RPSI": [
+          79.66,
+          82.95
+        ],
+        "RASI-LPSI": [
+          256.49,
+          263.52
+        ],
+        "RASI-RPSI": [
+          211.61,
+          219.7
+        ]
+      },
+      "template_local_frame": 10
+    },
+    {
+      "camera_first": 513,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.89,
+          "residual_p90_mm": 4.91,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 4.469,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.83,
+          "residual_p90_mm": 3.14,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 4.525,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.2,
+          "residual_p90_mm": 7.72,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 4.469,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.81,
+          "residual_p90_mm": 4.07,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 4.53,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.511,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2132,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.18,
+          219.39
+        ],
+        "LASI-RASI": [
+          243.22,
+          253.46
+        ],
+        "LASI-RPSI": [
+          255.6,
+          260.5
+        ],
+        "LPSI-RPSI": [
+          79.93,
+          83.15
+        ],
+        "RASI-LPSI": [
+          256.39,
+          263.54
+        ],
+        "RASI-RPSI": [
+          211.22,
+          219.99
+        ]
+      },
+      "template_local_frame": 229
+    },
+    {
+      "camera_first": 573,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.95,
+          "residual_p90_mm": 4.76,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 4.969,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.89,
+          "residual_p90_mm": 2.96,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 4.857,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.68,
+          "residual_p90_mm": 7.16,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.008,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.08,
+          "residual_p90_mm": 4.04,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 4.83,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.893,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2372,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          213.71,
+          219.85
+        ],
+        "LASI-RASI": [
+          243.85,
+          253.19
+        ],
+        "LASI-RPSI": [
+          254.1,
+          261.35
+        ],
+        "LPSI-RPSI": [
+          79.44,
+          83.23
+        ],
+        "RASI-LPSI": [
+          255.25,
+          263.26
+        ],
+        "RASI-RPSI": [
+          210.61,
+          219.52
+        ]
+      },
+      "template_local_frame": 15
+    },
+    {
+      "camera_first": 632,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.71,
+          "residual_p90_mm": 5.71,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.1,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.04,
+          "residual_p90_mm": 2.86,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.265,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.16,
+          "residual_p90_mm": 6.31,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.154,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.41,
+          "residual_p90_mm": 3.58,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.219,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.219,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2608,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.12,
+          220.17
+        ],
+        "LASI-RASI": [
+          244.27,
+          253.89
+        ],
+        "LASI-RPSI": [
+          254.67,
+          260.71
+        ],
+        "LPSI-RPSI": [
+          79.44,
+          83.47
+        ],
+        "RASI-LPSI": [
+          255.32,
+          263.33
+        ],
+        "RASI-RPSI": [
+          210.96,
+          219.41
+        ]
+      },
+      "template_local_frame": 234
+    },
+    {
+      "camera_first": 691,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.28,
+          "residual_p90_mm": 4.89,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.425,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.19,
+          "residual_p90_mm": 2.66,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.497,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.75,
+          "residual_p90_mm": 5.92,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.538,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.19,
+          "residual_p90_mm": 2.97,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.503,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.474,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2844,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          213.76,
+          218.93
+        ],
+        "LASI-RASI": [
+          244.39,
+          252.99
+        ],
+        "LASI-RPSI": [
+          254.19,
+          260.02
+        ],
+        "LPSI-RPSI": [
+          79.38,
+          83.02
+        ],
+        "RASI-LPSI": [
+          254.69,
+          262.6
+        ],
+        "RASI-RPSI": [
+          210.77,
+          219.52
+        ]
+      },
+      "template_local_frame": 13
+    },
+    {
+      "camera_first": 753,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.44,
+          "residual_p90_mm": 5.39,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.757,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.39,
+          "residual_p90_mm": 3.19,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.669,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.17,
+          "residual_p90_mm": 7.15,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.757,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.9,
+          "residual_p90_mm": 3.74,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 4.697,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.688,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 3092,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.36,
+          219.9
+        ],
+        "LASI-RASI": [
+          243.8,
+          254.86
+        ],
+        "LASI-RPSI": [
+          255.16,
+          260.88
+        ],
+        "LPSI-RPSI": [
+          79.37,
+          83.31
+        ],
+        "RASI-LPSI": [
+          255.78,
+          263.55
+        ],
+        "RASI-RPSI": [
+          211.71,
+          219.8
+        ]
+      },
+      "template_local_frame": 239
+    },
+    {
+      "camera_first": 815,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 7.26,
+          "residual_p90_mm": 4.85,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 3.934,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.19,
+          "residual_p90_mm": 2.51,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 3.929,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.28,
+          "residual_p90_mm": 5.92,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 3.885,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.37,
+          "residual_p90_mm": 3.28,
+          "usable_frames": 240,
+          "verdict": {
+            "max_gap_deg": 3.954,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.919,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 3340,
+      "person": "02",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.23,
+          220.0
+        ],
+        "LASI-RASI": [
+          243.83,
+          253.89
+        ],
+        "LASI-RPSI": [
+          254.4,
+          261.14
+        ],
+        "LPSI-RPSI": [
+          79.3,
+          83.32
+        ],
+        "RASI-LPSI": [
+          255.76,
+          263.19
+        ],
+        "RASI-RPSI": [
+          211.46,
+          219.58
+        ]
+      },
+      "template_local_frame": 24
+    },
+    {
+      "camera_first": 24,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 37.04,
+          "residual_p90_mm": 34.37,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 7.221,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 15.82,
+          "residual_p90_mm": 14.84,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 7.015,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 25.82,
+          "residual_p90_mm": 22.62,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 7.242,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 19.87,
+          "residual_p90_mm": 18.49,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 6.999,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 7.071,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 64,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.33,
+          260.23
+        ],
+        "LASI-RASI": [
+          286.21,
+          305.69
+        ],
+        "LASI-RPSI": [
+          293.47,
+          323.62
+        ],
+        "LPSI-RPSI": [
+          122.84,
+          130.7
+        ],
+        "RASI-LPSI": [
+          309.38,
+          319.81
+        ],
+        "RASI-RPSI": [
+          233.08,
+          246.61
+        ]
+      },
+      "template_local_frame": 35
+    },
+    {
+      "camera_first": 81,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 33.72,
+          "residual_p90_mm": 31.08,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.254,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 13.4,
+          "residual_p90_mm": 12.68,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.313,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 24.67,
+          "residual_p90_mm": 22.25,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.321,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 17.08,
+          "residual_p90_mm": 15.3,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.336,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.322,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 292,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.77,
+          256.99
+        ],
+        "LASI-RASI": [
+          285.27,
+          303.9
+        ],
+        "LASI-RPSI": [
+          292.85,
+          318.16
+        ],
+        "LPSI-RPSI": [
+          122.31,
+          130.86
+        ],
+        "RASI-LPSI": [
+          310.4,
+          319.33
+        ],
+        "RASI-RPSI": [
+          233.98,
+          244.36
+        ]
+      },
+      "template_local_frame": 20
+    },
+    {
+      "camera_first": 140,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 31.62,
+          "residual_p90_mm": 29.04,
+          "usable_frames": 252,
+          "verdict": {
+            "max_gap_deg": 4.776,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 14.67,
+          "residual_p90_mm": 13.3,
+          "usable_frames": 252,
+          "verdict": {
+            "max_gap_deg": 4.499,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 22.12,
+          "residual_p90_mm": 18.94,
+          "usable_frames": 252,
+          "verdict": {
+            "max_gap_deg": 4.517,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 15.32,
+          "residual_p90_mm": 13.66,
+          "usable_frames": 252,
+          "verdict": {
+            "max_gap_deg": 4.641,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.592,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 528,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.66,
+          254.81
+        ],
+        "LASI-RASI": [
+          289.52,
+          306.54
+        ],
+        "LASI-RPSI": [
+          292.97,
+          316.41
+        ],
+        "LPSI-RPSI": [
+          121.8,
+          129.37
+        ],
+        "RASI-LPSI": [
+          310.47,
+          319.98
+        ],
+        "RASI-RPSI": [
+          233.44,
+          244.06
+        ]
+      },
+      "template_local_frame": 31
+    },
+    {
+      "camera_first": 203,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 41.92,
+          "residual_p90_mm": 38.8,
+          "usable_frames": 260,
+          "verdict": {
+            "max_gap_deg": 3.667,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 18.08,
+          "residual_p90_mm": 16.99,
+          "usable_frames": 260,
+          "verdict": {
+            "max_gap_deg": 3.938,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 33.63,
+          "residual_p90_mm": 29.96,
+          "usable_frames": 260,
+          "verdict": {
+            "max_gap_deg": 3.591,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 19.1,
+          "residual_p90_mm": 17.59,
+          "usable_frames": 260,
+          "verdict": {
+            "max_gap_deg": 4.585,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.961,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 780,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.09,
+          255.12
+        ],
+        "LASI-RASI": [
+          290.35,
+          304.27
+        ],
+        "LASI-RPSI": [
+          293.39,
+          317.77
+        ],
+        "LPSI-RPSI": [
+          121.88,
+          129.9
+        ],
+        "RASI-LPSI": [
+          311.02,
+          320.55
+        ],
+        "RASI-RPSI": [
+          233.52,
+          244.48
+        ]
+      },
+      "template_local_frame": 14
+    },
+    {
+      "camera_first": 268,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 45.53,
+          "residual_p90_mm": 41.98,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 4.786,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 19.32,
+          "residual_p90_mm": 17.65,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 4.671,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 35.0,
+          "residual_p90_mm": 30.98,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 4.946,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 20.69,
+          "residual_p90_mm": 18.5,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 4.721,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.746,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1040,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.25,
+          258.02
+        ],
+        "LASI-RASI": [
+          286.94,
+          304.34
+        ],
+        "LASI-RPSI": [
+          292.24,
+          319.43
+        ],
+        "LPSI-RPSI": [
+          121.18,
+          130.52
+        ],
+        "RASI-LPSI": [
+          311.28,
+          319.79
+        ],
+        "RASI-RPSI": [
+          234.47,
+          244.24
+        ]
+      },
+      "template_local_frame": 7
+    },
+    {
+      "camera_first": 338,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 45.25,
+          "residual_p90_mm": 41.93,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 5.807,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 19.49,
+          "residual_p90_mm": 17.77,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 5.556,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 35.03,
+          "residual_p90_mm": 31.68,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 5.69,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 23.12,
+          "residual_p90_mm": 20.12,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 5.603,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.665,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1320,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.33,
+          259.65
+        ],
+        "LASI-RASI": [
+          287.96,
+          305.25
+        ],
+        "LASI-RPSI": [
+          292.57,
+          324.05
+        ],
+        "LPSI-RPSI": [
+          121.18,
+          131.82
+        ],
+        "RASI-LPSI": [
+          310.17,
+          320.33
+        ],
+        "RASI-RPSI": [
+          234.48,
+          246.82
+        ]
+      },
+      "template_local_frame": 39
+    },
+    {
+      "camera_first": 409,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 39.0,
+          "residual_p90_mm": 35.88,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 3.803,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 16.72,
+          "residual_p90_mm": 15.53,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 3.718,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 29.34,
+          "residual_p90_mm": 26.35,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 3.534,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 19.13,
+          "residual_p90_mm": 16.89,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 4.343,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.734,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1604,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.49,
+          256.25
+        ],
+        "LASI-RASI": [
+          290.11,
+          303.17
+        ],
+        "LASI-RPSI": [
+          292.77,
+          319.03
+        ],
+        "LPSI-RPSI": [
+          121.06,
+          130.97
+        ],
+        "RASI-LPSI": [
+          310.39,
+          318.76
+        ],
+        "RASI-RPSI": [
+          233.66,
+          243.95
+        ]
+      },
+      "template_local_frame": 236
+    },
+    {
+      "camera_first": 473,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 51.75,
+          "residual_p90_mm": 48.25,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 4.79,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 22.47,
+          "residual_p90_mm": 20.94,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 5.149,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 40.77,
+          "residual_p90_mm": 37.46,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 4.344,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 25.87,
+          "residual_p90_mm": 23.7,
+          "usable_frames": 280,
+          "verdict": {
+            "max_gap_deg": 5.756,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.095,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 1860,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.2,
+          262.92
+        ],
+        "LASI-RASI": [
+          284.99,
+          305.49
+        ],
+        "LASI-RPSI": [
+          292.36,
+          326.18
+        ],
+        "LPSI-RPSI": [
+          120.78,
+          130.42
+        ],
+        "RASI-LPSI": [
+          309.66,
+          321.95
+        ],
+        "RASI-RPSI": [
+          233.0,
+          249.97
+        ]
+      },
+      "template_local_frame": 29
+    },
+    {
+      "camera_first": 543,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 36.3,
+          "residual_p90_mm": 33.98,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 6.797,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 14.07,
+          "residual_p90_mm": 12.88,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 6.982,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 27.2,
+          "residual_p90_mm": 24.54,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 6.912,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 18.58,
+          "residual_p90_mm": 17.15,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 7.046,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.975,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2140,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.23,
+          257.02
+        ],
+        "LASI-RASI": [
+          285.2,
+          303.75
+        ],
+        "LASI-RPSI": [
+          293.16,
+          319.12
+        ],
+        "LPSI-RPSI": [
+          120.46,
+          130.05
+        ],
+        "RASI-LPSI": [
+          310.75,
+          320.81
+        ],
+        "RASI-RPSI": [
+          234.19,
+          245.92
+        ]
+      },
+      "template_local_frame": 43
+    },
+    {
+      "camera_first": 600,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 40.9,
+          "residual_p90_mm": 35.68,
+          "usable_frames": 312,
+          "verdict": {
+            "max_gap_deg": 6.729,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 17.75,
+          "residual_p90_mm": 15.92,
+          "usable_frames": 312,
+          "verdict": {
+            "max_gap_deg": 6.172,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 31.32,
+          "residual_p90_mm": 25.8,
+          "usable_frames": 312,
+          "verdict": {
+            "max_gap_deg": 6.197,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 19.63,
+          "residual_p90_mm": 16.36,
+          "usable_frames": 312,
+          "verdict": {
+            "max_gap_deg": 6.402,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.358,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2368,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.51,
+          256.68
+        ],
+        "LASI-RASI": [
+          291.85,
+          306.77
+        ],
+        "LASI-RPSI": [
+          293.3,
+          319.44
+        ],
+        "LPSI-RPSI": [
+          120.83,
+          130.01
+        ],
+        "RASI-LPSI": [
+          309.68,
+          320.35
+        ],
+        "RASI-RPSI": [
+          234.62,
+          244.61
+        ]
+      },
+      "template_local_frame": 281
+    },
+    {
+      "camera_first": 678,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 42.42,
+          "residual_p90_mm": 38.65,
+          "usable_frames": 300,
+          "verdict": {
+            "max_gap_deg": 5.996,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 17.69,
+          "residual_p90_mm": 16.32,
+          "usable_frames": 300,
+          "verdict": {
+            "max_gap_deg": 5.758,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 32.94,
+          "residual_p90_mm": 29.23,
+          "usable_frames": 300,
+          "verdict": {
+            "max_gap_deg": 5.645,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 19.41,
+          "residual_p90_mm": 17.93,
+          "usable_frames": 300,
+          "verdict": {
+            "max_gap_deg": 6.328,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.882,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2680,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.47,
+          257.06
+        ],
+        "LASI-RASI": [
+          286.61,
+          303.95
+        ],
+        "LASI-RPSI": [
+          292.84,
+          318.79
+        ],
+        "LPSI-RPSI": [
+          120.86,
+          129.51
+        ],
+        "RASI-LPSI": [
+          311.0,
+          319.61
+        ],
+        "RASI-RPSI": [
+          234.47,
+          244.87
+        ]
+      },
+      "template_local_frame": 297
+    },
+    {
+      "camera_first": 753,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 41.44,
+          "residual_p90_mm": 39.09,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 7.559,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 17.22,
+          "residual_p90_mm": 16.2,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 7.353,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 30.4,
+          "residual_p90_mm": 28.48,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 6.651,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 20.52,
+          "residual_p90_mm": 18.72,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 7.852,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 7.492,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 2980,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.24,
+          258.34
+        ],
+        "LASI-RASI": [
+          289.34,
+          305.13
+        ],
+        "LASI-RPSI": [
+          292.96,
+          321.01
+        ],
+        "LPSI-RPSI": [
+          121.58,
+          130.8
+        ],
+        "RASI-LPSI": [
+          310.71,
+          321.42
+        ],
+        "RASI-RPSI": [
+          235.2,
+          245.92
+        ]
+      },
+      "template_local_frame": 18
+    },
+    {
+      "camera_first": 825,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 39.94,
+          "residual_p90_mm": 36.76,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.937,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 16.11,
+          "residual_p90_mm": 14.79,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.486,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 30.87,
+          "residual_p90_mm": 27.39,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.335,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 18.96,
+          "residual_p90_mm": 17.34,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.738,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.594,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 3268,
+      "person": "04",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          232.97,
+          256.99
+        ],
+        "LASI-RASI": [
+          283.85,
+          304.69
+        ],
+        "LASI-RPSI": [
+          294.37,
+          317.76
+        ],
+        "LPSI-RPSI": [
+          121.87,
+          130.34
+        ],
+        "RASI-LPSI": [
+          310.9,
+          321.33
+        ],
+        "RASI-RPSI": [
+          235.54,
+          244.69
+        ]
+      },
+      "template_local_frame": 43
+    },
+    {
+      "camera_first": 50,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 27.01,
+          "residual_p90_mm": 21.76,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 4.29,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 12.25,
+          "residual_p90_mm": 7.83,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 4.686,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 21.97,
+          "residual_p90_mm": 19.26,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 4.407,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 9.25,
+          "residual_p90_mm": 5.87,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 4.51,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.43,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 84,
+      "person": "08",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          239.12,
+          267.5
+        ],
+        "LASI-RASI": [
+          295.87,
+          306.43
+        ],
+        "LASI-RPSI": [
+          274.2,
+          298.3
+        ],
+        "LPSI-RPSI": [
+          65.96,
+          71.93
+        ],
+        "RASI-LPSI": [
+          296.58,
+          308.74
+        ],
+        "RASI-RPSI": [
+          255.23,
+          267.17
+        ]
+      },
+      "template_local_frame": 243
+    },
+    {
+      "camera_first": 111,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 289.28,
+          "residual_p90_mm": 272.84,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 3.434,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 57.08,
+          "residual_p90_mm": 53.29,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 20.844,
+            "sustained_ms": 425,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 241.23,
+          "residual_p90_mm": 226.33,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 6.027,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 49.82,
+          "residual_p90_mm": 47.59,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 21.805,
+            "sustained_ms": 516,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 19.226,
+        "sustained_ms": 375,
+        "verdict": "fail"
+      },
+      "optical_first": 328,
+      "person": "08",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          228.27,
+          297.05
+        ],
+        "LASI-RASI": [
+          298.94,
+          417.36
+        ],
+        "LASI-RPSI": [
+          264.08,
+          321.97
+        ],
+        "LPSI-RPSI": [
+          65.92,
+          71.23
+        ],
+        "RASI-LPSI": [
+          291.69,
+          307.61
+        ],
+        "RASI-RPSI": [
+          248.56,
+          265.43
+        ]
+      },
+      "template_local_frame": 29
+    },
+    {
+      "camera_first": 170,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 319.22,
+          "residual_p90_mm": 295.23,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 3.103,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 62.73,
+          "residual_p90_mm": 57.59,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 22.11,
+            "sustained_ms": 500,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 248.12,
+          "residual_p90_mm": 238.5,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 6.076,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 51.59,
+          "residual_p90_mm": 50.36,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 22.119,
+            "sustained_ms": 575,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 19.82,
+        "sustained_ms": 425,
+        "verdict": "fail"
+      },
+      "optical_first": 564,
+      "person": "08",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          229.09,
+          313.13
+        ],
+        "LASI-RASI": [
+          292.44,
+          425.35
+        ],
+        "LASI-RPSI": [
+          263.29,
+          337.58
+        ],
+        "LPSI-RPSI": [
+          65.23,
+          71.49
+        ],
+        "RASI-LPSI": [
+          291.3,
+          309.77
+        ],
+        "RASI-RPSI": [
+          246.55,
+          266.26
+        ]
+      },
+      "template_local_frame": 8
+    },
+    {
+      "camera_first": 244,
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 77.75,
+          "residual_p90_mm": 31.37,
+          "usable_frames": 392,
+          "verdict": {
+            "max_gap_deg": 4.182,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 20.34,
+          "residual_p90_mm": 9.68,
+          "usable_frames": 392,
+          "verdict": {
+            "max_gap_deg": 7.399,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 74.76,
+          "residual_p90_mm": 28.9,
+          "usable_frames": 392,
+          "verdict": {
+            "max_gap_deg": 3.967,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 20.98,
+          "residual_p90_mm": 9.06,
+          "usable_frames": 392,
+          "verdict": {
+            "max_gap_deg": 8.133,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.849,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "optical_first": 860,
+      "person": "08",
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          229.01,
+          259.21
+        ],
+        "LASI-RASI": [
+          295.53,
+          315.42
+        ],
+        "LASI-RPSI": [
+          264.53,
+          289.87
+        ],
+        "LPSI-RPSI": [
+          65.6,
+          72.05
+        ],
+        "RASI-LPSI": [
+          299.22,
+          307.0
+        ],
+        "RASI-RPSI": [
+          258.89,
+          266.65
+        ]
+      },
+      "template_local_frame": 341
+    }
+  ],
+  "ui_prmd": [
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 60.04,
+          "residual_p90_mm": 42.66,
+          "usable_frames": 227,
+          "verdict": {
+            "max_gap_deg": 4.32,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 20.04,
+          "residual_p90_mm": 13.92,
+          "usable_frames": 227,
+          "verdict": {
+            "max_gap_deg": 7.247,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 58.4,
+          "residual_p90_mm": 41.14,
+          "usable_frames": 227,
+          "verdict": {
+            "max_gap_deg": 4.242,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 19.28,
+          "residual_p90_mm": 13.35,
+          "usable_frames": 227,
+          "verdict": {
+            "max_gap_deg": 7.085,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.791,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s01",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          221.99,
+          227.23
+        ],
+        "LASI-RASI": [
+          246.97,
+          265.65
+        ],
+        "LASI-RPSI": [
+          264.58,
+          270.64
+        ],
+        "LPSI-RPSI": [
+          83.95,
+          86.36
+        ],
+        "RASI-LPSI": [
+          257.62,
+          266.28
+        ],
+        "RASI-RPSI": [
+          212.66,
+          217.98
+        ]
+      },
+      "template_local_frame": 202
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 21.26,
+          "residual_p90_mm": 13.04,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 3.975,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 8.64,
+          "residual_p90_mm": 5.07,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 4.108,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 21.0,
+          "residual_p90_mm": 13.72,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 3.942,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.97,
+          "residual_p90_mm": 4.86,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 4.108,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.061,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s02",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          202.63,
+          210.85
+        ],
+        "LASI-RASI": [
+          265.71,
+          280.06
+        ],
+        "LASI-RPSI": [
+          264.7,
+          271.26
+        ],
+        "LPSI-RPSI": [
+          111.02,
+          114.41
+        ],
+        "RASI-LPSI": [
+          270.06,
+          277.25
+        ],
+        "RASI-RPSI": [
+          204.53,
+          209.77
+        ]
+      },
+      "template_local_frame": 16
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 19.7,
+          "residual_p90_mm": 16.67,
+          "usable_frames": 272,
+          "verdict": {
+            "max_gap_deg": 7.387,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 7.53,
+          "residual_p90_mm": 6.68,
+          "usable_frames": 272,
+          "verdict": {
+            "max_gap_deg": 6.457,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 19.59,
+          "residual_p90_mm": 16.59,
+          "usable_frames": 272,
+          "verdict": {
+            "max_gap_deg": 7.431,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.69,
+          "residual_p90_mm": 6.86,
+          "usable_frames": 272,
+          "verdict": {
+            "max_gap_deg": 6.446,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.673,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s03",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          181.3,
+          187.57
+        ],
+        "LASI-RASI": [
+          240.93,
+          244.59
+        ],
+        "LASI-RPSI": [
+          229.98,
+          235.24
+        ],
+        "LPSI-RPSI": [
+          85.38,
+          88.07
+        ],
+        "RASI-LPSI": [
+          238.22,
+          241.76
+        ],
+        "RASI-RPSI": [
+          185.41,
+          191.62
+        ]
+      },
+      "template_local_frame": 33
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 33.67,
+          "residual_p90_mm": 24.22,
+          "usable_frames": 234,
+          "verdict": {
+            "max_gap_deg": 2.164,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 11.87,
+          "residual_p90_mm": 8.39,
+          "usable_frames": 234,
+          "verdict": {
+            "max_gap_deg": 3.429,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 35.06,
+          "residual_p90_mm": 25.18,
+          "usable_frames": 234,
+          "verdict": {
+            "max_gap_deg": 2.045,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 14.84,
+          "residual_p90_mm": 11.66,
+          "usable_frames": 234,
+          "verdict": {
+            "max_gap_deg": 3.612,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.639,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s04",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          213.77,
+          222.16
+        ],
+        "LASI-RASI": [
+          255.14,
+          270.01
+        ],
+        "LASI-RPSI": [
+          267.3,
+          278.23
+        ],
+        "LPSI-RPSI": [
+          92.21,
+          99.04
+        ],
+        "RASI-LPSI": [
+          263.7,
+          269.57
+        ],
+        "RASI-RPSI": [
+          212.94,
+          223.26
+        ]
+      },
+      "template_local_frame": 22
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 96.9,
+          "residual_p90_mm": 90.1,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 6.779,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 38.6,
+          "residual_p90_mm": 35.71,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 8.127,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 110.43,
+          "residual_p90_mm": 102.6,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 7.079,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 40.51,
+          "residual_p90_mm": 37.56,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 8.312,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 7.006,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s05",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          313.64,
+          320.71
+        ],
+        "LASI-RASI": [
+          403.36,
+          437.61
+        ],
+        "LASI-RPSI": [
+          411.71,
+          417.9
+        ],
+        "LPSI-RPSI": [
+          151.74,
+          166.73
+        ],
+        "RASI-LPSI": [
+          419.99,
+          427.53
+        ],
+        "RASI-RPSI": [
+          333.07,
+          348.68
+        ]
+      },
+      "template_local_frame": 304
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 77.86,
+          "residual_p90_mm": 71.58,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 6.881,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 30.43,
+          "residual_p90_mm": 27.91,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 6.847,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 88.71,
+          "residual_p90_mm": 81.21,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 6.854,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 32.53,
+          "residual_p90_mm": 29.63,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 7.209,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.855,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s05",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          313.7,
+          320.8
+        ],
+        "LASI-RASI": [
+          400.51,
+          436.68
+        ],
+        "LASI-RPSI": [
+          411.52,
+          419.1
+        ],
+        "LPSI-RPSI": [
+          152.03,
+          166.8
+        ],
+        "RASI-LPSI": [
+          420.36,
+          427.52
+        ],
+        "RASI-RPSI": [
+          333.75,
+          349.21
+        ]
+      },
+      "template_local_frame": 291
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 82.8,
+          "residual_p90_mm": 75.25,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 6.035,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 33.51,
+          "residual_p90_mm": 30.09,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 6.591,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 94.0,
+          "residual_p90_mm": 85.29,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 6.035,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 35.61,
+          "residual_p90_mm": 32.24,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 7.539,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.116,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s05",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          313.75,
+          320.13
+        ],
+        "LASI-RASI": [
+          399.95,
+          434.57
+        ],
+        "LASI-RPSI": [
+          409.94,
+          418.49
+        ],
+        "LPSI-RPSI": [
+          152.37,
+          167.64
+        ],
+        "RASI-LPSI": [
+          417.18,
+          426.93
+        ],
+        "RASI-RPSI": [
+          330.18,
+          346.72
+        ]
+      },
+      "template_local_frame": 253
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 20.94,
+          "residual_p90_mm": 19.54,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 2.252,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 11.43,
+          "residual_p90_mm": 10.79,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 2.218,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 16.36,
+          "residual_p90_mm": 14.95,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 2.245,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 8.36,
+          "residual_p90_mm": 7.74,
+          "usable_frames": 287,
+          "verdict": {
+            "max_gap_deg": 2.207,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.23,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          165.94,
+          181.31
+        ],
+        "LASI-RASI": [
+          279.59,
+          285.87
+        ],
+        "LASI-RPSI": [
+          229.39,
+          240.45
+        ],
+        "LPSI-RPSI": [
+          94.73,
+          96.1
+        ],
+        "RASI-LPSI": [
+          247.06,
+          254.86
+        ],
+        "RASI-RPSI": [
+          177.43,
+          187.93
+        ]
+      },
+      "template_local_frame": 265
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 18.48,
+          "residual_p90_mm": 17.33,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 4.026,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.89,
+          "residual_p90_mm": 9.49,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 3.977,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 14.1,
+          "residual_p90_mm": 12.79,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 3.961,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.83,
+          "residual_p90_mm": 7.2,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 3.969,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.975,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          167.23,
+          180.96
+        ],
+        "LASI-RASI": [
+          276.66,
+          285.08
+        ],
+        "LASI-RPSI": [
+          230.44,
+          239.97
+        ],
+        "LPSI-RPSI": [
+          94.33,
+          96.92
+        ],
+        "RASI-LPSI": [
+          247.24,
+          253.2
+        ],
+        "RASI-RPSI": [
+          177.49,
+          186.47
+        ]
+      },
+      "template_local_frame": 266
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 20.44,
+          "residual_p90_mm": 19.11,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 2.993,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 10.85,
+          "residual_p90_mm": 10.29,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 2.984,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 15.63,
+          "residual_p90_mm": 14.28,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 2.924,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 8.78,
+          "residual_p90_mm": 8.1,
+          "usable_frames": 305,
+          "verdict": {
+            "max_gap_deg": 2.978,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.969,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          166.01,
+          181.59
+        ],
+        "LASI-RASI": [
+          281.2,
+          285.63
+        ],
+        "LASI-RPSI": [
+          229.28,
+          240.27
+        ],
+        "LPSI-RPSI": [
+          94.33,
+          95.76
+        ],
+        "RASI-LPSI": [
+          246.76,
+          253.56
+        ],
+        "RASI-RPSI": [
+          177.51,
+          186.89
+        ]
+      },
+      "template_local_frame": 282
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.64,
+          "residual_p90_mm": 9.93,
+          "usable_frames": 388,
+          "verdict": {
+            "max_gap_deg": 4.575,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.05,
+          "residual_p90_mm": 8.0,
+          "usable_frames": 388,
+          "verdict": {
+            "max_gap_deg": 4.636,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.88,
+          "residual_p90_mm": 8.3,
+          "usable_frames": 388,
+          "verdict": {
+            "max_gap_deg": 4.562,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 8.86,
+          "residual_p90_mm": 8.06,
+          "usable_frames": 388,
+          "verdict": {
+            "max_gap_deg": 4.532,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.561,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s07",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          161.87,
+          170.61
+        ],
+        "LASI-RASI": [
+          238.16,
+          245.09
+        ],
+        "LASI-RPSI": [
+          217.92,
+          229.34
+        ],
+        "LPSI-RPSI": [
+          93.61,
+          103.16
+        ],
+        "RASI-LPSI": [
+          224.05,
+          235.55
+        ],
+        "RASI-RPSI": [
+          162.62,
+          169.07
+        ]
+      },
+      "template_local_frame": 354
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.47,
+          "residual_p90_mm": 9.85,
+          "usable_frames": 375,
+          "verdict": {
+            "max_gap_deg": 4.279,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.61,
+          "residual_p90_mm": 8.46,
+          "usable_frames": 375,
+          "verdict": {
+            "max_gap_deg": 4.309,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.51,
+          "residual_p90_mm": 8.62,
+          "usable_frames": 375,
+          "verdict": {
+            "max_gap_deg": 4.304,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 8.84,
+          "residual_p90_mm": 8.17,
+          "usable_frames": 375,
+          "verdict": {
+            "max_gap_deg": 4.194,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.236,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s07",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          161.75,
+          170.85
+        ],
+        "LASI-RASI": [
+          238.52,
+          245.06
+        ],
+        "LASI-RPSI": [
+          217.55,
+          229.07
+        ],
+        "LPSI-RPSI": [
+          92.68,
+          103.15
+        ],
+        "RASI-LPSI": [
+          222.56,
+          234.72
+        ],
+        "RASI-RPSI": [
+          162.45,
+          168.6
+        ]
+      },
+      "template_local_frame": 354
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.58,
+          "residual_p90_mm": 10.13,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 4.261,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.85,
+          "residual_p90_mm": 8.61,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 4.155,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.31,
+          "residual_p90_mm": 9.16,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 4.088,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 8.93,
+          "residual_p90_mm": 7.92,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 4.134,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.147,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s07",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          161.5,
+          170.58
+        ],
+        "LASI-RASI": [
+          238.14,
+          245.32
+        ],
+        "LASI-RPSI": [
+          217.21,
+          229.08
+        ],
+        "LPSI-RPSI": [
+          92.31,
+          103.05
+        ],
+        "RASI-LPSI": [
+          222.56,
+          235.05
+        ],
+        "RASI-RPSI": [
+          162.08,
+          168.35
+        ]
+      },
+      "template_local_frame": 40
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 30.15,
+          "residual_p90_mm": 27.49,
+          "usable_frames": 239,
+          "verdict": {
+            "max_gap_deg": 5.502,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 15.11,
+          "residual_p90_mm": 13.89,
+          "usable_frames": 239,
+          "verdict": {
+            "max_gap_deg": 6.679,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 20.9,
+          "residual_p90_mm": 18.36,
+          "usable_frames": 239,
+          "verdict": {
+            "max_gap_deg": 5.118,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 15.83,
+          "residual_p90_mm": 15.08,
+          "usable_frames": 239,
+          "verdict": {
+            "max_gap_deg": 6.795,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.197,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          196.24,
+          224.92
+        ],
+        "LASI-RASI": [
+          245.56,
+          262.04
+        ],
+        "LASI-RPSI": [
+          245.71,
+          275.27
+        ],
+        "LPSI-RPSI": [
+          96.23,
+          103.19
+        ],
+        "RASI-LPSI": [
+          254.28,
+          272.99
+        ],
+        "RASI-RPSI": [
+          196.88,
+          215.09
+        ]
+      },
+      "template_local_frame": 213
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 23.93,
+          "residual_p90_mm": 23.26,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 6.32,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 13.23,
+          "residual_p90_mm": 12.58,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 6.264,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 16.29,
+          "residual_p90_mm": 15.88,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 5.699,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 14.32,
+          "residual_p90_mm": 13.98,
+          "usable_frames": 236,
+          "verdict": {
+            "max_gap_deg": 6.787,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.339,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          199.3,
+          224.95
+        ],
+        "LASI-RASI": [
+          244.99,
+          261.56
+        ],
+        "LASI-RPSI": [
+          248.53,
+          275.31
+        ],
+        "LPSI-RPSI": [
+          95.99,
+          103.35
+        ],
+        "RASI-LPSI": [
+          253.72,
+          273.67
+        ],
+        "RASI-RPSI": [
+          196.98,
+          215.56
+        ]
+      },
+      "template_local_frame": 210
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 28.94,
+          "residual_p90_mm": 26.81,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 5.903,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 15.1,
+          "residual_p90_mm": 14.31,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 6.333,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 19.86,
+          "residual_p90_mm": 18.27,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 5.211,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 16.89,
+          "residual_p90_mm": 16.08,
+          "usable_frames": 244,
+          "verdict": {
+            "max_gap_deg": 6.42,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.943,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          196.97,
+          224.6
+        ],
+        "LASI-RASI": [
+          249.23,
+          261.58
+        ],
+        "LASI-RPSI": [
+          245.94,
+          274.41
+        ],
+        "LPSI-RPSI": [
+          96.86,
+          103.39
+        ],
+        "RASI-LPSI": [
+          255.66,
+          274.46
+        ],
+        "RASI-RPSI": [
+          195.53,
+          216.43
+        ]
+      },
+      "template_local_frame": 19
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 14.24,
+          "residual_p90_mm": 11.8,
+          "usable_frames": 293,
+          "verdict": {
+            "max_gap_deg": 5.193,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 8.14,
+          "residual_p90_mm": 7.42,
+          "usable_frames": 293,
+          "verdict": {
+            "max_gap_deg": 4.952,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 17.06,
+          "residual_p90_mm": 14.53,
+          "usable_frames": 293,
+          "verdict": {
+            "max_gap_deg": 4.961,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.74,
+          "residual_p90_mm": 6.73,
+          "usable_frames": 293,
+          "verdict": {
+            "max_gap_deg": 5.073,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.032,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          187.17,
+          193.89
+        ],
+        "LASI-RASI": [
+          231.98,
+          243.58
+        ],
+        "LASI-RPSI": [
+          239.23,
+          248.45
+        ],
+        "LPSI-RPSI": [
+          91.75,
+          97.14
+        ],
+        "RASI-LPSI": [
+          236.29,
+          250.61
+        ],
+        "RASI-RPSI": [
+          187.31,
+          199.6
+        ]
+      },
+      "template_local_frame": 263
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.85,
+          "residual_p90_mm": 10.18,
+          "usable_frames": 283,
+          "verdict": {
+            "max_gap_deg": 3.987,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 7.32,
+          "residual_p90_mm": 6.91,
+          "usable_frames": 283,
+          "verdict": {
+            "max_gap_deg": 3.797,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 13.49,
+          "residual_p90_mm": 11.48,
+          "usable_frames": 283,
+          "verdict": {
+            "max_gap_deg": 4.041,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 6.53,
+          "residual_p90_mm": 5.94,
+          "usable_frames": 283,
+          "verdict": {
+            "max_gap_deg": 3.901,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.853,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          187.07,
+          193.91
+        ],
+        "LASI-RASI": [
+          234.16,
+          242.9
+        ],
+        "LASI-RPSI": [
+          239.69,
+          248.46
+        ],
+        "LPSI-RPSI": [
+          91.43,
+          96.85
+        ],
+        "RASI-LPSI": [
+          239.13,
+          250.25
+        ],
+        "RASI-RPSI": [
+          190.61,
+          199.63
+        ]
+      },
+      "template_local_frame": 257
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.55,
+          "residual_p90_mm": 9.64,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 3.522,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 6.06,
+          "residual_p90_mm": 5.78,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 2.639,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.51,
+          "residual_p90_mm": 10.42,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 3.565,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.34,
+          "residual_p90_mm": 5.0,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 2.692,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.844,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          187.78,
+          193.64
+        ],
+        "LASI-RASI": [
+          233.42,
+          242.88
+        ],
+        "LASI-RPSI": [
+          240.45,
+          247.84
+        ],
+        "LPSI-RPSI": [
+          91.83,
+          96.93
+        ],
+        "RASI-LPSI": [
+          239.85,
+          250.36
+        ],
+        "RASI-RPSI": [
+          192.18,
+          199.15
+        ]
+      },
+      "template_local_frame": 259
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 12.91,
+          "residual_p90_mm": 11.18,
+          "usable_frames": 235,
+          "verdict": {
+            "max_gap_deg": 2.429,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.78,
+          "residual_p90_mm": 4.81,
+          "usable_frames": 235,
+          "verdict": {
+            "max_gap_deg": 2.424,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 12.5,
+          "residual_p90_mm": 10.84,
+          "usable_frames": 235,
+          "verdict": {
+            "max_gap_deg": 2.696,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.58,
+          "residual_p90_mm": 4.71,
+          "usable_frames": 235,
+          "verdict": {
+            "max_gap_deg": 2.468,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.484,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.49,
+          218.98
+        ],
+        "LASI-RASI": [
+          247.12,
+          257.76
+        ],
+        "LASI-RPSI": [
+          269.42,
+          277.68
+        ],
+        "LPSI-RPSI": [
+          112.22,
+          115.7
+        ],
+        "RASI-LPSI": [
+          270.95,
+          276.43
+        ],
+        "RASI-RPSI": [
+          211.54,
+          215.06
+        ]
+      },
+      "template_local_frame": 219
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.5,
+          "residual_p90_mm": 9.18,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 1.755,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.34,
+          "residual_p90_mm": 4.16,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 1.69,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.63,
+          "residual_p90_mm": 9.23,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 2.003,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.81,
+          "residual_p90_mm": 3.72,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 1.746,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 1.767,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          215.09,
+          219.1
+        ],
+        "LASI-RASI": [
+          246.53,
+          257.47
+        ],
+        "LASI-RPSI": [
+          269.4,
+          277.53
+        ],
+        "LPSI-RPSI": [
+          111.4,
+          115.7
+        ],
+        "RASI-LPSI": [
+          269.93,
+          276.78
+        ],
+        "RASI-RPSI": [
+          211.36,
+          215.05
+        ]
+      },
+      "template_local_frame": 223
+    },
+    {
+      "form": "correct",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.1,
+          "residual_p90_mm": 7.96,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 2.022,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.32,
+          "residual_p90_mm": 3.81,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 2.294,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.92,
+          "residual_p90_mm": 9.41,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 2.271,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 2.43,
+          "residual_p90_mm": 2.11,
+          "usable_frames": 246,
+          "verdict": {
+            "max_gap_deg": 2.357,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.293,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          214.64,
+          219.11
+        ],
+        "LASI-RASI": [
+          245.79,
+          257.36
+        ],
+        "LASI-RPSI": [
+          270.53,
+          277.36
+        ],
+        "LPSI-RPSI": [
+          111.76,
+          116.02
+        ],
+        "RASI-LPSI": [
+          268.11,
+          276.79
+        ],
+        "RASI-RPSI": [
+          211.27,
+          215.2
+        ]
+      },
+      "template_local_frame": 222
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 7.4,
+          "residual_p90_mm": 7.2,
+          "usable_frames": 217,
+          "verdict": {
+            "max_gap_deg": 3.381,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 2.0,
+          "residual_p90_mm": 2.0,
+          "usable_frames": 217,
+          "verdict": {
+            "max_gap_deg": 3.371,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 7.34,
+          "residual_p90_mm": 7.12,
+          "usable_frames": 217,
+          "verdict": {
+            "max_gap_deg": 3.419,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 2.07,
+          "residual_p90_mm": 2.04,
+          "usable_frames": 217,
+          "verdict": {
+            "max_gap_deg": 3.366,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.354,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s01",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          226.36,
+          228.36
+        ],
+        "LASI-RASI": [
+          260.92,
+          270.08
+        ],
+        "LASI-RPSI": [
+          270.62,
+          272.79
+        ],
+        "LPSI-RPSI": [
+          85.04,
+          87.4
+        ],
+        "RASI-LPSI": [
+          266.94,
+          269.59
+        ],
+        "RASI-RPSI": [
+          218.93,
+          220.35
+        ]
+      },
+      "template_local_frame": 37
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.64,
+          "residual_p90_mm": 8.39,
+          "usable_frames": 218,
+          "verdict": {
+            "max_gap_deg": 6.027,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 2.64,
+          "residual_p90_mm": 2.52,
+          "usable_frames": 218,
+          "verdict": {
+            "max_gap_deg": 6.018,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.53,
+          "residual_p90_mm": 8.09,
+          "usable_frames": 218,
+          "verdict": {
+            "max_gap_deg": 6.008,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 2.75,
+          "residual_p90_mm": 2.66,
+          "usable_frames": 218,
+          "verdict": {
+            "max_gap_deg": 6.013,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.015,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s01",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          226.46,
+          229.47
+        ],
+        "LASI-RASI": [
+          260.3,
+          268.74
+        ],
+        "LASI-RPSI": [
+          270.17,
+          273.19
+        ],
+        "LPSI-RPSI": [
+          84.97,
+          87.57
+        ],
+        "RASI-LPSI": [
+          267.29,
+          268.77
+        ],
+        "RASI-RPSI": [
+          218.65,
+          219.99
+        ]
+      },
+      "template_local_frame": 195
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.57,
+          "residual_p90_mm": 9.95,
+          "usable_frames": 253,
+          "verdict": {
+            "max_gap_deg": 5.167,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.06,
+          "residual_p90_mm": 2.92,
+          "usable_frames": 253,
+          "verdict": {
+            "max_gap_deg": 5.184,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.6,
+          "residual_p90_mm": 8.68,
+          "usable_frames": 253,
+          "verdict": {
+            "max_gap_deg": 5.23,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.68,
+          "residual_p90_mm": 3.59,
+          "usable_frames": 253,
+          "verdict": {
+            "max_gap_deg": 5.208,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.184,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s01",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          227.02,
+          231.24
+        ],
+        "LASI-RASI": [
+          259.66,
+          267.82
+        ],
+        "LASI-RPSI": [
+          271.15,
+          275.55
+        ],
+        "LPSI-RPSI": [
+          84.89,
+          88.91
+        ],
+        "RASI-LPSI": [
+          264.77,
+          269.15
+        ],
+        "RASI-RPSI": [
+          216.32,
+          219.41
+        ]
+      },
+      "template_local_frame": 32
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.73,
+          "residual_p90_mm": 9.51,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 5.037,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.05,
+          "residual_p90_mm": 3.91,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 4.999,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.28,
+          "residual_p90_mm": 8.71,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 4.977,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.09,
+          "residual_p90_mm": 3.88,
+          "usable_frames": 249,
+          "verdict": {
+            "max_gap_deg": 5.009,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.004,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s01",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          226.42,
+          230.35
+        ],
+        "LASI-RASI": [
+          258.77,
+          268.39
+        ],
+        "LASI-RPSI": [
+          270.3,
+          274.64
+        ],
+        "LPSI-RPSI": [
+          84.94,
+          88.78
+        ],
+        "RASI-LPSI": [
+          264.98,
+          268.2
+        ],
+        "RASI-RPSI": [
+          216.55,
+          218.9
+        ]
+      },
+      "template_local_frame": 227
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.09,
+          "residual_p90_mm": 8.36,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.13,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.56,
+          "residual_p90_mm": 2.99,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.739,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.29,
+          "residual_p90_mm": 8.76,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.158,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.1,
+          "residual_p90_mm": 3.5,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.734,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 10.56,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s02",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          204.07,
+          207.01
+        ],
+        "LASI-RASI": [
+          266.2,
+          276.31
+        ],
+        "LASI-RPSI": [
+          266.51,
+          272.64
+        ],
+        "LPSI-RPSI": [
+          113.72,
+          115.15
+        ],
+        "RASI-LPSI": [
+          270.23,
+          278.13
+        ],
+        "RASI-RPSI": [
+          204.83,
+          211.24
+        ]
+      },
+      "template_local_frame": 255
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 15.43,
+          "residual_p90_mm": 11.93,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 7.205,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.42,
+          "residual_p90_mm": 4.02,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 7.594,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 15.46,
+          "residual_p90_mm": 11.91,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 7.238,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.7,
+          "residual_p90_mm": 4.34,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 7.597,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 7.244,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s02",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          203.26,
+          210.85
+        ],
+        "LASI-RASI": [
+          263.68,
+          279.18
+        ],
+        "LASI-RPSI": [
+          266.69,
+          273.82
+        ],
+        "LPSI-RPSI": [
+          113.12,
+          115.23
+        ],
+        "RASI-LPSI": [
+          269.3,
+          278.13
+        ],
+        "RASI-RPSI": [
+          204.12,
+          211.7
+        ]
+      },
+      "template_local_frame": 25
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 21.91,
+          "residual_p90_mm": 18.83,
+          "usable_frames": 310,
+          "verdict": {
+            "max_gap_deg": 6.846,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.05,
+          "residual_p90_mm": 7.76,
+          "usable_frames": 310,
+          "verdict": {
+            "max_gap_deg": 6.891,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 22.14,
+          "residual_p90_mm": 19.0,
+          "usable_frames": 310,
+          "verdict": {
+            "max_gap_deg": 6.93,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 9.46,
+          "residual_p90_mm": 8.13,
+          "usable_frames": 310,
+          "verdict": {
+            "max_gap_deg": 6.839,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.888,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s02",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          203.08,
+          211.37
+        ],
+        "LASI-RASI": [
+          265.08,
+          277.57
+        ],
+        "LASI-RPSI": [
+          266.49,
+          272.88
+        ],
+        "LPSI-RPSI": [
+          112.61,
+          115.07
+        ],
+        "RASI-LPSI": [
+          270.5,
+          278.48
+        ],
+        "RASI-RPSI": [
+          204.71,
+          211.73
+        ]
+      },
+      "template_local_frame": 30
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 40.32,
+          "residual_p90_mm": 33.48,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 15.144,
+            "sustained_ms": 140,
+            "verdict": "fail"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 14.81,
+          "residual_p90_mm": 12.46,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 18.206,
+            "sustained_ms": 510,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 38.81,
+          "residual_p90_mm": 32.55,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 15.104,
+            "sustained_ms": 110,
+            "verdict": "fail"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 15.7,
+          "residual_p90_mm": 13.09,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 18.185,
+            "sustained_ms": 510,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 17.285,
+        "sustained_ms": 450,
+        "verdict": "fail"
+      },
+      "person": "s02",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          202.64,
+          207.29
+        ],
+        "LASI-RASI": [
+          265.04,
+          288.26
+        ],
+        "LASI-RPSI": [
+          264.88,
+          269.82
+        ],
+        "LPSI-RPSI": [
+          114.34,
+          115.96
+        ],
+        "RASI-LPSI": [
+          271.83,
+          283.06
+        ],
+        "RASI-RPSI": [
+          205.29,
+          209.19
+        ]
+      },
+      "template_local_frame": 314
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.92,
+          "residual_p90_mm": 9.11,
+          "usable_frames": 371,
+          "verdict": {
+            "max_gap_deg": 7.347,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.3,
+          "residual_p90_mm": 3.78,
+          "usable_frames": 371,
+          "verdict": {
+            "max_gap_deg": 6.775,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.03,
+          "residual_p90_mm": 9.96,
+          "usable_frames": 371,
+          "verdict": {
+            "max_gap_deg": 7.245,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.84,
+          "residual_p90_mm": 4.29,
+          "usable_frames": 371,
+          "verdict": {
+            "max_gap_deg": 6.791,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.911,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s03",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          181.37,
+          189.55
+        ],
+        "LASI-RASI": [
+          240.69,
+          250.79
+        ],
+        "LASI-RPSI": [
+          229.73,
+          237.9
+        ],
+        "LPSI-RPSI": [
+          86.35,
+          89.08
+        ],
+        "RASI-LPSI": [
+          238.31,
+          244.99
+        ],
+        "RASI-RPSI": [
+          185.23,
+          192.81
+        ]
+      },
+      "template_local_frame": 359
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.38,
+          "residual_p90_mm": 8.83,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 7.116,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.91,
+          "residual_p90_mm": 3.34,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 6.573,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 10.87,
+          "residual_p90_mm": 8.91,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 7.012,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.56,
+          "residual_p90_mm": 3.89,
+          "usable_frames": 296,
+          "verdict": {
+            "max_gap_deg": 6.604,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.707,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s03",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          181.82,
+          188.83
+        ],
+        "LASI-RASI": [
+          239.19,
+          250.13
+        ],
+        "LASI-RPSI": [
+          229.33,
+          237.71
+        ],
+        "LPSI-RPSI": [
+          86.46,
+          88.84
+        ],
+        "RASI-LPSI": [
+          238.39,
+          244.33
+        ],
+        "RASI-RPSI": [
+          184.84,
+          192.19
+        ]
+      },
+      "template_local_frame": 21
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.52,
+          "residual_p90_mm": 7.52,
+          "usable_frames": 411,
+          "verdict": {
+            "max_gap_deg": 8.595,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.32,
+          "residual_p90_mm": 3.65,
+          "usable_frames": 411,
+          "verdict": {
+            "max_gap_deg": 8.567,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.14,
+          "residual_p90_mm": 7.63,
+          "usable_frames": 411,
+          "verdict": {
+            "max_gap_deg": 8.581,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.99,
+          "residual_p90_mm": 4.43,
+          "usable_frames": 411,
+          "verdict": {
+            "max_gap_deg": 8.577,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 8.563,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s03",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          182.51,
+          188.65
+        ],
+        "LASI-RASI": [
+          239.06,
+          252.57
+        ],
+        "LASI-RPSI": [
+          230.95,
+          238.83
+        ],
+        "LPSI-RPSI": [
+          87.05,
+          88.93
+        ],
+        "RASI-LPSI": [
+          237.64,
+          245.53
+        ],
+        "RASI-RPSI": [
+          185.25,
+          193.7
+        ]
+      },
+      "template_local_frame": 39
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 33.26,
+          "residual_p90_mm": 29.11,
+          "usable_frames": 410,
+          "verdict": {
+            "max_gap_deg": 7.398,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 12.63,
+          "residual_p90_mm": 11.27,
+          "usable_frames": 410,
+          "verdict": {
+            "max_gap_deg": 5.633,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 30.44,
+          "residual_p90_mm": 26.57,
+          "usable_frames": 410,
+          "verdict": {
+            "max_gap_deg": 7.024,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 11.07,
+          "residual_p90_mm": 9.65,
+          "usable_frames": 410,
+          "verdict": {
+            "max_gap_deg": 5.59,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.805,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s03",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          183.03,
+          191.27
+        ],
+        "LASI-RASI": [
+          237.26,
+          244.9
+        ],
+        "LASI-RPSI": [
+          231.41,
+          240.15
+        ],
+        "LPSI-RPSI": [
+          85.32,
+          88.25
+        ],
+        "RASI-LPSI": [
+          238.13,
+          241.75
+        ],
+        "RASI-RPSI": [
+          185.98,
+          192.04
+        ]
+      },
+      "template_local_frame": 373
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 3.69,
+          "residual_p90_mm": 3.52,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.606,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 1.88,
+          "residual_p90_mm": 1.8,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.626,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 3.33,
+          "residual_p90_mm": 3.14,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.537,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 2.03,
+          "residual_p90_mm": 1.88,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.704,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.615,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s04",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          221.43,
+          223.42
+        ],
+        "LASI-RASI": [
+          265.92,
+          270.85
+        ],
+        "LASI-RPSI": [
+          277.27,
+          280.1
+        ],
+        "LPSI-RPSI": [
+          98.35,
+          99.99
+        ],
+        "RASI-LPSI": [
+          267.31,
+          269.71
+        ],
+        "RASI-RPSI": [
+          215.28,
+          218.62
+        ]
+      },
+      "template_local_frame": 180
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 28.8,
+          "residual_p90_mm": 25.68,
+          "usable_frames": 303,
+          "verdict": {
+            "max_gap_deg": 2.946,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 10.14,
+          "residual_p90_mm": 9.07,
+          "usable_frames": 303,
+          "verdict": {
+            "max_gap_deg": 2.894,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 29.31,
+          "residual_p90_mm": 26.36,
+          "usable_frames": 303,
+          "verdict": {
+            "max_gap_deg": 2.719,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 11.82,
+          "residual_p90_mm": 10.31,
+          "usable_frames": 303,
+          "verdict": {
+            "max_gap_deg": 2.985,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.897,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s04",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.83,
+          223.76
+        ],
+        "LASI-RASI": [
+          260.11,
+          271.3
+        ],
+        "LASI-RPSI": [
+          269.9,
+          280.12
+        ],
+        "LPSI-RPSI": [
+          95.99,
+          99.52
+        ],
+        "RASI-LPSI": [
+          265.96,
+          271.89
+        ],
+        "RASI-RPSI": [
+          214.44,
+          222.67
+        ]
+      },
+      "template_local_frame": 273
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 14.03,
+          "residual_p90_mm": 12.64,
+          "usable_frames": 274,
+          "verdict": {
+            "max_gap_deg": 1.885,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.15,
+          "residual_p90_mm": 3.5,
+          "usable_frames": 274,
+          "verdict": {
+            "max_gap_deg": 1.946,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 14.3,
+          "residual_p90_mm": 12.78,
+          "usable_frames": 274,
+          "verdict": {
+            "max_gap_deg": 2.013,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.71,
+          "residual_p90_mm": 3.69,
+          "usable_frames": 274,
+          "verdict": {
+            "max_gap_deg": 1.937,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 1.939,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s04",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          220.53,
+          223.84
+        ],
+        "LASI-RASI": [
+          259.31,
+          269.42
+        ],
+        "LASI-RPSI": [
+          275.26,
+          279.63
+        ],
+        "LPSI-RPSI": [
+          96.76,
+          99.95
+        ],
+        "RASI-LPSI": [
+          265.77,
+          269.32
+        ],
+        "RASI-RPSI": [
+          214.66,
+          219.59
+        ]
+      },
+      "template_local_frame": 19
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 17.68,
+          "residual_p90_mm": 12.36,
+          "usable_frames": 393,
+          "verdict": {
+            "max_gap_deg": 16.457,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.96,
+          "residual_p90_mm": 4.33,
+          "usable_frames": 393,
+          "verdict": {
+            "max_gap_deg": 17.084,
+            "sustained_ms": 390,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 17.01,
+          "residual_p90_mm": 12.35,
+          "usable_frames": 393,
+          "verdict": {
+            "max_gap_deg": 16.504,
+            "sustained_ms": 410,
+            "verdict": "fail"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 6.52,
+          "residual_p90_mm": 4.39,
+          "usable_frames": 393,
+          "verdict": {
+            "max_gap_deg": 17.058,
+            "sustained_ms": 390,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 16.956,
+        "sustained_ms": 410,
+        "verdict": "fail"
+      },
+      "person": "s04",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          220.58,
+          227.5
+        ],
+        "LASI-RASI": [
+          256.87,
+          270.87
+        ],
+        "LASI-RPSI": [
+          275.44,
+          283.95
+        ],
+        "LPSI-RPSI": [
+          95.19,
+          99.43
+        ],
+        "RASI-LPSI": [
+          262.7,
+          271.79
+        ],
+        "RASI-RPSI": [
+          213.79,
+          220.22
+        ]
+      },
+      "template_local_frame": 60
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 39.45,
+          "residual_p90_mm": 33.67,
+          "usable_frames": 265,
+          "verdict": {
+            "max_gap_deg": 10.89,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 15.23,
+          "residual_p90_mm": 14.79,
+          "usable_frames": 265,
+          "verdict": {
+            "max_gap_deg": 10.891,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 45.26,
+          "residual_p90_mm": 39.05,
+          "usable_frames": 265,
+          "verdict": {
+            "max_gap_deg": 11.656,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 16.86,
+          "residual_p90_mm": 15.31,
+          "usable_frames": 265,
+          "verdict": {
+            "max_gap_deg": 10.613,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 10.871,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s05",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          314.2,
+          322.17
+        ],
+        "LASI-RASI": [
+          425.58,
+          434.3
+        ],
+        "LASI-RPSI": [
+          409.91,
+          424.3
+        ],
+        "LPSI-RPSI": [
+          152.49,
+          170.07
+        ],
+        "RASI-LPSI": [
+          417.69,
+          430.21
+        ],
+        "RASI-RPSI": [
+          331.66,
+          349.68
+        ]
+      },
+      "template_local_frame": 219
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 46.3,
+          "residual_p90_mm": 35.94,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 11.766,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 18.06,
+          "residual_p90_mm": 14.46,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 13.413,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 52.88,
+          "residual_p90_mm": 40.64,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 12.113,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 21.89,
+          "residual_p90_mm": 18.49,
+          "usable_frames": 288,
+          "verdict": {
+            "max_gap_deg": 13.242,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 13.019,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s05",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          315.18,
+          322.13
+        ],
+        "LASI-RASI": [
+          422.57,
+          432.9
+        ],
+        "LASI-RPSI": [
+          412.03,
+          422.08
+        ],
+        "LPSI-RPSI": [
+          153.16,
+          169.68
+        ],
+        "RASI-LPSI": [
+          417.49,
+          429.14
+        ],
+        "RASI-RPSI": [
+          329.52,
+          348.86
+        ]
+      },
+      "template_local_frame": 13
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 32.49,
+          "residual_p90_mm": 20.94,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 7.984,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 12.61,
+          "residual_p90_mm": 8.59,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 8.079,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 38.94,
+          "residual_p90_mm": 24.33,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 8.115,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 16.73,
+          "residual_p90_mm": 11.71,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 7.996,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 8.005,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s05",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          314.38,
+          318.87
+        ],
+        "LASI-RASI": [
+          414.67,
+          432.74
+        ],
+        "LASI-RPSI": [
+          410.79,
+          419.41
+        ],
+        "LPSI-RPSI": [
+          153.05,
+          167.92
+        ],
+        "RASI-LPSI": [
+          418.51,
+          427.64
+        ],
+        "RASI-RPSI": [
+          331.91,
+          349.05
+        ]
+      },
+      "template_local_frame": 225
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 47.73,
+          "residual_p90_mm": 35.8,
+          "usable_frames": 314,
+          "verdict": {
+            "max_gap_deg": 7.145,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 18.46,
+          "residual_p90_mm": 12.98,
+          "usable_frames": 314,
+          "verdict": {
+            "max_gap_deg": 7.336,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 54.6,
+          "residual_p90_mm": 37.95,
+          "usable_frames": 314,
+          "verdict": {
+            "max_gap_deg": 7.659,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 21.88,
+          "residual_p90_mm": 15.12,
+          "usable_frames": 314,
+          "verdict": {
+            "max_gap_deg": 7.234,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 7.404,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s05",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          315.89,
+          319.77
+        ],
+        "LASI-RASI": [
+          400.57,
+          431.38
+        ],
+        "LASI-RPSI": [
+          412.97,
+          420.24
+        ],
+        "LPSI-RPSI": [
+          153.25,
+          167.8
+        ],
+        "RASI-LPSI": [
+          420.72,
+          428.17
+        ],
+        "RASI-RPSI": [
+          334.25,
+          349.98
+        ]
+      },
+      "template_local_frame": 12
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 43.92,
+          "residual_p90_mm": 38.51,
+          "usable_frames": 316,
+          "verdict": {
+            "max_gap_deg": 6.05,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 17.44,
+          "residual_p90_mm": 14.49,
+          "usable_frames": 316,
+          "verdict": {
+            "max_gap_deg": 6.055,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 51.42,
+          "residual_p90_mm": 39.54,
+          "usable_frames": 316,
+          "verdict": {
+            "max_gap_deg": 6.083,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 20.75,
+          "residual_p90_mm": 16.06,
+          "usable_frames": 316,
+          "verdict": {
+            "max_gap_deg": 6.036,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.057,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s05",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          312.58,
+          319.21
+        ],
+        "LASI-RASI": [
+          400.59,
+          434.46
+        ],
+        "LASI-RPSI": [
+          411.91,
+          417.89
+        ],
+        "LPSI-RPSI": [
+          152.8,
+          167.39
+        ],
+        "RASI-LPSI": [
+          418.34,
+          427.36
+        ],
+        "RASI-RPSI": [
+          332.14,
+          350.04
+        ]
+      },
+      "template_local_frame": 18
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 14.8,
+          "residual_p90_mm": 13.38,
+          "usable_frames": 271,
+          "verdict": {
+            "max_gap_deg": 3.736,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 7.42,
+          "residual_p90_mm": 6.76,
+          "usable_frames": 271,
+          "verdict": {
+            "max_gap_deg": 3.752,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 12.63,
+          "residual_p90_mm": 10.85,
+          "usable_frames": 271,
+          "verdict": {
+            "max_gap_deg": 3.811,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 6.08,
+          "residual_p90_mm": 5.46,
+          "usable_frames": 271,
+          "verdict": {
+            "max_gap_deg": 3.702,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.751,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          172.02,
+          181.92
+        ],
+        "LASI-RASI": [
+          277.46,
+          285.12
+        ],
+        "LASI-RPSI": [
+          233.81,
+          241.72
+        ],
+        "LPSI-RPSI": [
+          94.91,
+          96.57
+        ],
+        "RASI-LPSI": [
+          248.35,
+          253.35
+        ],
+        "RASI-RPSI": [
+          179.85,
+          186.93
+        ]
+      },
+      "template_local_frame": 268
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 20.35,
+          "residual_p90_mm": 18.11,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 2.771,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.35,
+          "residual_p90_mm": 8.28,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 2.704,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 18.48,
+          "residual_p90_mm": 16.27,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 2.697,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.69,
+          "residual_p90_mm": 6.82,
+          "usable_frames": 284,
+          "verdict": {
+            "max_gap_deg": 2.708,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.711,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          170.78,
+          181.4
+        ],
+        "LASI-RASI": [
+          278.42,
+          289.31
+        ],
+        "LASI-RPSI": [
+          234.14,
+          240.28
+        ],
+        "LPSI-RPSI": [
+          94.53,
+          96.31
+        ],
+        "RASI-LPSI": [
+          248.37,
+          254.37
+        ],
+        "RASI-RPSI": [
+          178.97,
+          187.68
+        ]
+      },
+      "template_local_frame": 0
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 15.43,
+          "residual_p90_mm": 14.26,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.094,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 8.34,
+          "residual_p90_mm": 7.76,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.061,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 12.1,
+          "residual_p90_mm": 11.27,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.135,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.91,
+          "residual_p90_mm": 5.51,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.03,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.079,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          169.45,
+          180.88
+        ],
+        "LASI-RASI": [
+          274.31,
+          284.16
+        ],
+        "LASI-RPSI": [
+          231.65,
+          239.51
+        ],
+        "LPSI-RPSI": [
+          94.47,
+          96.11
+        ],
+        "RASI-LPSI": [
+          248.09,
+          253.61
+        ],
+        "RASI-RPSI": [
+          179.72,
+          187.18
+        ]
+      },
+      "template_local_frame": 235
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.48,
+          "residual_p90_mm": 10.65,
+          "usable_frames": 257,
+          "verdict": {
+            "max_gap_deg": 3.72,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 6.13,
+          "residual_p90_mm": 5.89,
+          "usable_frames": 257,
+          "verdict": {
+            "max_gap_deg": 3.596,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.52,
+          "residual_p90_mm": 7.52,
+          "usable_frames": 257,
+          "verdict": {
+            "max_gap_deg": 3.623,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.29,
+          "residual_p90_mm": 3.97,
+          "usable_frames": 257,
+          "verdict": {
+            "max_gap_deg": 3.61,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 3.621,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          173.23,
+          181.68
+        ],
+        "LASI-RASI": [
+          278.1,
+          283.95
+        ],
+        "LASI-RPSI": [
+          233.87,
+          240.72
+        ],
+        "LPSI-RPSI": [
+          94.44,
+          96.21
+        ],
+        "RASI-LPSI": [
+          249.43,
+          253.93
+        ],
+        "RASI-RPSI": [
+          181.91,
+          187.46
+        ]
+      },
+      "template_local_frame": 224
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 22.03,
+          "residual_p90_mm": 20.17,
+          "usable_frames": 331,
+          "verdict": {
+            "max_gap_deg": 4.538,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 11.59,
+          "residual_p90_mm": 10.73,
+          "usable_frames": 331,
+          "verdict": {
+            "max_gap_deg": 5.372,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 20.36,
+          "residual_p90_mm": 18.0,
+          "usable_frames": 331,
+          "verdict": {
+            "max_gap_deg": 4.909,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 11.48,
+          "residual_p90_mm": 10.53,
+          "usable_frames": 331,
+          "verdict": {
+            "max_gap_deg": 5.192,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.167,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          166.67,
+          181.8
+        ],
+        "LASI-RASI": [
+          278.01,
+          284.64
+        ],
+        "LASI-RPSI": [
+          229.41,
+          240.97
+        ],
+        "LPSI-RPSI": [
+          94.29,
+          95.85
+        ],
+        "RASI-LPSI": [
+          243.62,
+          253.2
+        ],
+        "RASI-RPSI": [
+          173.95,
+          186.52
+        ]
+      },
+      "template_local_frame": 19
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 11.05,
+          "residual_p90_mm": 10.23,
+          "usable_frames": 225,
+          "verdict": {
+            "max_gap_deg": 2.47,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 9.36,
+          "residual_p90_mm": 8.93,
+          "usable_frames": 225,
+          "verdict": {
+            "max_gap_deg": 2.279,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.43,
+          "residual_p90_mm": 10.61,
+          "usable_frames": 225,
+          "verdict": {
+            "max_gap_deg": 2.077,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 8.27,
+          "residual_p90_mm": 7.89,
+          "usable_frames": 225,
+          "verdict": {
+            "max_gap_deg": 2.36,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.293,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s07",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          161.2,
+          171.51
+        ],
+        "LASI-RASI": [
+          237.12,
+          242.99
+        ],
+        "LASI-RPSI": [
+          218.28,
+          229.55
+        ],
+        "LPSI-RPSI": [
+          94.7,
+          103.45
+        ],
+        "RASI-LPSI": [
+          222.32,
+          234.52
+        ],
+        "RASI-RPSI": [
+          159.63,
+          168.59
+        ]
+      },
+      "template_local_frame": 186
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 6.29,
+          "residual_p90_mm": 5.96,
+          "usable_frames": 221,
+          "verdict": {
+            "max_gap_deg": 18.365,
+            "sustained_ms": 850,
+            "verdict": "fail"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 5.12,
+          "residual_p90_mm": 4.93,
+          "usable_frames": 221,
+          "verdict": {
+            "max_gap_deg": 18.177,
+            "sustained_ms": 840,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 3.46,
+          "residual_p90_mm": 3.15,
+          "usable_frames": 221,
+          "verdict": {
+            "max_gap_deg": 18.094,
+            "sustained_ms": 840,
+            "verdict": "fail"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.75,
+          "residual_p90_mm": 5.46,
+          "usable_frames": 221,
+          "verdict": {
+            "max_gap_deg": 18.225,
+            "sustained_ms": 840,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 18.209,
+        "sustained_ms": 840,
+        "verdict": "fail"
+      },
+      "person": "s07",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          164.91,
+          170.74
+        ],
+        "LASI-RASI": [
+          238.82,
+          243.47
+        ],
+        "LASI-RPSI": [
+          221.87,
+          229.71
+        ],
+        "LPSI-RPSI": [
+          97.64,
+          103.46
+        ],
+        "RASI-LPSI": [
+          228.46,
+          235.45
+        ],
+        "RASI-RPSI": [
+          166.17,
+          171.57
+        ]
+      },
+      "template_local_frame": 12
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.95,
+          "residual_p90_mm": 8.54,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 7.293,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 7.54,
+          "residual_p90_mm": 7.2,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 7.22,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 7.14,
+          "residual_p90_mm": 6.93,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 7.361,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 6.99,
+          "residual_p90_mm": 6.69,
+          "usable_frames": 248,
+          "verdict": {
+            "max_gap_deg": 7.148,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 7.277,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s07",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          163.22,
+          171.19
+        ],
+        "LASI-RASI": [
+          236.36,
+          243.48
+        ],
+        "LASI-RPSI": [
+          219.23,
+          229.65
+        ],
+        "LPSI-RPSI": [
+          96.89,
+          104.05
+        ],
+        "RASI-LPSI": [
+          225.89,
+          237.06
+        ],
+        "RASI-RPSI": [
+          162.83,
+          171.74
+        ]
+      },
+      "template_local_frame": 244
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 20.68,
+          "residual_p90_mm": 20.52,
+          "usable_frames": 200,
+          "verdict": {
+            "max_gap_deg": 6.216,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 13.5,
+          "residual_p90_mm": 12.52,
+          "usable_frames": 200,
+          "verdict": {
+            "max_gap_deg": 6.582,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 13.14,
+          "residual_p90_mm": 12.76,
+          "usable_frames": 200,
+          "verdict": {
+            "max_gap_deg": 6.456,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 15.54,
+          "residual_p90_mm": 14.54,
+          "usable_frames": 200,
+          "verdict": {
+            "max_gap_deg": 6.374,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.417,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          196.33,
+          221.31
+        ],
+        "LASI-RASI": [
+          250.44,
+          262.55
+        ],
+        "LASI-RPSI": [
+          244.51,
+          272.45
+        ],
+        "LPSI-RPSI": [
+          96.31,
+          103.6
+        ],
+        "RASI-LPSI": [
+          254.02,
+          273.11
+        ],
+        "RASI-RPSI": [
+          195.35,
+          214.49
+        ]
+      },
+      "template_local_frame": 17
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 14.9,
+          "residual_p90_mm": 14.06,
+          "usable_frames": 206,
+          "verdict": {
+            "max_gap_deg": 12.579,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 12.01,
+          "residual_p90_mm": 10.88,
+          "usable_frames": 206,
+          "verdict": {
+            "max_gap_deg": 12.793,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 15.48,
+          "residual_p90_mm": 14.72,
+          "usable_frames": 206,
+          "verdict": {
+            "max_gap_deg": 12.061,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 12.66,
+          "residual_p90_mm": 11.69,
+          "usable_frames": 206,
+          "verdict": {
+            "max_gap_deg": 13.277,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 12.771,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s08",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          201.58,
+          221.93
+        ],
+        "LASI-RASI": [
+          249.8,
+          262.66
+        ],
+        "LASI-RPSI": [
+          252.01,
+          273.28
+        ],
+        "LPSI-RPSI": [
+          98.1,
+          104.1
+        ],
+        "RASI-LPSI": [
+          251.71,
+          273.37
+        ],
+        "RASI-RPSI": [
+          194.19,
+          214.58
+        ]
+      },
+      "template_local_frame": 23
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 21.41,
+          "residual_p90_mm": 20.1,
+          "usable_frames": 220,
+          "verdict": {
+            "max_gap_deg": 6.585,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 14.46,
+          "residual_p90_mm": 13.86,
+          "usable_frames": 220,
+          "verdict": {
+            "max_gap_deg": 6.41,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 11.38,
+          "residual_p90_mm": 11.0,
+          "usable_frames": 220,
+          "verdict": {
+            "max_gap_deg": 6.553,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 10.56,
+          "residual_p90_mm": 10.22,
+          "usable_frames": 220,
+          "verdict": {
+            "max_gap_deg": 6.325,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.404,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          194.21,
+          223.71
+        ],
+        "LASI-RASI": [
+          251.5,
+          263.27
+        ],
+        "LASI-RPSI": [
+          248.59,
+          275.85
+        ],
+        "LPSI-RPSI": [
+          96.99,
+          103.44
+        ],
+        "RASI-LPSI": [
+          251.3,
+          271.15
+        ],
+        "RASI-RPSI": [
+          194.74,
+          213.76
+        ]
+      },
+      "template_local_frame": 192
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 19.55,
+          "residual_p90_mm": 18.32,
+          "usable_frames": 233,
+          "verdict": {
+            "max_gap_deg": 5.49,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 14.21,
+          "residual_p90_mm": 13.3,
+          "usable_frames": 233,
+          "verdict": {
+            "max_gap_deg": 6.346,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 15.95,
+          "residual_p90_mm": 14.8,
+          "usable_frames": 233,
+          "verdict": {
+            "max_gap_deg": 5.829,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 14.07,
+          "residual_p90_mm": 13.26,
+          "usable_frames": 233,
+          "verdict": {
+            "max_gap_deg": 5.927,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.937,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          201.99,
+          223.91
+        ],
+        "LASI-RASI": [
+          249.49,
+          264.73
+        ],
+        "LASI-RPSI": [
+          251.28,
+          275.95
+        ],
+        "LPSI-RPSI": [
+          97.33,
+          104.25
+        ],
+        "RASI-LPSI": [
+          253.01,
+          273.38
+        ],
+        "RASI-RPSI": [
+          196.43,
+          214.89
+        ]
+      },
+      "template_local_frame": 26
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 27.05,
+          "residual_p90_mm": 24.56,
+          "usable_frames": 196,
+          "verdict": {
+            "max_gap_deg": 5.577,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 14.89,
+          "residual_p90_mm": 13.89,
+          "usable_frames": 196,
+          "verdict": {
+            "max_gap_deg": 4.833,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 18.94,
+          "residual_p90_mm": 16.84,
+          "usable_frames": 196,
+          "verdict": {
+            "max_gap_deg": 5.068,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 13.04,
+          "residual_p90_mm": 12.45,
+          "usable_frames": 196,
+          "verdict": {
+            "max_gap_deg": 5.334,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.049,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          196.44,
+          223.85
+        ],
+        "LASI-RASI": [
+          253.85,
+          264.72
+        ],
+        "LASI-RPSI": [
+          250.82,
+          275.36
+        ],
+        "LPSI-RPSI": [
+          101.71,
+          104.1
+        ],
+        "RASI-LPSI": [
+          259.34,
+          273.3
+        ],
+        "RASI-RPSI": [
+          197.17,
+          214.8
+        ]
+      },
+      "template_local_frame": 178
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 3.74,
+          "residual_p90_mm": 3.68,
+          "usable_frames": 250,
+          "verdict": {
+            "max_gap_deg": 4.89,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 2.48,
+          "residual_p90_mm": 2.32,
+          "usable_frames": 250,
+          "verdict": {
+            "max_gap_deg": 4.794,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 5.28,
+          "residual_p90_mm": 4.69,
+          "usable_frames": 250,
+          "verdict": {
+            "max_gap_deg": 4.758,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.36,
+          "residual_p90_mm": 3.19,
+          "usable_frames": 250,
+          "verdict": {
+            "max_gap_deg": 4.88,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.832,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          191.01,
+          194.25
+        ],
+        "LASI-RASI": [
+          237.51,
+          244.09
+        ],
+        "LASI-RPSI": [
+          245.25,
+          248.43
+        ],
+        "LPSI-RPSI": [
+          96.21,
+          98.76
+        ],
+        "RASI-LPSI": [
+          246.19,
+          251.54
+        ],
+        "RASI-RPSI": [
+          194.02,
+          199.9
+        ]
+      },
+      "template_local_frame": 10
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 6.75,
+          "residual_p90_mm": 5.85,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 4.576,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.12,
+          "residual_p90_mm": 2.77,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 5.0,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 7.07,
+          "residual_p90_mm": 6.12,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 4.645,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.16,
+          "residual_p90_mm": 3.93,
+          "usable_frames": 256,
+          "verdict": {
+            "max_gap_deg": 5.028,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.889,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          191.11,
+          193.87
+        ],
+        "LASI-RASI": [
+          236.85,
+          244.13
+        ],
+        "LASI-RPSI": [
+          245.13,
+          248.45
+        ],
+        "LPSI-RPSI": [
+          96.26,
+          99.55
+        ],
+        "RASI-LPSI": [
+          248.08,
+          251.99
+        ],
+        "RASI-RPSI": [
+          195.26,
+          199.93
+        ]
+      },
+      "template_local_frame": 241
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 4.92,
+          "residual_p90_mm": 4.79,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.71,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.09,
+          "residual_p90_mm": 3.92,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.525,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 5.32,
+          "residual_p90_mm": 5.0,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.702,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.64,
+          "residual_p90_mm": 3.44,
+          "usable_frames": 268,
+          "verdict": {
+            "max_gap_deg": 4.551,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.575,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          188.45,
+          194.68
+        ],
+        "LASI-RASI": [
+          235.83,
+          243.54
+        ],
+        "LASI-RPSI": [
+          240.85,
+          247.77
+        ],
+        "LPSI-RPSI": [
+          93.61,
+          97.84
+        ],
+        "RASI-LPSI": [
+          244.2,
+          251.71
+        ],
+        "RASI-RPSI": [
+          194.88,
+          199.71
+        ]
+      },
+      "template_local_frame": 28
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 6.56,
+          "residual_p90_mm": 6.08,
+          "usable_frames": 290,
+          "verdict": {
+            "max_gap_deg": 5.568,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 4.36,
+          "residual_p90_mm": 3.83,
+          "usable_frames": 290,
+          "verdict": {
+            "max_gap_deg": 5.378,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.73,
+          "residual_p90_mm": 7.33,
+          "usable_frames": 290,
+          "verdict": {
+            "max_gap_deg": 5.361,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.3,
+          "residual_p90_mm": 2.84,
+          "usable_frames": 290,
+          "verdict": {
+            "max_gap_deg": 5.491,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.447,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          189.34,
+          194.68
+        ],
+        "LASI-RASI": [
+          234.53,
+          243.88
+        ],
+        "LASI-RPSI": [
+          242.61,
+          248.22
+        ],
+        "LPSI-RPSI": [
+          95.12,
+          98.21
+        ],
+        "RASI-LPSI": [
+          242.01,
+          251.67
+        ],
+        "RASI-RPSI": [
+          192.14,
+          199.69
+        ]
+      },
+      "template_local_frame": 42
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 5.16,
+          "residual_p90_mm": 4.95,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 4.956,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 2.93,
+          "residual_p90_mm": 2.78,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 4.663,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 6.35,
+          "residual_p90_mm": 6.16,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 4.954,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.45,
+          "residual_p90_mm": 3.39,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 4.76,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.808,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          191.57,
+          195.01
+        ],
+        "LASI-RASI": [
+          236.57,
+          244.0
+        ],
+        "LASI-RPSI": [
+          246.2,
+          248.05
+        ],
+        "LPSI-RPSI": [
+          96.23,
+          99.13
+        ],
+        "RASI-LPSI": [
+          245.89,
+          251.93
+        ],
+        "RASI-RPSI": [
+          194.12,
+          200.06
+        ]
+      },
+      "template_local_frame": 206
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.38,
+          "residual_p90_mm": 8.06,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 1.115,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.64,
+          "residual_p90_mm": 3.07,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 0.785,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.58,
+          "residual_p90_mm": 8.24,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 0.961,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.25,
+          "residual_p90_mm": 2.57,
+          "usable_frames": 210,
+          "verdict": {
+            "max_gap_deg": 0.828,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 0.895,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 1,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.55,
+          220.64
+        ],
+        "LASI-RASI": [
+          248.74,
+          257.72
+        ],
+        "LASI-RPSI": [
+          273.75,
+          277.92
+        ],
+        "LPSI-RPSI": [
+          114.97,
+          116.43
+        ],
+        "RASI-LPSI": [
+          274.32,
+          278.55
+        ],
+        "RASI-RPSI": [
+          213.54,
+          216.3
+        ]
+      },
+      "template_local_frame": 208
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 12.97,
+          "residual_p90_mm": 10.12,
+          "usable_frames": 207,
+          "verdict": {
+            "max_gap_deg": 1.598,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 6.03,
+          "residual_p90_mm": 4.8,
+          "usable_frames": 207,
+          "verdict": {
+            "max_gap_deg": 1.504,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 12.73,
+          "residual_p90_mm": 10.05,
+          "usable_frames": 207,
+          "verdict": {
+            "max_gap_deg": 1.768,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 5.74,
+          "residual_p90_mm": 4.43,
+          "usable_frames": 207,
+          "verdict": {
+            "max_gap_deg": 1.448,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 1.446,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 2,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.85,
+          219.73
+        ],
+        "LASI-RASI": [
+          249.66,
+          257.54
+        ],
+        "LASI-RPSI": [
+          274.15,
+          277.23
+        ],
+        "LPSI-RPSI": [
+          114.89,
+          116.3
+        ],
+        "RASI-LPSI": [
+          273.45,
+          277.34
+        ],
+        "RASI-RPSI": [
+          213.76,
+          215.45
+        ]
+      },
+      "template_local_frame": 206
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 16.63,
+          "residual_p90_mm": 13.7,
+          "usable_frames": 213,
+          "verdict": {
+            "max_gap_deg": 1.238,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 7.41,
+          "residual_p90_mm": 5.97,
+          "usable_frames": 213,
+          "verdict": {
+            "max_gap_deg": 1.26,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 16.3,
+          "residual_p90_mm": 13.47,
+          "usable_frames": 213,
+          "verdict": {
+            "max_gap_deg": 1.313,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.25,
+          "residual_p90_mm": 5.82,
+          "usable_frames": 213,
+          "verdict": {
+            "max_gap_deg": 1.253,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 1.253,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 3,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.95,
+          219.87
+        ],
+        "LASI-RASI": [
+          247.64,
+          256.61
+        ],
+        "LASI-RPSI": [
+          273.95,
+          277.3
+        ],
+        "LPSI-RPSI": [
+          115.08,
+          116.46
+        ],
+        "RASI-LPSI": [
+          273.97,
+          276.96
+        ],
+        "RASI-RPSI": [
+          213.98,
+          215.54
+        ]
+      },
+      "template_local_frame": 197
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 8.47,
+          "residual_p90_mm": 8.15,
+          "usable_frames": 231,
+          "verdict": {
+            "max_gap_deg": 1.189,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.88,
+          "residual_p90_mm": 3.56,
+          "usable_frames": 231,
+          "verdict": {
+            "max_gap_deg": 1.451,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.54,
+          "residual_p90_mm": 8.26,
+          "usable_frames": 231,
+          "verdict": {
+            "max_gap_deg": 1.107,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.54,
+          "residual_p90_mm": 3.32,
+          "usable_frames": 231,
+          "verdict": {
+            "max_gap_deg": 1.462,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 1.28,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 4,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.72,
+          219.48
+        ],
+        "LASI-RASI": [
+          250.23,
+          256.64
+        ],
+        "LASI-RPSI": [
+          274.02,
+          277.71
+        ],
+        "LPSI-RPSI": [
+          115.03,
+          117.78
+        ],
+        "RASI-LPSI": [
+          275.33,
+          277.79
+        ],
+        "RASI-RPSI": [
+          214.0,
+          215.84
+        ]
+      },
+      "template_local_frame": 229
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 6.56,
+          "residual_p90_mm": 6.16,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 2.234,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.33,
+          "residual_p90_mm": 3.06,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 2.086,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 6.53,
+          "residual_p90_mm": 6.01,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 2.108,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.1,
+          "residual_p90_mm": 2.78,
+          "usable_frames": 228,
+          "verdict": {
+            "max_gap_deg": 2.142,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.127,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 5,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.79,
+          219.07
+        ],
+        "LASI-RASI": [
+          248.98,
+          256.45
+        ],
+        "LASI-RPSI": [
+          274.47,
+          277.09
+        ],
+        "LPSI-RPSI": [
+          115.01,
+          118.11
+        ],
+        "RASI-LPSI": [
+          274.61,
+          276.75
+        ],
+        "RASI-RPSI": [
+          214.08,
+          215.8
+        ]
+      },
+      "template_local_frame": 23
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 10.47,
+          "residual_p90_mm": 10.17,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.537,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.99,
+          "residual_p90_mm": 3.75,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.559,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 9.76,
+          "residual_p90_mm": 9.43,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.513,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.22,
+          "residual_p90_mm": 3.86,
+          "usable_frames": 264,
+          "verdict": {
+            "max_gap_deg": 5.569,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 5.552,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s01",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          225.48,
+          230.45
+        ],
+        "LASI-RASI": [
+          257.34,
+          268.38
+        ],
+        "LASI-RPSI": [
+          269.25,
+          274.39
+        ],
+        "LPSI-RPSI": [
+          84.96,
+          88.89
+        ],
+        "RASI-LPSI": [
+          265.57,
+          268.37
+        ],
+        "RASI-RPSI": [
+          217.07,
+          219.19
+        ]
+      },
+      "template_local_frame": 249
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 33.67,
+          "residual_p90_mm": 31.1,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 17.196,
+            "sustained_ms": 710,
+            "verdict": "fail"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 13.24,
+          "residual_p90_mm": 11.91,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 19.851,
+            "sustained_ms": 800,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 32.61,
+          "residual_p90_mm": 30.46,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 17.19,
+            "sustained_ms": 720,
+            "verdict": "fail"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 13.48,
+          "residual_p90_mm": 12.3,
+          "usable_frames": 301,
+          "verdict": {
+            "max_gap_deg": 19.808,
+            "sustained_ms": 790,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 19.025,
+        "sustained_ms": 770,
+        "verdict": "fail"
+      },
+      "person": "s02",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          201.58,
+          208.08
+        ],
+        "LASI-RASI": [
+          264.48,
+          287.65
+        ],
+        "LASI-RPSI": [
+          265.16,
+          270.45
+        ],
+        "LPSI-RPSI": [
+          114.83,
+          116.05
+        ],
+        "RASI-LPSI": [
+          271.78,
+          283.43
+        ],
+        "RASI-RPSI": [
+          205.11,
+          210.34
+        ]
+      },
+      "template_local_frame": 289
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 17.46,
+          "residual_p90_mm": 13.16,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 10.233,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 6.49,
+          "residual_p90_mm": 4.94,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 9.945,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 16.53,
+          "residual_p90_mm": 11.96,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 10.183,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 7.64,
+          "residual_p90_mm": 6.07,
+          "usable_frames": 379,
+          "verdict": {
+            "max_gap_deg": 9.948,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 10.02,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s03",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          182.94,
+          191.01
+        ],
+        "LASI-RASI": [
+          240.06,
+          247.16
+        ],
+        "LASI-RPSI": [
+          230.64,
+          240.82
+        ],
+        "LPSI-RPSI": [
+          86.51,
+          88.34
+        ],
+        "RASI-LPSI": [
+          237.58,
+          241.9
+        ],
+        "RASI-RPSI": [
+          185.78,
+          191.82
+        ]
+      },
+      "template_local_frame": 372
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 37.2,
+          "residual_p90_mm": 32.31,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 17.957,
+            "sustained_ms": 650,
+            "verdict": "fail"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 13.29,
+          "residual_p90_mm": 11.5,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 16.792,
+            "sustained_ms": 410,
+            "verdict": "fail"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 39.24,
+          "residual_p90_mm": 34.04,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 17.984,
+            "sustained_ms": 650,
+            "verdict": "fail"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 16.22,
+          "residual_p90_mm": 14.5,
+          "usable_frames": 336,
+          "verdict": {
+            "max_gap_deg": 16.778,
+            "sustained_ms": 420,
+            "verdict": "fail"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 16.798,
+        "sustained_ms": 450,
+        "verdict": "fail"
+      },
+      "person": "s04",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          213.06,
+          225.0
+        ],
+        "LASI-RASI": [
+          260.65,
+          270.91
+        ],
+        "LASI-RPSI": [
+          267.69,
+          280.52
+        ],
+        "LPSI-RPSI": [
+          94.93,
+          99.18
+        ],
+        "RASI-LPSI": [
+          267.4,
+          276.98
+        ],
+        "RASI-RPSI": [
+          215.81,
+          228.13
+        ]
+      },
+      "template_local_frame": 55
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 56.53,
+          "residual_p90_mm": 44.16,
+          "usable_frames": 325,
+          "verdict": {
+            "max_gap_deg": 6.659,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 21.58,
+          "residual_p90_mm": 17.65,
+          "usable_frames": 325,
+          "verdict": {
+            "max_gap_deg": 7.127,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 64.88,
+          "residual_p90_mm": 49.75,
+          "usable_frames": 325,
+          "verdict": {
+            "max_gap_deg": 6.984,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 26.09,
+          "residual_p90_mm": 22.23,
+          "usable_frames": 325,
+          "verdict": {
+            "max_gap_deg": 7.881,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.79,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s05",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          311.41,
+          322.09
+        ],
+        "LASI-RASI": [
+          423.24,
+          436.72
+        ],
+        "LASI-RPSI": [
+          407.99,
+          426.03
+        ],
+        "LPSI-RPSI": [
+          152.5,
+          169.86
+        ],
+        "RASI-LPSI": [
+          415.35,
+          430.32
+        ],
+        "RASI-RPSI": [
+          328.55,
+          350.7
+        ]
+      },
+      "template_local_frame": 0
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 23.11,
+          "residual_p90_mm": 20.76,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 2.568,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 12.89,
+          "residual_p90_mm": 11.76,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 2.632,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 22.74,
+          "residual_p90_mm": 19.82,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 2.541,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 12.05,
+          "residual_p90_mm": 10.6,
+          "usable_frames": 286,
+          "verdict": {
+            "max_gap_deg": 2.613,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.576,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s06",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          165.46,
+          182.17
+        ],
+        "LASI-RASI": [
+          278.0,
+          284.51
+        ],
+        "LASI-RPSI": [
+          228.37,
+          241.24
+        ],
+        "LPSI-RPSI": [
+          94.4,
+          95.66
+        ],
+        "RASI-LPSI": [
+          241.64,
+          252.91
+        ],
+        "RASI-RPSI": [
+          171.77,
+          186.19
+        ]
+      },
+      "template_local_frame": 241
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 9.6,
+          "residual_p90_mm": 8.76,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.444,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 10.98,
+          "residual_p90_mm": 10.43,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.73,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 8.56,
+          "residual_p90_mm": 8.14,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.526,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 4.4,
+          "residual_p90_mm": 4.06,
+          "usable_frames": 281,
+          "verdict": {
+            "max_gap_deg": 10.682,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 10.622,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      },
+      "person": "s07",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          160.37,
+          170.98
+        ],
+        "LASI-RASI": [
+          236.32,
+          242.97
+        ],
+        "LASI-RPSI": [
+          221.92,
+          228.97
+        ],
+        "LPSI-RPSI": [
+          96.13,
+          103.71
+        ],
+        "RASI-LPSI": [
+          221.61,
+          236.65
+        ],
+        "RASI-RPSI": [
+          163.55,
+          169.81
+        ]
+      },
+      "template_local_frame": 41
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 19.82,
+          "residual_p90_mm": 18.87,
+          "usable_frames": 208,
+          "verdict": {
+            "max_gap_deg": 6.182,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 12.58,
+          "residual_p90_mm": 11.93,
+          "usable_frames": 208,
+          "verdict": {
+            "max_gap_deg": 6.289,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 16.29,
+          "residual_p90_mm": 16.13,
+          "usable_frames": 208,
+          "verdict": {
+            "max_gap_deg": 6.246,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 12.1,
+          "residual_p90_mm": 11.91,
+          "usable_frames": 208,
+          "verdict": {
+            "max_gap_deg": 6.25,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 6.249,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s08",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          202.72,
+          225.24
+        ],
+        "LASI-RASI": [
+          253.23,
+          263.89
+        ],
+        "LASI-RPSI": [
+          257.02,
+          275.58
+        ],
+        "LPSI-RPSI": [
+          102.66,
+          104.35
+        ],
+        "RASI-LPSI": [
+          258.93,
+          274.02
+        ],
+        "RASI-RPSI": [
+          197.23,
+          214.9
+        ]
+      },
+      "template_local_frame": 9
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 4.6,
+          "residual_p90_mm": 3.84,
+          "usable_frames": 261,
+          "verdict": {
+            "max_gap_deg": 4.377,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 1.92,
+          "residual_p90_mm": 1.73,
+          "usable_frames": 261,
+          "verdict": {
+            "max_gap_deg": 4.329,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 4.66,
+          "residual_p90_mm": 4.59,
+          "usable_frames": 261,
+          "verdict": {
+            "max_gap_deg": 4.482,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.26,
+          "residual_p90_mm": 2.98,
+          "usable_frames": 261,
+          "verdict": {
+            "max_gap_deg": 4.383,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 4.379,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s09",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          191.52,
+          194.84
+        ],
+        "LASI-RASI": [
+          236.89,
+          242.95
+        ],
+        "LASI-RPSI": [
+          244.56,
+          247.84
+        ],
+        "LPSI-RPSI": [
+          96.34,
+          99.41
+        ],
+        "RASI-LPSI": [
+          246.75,
+          251.88
+        ],
+        "RASI-RPSI": [
+          194.54,
+          199.54
+        ]
+      },
+      "template_local_frame": 23
+    },
+    {
+      "form": "incorrect",
+      "leave_one_out": {
+        "LASI": {
+          "residual_max_mm": 7.01,
+          "residual_p90_mm": 6.55,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.197,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "LPSI": {
+          "residual_max_mm": 3.27,
+          "residual_p90_mm": 3.0,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 1.988,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RASI": {
+          "residual_max_mm": 6.71,
+          "residual_p90_mm": 6.52,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.119,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "RPSI": {
+          "residual_max_mm": 3.64,
+          "residual_p90_mm": 3.43,
+          "usable_frames": 224,
+          "verdict": {
+            "max_gap_deg": 2.018,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "measured": {
+        "max_gap_deg": 2.051,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      },
+      "person": "s10",
+      "rep": 6,
+      "segment_min_max_mm": {
+        "LASI-LPSI": [
+          216.28,
+          218.77
+        ],
+        "LASI-RASI": [
+          249.72,
+          256.49
+        ],
+        "LASI-RPSI": [
+          274.21,
+          277.64
+        ],
+        "LPSI-RPSI": [
+          115.14,
+          117.76
+        ],
+        "RASI-LPSI": [
+          273.54,
+          276.76
+        ],
+        "RASI-RPSI": [
+          213.54,
+          215.5
+        ]
+      },
+      "template_local_frame": 216
+    }
+  ]
+}
