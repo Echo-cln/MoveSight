@@ -33,6 +33,8 @@ PLAN = ROOT / "configs/c_capital10_frontal_confirmation.json"
 
 def phone(path, person, view, seconds):
     # Verify records ignored by the six-joint front reader as well as those used for fitting.
+    expected = 30 * seconds
+    seen = set()
     with path.open(newline="", encoding="utf8") as stream:
         for r in csv.DictReader(stream):
             if (
@@ -43,6 +45,12 @@ def phone(path, person, view, seconds):
                 raise ValueError("Unexpected participant or phone view")
             if r["action_type"].lower() not in {"蹲起", "squat"}:
                 raise ValueError("Unexpected action")
+            frame, joint = int(r["frame"]), int(r["keypoint"])
+            if not (0 <= frame < expected and 0 <= joint < 17) or (frame, joint) in seen:
+                raise ValueError("Invalid or repeated native phone keypoint")
+            seen.add((frame, joint))
+    if len(seen) != 17 * expected:
+        raise ValueError("Incomplete native phone keypoint interval")
     if view == "front":
         return front_camera(path, person, seconds)
     return side_camera(path, person, seconds)[:, COCO]
