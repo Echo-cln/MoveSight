@@ -976,6 +976,981 @@
         "wrong_pass": 20
       }
     },
+    "floor_trunk_localized_frame_transfer": {
+      "panels": {
+        "original": {
+          "all/override": {
+            "all_repetitions": 132,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.05555555555555555,
+                "abstentions": 2,
+                "f1": 0.7083333333333334,
+                "people": 11,
+                "precision": 0.5666666666666667,
+                "recall": 0.9444444444444444,
+                "support": 36
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.675,
+                "people": 14,
+                "precision": 1.0,
+                "recall": 0.5094339622641509,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 34,
+                "unknown": 2
+              },
+              "pass": {
+                "fail": 26,
+                "pass": 27
+              },
+              "unknown": {
+                "fail": 33,
+                "pass": 6,
+                "unknown": 4
+              }
+            },
+            "coverage": 0.9775280898876404,
+            "false_corrections_per_minute_of_rated_control_intervals": 18.23921431076815,
+            "false_positive": 26,
+            "false_positive_rate": 0.49056603773584906,
+            "known_control_seconds": 85.53,
+            "known_reference": 89,
+            "macro_f1": 0.6916666666666667,
+            "rejected_known": 2,
+            "subjects": 20,
+            "unknown_reference": 43,
+            "wrong_pass": 0
+          },
+          "all/supplement": {
+            "all_repetitions": 132,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.05555555555555555,
+                "abstentions": 2,
+                "f1": 0.8285714285714286,
+                "people": 11,
+                "precision": 0.8529411764705882,
+                "recall": 0.8055555555555556,
+                "support": 36
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.9056603773584906,
+                "people": 14,
+                "precision": 0.9056603773584906,
+                "recall": 0.9056603773584906,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 29,
+                "pass": 5,
+                "unknown": 2
+              },
+              "pass": {
+                "fail": 5,
+                "pass": 48
+              },
+              "unknown": {
+                "fail": 10,
+                "pass": 29,
+                "unknown": 4
+              }
+            },
+            "coverage": 0.9775280898876404,
+            "false_corrections_per_minute_of_rated_control_intervals": 3.50754121360926,
+            "false_positive": 5,
+            "false_positive_rate": 0.09433962264150944,
+            "known_control_seconds": 85.53,
+            "known_reference": 89,
+            "macro_f1": 0.8671159029649596,
+            "rejected_known": 2,
+            "subjects": 20,
+            "unknown_reference": 43,
+            "wrong_pass": 5
+          },
+          "original/override": {
+            "all_repetitions": 132,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.08333333333333333,
+                "abstentions": 3,
+                "f1": 0.7654320987654321,
+                "people": 11,
+                "precision": 0.6888888888888889,
+                "recall": 0.8611111111111112,
+                "support": 36
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8297872340425532,
+                "people": 14,
+                "precision": 0.9512195121951219,
+                "recall": 0.7358490566037735,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 31,
+                "pass": 2,
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 14,
+                "pass": 39
+              },
+              "unknown": {
+                "fail": 27,
+                "pass": 12,
+                "unknown": 4
+              }
+            },
+            "coverage": 0.9662921348314607,
+            "false_corrections_per_minute_of_rated_control_intervals": 9.821115398105928,
+            "false_positive": 14,
+            "false_positive_rate": 0.2641509433962264,
+            "known_control_seconds": 85.53,
+            "known_reference": 89,
+            "macro_f1": 0.7976096664039927,
+            "rejected_known": 3,
+            "subjects": 20,
+            "unknown_reference": 43,
+            "wrong_pass": 2
+          },
+          "original/supplement": {
+            "all_repetitions": 132,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.08333333333333333,
+                "abstentions": 3,
+                "f1": 0.8115942028985508,
+                "people": 11,
+                "precision": 0.8484848484848485,
+                "recall": 0.7777777777777778,
+                "support": 36
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.9056603773584906,
+                "people": 14,
+                "precision": 0.9056603773584906,
+                "recall": 0.9056603773584906,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 28,
+                "pass": 5,
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 5,
+                "pass": 48
+              },
+              "unknown": {
+                "fail": 10,
+                "pass": 29,
+                "unknown": 4
+              }
+            },
+            "coverage": 0.9662921348314607,
+            "false_corrections_per_minute_of_rated_control_intervals": 3.50754121360926,
+            "false_positive": 5,
+            "false_positive_rate": 0.09433962264150944,
+            "known_control_seconds": 85.53,
+            "known_reference": 89,
+            "macro_f1": 0.8586272901285207,
+            "rejected_known": 3,
+            "subjects": 20,
+            "unknown_reference": 43,
+            "wrong_pass": 5
+          },
+          "prior": {
+            "all_repetitions": 132,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.08333333333333333,
+                "abstentions": 3,
+                "f1": 0.8115942028985508,
+                "people": 11,
+                "precision": 0.8484848484848485,
+                "recall": 0.7777777777777778,
+                "support": 36
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.9056603773584906,
+                "people": 14,
+                "precision": 0.9056603773584906,
+                "recall": 0.9056603773584906,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 28,
+                "pass": 5,
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 5,
+                "pass": 48
+              },
+              "unknown": {
+                "fail": 9,
+                "pass": 29,
+                "unknown": 5
+              }
+            },
+            "coverage": 0.9662921348314607,
+            "false_corrections_per_minute_of_rated_control_intervals": 3.50754121360926,
+            "false_positive": 5,
+            "false_positive_rate": 0.09433962264150944,
+            "known_control_seconds": 85.53,
+            "known_reference": 89,
+            "macro_f1": 0.8586272901285207,
+            "rejected_known": 3,
+            "subjects": 20,
+            "unknown_reference": 43,
+            "wrong_pass": 5
+          }
+        },
+        "remaining": {
+          "all/override": {
+            "all_repetitions": 79,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8285714285714286,
+                "people": 9,
+                "precision": 0.8787878787878788,
+                "recall": 0.7837837837837838,
+                "support": 37
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.7,
+                "people": 4,
+                "precision": 0.6363636363636364,
+                "recall": 0.7777777777777778,
+                "support": 18
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 29,
+                "pass": 8
+              },
+              "pass": {
+                "fail": 4,
+                "pass": 14
+              },
+              "unknown": {
+                "fail": 16,
+                "pass": 8
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 9.277513626348139,
+            "false_positive": 4,
+            "false_positive_rate": 0.2222222222222222,
+            "known_control_seconds": 25.869,
+            "known_reference": 55,
+            "macro_f1": 0.7642857142857142,
+            "rejected_known": 0,
+            "subjects": 11,
+            "unknown_reference": 24,
+            "wrong_pass": 8
+          },
+          "all/supplement": {
+            "all_repetitions": 79,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6296296296296297,
+                "people": 9,
+                "precision": 1.0,
+                "recall": 0.4594594594594595,
+                "support": 37
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6428571428571429,
+                "people": 4,
+                "precision": 0.47368421052631576,
+                "recall": 1.0,
+                "support": 18
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 17,
+                "pass": 20
+              },
+              "pass": {
+                "pass": 18
+              },
+              "unknown": {
+                "fail": 10,
+                "pass": 14
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 25.869,
+            "known_reference": 55,
+            "macro_f1": 0.6362433862433863,
+            "rejected_known": 0,
+            "subjects": 11,
+            "unknown_reference": 24,
+            "wrong_pass": 20
+          },
+          "original/override": {
+            "all_repetitions": 79,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.625,
+                "people": 9,
+                "precision": 0.7407407407407407,
+                "recall": 0.5405405405405406,
+                "support": 37
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.4782608695652174,
+                "people": 4,
+                "precision": 0.39285714285714285,
+                "recall": 0.6111111111111112,
+                "support": 18
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 20,
+                "pass": 17
+              },
+              "pass": {
+                "fail": 7,
+                "pass": 11
+              },
+              "unknown": {
+                "fail": 17,
+                "pass": 7
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 16.235648846109243,
+            "false_positive": 7,
+            "false_positive_rate": 0.3888888888888889,
+            "known_control_seconds": 25.869,
+            "known_reference": 55,
+            "macro_f1": 0.5516304347826086,
+            "rejected_known": 0,
+            "subjects": 11,
+            "unknown_reference": 24,
+            "wrong_pass": 17
+          },
+          "original/supplement": {
+            "all_repetitions": 79,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6296296296296297,
+                "people": 9,
+                "precision": 1.0,
+                "recall": 0.4594594594594595,
+                "support": 37
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6428571428571429,
+                "people": 4,
+                "precision": 0.47368421052631576,
+                "recall": 1.0,
+                "support": 18
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 17,
+                "pass": 20
+              },
+              "pass": {
+                "pass": 18
+              },
+              "unknown": {
+                "fail": 10,
+                "pass": 14
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 25.869,
+            "known_reference": 55,
+            "macro_f1": 0.6362433862433863,
+            "rejected_known": 0,
+            "subjects": 11,
+            "unknown_reference": 24,
+            "wrong_pass": 20
+          },
+          "prior": {
+            "all_repetitions": 79,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6296296296296297,
+                "people": 9,
+                "precision": 1.0,
+                "recall": 0.4594594594594595,
+                "support": 37
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6428571428571429,
+                "people": 4,
+                "precision": 0.47368421052631576,
+                "recall": 1.0,
+                "support": 18
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 17,
+                "pass": 20
+              },
+              "pass": {
+                "pass": 18
+              },
+              "unknown": {
+                "fail": 9,
+                "pass": 14,
+                "unknown": 1
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 25.869,
+            "known_reference": 55,
+            "macro_f1": 0.6362433862433863,
+            "rejected_known": 0,
+            "subjects": 11,
+            "unknown_reference": 24,
+            "wrong_pass": 20
+          }
+        },
+        "tail": {
+          "all/override": {
+            "all_repetitions": 21,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.7777777777777778,
+                "people": 5,
+                "precision": 0.7,
+                "recall": 0.875,
+                "support": 8
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.6,
+                "people": 4,
+                "precision": 0.75,
+                "recall": 0.5,
+                "support": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 7,
+                "pass": 1
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 3
+              },
+              "unknown": {
+                "fail": 1,
+                "pass": 6
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 20.449897750511248,
+            "false_positive": 3,
+            "false_positive_rate": 0.5,
+            "known_control_seconds": 8.802,
+            "known_reference": 14,
+            "macro_f1": 0.6888888888888889,
+            "rejected_known": 0,
+            "subjects": 13,
+            "unknown_reference": 7,
+            "wrong_pass": 1
+          },
+          "all/supplement": {
+            "all_repetitions": 21,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.7692307692307693,
+                "people": 5,
+                "precision": 1.0,
+                "recall": 0.625,
+                "support": 8
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8,
+                "people": 4,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "support": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 5,
+                "pass": 3
+              },
+              "pass": {
+                "pass": 6
+              },
+              "unknown": {
+                "pass": 7
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 8.802,
+            "known_reference": 14,
+            "macro_f1": 0.7846153846153847,
+            "rejected_known": 0,
+            "subjects": 13,
+            "unknown_reference": 7,
+            "wrong_pass": 3
+          },
+          "original/override": {
+            "all_repetitions": 21,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8235294117647058,
+                "people": 5,
+                "precision": 0.7777777777777778,
+                "recall": 0.875,
+                "support": 8
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.7272727272727273,
+                "people": 4,
+                "precision": 0.8,
+                "recall": 0.6666666666666666,
+                "support": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 7,
+                "pass": 1
+              },
+              "pass": {
+                "fail": 2,
+                "pass": 4
+              },
+              "unknown": {
+                "fail": 1,
+                "pass": 6
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 13.6332651670075,
+            "false_positive": 2,
+            "false_positive_rate": 0.3333333333333333,
+            "known_control_seconds": 8.802,
+            "known_reference": 14,
+            "macro_f1": 0.7754010695187166,
+            "rejected_known": 0,
+            "subjects": 13,
+            "unknown_reference": 7,
+            "wrong_pass": 1
+          },
+          "original/supplement": {
+            "all_repetitions": 21,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.7692307692307693,
+                "people": 5,
+                "precision": 1.0,
+                "recall": 0.625,
+                "support": 8
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8,
+                "people": 4,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "support": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 5,
+                "pass": 3
+              },
+              "pass": {
+                "pass": 6
+              },
+              "unknown": {
+                "pass": 7
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 8.802,
+            "known_reference": 14,
+            "macro_f1": 0.7846153846153847,
+            "rejected_known": 0,
+            "subjects": 13,
+            "unknown_reference": 7,
+            "wrong_pass": 3
+          },
+          "prior": {
+            "all_repetitions": 21,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.7692307692307693,
+                "people": 5,
+                "precision": 1.0,
+                "recall": 0.625,
+                "support": 8
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8,
+                "people": 4,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "support": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 5,
+                "pass": 3
+              },
+              "pass": {
+                "pass": 6
+              },
+              "unknown": {
+                "pass": 7
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 8.802,
+            "known_reference": 14,
+            "macro_f1": 0.7846153846153847,
+            "rejected_known": 0,
+            "subjects": 13,
+            "unknown_reference": 7,
+            "wrong_pass": 3
+          }
+        },
+        "unused": {
+          "all/override": {
+            "all_repetitions": 28,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8333333333333334,
+                "people": 8,
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "support": 10
+              },
+              "pass": {
+                "abstention_rate": 0.1,
+                "abstentions": 1,
+                "f1": 0.6666666666666666,
+                "people": 9,
+                "precision": 1.0,
+                "recall": 0.5,
+                "support": 10
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 10
+              },
+              "pass": {
+                "fail": 4,
+                "pass": 5,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 7,
+                "pass": 1
+              }
+            },
+            "coverage": 0.95,
+            "false_corrections_per_minute_of_rated_control_intervals": 14.226437462951985,
+            "false_positive": 4,
+            "false_positive_rate": 0.4,
+            "known_control_seconds": 16.87,
+            "known_reference": 20,
+            "macro_f1": 0.75,
+            "rejected_known": 1,
+            "subjects": 19,
+            "unknown_reference": 8,
+            "wrong_pass": 0
+          },
+          "all/supplement": {
+            "all_repetitions": 28,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8888888888888888,
+                "people": 8,
+                "precision": 1.0,
+                "recall": 0.8,
+                "support": 10
+              },
+              "pass": {
+                "abstention_rate": 0.1,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 9,
+                "precision": 0.8181818181818182,
+                "recall": 0.9,
+                "support": 10
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 8,
+                "pass": 2
+              },
+              "pass": {
+                "pass": 9,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 4,
+                "pass": 4
+              }
+            },
+            "coverage": 0.95,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 16.87,
+            "known_reference": 20,
+            "macro_f1": 0.873015873015873,
+            "rejected_known": 1,
+            "subjects": 19,
+            "unknown_reference": 8,
+            "wrong_pass": 2
+          },
+          "original/override": {
+            "all_repetitions": 28,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.9090909090909091,
+                "people": 8,
+                "precision": 0.8333333333333334,
+                "recall": 1.0,
+                "support": 10
+              },
+              "pass": {
+                "abstention_rate": 0.1,
+                "abstentions": 1,
+                "f1": 0.8235294117647058,
+                "people": 9,
+                "precision": 1.0,
+                "recall": 0.7,
+                "support": 10
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 10
+              },
+              "pass": {
+                "fail": 2,
+                "pass": 7,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 6,
+                "pass": 2
+              }
+            },
+            "coverage": 0.95,
+            "false_corrections_per_minute_of_rated_control_intervals": 7.1132187314759925,
+            "false_positive": 2,
+            "false_positive_rate": 0.2,
+            "known_control_seconds": 16.87,
+            "known_reference": 20,
+            "macro_f1": 0.8663101604278074,
+            "rejected_known": 1,
+            "subjects": 19,
+            "unknown_reference": 8,
+            "wrong_pass": 0
+          },
+          "original/supplement": {
+            "all_repetitions": 28,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8888888888888888,
+                "people": 8,
+                "precision": 1.0,
+                "recall": 0.8,
+                "support": 10
+              },
+              "pass": {
+                "abstention_rate": 0.1,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 9,
+                "precision": 0.8181818181818182,
+                "recall": 0.9,
+                "support": 10
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 8,
+                "pass": 2
+              },
+              "pass": {
+                "pass": 9,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 4,
+                "pass": 4
+              }
+            },
+            "coverage": 0.95,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 16.87,
+            "known_reference": 20,
+            "macro_f1": 0.873015873015873,
+            "rejected_known": 1,
+            "subjects": 19,
+            "unknown_reference": 8,
+            "wrong_pass": 2
+          },
+          "prior": {
+            "all_repetitions": 28,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.8888888888888888,
+                "people": 8,
+                "precision": 1.0,
+                "recall": 0.8,
+                "support": 10
+              },
+              "pass": {
+                "abstention_rate": 0.1,
+                "abstentions": 1,
+                "f1": 0.8571428571428571,
+                "people": 9,
+                "precision": 0.8181818181818182,
+                "recall": 0.9,
+                "support": 10
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 8,
+                "pass": 2
+              },
+              "pass": {
+                "pass": 9,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 4,
+                "pass": 4
+              }
+            },
+            "coverage": 0.95,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 16.87,
+            "known_reference": 20,
+            "macro_f1": 0.873015873015873,
+            "rejected_known": 1,
+            "subjects": 19,
+            "unknown_reference": 8,
+            "wrong_pass": 2
+          }
+        }
+      },
+      "scope": "260 reviewed repetitions across four panels with shared people. Each query person's frames were excluded from all training panels. The timing of the visual reference was used only for training.",
+      "source": "floor_evidence_frame_transfer.json"
+    },
     "previous_grouped_floor_trunk_1_7": {
       "all_repetitions": 132,
       "classes": {
@@ -2914,6 +3889,163 @@
       "primary_method": "fitted_band",
       "scope": "Prospective confirmation on one actual side image from each of 20 further people, rated by a certified FMS expert. No per-minute quantity or duration can be estimated from a still.",
       "source": "fms_confirmed_depth.json"
+    },
+    "squat_symmetry_camera_donor_transfer": {
+      "methods": {
+        "both": {
+          "all_repetitions": 38,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.5,
+              "abstentions": 2,
+              "f1": 0.5714285714285714,
+              "people": 2,
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "support": 4
+            },
+            "pass": {
+              "abstention_rate": 0.5555555555555556,
+              "abstentions": 15,
+              "f1": 0.5789473684210527,
+              "people": 4,
+              "precision": 1.0,
+              "recall": 0.4074074074074074,
+              "support": 27
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2,
+              "unknown": 2
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 11,
+              "unknown": 15
+            },
+            "unknown": {
+              "fail": 2,
+              "pass": 2,
+              "unknown": 3
+            }
+          },
+          "coverage": 0.4516129032258065,
+          "false_corrections_per_minute_of_rated_control_intervals": 1.0982306284319707,
+          "false_positive": 1,
+          "false_positive_rate": 0.037037037037037035,
+          "known_control_seconds": 54.63333333333333,
+          "known_reference": 31,
+          "macro_f1": 0.575187969924812,
+          "rejected_known": 17,
+          "same_side_frames": 0,
+          "subjects": 4,
+          "unknown_reference": 7,
+          "wrong_pass": 0
+        },
+        "other_phones": {
+          "all_repetitions": 38,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.75,
+              "abstentions": 3,
+              "f1": 0.3333333333333333,
+              "people": 2,
+              "precision": 0.5,
+              "recall": 0.25,
+              "support": 4
+            },
+            "pass": {
+              "abstention_rate": 0.9259259259259259,
+              "abstentions": 25,
+              "f1": 0.07142857142857142,
+              "people": 4,
+              "precision": 1.0,
+              "recall": 0.037037037037037035,
+              "support": 27
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1,
+              "unknown": 3
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 1,
+              "unknown": 25
+            },
+            "unknown": {
+              "fail": 2,
+              "unknown": 5
+            }
+          },
+          "coverage": 0.09677419354838712,
+          "false_corrections_per_minute_of_rated_control_intervals": 1.0982306284319707,
+          "false_positive": 1,
+          "false_positive_rate": 0.037037037037037035,
+          "known_control_seconds": 54.63333333333333,
+          "known_reference": 31,
+          "macro_f1": 0.20238095238095238,
+          "rejected_known": 28,
+          "same_side_frames": 0,
+          "subjects": 4,
+          "unknown_reference": 7,
+          "wrong_pass": 0
+        },
+        "rehab": {
+          "all_repetitions": 38,
+          "classes": {
+            "fail": {
+              "abstention_rate": 1.0,
+              "abstentions": 4,
+              "f1": 0.0,
+              "people": 2,
+              "precision": null,
+              "recall": 0.0,
+              "support": 4
+            },
+            "pass": {
+              "abstention_rate": 0.5185185185185185,
+              "abstentions": 14,
+              "f1": 0.65,
+              "people": 4,
+              "precision": 1.0,
+              "recall": 0.48148148148148145,
+              "support": 27
+            }
+          },
+          "confusion": {
+            "fail": {
+              "unknown": 4
+            },
+            "pass": {
+              "pass": 13,
+              "unknown": 14
+            },
+            "unknown": {
+              "fail": 1,
+              "pass": 1,
+              "unknown": 5
+            }
+          },
+          "coverage": 0.4193548387096774,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 54.63333333333333,
+          "known_reference": 31,
+          "macro_f1": 0.325,
+          "rejected_known": 18,
+          "same_side_frames": 0,
+          "subjects": 4,
+          "unknown_reference": 7,
+          "wrong_pass": 0
+        }
+      },
+      "reference_active_camera_frames": 75,
+      "scope": "Four Capital participants. Joint pixel corrections were fitted on other people only. Per-repetition alarms and anatomically signed frame hits are reported separately.",
+      "source": "capital_camera_donor_transfer.json"
     },
     "squat_symmetry_capital10_prospective": {
       "all_repetitions": 6,

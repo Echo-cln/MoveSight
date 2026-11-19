@@ -21,6 +21,7 @@ from prepare_c_floor_tail_windows import EVIDENCE, INDEX, REVIEW, floor, windows
 from prepare_c_remaining_floor import remaining
 from study_c_capital_cross_ankle import project, triangulate
 from study_c_floor_arm_reach import CONFIG, decision, fallback, height
+from study_c_floor_evidence_frame_transfer import supported_cue
 from study_c_floor_forearm_bound import segments, supplement, verdict
 from study_c_floor_tail_confirmation import locked_panel
 from study_c_remaining_floor import panel as remaining_panel
@@ -28,6 +29,42 @@ from study_c_two_positive_phone_transfer import fit_neighbors
 
 
 class PhoneAndTailEvidence(unittest.TestCase):
+    def test_trunk_cue_needs_the_same_subtype_on_consecutive_native_frames(self):
+        classes = ("pike", "sag", "straight")
+        times = np.array([0, 50, 100, 150, 200, 250, 390])
+        pike, sag = (0.8, 0.1, 0.1), (0.2, 0.7, 0.1)
+        obs = np.array([pike, pike, pike, sag, sag, sag, sag])
+        cue = supported_cue(np.arange(7), times, obs, classes)
+        self.assertEqual(
+            cue, {"type": "pike", "native_offset": [0, 2], "interval_ms": [0, 100]}
+        )
+        ids = np.array([0, 2, 3, 5, 6])
+        self.assertIsNone(supported_cue(ids, times, obs[ids], classes))
+
+    def test_cross_person_updates_exclude_each_test_person_and_keep_false_alarms(self):
+        phones = floor.read(EVIDENCE / "capital_camera_donor_transfer.json")
+        for key, donors in phones["folds_leg_observations"].items():
+            person = key.rsplit("/", 1)[0]
+            self.assertNotIn(person, donors)
+            self.assertTrue(donors)
+        combined = phones["tables"]["both"]
+        self.assertEqual(
+            (
+                combined["false_positive"],
+                combined["rejected_known"],
+                combined["same_side_frames"],
+            ),
+            (1, 17, 0),
+        )
+        data = floor.read(EVIDENCE / "floor_evidence_frame_transfer.json")
+        self.assertEqual(len({(r["clip"], *r["frames"]) for r in data["rows"]}), 260)
+        for key, fold in data["folds"].items():
+            self.assertNotIn(key.rsplit("/", 1)[0], fold["training_people"])
+        self.assertEqual(
+            data["tables"]["remaining"]["all/override"]["confusion"]["pass"],
+            {"fail": 4, "pass": 14},
+        )
+
     def test_forearm_geometry_uses_the_same_ground_normal_for_both_facings(self):
         rules = floor.load_config(CONFIG).rules
         for facing in (1, -1):

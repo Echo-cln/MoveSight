@@ -401,6 +401,8 @@ def build(base=BASE):
     ])
     if external_score != external_phone["tables"]["anatomical"][phone_method]:
         raise ValueError("Prospective external phone score does not rebuild")
+    camera_donors = read(e / "capital_camera_donor_transfer.json")
+    floor_donors = read(e / "floor_evidence_frame_transfer.json")
     remaining = read(e / "floor_remaining/results.json")
     remaining_scores = {}
     for item, label in (("range", "prior"), ("range", "forearm_held"), ("trunk", "held_18")):
@@ -421,6 +423,20 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "squat_symmetry_camera_donor_transfer": {
+                "source": "capital_camera_donor_transfer.json",
+                "scope": "Four Capital participants. Joint pixel corrections were fitted on other people only. Per-repetition alarms and anatomically signed frame hits are reported separately.",
+                "reference_active_camera_frames": sum(
+                    r["predictions"]["both"]["native_reference_active_camera_frames"]
+                    for r in camera_donors["rows"] if r["truth"] == "fail"
+                ),
+                "methods": camera_donors["tables"],
+            },
+            "floor_trunk_localized_frame_transfer": {
+                "source": "floor_evidence_frame_transfer.json",
+                "scope": "260 reviewed repetitions across four panels with shared people. Each query person's frames were excluded from all training panels. The timing of the visual reference was used only for training.",
+                "panels": floor_donors["tables"],
+            },
             "floor_remaining_intervals": {
                 "source": "floor_remaining/index.json, floor_remaining/review.json, floor_remaining/results.json",
                 "scope": "79 previously unscored complete cycles from the remaining eligible parts of 40 cached movies. All eleven query groups were excluded from their own training folds. People were reused across panels.",

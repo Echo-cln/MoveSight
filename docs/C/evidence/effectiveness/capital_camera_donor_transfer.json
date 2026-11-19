@@ -1,0 +1,3009 @@
+{
+  "folds_leg_observations": {
+    "Capital/02/both": {
+      "Capital/10": 704,
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/02/other_phones": {
+      "Capital/10": 704
+    },
+    "Capital/02/rehab": {
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/04/both": {
+      "Capital/02": 1730,
+      "Capital/10": 704,
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/04/other_phones": {
+      "Capital/02": 1730,
+      "Capital/10": 704
+    },
+    "Capital/04/rehab": {
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/08/both": {
+      "Capital/02": 1730,
+      "Capital/10": 704,
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/08/other_phones": {
+      "Capital/02": 1730,
+      "Capital/10": 704
+    },
+    "Capital/08/rehab": {
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/10/both": {
+      "Capital/02": 1730,
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    },
+    "Capital/10/other_phones": {
+      "Capital/02": 1730
+    },
+    "Capital/10/rehab": {
+      "REHAB24/4": 1784,
+      "REHAB24/8": 2444,
+      "REHAB24/9": 1714
+    }
+  },
+  "rows": [
+    {
+      "frames": [
+        10,
+        57
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                1467,
+                1567,
+                1667
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                1767,
+                1867,
+                1900
+              ]
+            }
+          ]
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        58,
+        110
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        111,
+        172
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        173,
+        229
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        230,
+        285
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        286,
+        339
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        340,
+        397
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        398,
+        455
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        456,
+        512
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        513,
+        572
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        573,
+        631
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        632,
+        690
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        691,
+        752
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        753,
+        814
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        815,
+        874
+      ],
+      "person": "Capital/02",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        24,
+        80
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    },
+    {
+      "frames": [
+        81,
+        139
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    },
+    {
+      "frames": [
+        140,
+        202
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        203,
+        267
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        268,
+        337
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        338,
+        408
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        409,
+        472
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        473,
+        542
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        543,
+        599
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        600,
+        677
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "fail",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        678,
+        752
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        753,
+        824
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    },
+    {
+      "frames": [
+        825,
+        890
+      ],
+      "person": "Capital/04",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        50,
+        110
+      ],
+      "person": "Capital/08",
+      "predictions": {
+        "both": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        111,
+        169
+      ],
+      "person": "Capital/08",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 20,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 20,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "unknown",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 20,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "fail"
+    },
+    {
+      "frames": [
+        170,
+        243
+      ],
+      "person": "Capital/08",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 22,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 22,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 22,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "fail"
+    },
+    {
+      "frames": [
+        244,
+        341
+      ],
+      "person": "Capital/08",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                9033,
+                9133,
+                9233
+              ]
+            }
+          ]
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    },
+    {
+      "frames": [
+        4,
+        55
+      ],
+      "person": "Capital/10",
+      "predictions": {
+        "both": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 17,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                133,
+                233,
+                500
+              ]
+            }
+          ]
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 17,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 17,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "fail"
+    },
+    {
+      "frames": [
+        56,
+        122
+      ],
+      "person": "Capital/10",
+      "predictions": {
+        "both": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 16,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                2267,
+                2367,
+                2767
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                3567,
+                3667,
+                3700
+              ]
+            }
+          ]
+        },
+        "other_phones": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 16,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                2600,
+                2700,
+                2700
+              ]
+            }
+          ]
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 16,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "fail"
+    },
+    {
+      "frames": [
+        123,
+        183
+      ],
+      "person": "Capital/10",
+      "predictions": {
+        "both": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4433,
+                4533,
+                4967
+              ]
+            }
+          ]
+        },
+        "other_phones": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4667,
+                4767,
+                4867
+              ]
+            }
+          ]
+        },
+        "rehab": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4400,
+                4500,
+                4567
+              ]
+            }
+          ]
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    },
+    {
+      "frames": [
+        184,
+        244
+      ],
+      "person": "Capital/10",
+      "predictions": {
+        "both": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                6367,
+                6467,
+                6567
+              ]
+            }
+          ]
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    },
+    {
+      "frames": [
+        245,
+        305
+      ],
+      "person": "Capital/10",
+      "predictions": {
+        "both": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                9633,
+                9733,
+                9800
+              ]
+            }
+          ]
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "pass"
+    },
+    {
+      "frames": [
+        306,
+        355
+      ],
+      "person": "Capital/10",
+      "predictions": {
+        "both": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "other_phones": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "rehab": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "sizes": [
+        [
+          900,
+          1600
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1440,
+          2560
+        ],
+        [
+          2160,
+          3840
+        ]
+      ],
+      "truth": "unknown"
+    }
+  ],
+  "sha256": {
+    "c_capital_camera_donor_transfer.json": "bc3104a390208d133b2de4d99fbddf49bd1e930ee5767f4f796cf58f9cfb6223",
+    "capital10_joint_errors.json": "cc779c8ffc222698e788bc3b7c1135bfee6f37c548e3a11cb716c8ef663d962b",
+    "capital10_upper_calibration.json": "1fb4c6e0a1f47ae17f83ecfaaf164c44663600dd7246dfcb6ebc0612e47cc940",
+    "capital_cross_ankle_stereo.json": "1e570ab499d2291ac5563f4d1afe9335e45f982dec254fa7df3d291fa6ce6fd3",
+    "summary.json": "49859c80dd0b2360750f285b0e2a4332e82255e3726c82acebcc921a4f5bcbea"
+  },
+  "tables": {
+    "both": {
+      "all_repetitions": 38,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.5,
+          "abstentions": 2,
+          "f1": 0.5714285714285714,
+          "people": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "support": 4
+        },
+        "pass": {
+          "abstention_rate": 0.5555555555555556,
+          "abstentions": 15,
+          "f1": 0.5789473684210527,
+          "people": 4,
+          "precision": 1.0,
+          "recall": 0.4074074074074074,
+          "support": 27
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 2,
+          "unknown": 2
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 11,
+          "unknown": 15
+        },
+        "unknown": {
+          "fail": 2,
+          "pass": 2,
+          "unknown": 3
+        }
+      },
+      "coverage": 0.4516129032258065,
+      "false_corrections_per_minute_of_rated_control_intervals": 1.0982306284319707,
+      "false_positive": 1,
+      "false_positive_rate": 0.037037037037037035,
+      "known_control_seconds": 54.63333333333333,
+      "known_reference": 31,
+      "macro_f1": 0.575187969924812,
+      "rejected_known": 17,
+      "same_side_frames": 0,
+      "subjects": 4,
+      "unknown_reference": 7,
+      "wrong_pass": 0
+    },
+    "other_phones": {
+      "all_repetitions": 38,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.75,
+          "abstentions": 3,
+          "f1": 0.3333333333333333,
+          "people": 2,
+          "precision": 0.5,
+          "recall": 0.25,
+          "support": 4
+        },
+        "pass": {
+          "abstention_rate": 0.9259259259259259,
+          "abstentions": 25,
+          "f1": 0.07142857142857142,
+          "people": 4,
+          "precision": 1.0,
+          "recall": 0.037037037037037035,
+          "support": 27
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 1,
+          "unknown": 3
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 1,
+          "unknown": 25
+        },
+        "unknown": {
+          "fail": 2,
+          "unknown": 5
+        }
+      },
+      "coverage": 0.09677419354838712,
+      "false_corrections_per_minute_of_rated_control_intervals": 1.0982306284319707,
+      "false_positive": 1,
+      "false_positive_rate": 0.037037037037037035,
+      "known_control_seconds": 54.63333333333333,
+      "known_reference": 31,
+      "macro_f1": 0.20238095238095238,
+      "rejected_known": 28,
+      "same_side_frames": 0,
+      "subjects": 4,
+      "unknown_reference": 7,
+      "wrong_pass": 0
+    },
+    "rehab": {
+      "all_repetitions": 38,
+      "classes": {
+        "fail": {
+          "abstention_rate": 1.0,
+          "abstentions": 4,
+          "f1": 0.0,
+          "people": 2,
+          "precision": null,
+          "recall": 0.0,
+          "support": 4
+        },
+        "pass": {
+          "abstention_rate": 0.5185185185185185,
+          "abstentions": 14,
+          "f1": 0.65,
+          "people": 4,
+          "precision": 1.0,
+          "recall": 0.48148148148148145,
+          "support": 27
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 4
+        },
+        "pass": {
+          "pass": 13,
+          "unknown": 14
+        },
+        "unknown": {
+          "fail": 1,
+          "pass": 1,
+          "unknown": 5
+        }
+      },
+      "coverage": 0.4193548387096774,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 54.63333333333333,
+      "known_reference": 31,
+      "macro_f1": 0.325,
+      "rejected_known": 18,
+      "same_side_frames": 0,
+      "subjects": 4,
+      "unknown_reference": 7,
+      "wrong_pass": 0
+    }
+  },
+  "training_projection_by_phone_half": {
+    "02": [
+      "upper",
+      "upper"
+    ],
+    "04": [
+      "unavailable",
+      "unavailable"
+    ],
+    "08": [
+      "unavailable",
+      "unavailable"
+    ],
+    "10": [
+      "cross_ankle",
+      "upper"
+    ]
+  }
+}

@@ -153,10 +153,7 @@ def capture_missing(model, out):
     )
 
 
-def score(out, extension):
-    if out.exists():
-        raise FileExistsError(out)
-    clips, groups = panel()
+def reviewed_tracks(clips, extension=EXTENSION):
     tracks = base_tracks(clips)
     additions = floor.read(extension)
     if (
@@ -191,6 +188,14 @@ def score(out, extension):
         tracks[k] = prior
     if extra:
         raise ValueError("Unexpected surplus clip")
+    return tracks, counts
+
+
+def score(out, extension):
+    if out.exists():
+        raise FileExistsError(out)
+    clips, groups = panel()
+    tracks, counts = reviewed_tracks(clips, extension)
 
     def with_forearm(row, pairs, close, rules):
         status, values = forearm_measure(pairs, close, rules)
