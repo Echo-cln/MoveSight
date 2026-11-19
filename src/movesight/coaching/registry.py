@@ -135,6 +135,11 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                 metric_definition=item.metric_definition+" When the completed cycle is unresolved, compare same-side hip offset and hip rise relative to the shoulder in three observed phases.",
                 unknown_conditions=item.unknown_conditions+("insufficient phase observations or low trunk class probability",))
             thresholds.update(trunk_class_min_probability=.5, floor_evidence_gap_ms=100.)
+            if config.rules.pushup_trunk_phase_correction:
+                item = replace(item, check_version="1.8.0",
+                    metric_definition=item.metric_definition+" For an unresolved downward hip offset, measure a same-side posture at the time midpoint of each phase. The median error probability can trigger a general alignment correction.",
+                    unknown_conditions=item.unknown_conditions+("missing observable phase midpoint or insufficient correction probability",))
+                thresholds.update(trunk_phase_min_error_probability=.5)
         if key == "squat_knee_alignment" and config.rules.squat_knee_reference is not None:
             ref = config.rules.squat_knee_reference
             version = "1.4.0" if ref.fail_fraction == DEFAULT_KNEE_FAIL_FRACTION else "1.5.0"

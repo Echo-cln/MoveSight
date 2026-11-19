@@ -112,7 +112,7 @@ def actual_floors():
     return rows
 
 
-def fit(rows, *, binary=False):
+def fit_parameters(rows, *, binary=False):
     classes = defaultdict(set)
     chunks = []
     for r in rows:
@@ -136,6 +136,11 @@ def fit(rows, *, binary=False):
     model = LogisticRegression(C=1.0, max_iter=600).fit(
         scale.transform(x), y, sample_weight=weights
     )
+    return scale, model, sorted({g for g, _, _ in chunks})
+
+
+def fit(rows, *, binary=False):
+    scale, model, people = fit_parameters(rows, binary=binary)
     straight = list(model.classes_).index("straight")
 
     def prob(feature):
@@ -143,7 +148,7 @@ def fit(rows, *, binary=False):
             return None
         return float(1 - model.predict_proba(scale.transform([feature]))[0, straight])
 
-    return prob, sorted({g for g, _, _ in chunks})
+    return prob, people
 
 
 def decision(prob, cutoff=0.6):

@@ -1,5 +1,6 @@
 """Learn the presence of a sustained sag or pike from weak repetition labels."""
 
+import itertools
 from collections import Counter
 from dataclasses import dataclass
 from math import log
@@ -14,20 +15,23 @@ L2 = 0.05
 
 def observed_windows(times, vectors):
     """Return only supported native triples; never bridge missing observations."""
-    if len(times) != len(vectors) or any(b <= a for a, b in zip(times, times[1:])):
+    if len(times) != len(vectors) or any(b <= a for a, b in itertools.pairwise(times)):
         raise ValueError("Unpaired or non-monotonic pose samples")
     centers, values = [], []
     for i in range(1, len(times) - 1):
-        if times[i + 1] - times[i - 1] < 60 or max(times[i] - times[i - 1], times[i + 1] - times[i]) > 100:
+        if (
+            times[i + 1] - times[i - 1] < 60
+            or max(times[i] - times[i - 1], times[i + 1] - times[i]) > 100
+        ):
             continue
-        triple = vectors[i - 1:i + 2]
+        triple = vectors[i - 1 : i + 2]
         if all(v is not None for v in triple):
             centers.append(i)
             values.append(np.median(triple, axis=0))
     if len(centers) < 3 or len(centers) < 0.60 * (len(times) - 2):
         return None
     observed = [times[0], *(times[i] for i in centers), times[-1]]
-    if max(b - a for a, b in zip(observed, observed[1:])) > 300:
+    if max(b - a for a, b in itertools.pairwise(observed)) > 300:
         return None
     return np.array(centers), np.array(values)
 
@@ -69,13 +73,24 @@ def fit_head(rows, subtype, anchored):
     person_counts = Counter(target for _, target in counts)
     if len(person_counts) != 2:
         raise ValueError("Both supervised classes are required for each head")
-    weights = [0.5 / (person_counts[target] * counts[person, target]) for person, target, _ in bags]
+    weights = [
+        0.5 / (person_counts[target] * counts[person, target])
+        for person, target, _ in bags
+    ]
     all_x = np.concatenate([x for _, _, x in bags])
-    all_w = np.concatenate([np.full(len(x), w / len(x)) for (_, _, x), w in zip(bags, weights, strict=True)])
+    all_w = np.concatenate(
+        [
+            np.full(len(x), w / len(x))
+            for (_, _, x), w in zip(bags, weights, strict=True)
+        ]
+    )
     center = np.average(all_x, axis=0, weights=all_w)
     scale = np.sqrt(np.average((all_x - center) ** 2, axis=0, weights=all_w))
     scale[scale < 1e-7] = 1
-    train = [(target, (x - center) / scale, w) for (_, target, x), w in zip(bags, weights, strict=True)]
+    train = [
+        (target, (x - center) / scale, w)
+        for (_, target, x), w in zip(bags, weights, strict=True)
+    ]
 
     def objective(params):
         w, b = params[:-1], params[-1]
@@ -94,11 +109,23 @@ def fit_head(rows, subtype, anchored):
             gradient[-1] += importance * residual.sum()
         return loss, gradient
 
-    optimum = minimize(objective, np.zeros(all_x.shape[1] + 1), jac=True, method="L-BFGS-B",
-                       options={"maxiter": 250, "gtol": 1e-8, "ftol": 1e-12})
+    optimum = minimize(
+        objective,
+        np.zeros(all_x.shape[1] + 1),
+        jac=True,
+        method="L-BFGS-B",
+        options={"maxiter": 250, "gtol": 1e-8, "ftol": 1e-12},
+    )
     if not optimum.success or not np.isfinite(optimum.x).all():
         raise ValueError(f"Trunk fit did not converge: {optimum.message}")
-    return Head(center, scale, optimum.x[:-1], float(optimum.x[-1]), sorted({g for g, _, _ in bags}), len(bags))
+    return Head(
+        center,
+        scale,
+        optimum.x[:-1],
+        float(optimum.x[-1]),
+        sorted({g for g, _, _ in bags}),
+        len(bags),
+    )
 
 
 def grade(probabilities):
@@ -111,10 +138,19 @@ def grade(probabilities):
 
 def classify(row, heads):
     if row["windows"] is None:
-        return {"verdict": "unknown", "probability": {}, "peak_ms": None, "peak_type": None}
+        return {
+            "verdict": "unknown",
+            "probability": {},
+            "peak_ms": None,
+            "peak_type": None,
+        }
     centers, vectors = row["windows"]
     probabilities = {name: head.probability(vectors) for name, head in heads.items()}
     top = max(probabilities, key=probabilities.get)
     i = centers[np.argmax(heads[top].logits(vectors))]
-    return {"verdict": grade(probabilities), "probability": probabilities, "peak_type": top,
-            "peak_ms": [int(row["times"][i - 1]), int(row["times"][i + 1])]}
+    return {
+        "verdict": grade(probabilities),
+        "probability": probabilities,
+        "peak_type": top,
+        "peak_ms": [int(row["times"][i - 1]), int(row["times"][i + 1])],
+    }

@@ -350,6 +350,24 @@ def build(base=BASE):
         raise ValueError(
             "The hip transfer and native study have different baseline rows"
         )
+    previous_floor_trunk = items["pushup_trunk_control"]
+    release = read(e / "floor_phase_public.json")["panels"]
+    sustained = read(e / "floor_sustained_trunk.json")
+
+    def phase_series(block):
+        return [
+            ("unknown" if r["label"] == "unknown" else "pass" if r["label"] == "straight" else "fail",
+             r["held_18"], (r["time_ms"][1] - r["time_ms"][0]) / 1000, r["person"])
+            for r in release[block]["rows"]
+        ]
+
+    add("pushup_trunk_control", phase_series("original"), release["original"]["metrics"]["held_18"],
+        "floor_phase_public.json/panels/original/metrics/held_18",
+        "Opt-in check 1.8.0 on the same Mendeley participant-held primary panel. The correction-only policy was chosen after inspecting the midpoint study. Additional detections occur in participant 021.")
+    blind_series = phase_series("unused")
+    blind_trunk = summarize(blind_series)
+    if blind_trunk["confusion"] != release["unused"]["metrics"]["held_18"]["confusion"]:
+        raise ValueError("Blind trunk repetitions do not rebuild")
     return {
         "target": TARGET,
         "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
@@ -358,6 +376,17 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "previous_grouped_floor_trunk_1_7": previous_floor_trunk,
+            "floor_blind_unused_repetitions": {
+                "source": "floor_unused_review.json, floor_sustained_trunk.json, floor_phase_public.json",
+                "scope": "29 previously unscored intervals in 19 known groups. One unseen interval per recording, 28 complete cycles; single model image review. Each scored person is held out throughout training. This cohort shares recordings and people with the primary cohort.",
+                "trunk_1_8": {**blind_trunk, "person_resampled_metric": subject_interval(blind_series)},
+                "range_1_6": sustained["panels"]["unused"]["range"],
+                "trunk_1_7": release["unused"]["metrics"]["held_17"],
+                "trunk_1_8_excluding_021": release["unused"]["without_021"]["held_18"],
+                "sustained_window_supplement": sustained["panels"]["unused"]["metrics"]["anchored"],
+                "external_spatial_diagnostics": sustained["fms_single_frames"]["metrics"],
+            },
             "squat_depth_expert_kinect_episodes": {
                 "source": "fms_timed_depth.json",
                 "scope": "Native side-sensor complete second episodes in eight different people outside fitting. Four clear shallow and four expert normal selected by rating and compressed size. Figures on single frames and on complete episodes are separate.",

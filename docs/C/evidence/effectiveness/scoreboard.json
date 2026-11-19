@@ -67,17 +67,17 @@
       "all_repetitions": 132,
       "classes": {
         "fail": {
-          "abstention_rate": 0.19444444444444445,
-          "abstentions": 7,
-          "f1": 0.75,
+          "abstention_rate": 0.08333333333333333,
+          "abstentions": 3,
+          "f1": 0.8115942028985508,
           "people": 11,
-          "precision": 0.8571428571428571,
-          "recall": 0.6666666666666666,
+          "precision": 0.8484848484848485,
+          "recall": 0.7777777777777778,
           "support": 36
         },
         "pass": {
-          "abstention_rate": 0.018867924528301886,
-          "abstentions": 1,
+          "abstention_rate": 0.0,
+          "abstentions": 0,
           "f1": 0.9056603773584906,
           "people": 14,
           "precision": 0.9056603773584906,
@@ -87,41 +87,40 @@
       },
       "confusion": {
         "fail": {
-          "fail": 24,
+          "fail": 28,
           "pass": 5,
-          "unknown": 7
+          "unknown": 3
         },
         "pass": {
-          "fail": 4,
-          "pass": 48,
-          "unknown": 1
+          "fail": 5,
+          "pass": 48
         },
         "unknown": {
-          "fail": 8,
+          "fail": 9,
           "pass": 29,
-          "unknown": 6
+          "unknown": 5
         }
       },
-      "coverage": 0.9101123595505618,
-      "false_corrections_per_minute_of_rated_control_intervals": 2.806032970887408,
-      "false_positive": 4,
-      "false_positive_rate": 0.07547169811320754,
+      "coverage": 0.9662921348314607,
+      "false_corrections_per_minute_of_rated_control_intervals": 3.50754121360926,
+      "false_positive": 5,
+      "false_positive_rate": 0.09433962264150944,
       "known_control_seconds": 85.53,
       "known_reference": 89,
-      "macro_f1": 0.8278301886792453,
-      "meets_numeric_target_in_this_panel": false,
+      "macro_f1": 0.8586272901285207,
+      "meets_numeric_target_in_this_panel": true,
       "person_resampled_metric": {
         "percentile_95": [
-          0.6938775510204082,
-          0.9310461192350956
+          0.7130952380952381,
+          0.9402573529411764
         ],
         "resamples": 3000,
         "seed": 851119,
         "with_both_classes": 3000
       },
-      "rejected_known": 8,
-      "scope": "Nested participant-separated refits on previously studied ordinary floor videos; one visual reader; trunk combines sag and pike.",
-      "source": "floor_supplement.json/cohorts/mendeley/trunk",
+      "rejected_known": 3,
+      "scope": "Opt-in check 1.8.0 on the same Mendeley participant-held primary panel. The correction-only policy was chosen after inspecting the midpoint study. Additional detections occur in participant 021.",
+      "source": "floor_phase_public.json/panels/original/metrics/held_18",
       "subjects": 20,
       "unknown_reference": 43,
       "wrong_pass": 5
@@ -373,6 +372,412 @@
     }
   },
   "supplementary": {
+    "floor_blind_unused_repetitions": {
+      "external_spatial_diagnostics": {
+        "ankle": {
+          "classes": {
+            "fail": {
+              "f1": 0.0,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 4,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 2
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 2,
+              "unknown": 2
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.75,
+          "known": 8,
+          "macro_f1": 0.4
+        },
+        "frame": {
+          "classes": {
+            "fail": {
+              "f1": 0.4,
+              "fn_including_abstention": 3,
+              "fp": 0,
+              "n": 4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "tp": 1,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1,
+              "pass": 2,
+              "unknown": 1
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.875,
+          "known": 8,
+          "macro_f1": 0.6000000000000001
+        },
+        "knee": {
+          "classes": {
+            "fail": {
+              "f1": 0.0,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 4,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 3
+            },
+            "pass": {
+              "f1": 0.75,
+              "fn_including_abstention": 1,
+              "fp": 1,
+              "n": 4,
+              "precision": 0.75,
+              "recall": 0.75,
+              "tp": 3,
+              "unknown": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 1,
+              "unknown": 3
+            },
+            "pass": {
+              "pass": 3,
+              "unknown": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 0.5,
+          "known": 8,
+          "macro_f1": 0.375
+        }
+      },
+      "range_1_6": {
+        "classes": {
+          "fail": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 2,
+            "fp": 0,
+            "n": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.95,
+            "fn_including_abstention": 1,
+            "fp": 1,
+            "n": 20,
+            "precision": 0.95,
+            "recall": 0.95,
+            "tp": 19,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "pass": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 19,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 3,
+            "unknown": 1
+          }
+        },
+        "coverage": 0.9166666666666666,
+        "known": 24,
+        "macro_f1": 0.8083333333333333
+      },
+      "scope": "29 previously unscored intervals in 19 known groups. One unseen interval per recording, 28 complete cycles; single model image review. Each scored person is held out throughout training. This cohort shares recordings and people with the primary cohort.",
+      "source": "floor_unused_review.json, floor_sustained_trunk.json, floor_phase_public.json",
+      "sustained_window_supplement": {
+        "classes": {
+          "fail": {
+            "f1": 0.75,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 10,
+            "precision": 1.0,
+            "recall": 0.6,
+            "tp": 6,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.8181818181818182,
+            "fn_including_abstention": 1,
+            "fp": 3,
+            "n": 10,
+            "precision": 0.75,
+            "recall": 0.9,
+            "tp": 9,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6,
+            "pass": 3,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 9,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 4,
+            "pass": 4
+          }
+        },
+        "coverage": 0.9,
+        "known": 20,
+        "macro_f1": 0.7840909090909092
+      },
+      "trunk_1_7": {
+        "classes": {
+          "fail": {
+            "f1": 0.75,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 10,
+            "precision": 1.0,
+            "recall": 0.6,
+            "tp": 6,
+            "unknown": 2
+          },
+          "pass": {
+            "f1": 0.8571428571428571,
+            "fn_including_abstention": 1,
+            "fp": 2,
+            "n": 10,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "tp": 9,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6,
+            "pass": 2,
+            "unknown": 2
+          },
+          "pass": {
+            "pass": 9,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 4,
+            "pass": 4
+          }
+        },
+        "coverage": 0.85,
+        "known": 20,
+        "macro_f1": 0.8035714285714286
+      },
+      "trunk_1_8": {
+        "all_repetitions": 28,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.8888888888888888,
+            "people": 8,
+            "precision": 1.0,
+            "recall": 0.8,
+            "support": 10
+          },
+          "pass": {
+            "abstention_rate": 0.1,
+            "abstentions": 1,
+            "f1": 0.8571428571428571,
+            "people": 9,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "support": 10
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 8,
+            "pass": 2
+          },
+          "pass": {
+            "pass": 9,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 4,
+            "pass": 4
+          }
+        },
+        "coverage": 0.95,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 16.87,
+        "known_reference": 20,
+        "macro_f1": 0.873015873015873,
+        "person_resampled_metric": {
+          "percentile_95": [
+            0.681159420289855,
+            1.0
+          ],
+          "resamples": 3000,
+          "seed": 851119,
+          "with_both_classes": 3000
+        },
+        "rejected_known": 1,
+        "subjects": 19,
+        "unknown_reference": 8,
+        "wrong_pass": 2
+      },
+      "trunk_1_8_excluding_021": {
+        "classes": {
+          "fail": {
+            "f1": 0.8571428571428571,
+            "fn_including_abstention": 2,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 0.75,
+            "tp": 6,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.8571428571428571,
+            "fn_including_abstention": 1,
+            "fp": 2,
+            "n": 10,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "tp": 9,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6,
+            "pass": 2
+          },
+          "pass": {
+            "pass": 9,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 4,
+            "pass": 4
+          }
+        },
+        "coverage": 0.9444444444444444,
+        "known": 18,
+        "macro_f1": 0.8571428571428571
+      }
+    },
+    "previous_grouped_floor_trunk_1_7": {
+      "all_repetitions": 132,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.19444444444444445,
+          "abstentions": 7,
+          "f1": 0.75,
+          "people": 11,
+          "precision": 0.8571428571428571,
+          "recall": 0.6666666666666666,
+          "support": 36
+        },
+        "pass": {
+          "abstention_rate": 0.018867924528301886,
+          "abstentions": 1,
+          "f1": 0.9056603773584906,
+          "people": 14,
+          "precision": 0.9056603773584906,
+          "recall": 0.9056603773584906,
+          "support": 53
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 24,
+          "pass": 5,
+          "unknown": 7
+        },
+        "pass": {
+          "fail": 4,
+          "pass": 48,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 8,
+          "pass": 29,
+          "unknown": 6
+        }
+      },
+      "coverage": 0.9101123595505618,
+      "false_corrections_per_minute_of_rated_control_intervals": 2.806032970887408,
+      "false_positive": 4,
+      "false_positive_rate": 0.07547169811320754,
+      "known_control_seconds": 85.53,
+      "known_reference": 89,
+      "macro_f1": 0.8278301886792453,
+      "meets_numeric_target_in_this_panel": false,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.6938775510204082,
+          0.9310461192350956
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 3000
+      },
+      "rejected_known": 8,
+      "scope": "Nested participant-separated refits on previously studied ordinary floor videos; one visual reader; trunk combines sag and pike.",
+      "source": "floor_supplement.json/cohorts/mendeley/trunk",
+      "subjects": 20,
+      "unknown_reference": 43,
+      "wrong_pass": 5
+    },
     "pushup_trunk_expert_fms_keyframes": {
       "methods": {
         "left": {
