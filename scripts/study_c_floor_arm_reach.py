@@ -83,7 +83,7 @@ def measure(pairs, close, rules):
     return "observed", values
 
 
-def readings():
+def readings(measurement=measure):
     reference = {
         (r["panel"], r["clip"], *r["frames"]): r for r in read(PRIOR)["repetitions"]
     }
@@ -106,7 +106,7 @@ def readings():
         _, pairs, close = floor.rep_inputs(
             frames, clip, a - offset, b - offset, ctx, cfg, 1
         )
-        quality, values = measure(pairs, close, cfg.rules)
+        quality, values = measurement(pairs, close, cfg.rules)
         output.append(
             {
                 **{
