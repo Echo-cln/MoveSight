@@ -1,0 +1,7 @@
+{
+  "purpose": "A frozen, external hip-alignment classifier on C's existing Lite single-view predictions. This is a transfer diagnosis; the source project's human videos and ratings are not supplied and its Heavy detector differs from the C data.",
+  "source_commit": "eecb7079a8c1ab2cbc8ef875871e13b5e240eb86",
+  "weight_sha256": "8c6d3abf11c0de4730b8b1b8b61d5b361873cd0c7ebf8cac1992860f2435fc44",
+  "population": "All 132 Mendeley floor repetitions and first frozen reader, all existing person groups. No exclusions after predictions. Report original unconditional external classification on usable features and a coverage-guarded supplement of only original unknowns. Use no test-specific fit, inverse sign selection or score threshold tuning.",
+  "inputs": "Reprocess original source with identical cropped Lite model, video tracking and original times; map coordinates back to the full rotated image. Select the original camera-estimated turning frame from C, not the first reader's bottom. Use published external feature definitions, 0 = correct, 1 = incorrect. For the coverage-guarded supplement additionally require at least 75% supported near-side shoulder/hip/ankle observations with no observed gap above 100 ms and an observed turning frame. Preserve reference-unknown separately. All model objects and third-party code stay outside the branch."
+}
