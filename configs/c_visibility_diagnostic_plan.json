@@ -1,0 +1,12 @@
+{
+  "source_commits": ["c5c782b", "c2620d2"],
+  "floor": {
+    "motivation": "Subject 005 late shallow: 4 near wrist estimates outside the frame and low confidence on the far arm. Subject 009: elbows approach the angle uncertainty band. Compare an alternative from shoulder, upper arm and ankle only, principally for the wrist-limited case.",
+    "candidate": "On an existing unknown final only, require the same side-view, three consecutive movement phases, and an observable shoulder, elbow and ankle in every frame. Require shoulder-to-ankle horizontal extent at least twice its vertical extent. The elbow must remain below the shoulder by at least half the projected upper arm length throughout. Measure the height of the shoulder above the ankle at the first/last halves of descent/ascent and at the turn, in median upper-arm lengths. Both excursions must be between 0.10 and 0.50. Use the source chronology, confidence thresholds and 100 ms temporal gap; never clamp a wrist or count a still plank. Compare wrist-limited rescue alone and across all unknowns.",
+    "panels": "25 late observations, every previously locked Mendeley standard-floor cycle, and every previously rated ordinary-side MM-Fit cycle. Expose existing false positives, newly reported unlabelled corrections and the number of distinct error subjects rescued. Only consider a runtime change if a separate person with an actual occluded wrist also supports it without an additional false correction. Hidden wrist trials on otherwise complete data are diagnostic only."
+  },
+  "camera": {
+    "contrast": "Within each source repetition subtract the median signed left/right flexion offset at the first and final 20% of the clock before comparing to 8/15 degree cutoffs. Require each edge to have at least 75% usable observations. Use both monocular depth estimates separately. Report unchanged current component verdicts and whether the originally positive 7 and two same-person small controls are separated. This is a post-result bias diagnostic on previously seen people."
+  },
+  "severity": "Read small hip offsets in the RGB without the detector overlay. Retain independent plausible shoulder, hip and ankle pixel boxes at three recovery frames on 005's motion comparators or existing suspected sag clips. Vary all coordinates over the corners to see whether the projected sign and a small magnitude are actually identifiable. No frame-box convention is an expert severity grade."
+}
