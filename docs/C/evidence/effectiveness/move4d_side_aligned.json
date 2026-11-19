@@ -1,0 +1,289 @@
+{
+  "camera_plan_sha256": "f127d35c211d03dd4b82fc0c6a3db451c2797e76cc823b6b1373268110d51493",
+  "metrics": {
+    "depth": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 5,
+          "fp": 0,
+          "n": 5,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 5
+        },
+        "pass": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 5
+        },
+        "pass": {},
+        "unknown": {}
+      },
+      "coverage": 0.0,
+      "known": 5,
+      "macro_f1": null
+    },
+    "torso": {
+      "classes": {
+        "fail": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 1,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 4,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 1
+        },
+        "pass": {
+          "pass": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 1.0,
+      "known": 5,
+      "macro_f1": 1.0
+    }
+  },
+  "plan_sha256": "9ed2eb4d133bb5bdfdfddf87b1928dc1d5e216f85da966e16b34031556b18eca",
+  "rows": [
+    {
+      "first": 5,
+      "last": 53,
+      "person": "002",
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "pass"
+      },
+      "virtual_camera": {
+        "correspondence": {
+          "side": {
+            "calibration_id": 1,
+            "image_row_id": 1,
+            "median_image_width_fraction": 0.015337298123572816,
+            "median_p90_px": [
+              5.8018788591449155,
+              13.54201133492908
+            ],
+            "observed_points": 274,
+            "verified": true
+          }
+        },
+        "depth": "unknown",
+        "depth_feature": {
+          "reason": "insufficient_leg_visibility",
+          "valid": 36,
+          "value": null
+        },
+        "side": "left",
+        "torso": "pass",
+        "torso_feature": {
+          "max_change_deg": 12.0957,
+          "sustained_ms": 0.0,
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "first": 53,
+      "last": 100,
+      "person": "002",
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "pass"
+      },
+      "virtual_camera": {
+        "correspondence": {
+          "side": {
+            "calibration_id": 1,
+            "image_row_id": 1,
+            "median_image_width_fraction": 0.015200268530718057,
+            "median_p90_px": [
+              5.82192433176235,
+              11.599144684608259
+            ],
+            "observed_points": 271,
+            "verified": true
+          }
+        },
+        "depth": "unknown",
+        "depth_feature": {
+          "reason": "unobserved_interval",
+          "valid": 39,
+          "value": null
+        },
+        "side": "left",
+        "torso": "pass",
+        "torso_feature": {
+          "max_change_deg": 18.8098,
+          "sustained_ms": 0.0,
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "first": 60,
+      "last": 116,
+      "person": "006",
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "fail"
+      },
+      "virtual_camera": {
+        "correspondence": {
+          "side": {
+            "calibration_id": 20,
+            "image_row_id": 13,
+            "median_image_width_fraction": 0.020658626397101552,
+            "median_p90_px": [
+              7.727512249614214,
+              13.173134245300822
+            ],
+            "observed_points": 305,
+            "verified": true
+          }
+        },
+        "depth": "unknown",
+        "depth_feature": {
+          "reason": "insufficient_leg_visibility",
+          "valid": 36,
+          "value": null
+        },
+        "side": "left",
+        "torso": "fail",
+        "torso_feature": {
+          "max_change_deg": 41.7736,
+          "sustained_ms": 333.333,
+          "verdict": "fail"
+        }
+      }
+    },
+    {
+      "first": 8,
+      "last": 53,
+      "person": "007",
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "pass"
+      },
+      "virtual_camera": {
+        "correspondence": {
+          "side": {
+            "calibration_id": 20,
+            "image_row_id": 13,
+            "median_image_width_fraction": 0.01538362476231008,
+            "median_p90_px": [
+              6.212401643472294,
+              11.18882571250014
+            ],
+            "observed_points": 235,
+            "verified": true
+          }
+        },
+        "depth": "unknown",
+        "depth_feature": {
+          "reason": "insufficient_leg_visibility",
+          "valid": 20,
+          "value": null
+        },
+        "side": "left",
+        "torso": "pass",
+        "torso_feature": {
+          "max_change_deg": 10.9937,
+          "sustained_ms": 0.0,
+          "verdict": "pass"
+        }
+      }
+    },
+    {
+      "first": 53,
+      "last": 99,
+      "person": "007",
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "pass"
+      },
+      "virtual_camera": {
+        "correspondence": {
+          "side": {
+            "calibration_id": 20,
+            "image_row_id": 13,
+            "median_image_width_fraction": 0.016167409931152968,
+            "median_p90_px": [
+              6.24187412595688,
+              10.960699871476612
+            ],
+            "observed_points": 243,
+            "verified": true
+          }
+        },
+        "depth": "unknown",
+        "depth_feature": {
+          "reason": "insufficient_leg_visibility",
+          "valid": 24,
+          "value": null
+        },
+        "side": "left",
+        "torso": "pass",
+        "torso_feature": {
+          "max_change_deg": 11.4179,
+          "sustained_ms": 0.0,
+          "verdict": "pass"
+        }
+      }
+    }
+  ],
+  "selection_sha256": "5d5841c90fdaffd2afd91159433e9d201060af43cc93025cc55935e064277a18",
+  "sources": {
+    "002": {
+      "camera": 1,
+      "filename": "TDB_002_F__SQUATS__KP2D.json",
+      "original_sha256": "4e7c732b96c4a3abe3ac38c2aaa4810bf6330ce4c38c8a73f642882c3e7d204d",
+      "sha256": "395a7952032a3414b84ebd0f7d505e8bfd9b8a75987eb4b524cb907591456cef"
+    },
+    "006": {
+      "camera": 20,
+      "filename": "TDB_006_M__SQUATS__KP2D.json",
+      "original_sha256": "5b137fe4d79b4548c3b28fc1a06743c78ee1f873b86daf342176fb1deb19e9cc",
+      "sha256": "1f68511de00cd63049750dca5031290e270518f08ceca05fa1c202144bed288d"
+    },
+    "007": {
+      "camera": 20,
+      "filename": "TDB_007_M__SQUATS__KP2D.json",
+      "original_sha256": "2ad64f8582ee8441ff86c2ca661a05ac5d3ac4908d8fd047222473c358bba585",
+      "sha256": "1be18ea71b7f34a0aa1d80010e73c7a1febc53d5b6fb556bfd01b09a8ecb099e"
+    }
+  }
+}

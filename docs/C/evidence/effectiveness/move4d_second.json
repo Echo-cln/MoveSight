@@ -1,0 +1,1609 @@
+{
+  "metrics": {
+    "multiview": {
+      "depth": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 9,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": null,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 9
+          },
+          "pass": {},
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 9,
+        "macro_f1": null
+      },
+      "frontal_learned": {
+        "classes": {
+          "fail": {
+            "f1": null,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "known": 6,
+        "macro_f1": null
+      },
+      "kp3d_symmetry": {
+        "classes": {
+          "fail": {
+            "f1": null,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "known": 6,
+        "macro_f1": null
+      },
+      "symmetry": {
+        "classes": {
+          "fail": {
+            "f1": null,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 3,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 3,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 3,
+            "unknown": 3
+          },
+          "unknown": {
+            "unknown": 3
+          }
+        },
+        "coverage": 0.5,
+        "known": 6,
+        "macro_f1": null
+      },
+      "torso": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 1,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.0,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 1,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1
+          },
+          "pass": {
+            "unknown": 1
+          },
+          "unknown": {
+            "unknown": 7
+          }
+        },
+        "coverage": 0.5,
+        "known": 2,
+        "macro_f1": 0.5
+      }
+    }
+  },
+  "plan_sha256": "9ed2eb4d133bb5bdfdfddf87b1928dc1d5e216f85da966e16b34031556b18eca",
+  "rows": [
+    {
+      "bottom": 58,
+      "first": 35,
+      "hz": 30.0,
+      "last": 78,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              55,
+              58
+            ],
+            "reason": null,
+            "thigh_fraction": 0.3459794867857999,
+            "valid": 44,
+            "value": 0.3459794867857999
+          },
+          {
+            "bottom_frames": [
+              55,
+              58
+            ],
+            "reason": null,
+            "thigh_fraction": 0.3501396945346176,
+            "valid": 44,
+            "value": 0.3501396945346176
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": "FRONTAL_FEATURES_DISAGREE",
+          "verdict": "unknown"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 3.409,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9795165966971804,
+        "symmetry": "unknown",
+        "torso": "unknown",
+        "torso_feature": {
+          "reason": "unstable_start",
+          "verdict": "unknown"
+        }
+      },
+      "person": "009",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.35532277569836124,
+              0.3390439132268513
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.4475024273294163,
+              0.43806720397871785
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.5229506523603138,
+              0.5257543640681249
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.37786524520019005,
+              0.34531727210577345
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 5.145,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 5.733,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 4.958,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 6.215,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "reason": "unstable_start",
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "reason": "unstable_start",
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "reason": "unstable_start",
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "reason": "unstable_start",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "unknown"
+      }
+    },
+    {
+      "bottom": 61,
+      "first": 35,
+      "hz": 30.0,
+      "last": 92,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              59,
+              63
+            ],
+            "reason": null,
+            "thigh_fraction": 0.22108908529722304,
+            "valid": 58,
+            "value": 0.22108908529722304
+          },
+          {
+            "bottom_frames": [
+              59,
+              63
+            ],
+            "reason": null,
+            "thigh_fraction": 0.2196459689993579,
+            "valid": 58,
+            "value": 0.2196459689993579
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+          "verdict": "unknown"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 3.829,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9862678599598499,
+        "symmetry": "unknown",
+        "torso": "unknown",
+        "torso_feature": {
+          "reason": "unstable_start",
+          "verdict": "unknown"
+        }
+      },
+      "person": "011",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.13273712873530694,
+              0.17148924764397477
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3206084489436629,
+              0.36164582876728024
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.446805847405049,
+              0.48529645104145525
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.22772949327723005,
+              0.21571657407996891
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 6.392,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 5.319,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 4.79,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 9.395,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 10.8935,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_change_deg": 11.8551,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_change_deg": 13.56,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_change_deg": 11.5954,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "unknown",
+        "torso": "pass"
+      }
+    },
+    {
+      "bottom": 76,
+      "first": 41,
+      "hz": 30.0,
+      "last": 105,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              73,
+              78
+            ],
+            "reason": null,
+            "thigh_fraction": 0.23862443451694454,
+            "valid": 65,
+            "value": 0.23862443451694454
+          },
+          {
+            "bottom_frames": [
+              74,
+              79
+            ],
+            "reason": null,
+            "thigh_fraction": 0.2446820961994892,
+            "valid": 65,
+            "value": 0.2446820961994892
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+          "verdict": "unknown"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 4.202,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9714972798662196,
+        "symmetry": "unknown",
+        "torso": "fail",
+        "torso_feature": {
+          "max_change_deg": 42.8647,
+          "sustained_ms": 266.667,
+          "verdict": "fail"
+        }
+      },
+      "person": "012",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.2495200457818214,
+              0.23744991859247178
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.37410458714398576,
+              0.37366647717465484
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.4749103301555425,
+              0.47421625612436213
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.2785376096100514,
+              0.24777643924191017
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 5.202,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 4.093,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 3.875,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 2.732,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 46.7063,
+            "sustained_ms": 333.333,
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "max_change_deg": 47.0423,
+            "sustained_ms": 333.333,
+            "verdict": "fail"
+          },
+          "posterior": {
+            "max_change_deg": 45.7104,
+            "sustained_ms": 300.0,
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "max_change_deg": 45.6791,
+            "sustained_ms": 333.333,
+            "verdict": "fail"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "fail"
+      }
+    },
+    {
+      "bottom": 52,
+      "first": 20,
+      "hz": 30.0,
+      "last": 80,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              50,
+              54
+            ],
+            "reason": null,
+            "thigh_fraction": 0.23681739815164835,
+            "valid": 61,
+            "value": 0.23681739815164835
+          },
+          {
+            "bottom_frames": [
+              50,
+              54
+            ],
+            "reason": null,
+            "thigh_fraction": 0.23122806704229884,
+            "valid": 61,
+            "value": 0.23122806704229884
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": "FRONTAL_FEATURES_DISAGREE",
+          "verdict": "unknown"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 6.806,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9783125093623688,
+        "symmetry": "unknown",
+        "torso": "unknown",
+        "torso_feature": {
+          "max_change_deg": 29.5484,
+          "sustained_ms": 0.0,
+          "verdict": "unknown"
+        }
+      },
+      "person": "013",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.27972311052072635,
+              0.2961650181573979
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3734060805319083,
+              0.39090059554934126
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.4529531829237146,
+              0.4728085432727374
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.28316803530714607,
+              0.3082432835799722
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 2.178,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 2.615,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 2.47,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 3.258,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 32.3337,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_change_deg": 31.6624,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_change_deg": 30.6244,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "max_change_deg": 32.4174,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "unknown"
+      }
+    },
+    {
+      "bottom": 25,
+      "first": 3,
+      "hz": 30.0,
+      "last": 46,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              22,
+              25
+            ],
+            "reason": null,
+            "thigh_fraction": 0.2478521168854664,
+            "valid": 44,
+            "value": 0.2478521168854664
+          },
+          {
+            "bottom_frames": [
+              23,
+              26
+            ],
+            "reason": null,
+            "thigh_fraction": 0.32987446981706015,
+            "valid": 44,
+            "value": 0.32987446981706015
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": "FRONTAL_FEATURES_DISAGREE",
+          "verdict": "unknown"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 6.578,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9341383870832363,
+        "symmetry": "unknown",
+        "torso": "unknown",
+        "torso_feature": {
+          "max_change_deg": 31.7397,
+          "sustained_ms": 0.0,
+          "verdict": "unknown"
+        }
+      },
+      "person": "014",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.28410030468171504,
+              0.36196968824288306
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.37553057800181355,
+              0.44624499028986486
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.43910221193305593,
+              0.5032058097551433
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.2646639805733439,
+              0.37446325891840476
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 9.311,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_gap_deg": 8.157,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_gap_deg": 6.958,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 8.161,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 31.0416,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_change_deg": 30.0642,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_change_deg": 28.9591,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "max_change_deg": 30.5157,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "unknown",
+        "torso": "unknown"
+      }
+    },
+    {
+      "bottom": 72,
+      "first": 46,
+      "hz": 30.0,
+      "last": 94,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              70,
+              73
+            ],
+            "reason": null,
+            "thigh_fraction": 0.2607156287734579,
+            "valid": 49,
+            "value": 0.2607156287734579
+          },
+          {
+            "bottom_frames": [
+              70,
+              73
+            ],
+            "reason": null,
+            "thigh_fraction": 0.2945766969932624,
+            "valid": 49,
+            "value": 0.2945766969932624
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+          "verdict": "unknown"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 4.13,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9931612215050052,
+        "symmetry": "unknown",
+        "torso": "unknown",
+        "torso_feature": {
+          "max_change_deg": 38.6683,
+          "sustained_ms": 0.0,
+          "verdict": "unknown"
+        }
+      },
+      "person": "014",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.2765728605897597,
+              0.33678619373811686
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3760945100936193,
+              0.41804926937098524
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.44632419100352855,
+              0.4714690402861591
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.25955418907269445,
+              0.359697701077015
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 7.633,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 7.378,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 6.003,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 9.166,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 43.1794,
+            "sustained_ms": 200.0,
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "max_change_deg": 42.4834,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_change_deg": 40.8857,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "max_change_deg": 41.49,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "unknown",
+        "torso": "unknown"
+      }
+    },
+    {
+      "bottom": 47,
+      "first": 23,
+      "hz": 30.0,
+      "last": 70,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              45,
+              48
+            ],
+            "reason": null,
+            "thigh_fraction": 0.19194777181806405,
+            "valid": 48,
+            "value": 0.19194777181806405
+          },
+          {
+            "bottom_frames": [
+              45,
+              48
+            ],
+            "reason": null,
+            "thigh_fraction": 0.19296333962903783,
+            "valid": 48,
+            "value": 0.19296333962903783
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": null,
+          "verdict": "pass"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 4.598,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9954227603678854,
+        "symmetry": "pass",
+        "torso": "unknown",
+        "torso_feature": {
+          "max_change_deg": 27.7173,
+          "sustained_ms": 0.0,
+          "verdict": "unknown"
+        }
+      },
+      "person": "015",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.30127358074420907,
+              0.29280897180356
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.35815766627778245,
+              0.3572139606185161
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.4136182975107407,
+              0.41419046216012523
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.2915010147529966,
+              0.2388119010889596
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 3.159,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 3.131,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 3.053,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 4.821,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 29.4888,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_change_deg": 29.3039,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_change_deg": 29.0328,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "max_change_deg": 30.8723,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "unknown"
+      }
+    },
+    {
+      "bottom": 95,
+      "first": 70,
+      "hz": 30.0,
+      "last": 115,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              93,
+              96
+            ],
+            "reason": null,
+            "thigh_fraction": 0.15340159369129686,
+            "valid": 46,
+            "value": 0.15340159369129686
+          },
+          {
+            "bottom_frames": [
+              93,
+              96
+            ],
+            "reason": null,
+            "thigh_fraction": 0.13790884967570746,
+            "valid": 46,
+            "value": 0.13790884967570746
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": null,
+          "verdict": "pass"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 4.227,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9980417495032368,
+        "symmetry": "pass",
+        "torso": "unknown",
+        "torso_feature": {
+          "max_change_deg": 25.8022,
+          "sustained_ms": 0.0,
+          "verdict": "unknown"
+        }
+      },
+      "person": "015",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.2629596317650567,
+              0.2523765473472134
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3247632283576373,
+              0.3210466852487782
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3820941984403461,
+              0.38213397182035846
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.24743169523174297,
+              0.19604071380172142
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 3.418,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 3.675,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 3.864,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 4.504,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 26.9428,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_change_deg": 26.6958,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_change_deg": 26.3776,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "max_change_deg": 28.1902,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "unknown"
+      }
+    },
+    {
+      "bottom": 32,
+      "first": 7,
+      "hz": 30.0,
+      "last": 50,
+      "multiview": {
+        "depth": "fail",
+        "depth_features": [
+          {
+            "bottom_frames": [
+              29,
+              32
+            ],
+            "reason": null,
+            "thigh_fraction": 0.2690376617242135,
+            "valid": 44,
+            "value": 0.2690376617242135
+          },
+          {
+            "bottom_frames": [
+              29,
+              32
+            ],
+            "reason": null,
+            "thigh_fraction": 0.29474060388340895,
+            "valid": 44,
+            "value": 0.29474060388340895
+          }
+        ],
+        "frontal_learned": "pass",
+        "frontal_projection": {
+          "reason": null,
+          "verdict": "pass"
+        },
+        "kp3d_symmetry": {
+          "max_gap_deg": 2.685,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "probability": 0.9955172883545437,
+        "symmetry": "pass",
+        "torso": "unknown",
+        "torso_feature": {
+          "max_change_deg": 36.694,
+          "sustained_ms": 0.0,
+          "verdict": "unknown"
+        }
+      },
+      "person": "016",
+      "references": {
+        "depth": {
+          "anterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3166625668829486,
+              0.37081046172123877
+            ],
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.38096310422174273,
+              0.41639470482682817
+            ],
+            "verdict": "fail"
+          },
+          "posterior": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.4338747678306371,
+              0.4605273674280086
+            ],
+            "verdict": "fail"
+          },
+          "trochanter": {
+            "bilateral_parallel_ms": 0.0,
+            "lowest_height_over_thigh": [
+              0.3026632923154833,
+              0.3074766664054069
+            ],
+            "verdict": "fail"
+          }
+        },
+        "symmetry": {
+          "anterior": {
+            "max_gap_deg": 4.292,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 3.761,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 3.886,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "trochanter": {
+            "max_gap_deg": 6.094,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "torso": {
+          "anterior": {
+            "max_change_deg": 39.7624,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_change_deg": 38.4494,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "posterior": {
+            "max_change_deg": 36.7297,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "trochanter": {
+            "max_change_deg": 38.3668,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "truth": {
+        "depth": "fail",
+        "symmetry": "pass",
+        "torso": "unknown"
+      }
+    }
+  ],
+  "screening": {
+    "009": {
+      "bottom_m": 0.47996012000000005,
+      "complete_cycles": [
+        [
+          35,
+          58,
+          78
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 104,
+      "standing_band_m": 0.6471089395,
+      "standing_m": 0.73711215,
+      "unused_frames": 76
+    },
+    "010": {
+      "bottom_m": 0.40402044000000004,
+      "complete_cycles": [],
+      "duration_frames": 120,
+      "finite_height_frames": 113,
+      "standing_band_m": 0.6390607975,
+      "standing_m": 0.76562099,
+      "unused_frames": 120
+    },
+    "011": {
+      "bottom_m": 0.3991171175,
+      "complete_cycles": [
+        [
+          35,
+          61,
+          92
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 120,
+      "standing_band_m": 0.605096938625,
+      "standing_m": 0.71600915,
+      "unused_frames": 62
+    },
+    "012": {
+      "bottom_m": 0.40051822000000004,
+      "complete_cycles": [
+        [
+          41,
+          76,
+          105
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 117,
+      "standing_band_m": 0.679376722,
+      "standing_m": 0.8295313,
+      "unused_frames": 55
+    },
+    "013": {
+      "bottom_m": 0.47371785749999995,
+      "complete_cycles": [
+        [
+          20,
+          52,
+          80
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 120,
+      "standing_band_m": 0.7364185944999999,
+      "standing_m": 0.8778728375,
+      "unused_frames": 59
+    },
+    "014": {
+      "bottom_m": 0.503565975,
+      "complete_cycles": [
+        [
+          3,
+          25,
+          46
+        ],
+        [
+          46,
+          72,
+          94
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 120,
+      "standing_band_m": 0.7738436953750001,
+      "standing_m": 0.9193778525,
+      "unused_frames": 28
+    },
+    "015": {
+      "bottom_m": 0.43512187500000005,
+      "complete_cycles": [
+        [
+          23,
+          47,
+          70
+        ],
+        [
+          70,
+          95,
+          115
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 120,
+      "standing_band_m": 0.70048929875,
+      "standing_m": 0.84337945,
+      "unused_frames": 27
+    },
+    "016": {
+      "bottom_m": 0.44499050999999995,
+      "complete_cycles": [
+        [
+          7,
+          32,
+          50
+        ]
+      ],
+      "duration_frames": 120,
+      "finite_height_frames": 118,
+      "standing_band_m": 0.6973009514999999,
+      "standing_m": 0.83316042,
+      "unused_frames": 76
+    }
+  },
+  "sources": {
+    "TDB_009_M__SQUATS__AL.trc": {
+      "bytes": 169389,
+      "file_id": "2e6a9821-3866-4a62-85dc-1894b6b513b7",
+      "sha256": "4b26e6997cbda5c79cb10cbd0228e2f0e46b63cc02eda20150de290e906586dc"
+    },
+    "TDB_009_M__SQUATS__KP3D.trc": {
+      "bytes": 105037,
+      "file_id": "fb4c822b-de94-4999-82f1-1ee4e45292d0",
+      "sha256": "809c3c026a393575e03c8e256736a9853b2a721cd29a48901a2e7807c8dcbe77"
+    },
+    "TDB_010_F__SQUATS__AL.trc": {
+      "bytes": 178036,
+      "file_id": "dbbe1e2b-2aa0-4dc7-9d8c-6fa063165bc4",
+      "sha256": "135c7a6300443ea0c982246aad87dd01a6c24a7f416b425d91794539ebb6e37f"
+    },
+    "TDB_010_F__SQUATS__KP3D.trc": {
+      "bytes": 110202,
+      "file_id": "3a7a782d-893d-4bd9-8ac1-f8f9add83cf5",
+      "sha256": "8a47ef0dc18e78228045f14d11fecd919ddcdf378b288f843ccdd25d0fdd493d"
+    },
+    "TDB_011_M__SQUATS__AL.trc": {
+      "bytes": 179422,
+      "file_id": "03643130-7c83-47ab-b3f2-c63e9e4e6253",
+      "sha256": "c1d2e70ca8a819a9c994f1a3d21013215ef26bc17260890e7281b2c657da5fa6"
+    },
+    "TDB_011_M__SQUATS__KP3D.trc": {
+      "bytes": 111728,
+      "file_id": "c146ade9-d5fa-419c-b858-98d2f3a3c5d0",
+      "sha256": "7fd2b4210e25c91c62755ec0bbfdd145c5ba668683324d8c83acfcc02fcba625"
+    },
+    "TDB_012_M__SQUATS__AL.trc": {
+      "bytes": 182896,
+      "file_id": "ea1a1190-cd95-44e0-88e1-4e14400d15c1",
+      "sha256": "1af91e4761b3b6644e061345ffc2f4845ba1b0ff1540af489a7be9cb8db5f46f"
+    },
+    "TDB_012_M__SQUATS__KP3D.trc": {
+      "bytes": 114158,
+      "file_id": "3f64ceb5-b213-467a-9a70-52abef4bbb1d",
+      "sha256": "792460ea35386bfef45e155aa7322e42cfbab28911d6a473098b97b31ba9634c"
+    },
+    "TDB_013_M__SQUATS__AL.trc": {
+      "bytes": 184432,
+      "file_id": "49dc9a69-a372-4df5-bb84-cb48319c48ce",
+      "sha256": "b4fd6fff16db0859cfc6c328e16fba60e320aa43554cd43889a47cac519b2682"
+    },
+    "TDB_013_M__SQUATS__KP3D.trc": {
+      "bytes": 114371,
+      "file_id": "b3327089-512f-4e58-b83b-2ea0cd0183e3",
+      "sha256": "93a841668cb36065d9193292fd481e68b3eeb30ae20079407d2c6b3680d43dff"
+    },
+    "TDB_014_M__SQUATS__AL.trc": {
+      "bytes": 184695,
+      "file_id": "bb02343b-0996-40d8-8143-981788cbe9d7",
+      "sha256": "5f250af0d530bd84c3539d4cf21a937d38868af84eaf0bb4568ecdda155d5c13"
+    },
+    "TDB_014_M__SQUATS__KP3D.trc": {
+      "bytes": 115006,
+      "file_id": "69599377-a6fb-491e-9975-24ddcb13119f",
+      "sha256": "4235806d9f146e215259a10afa6437447795ab943e1be8cb87669a767065750d"
+    },
+    "TDB_015_M__SQUATS__AL.trc": {
+      "bytes": 185671,
+      "file_id": "7a13cea3-670e-4f31-8a52-499222c51b5b",
+      "sha256": "5110c8cb2c247f22cced07ee44feed7e02167ef6a9994e2bbf9f5da6a67520de"
+    },
+    "TDB_015_M__SQUATS__KP3D.trc": {
+      "bytes": 115215,
+      "file_id": "f0b68b5c-0b0b-48de-b9a1-10c78b7e1053",
+      "sha256": "fa521be50b10296e91487d1769cf9b68f39d49abc62a023e6210dc107704fe5e"
+    },
+    "TDB_016_M__SQUATS__AL.trc": {
+      "bytes": 183200,
+      "file_id": "e547367e-3a83-4152-ae63-afa6e1cadd0e",
+      "sha256": "57a97692e37728d4c9a5511b9d365e97d71d658a44ebcd4f954d03ad3dd2afc4"
+    },
+    "TDB_016_M__SQUATS__KP3D.trc": {
+      "bytes": 113493,
+      "file_id": "7ee8347b-53dd-41bf-8a61-585a336d1159",
+      "sha256": "79587f3045b29fc2add794f9858b4abf250c3391319d7ef2725a285c98bc1f2f"
+    }
+  },
+  "training_sha256": "953dab68ee9516690f1b9dbdb6ad04f6b8a01384480ac6ae5f1afa8aae82fa01",
+  "virtual_views": null
+}

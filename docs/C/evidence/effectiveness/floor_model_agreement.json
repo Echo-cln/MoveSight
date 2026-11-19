@@ -1,0 +1,402 @@
+{
+  "total": 10,
+  "returned": 10,
+  "scope": "One frozen model reader and one supplied review. Runtime predictions and error rates are not reader-agreement measures.",
+  "measures": {
+    "support": {
+      "including_unknown_category": {
+        "n": 10,
+        "agreement": 1.0,
+        "cohen_kappa": null
+      },
+      "mutually_decided": {
+        "n": 10,
+        "agreement": 1.0,
+        "cohen_kappa": null
+      },
+      "mutually_decided_fraction": 1.0
+    },
+    "range": {
+      "including_unknown_category": {
+        "n": 10,
+        "agreement": 0.9,
+        "cohen_kappa": 0.7058823529411765
+      },
+      "mutually_decided": {
+        "n": 9,
+        "agreement": 1.0,
+        "cohen_kappa": 1.0
+      },
+      "mutually_decided_fraction": 0.9
+    },
+    "trunk": {
+      "including_unknown_category": {
+        "n": 10,
+        "agreement": 0.7,
+        "cohen_kappa": 0.5833333333333334
+      },
+      "mutually_decided": {
+        "n": 7,
+        "agreement": 0.8571428571428571,
+        "cohen_kappa": 0.7586206896551724
+      },
+      "mutually_decided_fraction": 0.7
+    }
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "sag"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "sag"
+      ],
+      "source_frames": [
+        [
+          267,
+          267
+        ],
+        [
+          279,
+          279
+        ],
+        [
+          282,
+          282
+        ],
+        [
+          286,
+          286
+        ]
+      ],
+      "severity_second": "明显",
+      "severity_first": "ungraded",
+      "observation": "最低处肩达到肘高。起身时肩先抬而骨盆和膝仍接近地板。上下端脚趾着地。"
+    },
+    {
+      "id": "R02",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "straight"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "pike"
+      ],
+      "source_frames": [
+        [
+          307,
+          307
+        ],
+        [
+          314,
+          314
+        ],
+        [
+          321,
+          321
+        ],
+        [
+          335,
+          335
+        ]
+      ],
+      "severity_second": null,
+      "severity_first": null,
+      "observation": "胸部下探到肘附近。上下行中腰臀的折点高于肩踝连线。头部局部打码。"
+    },
+    {
+      "id": "R03",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "unknown"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "straight"
+      ],
+      "source_frames": [
+        [
+          244,
+          244
+        ],
+        [
+          254,
+          254
+        ],
+        [
+          263,
+          263
+        ],
+        [
+          278,
+          278
+        ]
+      ],
+      "severity_second": null,
+      "severity_first": null,
+      "observation": "躯干和大腿在下降和起身时一起倾转。最低处肩接近地面且肘屈曲。裤腰凸起使髋中心稍难定位。"
+    },
+    {
+      "id": "R04",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "pike"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "pike"
+      ],
+      "source_frames": [
+        [
+          233,
+          233
+        ],
+        [
+          237,
+          237
+        ],
+        [
+          240,
+          240
+        ],
+        [
+          245,
+          245
+        ],
+        [
+          252,
+          252
+        ]
+      ],
+      "severity_second": null,
+      "severity_first": null,
+      "observation": "最低点附近上臂接近水平。髋部持续明显高于肩踝连线，回升时仍可见折角。"
+    },
+    {
+      "id": "R05",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "straight"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "unknown"
+      ],
+      "source_frames": [
+        [
+          189,
+          189
+        ],
+        [
+          195,
+          195
+        ],
+        [
+          202,
+          202
+        ],
+        [
+          211,
+          211
+        ]
+      ],
+      "severity_second": null,
+      "severity_first": null,
+      "observation": "从斜后方看，屈肘后胸肩降至肘附近。双腿投影分开，宽上衣和裤腰遮住髋部，难判轻微偏移。"
+    },
+    {
+      "id": "R06",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "sag"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "sag"
+      ],
+      "source_frames": [
+        [
+          200,
+          200
+        ],
+        [
+          208,
+          208
+        ],
+        [
+          215,
+          215
+        ],
+        [
+          219,
+          219
+        ]
+      ],
+      "severity_second": "明显",
+      "severity_first": "possible_mild",
+      "observation": "下探时肩达到肘高。起身时肩高于髋而股部仍近水平，腰臀持续落在肩踝线下。末段局部遮脚。"
+    },
+    {
+      "id": "R07",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "shallow",
+        "unknown"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "shallow",
+        "unknown"
+      ],
+      "source_frames": [
+        [
+          224,
+          224
+        ],
+        [
+          234,
+          234
+        ],
+        [
+          237,
+          237
+        ],
+        [
+          250,
+          250
+        ]
+      ],
+      "severity_second": null,
+      "severity_first": null,
+      "observation": "反向前后肘一直较直，肩只移动很短距离。斜视和衣服使髋中心不清。"
+    },
+    {
+      "id": "R08",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "shallow",
+        "sag"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "unknown",
+        "sag"
+      ],
+      "source_frames": [
+        [
+          188,
+          188
+        ],
+        [
+          198,
+          198
+        ],
+        [
+          203,
+          203
+        ],
+        [
+          212,
+          212
+        ]
+      ],
+      "severity_second": "明显",
+      "severity_first": "ungraded",
+      "observation": "腰腿在回升时滞后，肩明显先抬起，脚趾留在地面。头肩被打码且近臂与躯干重合，难确定最低点肩肘的高差。"
+    },
+    {
+      "id": "R09",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "straight"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "straight"
+      ],
+      "source_frames": [
+        [
+          190,
+          190
+        ],
+        [
+          199,
+          199
+        ],
+        [
+          204,
+          204
+        ],
+        [
+          210,
+          210
+        ]
+      ],
+      "severity_second": null,
+      "severity_first": null,
+      "observation": "可见掌趾支撑。最低点上臂接近水平，胸髋随身体一起下降回升。画面较小。"
+    },
+    {
+      "id": "R10",
+      "state": "rated",
+      "first": [
+        "palms_toes_floor",
+        "pass",
+        "sag"
+      ],
+      "second": [
+        "palms_toes_floor",
+        "pass",
+        "sag"
+      ],
+      "source_frames": [
+        [
+          414,
+          414
+        ],
+        [
+          425,
+          425
+        ],
+        [
+          431,
+          431
+        ],
+        [
+          439,
+          439
+        ]
+      ],
+      "severity_second": "轻度",
+      "severity_first": "ungraded",
+      "observation": "最低处近侧上臂接近水平。两端肩抬起后骨盆仍稍低，大腿和下腿趋于水平。深色衣物使偏移量难精确定位。"
+    }
+  ]
+}

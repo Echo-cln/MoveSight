@@ -13,6 +13,8 @@ from pathlib import Path
 from movesight.coaching._core.contracts.checks import PROFILES
 from movesight.coaching.version import VERSION
 
+DEFAULT_KNEE_FAIL_FRACTION = 0.825
+
 
 @dataclass(frozen=True, slots=True)
 class KneeSpacingReference:
@@ -25,6 +27,7 @@ class KneeSpacingReference:
     second_end_frame: int
     first_spacing: float
     second_spacing: float
+    fail_fraction: float = DEFAULT_KNEE_FAIL_FRACTION
 
     def __post_init__(self):
         if not all(isinstance(v, str) and v.strip() for v in (self.session_id, self.set_id)):
@@ -39,6 +42,8 @@ class KneeSpacingReference:
         for value in (self.first_spacing, self.second_spacing):
             if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
                 raise ValueError("Reference spacing must be positive and finite")
+        if type(self.fail_fraction) not in (float, int) or not 0 < self.fail_fraction < 0.90:
+            raise ValueError("The narrowing fraction must be positive and below the pass band")
 
 
 @dataclass(frozen=True, slots=True)
@@ -214,6 +219,8 @@ class CoachingConfig:
         data = asdict(self)
         if self.rules.squat_knee_reference is None:
             del data["rules"]["squat_knee_reference"]
+        elif self.rules.squat_knee_reference.fail_fraction == DEFAULT_KNEE_FAIL_FRACTION:
+            del data["rules"]["squat_knee_reference"]["fail_fraction"]
         if not self.rules.pushup_range_grouped_supplement:
             del data["rules"]["pushup_range_grouped_supplement"]
         # Archived schema-1 configs predate this optional measurement. Preserve

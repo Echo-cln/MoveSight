@@ -193,6 +193,26 @@ class ReferenceProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replace(self.ref, second_spacing=float("nan"))
 
+    def test_cross_source_limit_has_an_independent_version_and_preserves_the_recorded_fits(
+        self,
+    ):
+        fixed = load_config(EVIDENCE / "example_knee.json")
+        fitted = load_config(EVIDENCE / "example_knee_transfer.json")
+        self.assertNotIn(
+            "fail_fraction", fixed.to_dict()["rules"]["squat_knee_reference"]
+        )
+        self.assertEqual(fitted.rules.squat_knee_reference.fail_fraction, 0.75)
+        self.assertEqual(config_from_dict(fitted.to_dict()), fitted)
+        self.assertNotEqual(fixed.digest(), fitted.digest())
+        self.assertEqual(
+            definitions(fitted)["squat_knee_alignment"].check_version, "1.5.0"
+        )
+        self.assertEqual(reference_band(0.79, [1.0, 1.0], 0.75)[0], "unknown")
+        self.assertEqual(reference_band(0.79, [1.0, 1.0])[0], "fail")
+        for invalid in (True, 0, 0.90, float("nan")):
+            with self.assertRaises(ValueError):
+                replace(self.ref, fail_fraction=invalid)
+
 
 class FloorSupplementTests(unittest.TestCase):
     def test_wrist_limited_shallow_still_requires_three_phases_and_supported_movement(

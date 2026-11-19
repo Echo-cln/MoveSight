@@ -1,0 +1,3785 @@
+{
+  "input_sha256": "b0169bac0eac6ed90f02500e3cbd7fa6029cef09f04a70eceb4e1ad920def088",
+  "plan_sha256": "b8ad308fdc080524d0189dd898bc08d280d419d4a8756f7dcf9da34b070af104",
+  "source_pairs": {
+    "capital_phone_to_ui_kinect": {
+      "training_source_height_bias": {
+        "high": 0.052601065324313565,
+        "low": -0.022398934675686433,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.7184466019417476,
+              "fn_including_abstention": 29,
+              "fp": 0,
+              "n": 66,
+              "precision": 1.0,
+              "recall": 0.5606060606060606,
+              "tp": 37,
+              "unknown": 18
+            },
+            "pass": {
+              "f1": 0.15384615384615385,
+              "fn_including_abstention": 0,
+              "fp": 11,
+              "n": 1,
+              "precision": 0.08333333333333333,
+              "recall": 1.0,
+              "tp": 1,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 37,
+              "pass": 11,
+              "unknown": 18
+            },
+            "pass": {
+              "pass": 1
+            },
+            "unknown": {
+              "pass": 9
+            }
+          },
+          "coverage": 0.7313432835820896,
+          "known": 67,
+          "macro_f1": 0.4361463778939507
+        },
+        "rows": [
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s03",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s10",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s01",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          }
+        ]
+      },
+      "training_source_threshold": {
+        "high": 0.25,
+        "low": 0.1,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.46511627906976744,
+              "fn_including_abstention": 46,
+              "fp": 0,
+              "n": 66,
+              "precision": 1.0,
+              "recall": 0.30303030303030304,
+              "tp": 20,
+              "unknown": 20
+            },
+            "pass": {
+              "f1": 0.07142857142857142,
+              "fn_including_abstention": 0,
+              "fp": 26,
+              "n": 1,
+              "precision": 0.037037037037037035,
+              "recall": 1.0,
+              "tp": 1,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 20,
+              "pass": 26,
+              "unknown": 20
+            },
+            "pass": {
+              "pass": 1
+            },
+            "unknown": {
+              "pass": 9
+            }
+          },
+          "coverage": 0.7014925373134329,
+          "known": 67,
+          "macro_f1": 0.26827242524916944
+        },
+        "rows": [
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s03",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s07",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          }
+        ]
+      }
+    },
+    "capital_phone_to_yao_retrospective": {
+      "training_source_threshold": {
+        "high": 0.25,
+        "low": 0.1,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.6363636363636364,
+              "fn_including_abstention": 8,
+              "fp": 0,
+              "n": 15,
+              "precision": 1.0,
+              "recall": 0.4666666666666667,
+              "tp": 7,
+              "unknown": 4
+            },
+            "pass": {
+              "f1": 0.8888888888888888,
+              "fn_including_abstention": 1,
+              "fp": 4,
+              "n": 21,
+              "precision": 0.8333333333333334,
+              "recall": 0.9523809523809523,
+              "tp": 20,
+              "unknown": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 7,
+              "pass": 4,
+              "unknown": 4
+            },
+            "pass": {
+              "pass": 20,
+              "unknown": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 0.8611111111111112,
+          "known": 36,
+          "macro_f1": 0.7626262626262625
+        },
+        "rows": [
+          {
+            "person": "p04",
+            "prediction": "pass",
+            "trial": "00_Standard/p04_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p04",
+            "prediction": "pass",
+            "trial": "00_Standard/p04_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p04",
+            "prediction": "pass",
+            "trial": "00_Standard/p04_Standard_03.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "00_Standard/p05_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "00_Standard/p05_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "00_Standard/p05_Standard_03.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p06",
+            "prediction": "pass",
+            "trial": "00_Standard/p06_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p06",
+            "prediction": "pass",
+            "trial": "00_Standard/p06_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p06",
+            "prediction": "pass",
+            "trial": "00_Standard/p06_Standard_03.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p07",
+            "prediction": "pass",
+            "trial": "00_Standard/p07_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p08",
+            "prediction": "pass",
+            "trial": "00_Standard/p08_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p09",
+            "prediction": "pass",
+            "trial": "00_Standard/p09_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p10",
+            "prediction": "pass",
+            "trial": "00_Standard/p10_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p11",
+            "prediction": "pass",
+            "trial": "00_Standard/p11_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p12",
+            "prediction": "pass",
+            "trial": "00_Standard/p12_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p04",
+            "prediction": "unknown",
+            "trial": "01_Err_Shallow/p04_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p04_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p04_Shallow_03.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "01_Err_Shallow/p05_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "01_Err_Shallow/p05_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "01_Err_Shallow/p05_Shallow_03.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p06",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p06_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p06",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p06_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p06",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p06_Shallow_03.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p01",
+            "prediction": "pass",
+            "trial": "00_Standard/p01_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p01",
+            "prediction": "unknown",
+            "trial": "00_Standard/p01_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p02",
+            "prediction": "pass",
+            "trial": "00_Standard/p02_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p02",
+            "prediction": "pass",
+            "trial": "00_Standard/p02_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p03",
+            "prediction": "pass",
+            "trial": "00_Standard/p03_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p03",
+            "prediction": "pass",
+            "trial": "00_Standard/p03_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p01",
+            "prediction": "pass",
+            "trial": "01_Err_Shallow/p01_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p01",
+            "prediction": "unknown",
+            "trial": "01_Err_Shallow/p01_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p02",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p02_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p02",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p02_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p03",
+            "prediction": "unknown",
+            "trial": "01_Err_Shallow/p03_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p03",
+            "prediction": "unknown",
+            "trial": "01_Err_Shallow/p03_Shallow_02.csv",
+            "truth": "fail"
+          }
+        ]
+      }
+    },
+    "ui_kinect_to_capital_phone": {
+      "training_source_height_bias": {
+        "high": -0.17453519910450604,
+        "low": -0.24953519910450606,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.9444444444444444,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 17,
+              "precision": 0.8947368421052632,
+              "recall": 1.0,
+              "tp": 17,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.0,
+              "fn_including_abstention": 2,
+              "fp": 0,
+              "n": 2,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 17
+            },
+            "pass": {
+              "fail": 2
+            },
+            "unknown": {
+              "fail": 12,
+              "unknown": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 19,
+          "macro_f1": 0.4722222222222222
+        },
+        "rows": [
+          {
+            "person": "02",
+            "prediction": "unknown",
+            "trial": [
+              34,
+              79
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              80,
+              131
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              132,
+              193
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              194,
+              245
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              246,
+              307
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              308,
+              356
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              357,
+              425
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              426,
+              476
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              477,
+              534
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              535,
+              594
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              595,
+              653
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              654,
+              719
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              720,
+              775
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              776,
+              836
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              837,
+              891
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              7,
+              59
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              60,
+              136
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              137,
+              205
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              206,
+              250
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              251,
+              329
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              330,
+              403
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              404,
+              461
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              462,
+              536
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              537,
+              596
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              597,
+              666
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              667,
+              739
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              740,
+              813
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              814,
+              882
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              51,
+              107
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              108,
+              166
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              167,
+              236
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              237,
+              334
+            ],
+            "truth": "fail"
+          }
+        ]
+      },
+      "training_source_threshold": {
+        "high": -0.125,
+        "low": -0.15,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.9444444444444444,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 17,
+              "precision": 0.8947368421052632,
+              "recall": 1.0,
+              "tp": 17,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.0,
+              "fn_including_abstention": 2,
+              "fp": 0,
+              "n": 2,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 17
+            },
+            "pass": {
+              "fail": 2
+            },
+            "unknown": {
+              "fail": 12,
+              "unknown": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 19,
+          "macro_f1": 0.4722222222222222
+        },
+        "rows": [
+          {
+            "person": "02",
+            "prediction": "unknown",
+            "trial": [
+              34,
+              79
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              80,
+              131
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              132,
+              193
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              194,
+              245
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              246,
+              307
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              308,
+              356
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              357,
+              425
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              426,
+              476
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              477,
+              534
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              535,
+              594
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              595,
+              653
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              654,
+              719
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              720,
+              775
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              776,
+              836
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              837,
+              891
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              7,
+              59
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              60,
+              136
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              137,
+              205
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              206,
+              250
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              251,
+              329
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              330,
+              403
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              404,
+              461
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              462,
+              536
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              537,
+              596
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              597,
+              666
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              667,
+              739
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              740,
+              813
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              814,
+              882
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              51,
+              107
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              108,
+              166
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              167,
+              236
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              237,
+              334
+            ],
+            "truth": "fail"
+          }
+        ]
+      }
+    },
+    "ui_kinect_to_yao_retrospective": {
+      "training_source_threshold": {
+        "high": -0.125,
+        "low": -0.15,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.7894736842105263,
+              "fn_including_abstention": 0,
+              "fp": 8,
+              "n": 15,
+              "precision": 0.6521739130434783,
+              "recall": 1.0,
+              "tp": 15,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.6451612903225806,
+              "fn_including_abstention": 11,
+              "fp": 0,
+              "n": 21,
+              "precision": 1.0,
+              "recall": 0.47619047619047616,
+              "tp": 10,
+              "unknown": 3
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 15
+            },
+            "pass": {
+              "fail": 8,
+              "pass": 10,
+              "unknown": 3
+            },
+            "unknown": {}
+          },
+          "coverage": 0.9166666666666666,
+          "known": 36,
+          "macro_f1": 0.7173174872665535
+        },
+        "rows": [
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "00_Standard/p04_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "00_Standard/p04_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "00_Standard/p04_Standard_03.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p05",
+            "prediction": "unknown",
+            "trial": "00_Standard/p05_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p05",
+            "prediction": "pass",
+            "trial": "00_Standard/p05_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p05",
+            "prediction": "fail",
+            "trial": "00_Standard/p05_Standard_03.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p06",
+            "prediction": "pass",
+            "trial": "00_Standard/p06_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p06",
+            "prediction": "pass",
+            "trial": "00_Standard/p06_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p06",
+            "prediction": "pass",
+            "trial": "00_Standard/p06_Standard_03.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p07",
+            "prediction": "pass",
+            "trial": "00_Standard/p07_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p08",
+            "prediction": "unknown",
+            "trial": "00_Standard/p08_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p09",
+            "prediction": "fail",
+            "trial": "00_Standard/p09_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p10",
+            "prediction": "fail",
+            "trial": "00_Standard/p10_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p11",
+            "prediction": "fail",
+            "trial": "00_Standard/p11_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p12",
+            "prediction": "pass",
+            "trial": "00_Standard/p12_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p04_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p04_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p04",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p04_Shallow_03.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p05",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p05_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p05",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p05_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p05",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p05_Shallow_03.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p06",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p06_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p06",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p06_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p06",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p06_Shallow_03.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p01",
+            "prediction": "fail",
+            "trial": "00_Standard/p01_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p01",
+            "prediction": "unknown",
+            "trial": "00_Standard/p01_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p02",
+            "prediction": "pass",
+            "trial": "00_Standard/p02_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p02",
+            "prediction": "pass",
+            "trial": "00_Standard/p02_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p03",
+            "prediction": "pass",
+            "trial": "00_Standard/p03_Standard_01.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p03",
+            "prediction": "pass",
+            "trial": "00_Standard/p03_Standard_02.csv",
+            "truth": "pass"
+          },
+          {
+            "person": "p01",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p01_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p01",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p01_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p02",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p02_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p02",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p02_Shallow_02.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p03",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p03_Shallow_01.csv",
+            "truth": "fail"
+          },
+          {
+            "person": "p03",
+            "prediction": "fail",
+            "trial": "01_Err_Shallow/p03_Shallow_02.csv",
+            "truth": "fail"
+          }
+        ]
+      }
+    },
+    "yao_retrospective_to_capital_phone": {
+      "training_source_threshold": {
+        "high": 0.0,
+        "low": -0.075,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.9444444444444444,
+              "fn_including_abstention": 0,
+              "fp": 2,
+              "n": 17,
+              "precision": 0.8947368421052632,
+              "recall": 1.0,
+              "tp": 17,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.0,
+              "fn_including_abstention": 2,
+              "fp": 0,
+              "n": 2,
+              "precision": null,
+              "recall": 0.0,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 17
+            },
+            "pass": {
+              "fail": 2
+            },
+            "unknown": {
+              "fail": 12,
+              "unknown": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 19,
+          "macro_f1": 0.4722222222222222
+        },
+        "rows": [
+          {
+            "person": "02",
+            "prediction": "unknown",
+            "trial": [
+              34,
+              79
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              80,
+              131
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              132,
+              193
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              194,
+              245
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              246,
+              307
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              308,
+              356
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              357,
+              425
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              426,
+              476
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              477,
+              534
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              535,
+              594
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              595,
+              653
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              654,
+              719
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              720,
+              775
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              776,
+              836
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "02",
+            "prediction": "fail",
+            "trial": [
+              837,
+              891
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              7,
+              59
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              60,
+              136
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              137,
+              205
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              206,
+              250
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              251,
+              329
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              330,
+              403
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              404,
+              461
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              462,
+              536
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              537,
+              596
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              597,
+              666
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              667,
+              739
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              740,
+              813
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "04",
+            "prediction": "fail",
+            "trial": [
+              814,
+              882
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              51,
+              107
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              108,
+              166
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              167,
+              236
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "08",
+            "prediction": "fail",
+            "trial": [
+              237,
+              334
+            ],
+            "truth": "fail"
+          }
+        ]
+      }
+    },
+    "yao_retrospective_to_ui_kinect": {
+      "training_source_threshold": {
+        "high": 0.0,
+        "low": -0.075,
+        "metrics": {
+          "classes": {
+            "fail": {
+              "f1": 0.7307692307692307,
+              "fn_including_abstention": 28,
+              "fp": 0,
+              "n": 66,
+              "precision": 1.0,
+              "recall": 0.5757575757575758,
+              "tp": 38,
+              "unknown": 25
+            },
+            "pass": {
+              "f1": 0.4,
+              "fn_including_abstention": 0,
+              "fp": 3,
+              "n": 1,
+              "precision": 0.25,
+              "recall": 1.0,
+              "tp": 1,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 38,
+              "pass": 3,
+              "unknown": 25
+            },
+            "pass": {
+              "pass": 1
+            },
+            "unknown": {
+              "pass": 8,
+              "unknown": 1
+            }
+          },
+          "coverage": 0.6268656716417911,
+          "known": 67,
+          "macro_f1": 0.5653846153846154
+        },
+        "rows": [
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s05",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "pass"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s09",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s10",
+            "prediction": "unknown",
+            "trial": [
+              "correct",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "pass",
+            "trial": [
+              "correct",
+              5
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s01",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "pass",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "unknown"
+          },
+          {
+            "person": "s02",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              1
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              2
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              3
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              4
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              5
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s01",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s02",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s03",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s04",
+            "prediction": "unknown",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s05",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s06",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s07",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s08",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s09",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          },
+          {
+            "person": "s10",
+            "prediction": "fail",
+            "trial": [
+              "incorrect",
+              6
+            ],
+            "truth": "fail"
+          }
+        ]
+      }
+    }
+  },
+  "training_limits": {
+    "capital_phone": [
+      0.1,
+      0.25
+    ],
+    "ui_kinect": [
+      -0.15,
+      -0.125
+    ],
+    "yao_retrospective": [
+      -0.075,
+      0.0
+    ]
+  },
+  "training_optical_bias": {
+    "capital_phone": {
+      "paired_trials_by_person": {
+        "02": 14,
+        "04": 13,
+        "08": 4
+      },
+      "person_medians": {
+        "02": 0.10754075504787927,
+        "04": -0.022398934675686433,
+        "08": -0.039101148377556794
+      },
+      "value": -0.022398934675686433
+    },
+    "ui_kinect": {
+      "paired_trials_by_person": {
+        "s01": 6,
+        "s02": 6,
+        "s03": 6,
+        "s04": 6,
+        "s05": 9,
+        "s06": 8,
+        "s07": 7,
+        "s08": 9,
+        "s09": 9,
+        "s10": 9
+      },
+      "person_medians": {
+        "s01": -0.3382023030362471,
+        "s02": -0.2697211988850874,
+        "s03": -0.2420875860824878,
+        "s04": -0.18652979352936175,
+        "s05": -0.31900775921631774,
+        "s06": -0.19814176921992166,
+        "s07": -0.11217376880546914,
+        "s08": -0.2809028506183074,
+        "s09": -0.18600575958144255,
+        "s10": -0.2569828121265243
+      },
+      "value": -0.24953519910450606
+    }
+  }
+}

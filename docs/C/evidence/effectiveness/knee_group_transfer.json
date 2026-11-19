@@ -1,0 +1,3176 @@
+{
+  "cohorts": {
+    "ec3d_projection": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 23,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 23,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.9354838709677419,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 33,
+            "precision": 1.0,
+            "recall": 0.8787878787878788,
+            "tp": 29,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 23
+          },
+          "pass": {
+            "pass": 29,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.9285714285714286,
+        "known": 56,
+        "macro_f1": 0.967741935483871
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 23,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 23,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.9354838709677419,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 33,
+            "precision": 1.0,
+            "recall": 0.8787878787878788,
+            "tp": 29,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 23
+          },
+          "pass": {
+            "pass": 29,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.9285714285714286,
+        "known": 56,
+        "macro_f1": 0.967741935483871
+      }
+    },
+    "true_frontal": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 0.9,
+            "fn_including_abstention": 2,
+            "fp": 0,
+            "n": 11,
+            "precision": 1.0,
+            "recall": 0.8181818181818182,
+            "tp": 9,
+            "unknown": 2
+          },
+          "pass": {
+            "f1": 0.8888888888888888,
+            "fn_including_abstention": 6,
+            "fp": 0,
+            "n": 30,
+            "precision": 1.0,
+            "recall": 0.8,
+            "tp": 24,
+            "unknown": 6
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 9,
+            "unknown": 2
+          },
+          "pass": {
+            "pass": 24,
+            "unknown": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.8048780487804879,
+        "known": 41,
+        "macro_f1": 0.8944444444444444
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 0.9,
+            "fn_including_abstention": 2,
+            "fp": 0,
+            "n": 11,
+            "precision": 1.0,
+            "recall": 0.8181818181818182,
+            "tp": 9,
+            "unknown": 2
+          },
+          "pass": {
+            "f1": 0.8888888888888888,
+            "fn_including_abstention": 6,
+            "fp": 0,
+            "n": 30,
+            "precision": 1.0,
+            "recall": 0.8,
+            "tp": 24,
+            "unknown": 6
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 9,
+            "unknown": 2
+          },
+          "pass": {
+            "pass": 24,
+            "unknown": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.8048780487804879,
+        "known": 41,
+        "macro_f1": 0.8944444444444444
+      }
+    }
+  },
+  "folds": {
+    "group/ec3d_projection/Hugues": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/ec3d_projection/Isinsu": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/ec3d_projection/Sena": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/ec3d_projection/Vidit": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/true_frontal/Honza": {
+      "limits": [
+        0.775,
+        0.9
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/true_frontal/Mima": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/true_frontal/Petra": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/true_frontal/Terka": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Vasil"
+      ]
+    },
+    "group/true_frontal/Vasil": {
+      "limits": [
+        0.75,
+        0.875
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit",
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka"
+      ]
+    },
+    "source/ec3d_projection": {
+      "limits": [
+        0.775,
+        0.875
+      ],
+      "train_people": [
+        "true_frontal/Honza",
+        "true_frontal/Mima",
+        "true_frontal/Petra",
+        "true_frontal/Terka",
+        "true_frontal/Vasil"
+      ]
+    },
+    "source/true_frontal": {
+      "limits": [
+        0.75,
+        0.9
+      ],
+      "train_people": [
+        "ec3d_projection/Hugues",
+        "ec3d_projection/Isinsu",
+        "ec3d_projection/Sena",
+        "ec3d_projection/Vidit"
+      ]
+    }
+  },
+  "people": {
+    "ec3d_projection/Hugues": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 8,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6
+          },
+          "pass": {
+            "pass": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 14,
+        "macro_f1": 1.0
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 8,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6
+          },
+          "pass": {
+            "pass": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 14,
+        "macro_f1": 1.0
+      }
+    },
+    "ec3d_projection/Isinsu": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 7,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 4,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 7
+          },
+          "pass": {
+            "pass": 4,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.7333333333333333,
+        "known": 15,
+        "macro_f1": 0.8333333333333333
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 7,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 4,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 7
+          },
+          "pass": {
+            "pass": 4,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.7333333333333333,
+        "known": 15,
+        "macro_f1": 0.8333333333333333
+      }
+    },
+    "ec3d_projection/Sena": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 5,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 9,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5
+          },
+          "pass": {
+            "pass": 9
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 14,
+        "macro_f1": 1.0
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 5,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 9,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5
+          },
+          "pass": {
+            "pass": 9
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 14,
+        "macro_f1": 1.0
+      }
+    },
+    "ec3d_projection/Vidit": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 5,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 8,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5
+          },
+          "pass": {
+            "pass": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 13,
+        "macro_f1": 1.0
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 5,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 8,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5
+          },
+          "pass": {
+            "pass": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 13,
+        "macro_f1": 1.0
+      }
+    },
+    "true_frontal/Honza": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "unknown": {}
+        },
+        "coverage": 0.875,
+        "known": 8,
+        "macro_f1": 0.9545454545454546
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "unknown": {}
+        },
+        "coverage": 0.875,
+        "known": 8,
+        "macro_f1": 0.9545454545454546
+      }
+    },
+    "true_frontal/Mima": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.5,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 2,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.5,
+        "known": 8,
+        "macro_f1": 0.75
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.5,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 2,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.5,
+        "known": 8,
+        "macro_f1": 0.75
+      }
+    },
+    "true_frontal/Petra": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 8,
+        "macro_f1": 1.0
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 8,
+        "macro_f1": 1.0
+      }
+    },
+    "true_frontal/Terka": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "unknown": {}
+        },
+        "coverage": 0.75,
+        "known": 8,
+        "macro_f1": 0.7878787878787878
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "unknown": {}
+        },
+        "coverage": 0.75,
+        "known": 8,
+        "macro_f1": 0.7878787878787878
+      }
+    },
+    "true_frontal/Vasil": {
+      "leave_group": {
+        "classes": {
+          "fail": {
+            "f1": 0.8,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 3,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "tp": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.8888888888888888,
+        "known": 9,
+        "macro_f1": 0.9
+      },
+      "leave_source": {
+        "classes": {
+          "fail": {
+            "f1": 0.8,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 3,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "tp": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.8888888888888888,
+        "known": 9,
+        "macro_f1": 0.9
+      }
+    }
+  },
+  "rows": [
+    {
+      "anchors": [
+        0.9838963543822397,
+        0.9897071558004198
+      ],
+      "first": 337,
+      "group": "true_frontal/Petra",
+      "last": 428,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.043595547183908,
+      "supports": [
+        94,
+        220
+      ],
+      "trial": "rehab-Petra-cam1-squat_knee_alignment-337",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9838963543822397,
+        0.9897071558004198
+      ],
+      "first": 458,
+      "group": "true_frontal/Petra",
+      "last": 548,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.6797789039678015,
+      "supports": [
+        94,
+        220
+      ],
+      "trial": "rehab-Petra-cam1-squat_knee_alignment-458",
+      "truth": "fail",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9838963543822397,
+        0.9897071558004198
+      ],
+      "first": 1006,
+      "group": "true_frontal/Petra",
+      "last": 1096,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9535774730091888,
+      "supports": [
+        94,
+        220
+      ],
+      "trial": "rehab-Petra-cam1-squat_knee_alignment-1006",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9838963543822397,
+        0.9897071558004198
+      ],
+      "first": 1117,
+      "group": "true_frontal/Petra",
+      "last": 1210,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.004061626647271,
+      "supports": [
+        94,
+        220
+      ],
+      "trial": "rehab-Petra-cam1-squat_knee_alignment-1117",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.8466001394181475,
+        0.9005893394800649
+      ],
+      "first": 14485,
+      "group": "true_frontal/Petra",
+      "last": 14580,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.8593171203092286,
+      "supports": [
+        14239,
+        14362
+      ],
+      "trial": "rehab-Petra-cam3-squat_knee_alignment-14485",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.8466001394181475,
+        0.9005893394800649
+      ],
+      "first": 14604,
+      "group": "true_frontal/Petra",
+      "last": 14680,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.5169813627627993,
+      "supports": [
+        14239,
+        14362
+      ],
+      "trial": "rehab-Petra-cam3-squat_knee_alignment-14604",
+      "truth": "fail",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.8466001394181475,
+        0.9005893394800649
+      ],
+      "first": 15177,
+      "group": "true_frontal/Petra",
+      "last": 15268,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9499779761430149,
+      "supports": [
+        14239,
+        14362
+      ],
+      "trial": "rehab-Petra-cam3-squat_knee_alignment-15177",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.8466001394181475,
+        0.9005893394800649
+      ],
+      "first": 15298,
+      "group": "true_frontal/Petra",
+      "last": 15386,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9297133405752059,
+      "supports": [
+        14239,
+        14362
+      ],
+      "trial": "rehab-Petra-cam3-squat_knee_alignment-15298",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.9338263469943531,
+        0.9276043259879182
+      ],
+      "first": 171,
+      "group": "true_frontal/Terka",
+      "last": 238,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.926522048497113,
+      "supports": [
+        33,
+        104
+      ],
+      "trial": "rehab-Terka-cam1-squat_knee_alignment-171",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9338263469943531,
+        0.9276043259879182
+      ],
+      "first": 259,
+      "group": "true_frontal/Terka",
+      "last": 338,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.6057939104120477,
+      "supports": [
+        33,
+        104
+      ],
+      "trial": "rehab-Terka-cam1-squat_knee_alignment-259",
+      "truth": "fail",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9338263469943531,
+        0.9276043259879182
+      ],
+      "first": 855,
+      "group": "true_frontal/Terka",
+      "last": 930,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9657288329602692,
+      "supports": [
+        33,
+        104
+      ],
+      "trial": "rehab-Terka-cam1-squat_knee_alignment-855",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9338263469943531,
+        0.9276043259879182
+      ],
+      "first": 945,
+      "group": "true_frontal/Terka",
+      "last": 1005,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.0098430891858239,
+      "supports": [
+        33,
+        104
+      ],
+      "trial": "rehab-Terka-cam1-squat_knee_alignment-945",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.899262413232603,
+        0.9326193750323057
+      ],
+      "first": 11210,
+      "group": "true_frontal/Terka",
+      "last": 11262,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.962341774398512,
+      "supports": [
+        11080,
+        11149
+      ],
+      "trial": "rehab-Terka-cam3-squat_knee_alignment-11210",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.899262413232603,
+        0.9326193750323057
+      ],
+      "first": 11302,
+      "group": "true_frontal/Terka",
+      "last": 11370,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": null,
+      "supports": [
+        11080,
+        11149
+      ],
+      "trial": "rehab-Terka-cam3-squat_knee_alignment-11302",
+      "truth": "fail",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.899262413232603,
+        0.9326193750323057
+      ],
+      "first": 11775,
+      "group": "true_frontal/Terka",
+      "last": 11830,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9679500260878294,
+      "supports": [
+        11080,
+        11149
+      ],
+      "trial": "rehab-Terka-cam3-squat_knee_alignment-11775",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.899262413232603,
+        0.9326193750323057
+      ],
+      "first": 11846,
+      "group": "true_frontal/Terka",
+      "last": 11893,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": null,
+      "supports": [
+        11080,
+        11149
+      ],
+      "trial": "rehab-Terka-cam3-squat_knee_alignment-11846",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.7781317749439012,
+        0.9018533312250988
+      ],
+      "first": 295,
+      "group": "true_frontal/Honza",
+      "last": 398,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9647806069786443,
+      "supports": [
+        57,
+        177
+      ],
+      "trial": "rehab-Honza-cam1-squat_knee_alignment-295",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.7781317749439012,
+        0.9018533312250988
+      ],
+      "first": 502,
+      "group": "true_frontal/Honza",
+      "last": 614,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.4272123838928616,
+      "supports": [
+        57,
+        177
+      ],
+      "trial": "rehab-Honza-cam1-squat_knee_alignment-502",
+      "truth": "fail",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.7781317749439012,
+        0.9018533312250988
+      ],
+      "first": 1268,
+      "group": "true_frontal/Honza",
+      "last": 1380,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9245369637144781,
+      "supports": [
+        57,
+        177
+      ],
+      "trial": "rehab-Honza-cam1-squat_knee_alignment-1268",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.7781317749439012,
+        0.9018533312250988
+      ],
+      "first": 1402,
+      "group": "true_frontal/Honza",
+      "last": 1518,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.8331371189145591,
+      "supports": [
+        57,
+        177
+      ],
+      "trial": "rehab-Honza-cam1-squat_knee_alignment-1402",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        0.9383081234845224,
+        0.9395963252835559
+      ],
+      "first": 16102,
+      "group": "true_frontal/Honza",
+      "last": 16206,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9649327827234166,
+      "supports": [
+        15830,
+        15967
+      ],
+      "trial": "rehab-Honza-cam3-squat_knee_alignment-16102",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.9383081234845224,
+        0.9395963252835559
+      ],
+      "first": 16231,
+      "group": "true_frontal/Honza",
+      "last": 16333,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.36560643866988146,
+      "supports": [
+        15830,
+        15967
+      ],
+      "trial": "rehab-Honza-cam3-squat_knee_alignment-16231",
+      "truth": "fail",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.9383081234845224,
+        0.9395963252835559
+      ],
+      "first": 16957,
+      "group": "true_frontal/Honza",
+      "last": 17054,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": 0.8418325146495979,
+      "supports": [
+        15830,
+        15967
+      ],
+      "trial": "rehab-Honza-cam3-squat_knee_alignment-16957",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        0.9383081234845224,
+        0.9395963252835559
+      ],
+      "first": 17084,
+      "group": "true_frontal/Honza",
+      "last": 17187,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.8906692766188417,
+      "supports": [
+        15830,
+        15967
+      ],
+      "trial": "rehab-Honza-cam3-squat_knee_alignment-17084",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.1023284062912437,
+        0.9795610479604111
+      ],
+      "first": 265,
+      "group": "true_frontal/Mima",
+      "last": 337,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 0.9974881499160382,
+      "supports": [
+        76,
+        180
+      ],
+      "trial": "rehab-Mima-cam1-squat_knee_alignment-265",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.1023284062912437,
+        0.9795610479604111
+      ],
+      "first": 356,
+      "group": "true_frontal/Mima",
+      "last": 434,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.6118428856015982,
+      "supports": [
+        76,
+        180
+      ],
+      "trial": "rehab-Mima-cam1-squat_knee_alignment-356",
+      "truth": "fail",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.1023284062912437,
+        0.9795610479604111
+      ],
+      "first": 842,
+      "group": "true_frontal/Mima",
+      "last": 912,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.0104397640921245,
+      "supports": [
+        76,
+        180
+      ],
+      "trial": "rehab-Mima-cam1-squat_knee_alignment-842",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.1023284062912437,
+        0.9795610479604111
+      ],
+      "first": 924,
+      "group": "true_frontal/Mima",
+      "last": 992,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": 0.9497606919276058,
+      "supports": [
+        76,
+        180
+      ],
+      "trial": "rehab-Mima-cam1-squat_knee_alignment-924",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.064163159390383,
+        0.988054529073563
+      ],
+      "first": 14547,
+      "group": "true_frontal/Mima",
+      "last": 14622,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": 0.9091660556294886,
+      "supports": [
+        14383,
+        14463
+      ],
+      "trial": "rehab-Mima-cam3-squat_knee_alignment-14547",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.064163159390383,
+        0.988054529073563
+      ],
+      "first": 14636,
+      "group": "true_frontal/Mima",
+      "last": 14703,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.6982937739443101,
+      "supports": [
+        14383,
+        14463
+      ],
+      "trial": "rehab-Mima-cam3-squat_knee_alignment-14636",
+      "truth": "fail",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.064163159390383,
+        0.988054529073563
+      ],
+      "first": 15040,
+      "group": "true_frontal/Mima",
+      "last": 15117,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": 0.9046891878016223,
+      "supports": [
+        14383,
+        14463
+      ],
+      "trial": "rehab-Mima-cam3-squat_knee_alignment-15040",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.064163159390383,
+        0.988054529073563
+      ],
+      "first": 15128,
+      "group": "true_frontal/Mima",
+      "last": 15199,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": 0.888600733627719,
+      "supports": [
+        14383,
+        14463
+      ],
+      "trial": "rehab-Mima-cam3-squat_knee_alignment-15128",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.6938531465679028,
+        1.6526953451406847
+      ],
+      "first": 230,
+      "group": "true_frontal/Vasil",
+      "last": 294,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.6259708592882953,
+      "supports": [
+        91,
+        166
+      ],
+      "trial": "rehab-Vasil-cam1-squat_knee_alignment-230",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.6938531465679028,
+        1.6526953451406847
+      ],
+      "first": 440,
+      "group": "true_frontal/Vasil",
+      "last": 508,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 1.0283864869567256,
+      "supports": [
+        91,
+        166
+      ],
+      "trial": "rehab-Vasil-cam1-squat_knee_alignment-440",
+      "truth": "fail",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.6938531465679028,
+        1.6526953451406847
+      ],
+      "first": 531,
+      "group": "true_frontal/Vasil",
+      "last": 607,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "true_frontal",
+      "spacing": 0.9614774165522261,
+      "supports": [
+        91,
+        166
+      ],
+      "trial": "rehab-Vasil-cam1-squat_knee_alignment-531",
+      "truth": "fail",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.6938531465679028,
+        1.6526953451406847
+      ],
+      "first": 1174,
+      "group": "true_frontal/Vasil",
+      "last": 1220,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.7443362839329832,
+      "supports": [
+        91,
+        166
+      ],
+      "trial": "rehab-Vasil-cam1-squat_knee_alignment-1174",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.6938531465679028,
+        1.6526953451406847
+      ],
+      "first": 1227,
+      "group": "true_frontal/Vasil",
+      "last": 1272,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.7096469480270657,
+      "supports": [
+        91,
+        166
+      ],
+      "trial": "rehab-Vasil-cam1-squat_knee_alignment-1227",
+      "truth": "pass",
+      "view": "1"
+    },
+    {
+      "anchors": [
+        1.3570745416771117,
+        1.3795841518975664
+      ],
+      "first": 10586,
+      "group": "true_frontal/Vasil",
+      "last": 10627,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.3938858188629968,
+      "supports": [
+        10491,
+        10537
+      ],
+      "trial": "rehab-Vasil-cam3-squat_knee_alignment-10586",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.3570745416771117,
+        1.3795841518975664
+      ],
+      "first": 10656,
+      "group": "true_frontal/Vasil",
+      "last": 10701,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "true_frontal",
+      "spacing": 1.0310395689293383,
+      "supports": [
+        10491,
+        10537
+      ],
+      "trial": "rehab-Vasil-cam3-squat_knee_alignment-10656",
+      "truth": "fail",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.3570745416771117,
+        1.3795841518975664
+      ],
+      "first": 10946,
+      "group": "true_frontal/Vasil",
+      "last": 10984,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.389670441165152,
+      "supports": [
+        10491,
+        10537
+      ],
+      "trial": "rehab-Vasil-cam3-squat_knee_alignment-10946",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.3570745416771117,
+        1.3795841518975664
+      ],
+      "first": 10990,
+      "group": "true_frontal/Vasil",
+      "last": 11032,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "true_frontal",
+      "spacing": 1.3865309267996504,
+      "supports": [
+        10491,
+        10537
+      ],
+      "trial": "rehab-Vasil-cam3-squat_knee_alignment-10990",
+      "truth": "pass",
+      "view": "3"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 242,
+      "group": "ec3d_projection/Hugues",
+      "last": 304,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2590372670853367,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        3
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 305,
+      "group": "ec3d_projection/Hugues",
+      "last": 368,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2994711006694026,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        4
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 369,
+      "group": "ec3d_projection/Hugues",
+      "last": 429,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2503468590590172,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        5
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 430,
+      "group": "ec3d_projection/Hugues",
+      "last": 489,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2232847676172829,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        6
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 490,
+      "group": "ec3d_projection/Hugues",
+      "last": 551,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2154392346871956,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        7
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 552,
+      "group": "ec3d_projection/Hugues",
+      "last": 608,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.269400617762736,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        8
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 609,
+      "group": "ec3d_projection/Hugues",
+      "last": 668,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.229016453543109,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        9
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 669,
+      "group": "ec3d_projection/Hugues",
+      "last": 731,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2169740626277339,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        1,
+        10
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 1701,
+      "group": "ec3d_projection/Hugues",
+      "last": 1771,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6074547374312992,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        3,
+        1
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 1772,
+      "group": "ec3d_projection/Hugues",
+      "last": 1829,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6316911252060768,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        3,
+        2
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 1830,
+      "group": "ec3d_projection/Hugues",
+      "last": 1890,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.8996316358051407,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        3,
+        3
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 1891,
+      "group": "ec3d_projection/Hugues",
+      "last": 1954,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.7532956120434965,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        3,
+        4
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 1955,
+      "group": "ec3d_projection/Hugues",
+      "last": 2019,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.7472413652845373,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        3,
+        5
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.204288993245171,
+        1.2631979708569183
+      ],
+      "first": 2020,
+      "group": "ec3d_projection/Hugues",
+      "last": 2083,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.7858676111835368,
+      "supports": [
+        123,
+        178
+      ],
+      "trial": [
+        "Hugues",
+        3,
+        6
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 15512,
+      "group": "ec3d_projection/Isinsu",
+      "last": 15605,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.264344710509844,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        3
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 15606,
+      "group": "ec3d_projection/Isinsu",
+      "last": 15693,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "ec3d_projection",
+      "spacing": 1.1832285405234417,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        4
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 15694,
+      "group": "ec3d_projection/Isinsu",
+      "last": 15797,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "ec3d_projection",
+      "spacing": 1.1531170149925307,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        5
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 15798,
+      "group": "ec3d_projection/Isinsu",
+      "last": 15892,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2711212138739658,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        6
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 15893,
+      "group": "ec3d_projection/Isinsu",
+      "last": 15986,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "ec3d_projection",
+      "spacing": 1.1537957684707099,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        7
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 15987,
+      "group": "ec3d_projection/Isinsu",
+      "last": 16158,
+      "leave_group": "unknown",
+      "leave_source": "unknown",
+      "source": "ec3d_projection",
+      "spacing": 1.1525583305157387,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        8
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 16159,
+      "group": "ec3d_projection/Isinsu",
+      "last": 16263,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2513528746443519,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        9
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 16264,
+      "group": "ec3d_projection/Isinsu",
+      "last": 16354,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2370226023019961,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        1,
+        10
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17177,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17266,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.8455019118356981,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        1
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17267,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17363,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.7198820821736545,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        2
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17364,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17472,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6822026975110338,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        3
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17473,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17571,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.574380472985816,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        4
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17572,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17683,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.609423218941422,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        5
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17684,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17790,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.582199334241493,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        6
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.3607039094620377,
+        1.2708804508344127
+      ],
+      "first": 17791,
+      "group": "ec3d_projection/Isinsu",
+      "last": 17865,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.5861996884372196,
+      "supports": [
+        15322,
+        15425
+      ],
+      "trial": [
+        "Isinsu",
+        3,
+        7
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 7976,
+      "group": "ec3d_projection/Sena",
+      "last": 8066,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 0.9992919389657279,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        3
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8067,
+      "group": "ec3d_projection/Sena",
+      "last": 8156,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.0925448064049217,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        4
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8157,
+      "group": "ec3d_projection/Sena",
+      "last": 8242,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.0848573677011002,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        5
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8243,
+      "group": "ec3d_projection/Sena",
+      "last": 8335,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1048508809443223,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        6
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8336,
+      "group": "ec3d_projection/Sena",
+      "last": 8428,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1544126746825472,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        7
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8429,
+      "group": "ec3d_projection/Sena",
+      "last": 8518,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2105099977801828,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        8
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8519,
+      "group": "ec3d_projection/Sena",
+      "last": 8609,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.0691433417021485,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        9
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8610,
+      "group": "ec3d_projection/Sena",
+      "last": 8700,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.0700780994504655,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        10
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 8701,
+      "group": "ec3d_projection/Sena",
+      "last": 8804,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1197476353721119,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        1,
+        11
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 9517,
+      "group": "ec3d_projection/Sena",
+      "last": 9653,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.3348561033432814,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        3,
+        1
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 9654,
+      "group": "ec3d_projection/Sena",
+      "last": 9741,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.32207120863702005,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        3,
+        2
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 9742,
+      "group": "ec3d_projection/Sena",
+      "last": 9829,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.4807245148570164,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        3,
+        3
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 9830,
+      "group": "ec3d_projection/Sena",
+      "last": 9917,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.3893884148723939,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        3,
+        4
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.0767511541928234,
+        1.0863122233969003
+      ],
+      "first": 9918,
+      "group": "ec3d_projection/Sena",
+      "last": 10016,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.40906312348046114,
+      "supports": [
+        7777,
+        7892
+      ],
+      "trial": [
+        "Sena",
+        3,
+        5
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12171,
+      "group": "ec3d_projection/Vidit",
+      "last": 12225,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1659832007551563,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        3
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12226,
+      "group": "ec3d_projection/Vidit",
+      "last": 12281,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1502232932865684,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        4
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12282,
+      "group": "ec3d_projection/Vidit",
+      "last": 12336,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1784349701858277,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        5
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12337,
+      "group": "ec3d_projection/Vidit",
+      "last": 12393,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.113775724179568,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        6
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12394,
+      "group": "ec3d_projection/Vidit",
+      "last": 12451,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1288593415818955,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        7
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12452,
+      "group": "ec3d_projection/Vidit",
+      "last": 12508,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.2279522050829543,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        8
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12509,
+      "group": "ec3d_projection/Vidit",
+      "last": 12568,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.153379184387027,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        9
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 12569,
+      "group": "ec3d_projection/Vidit",
+      "last": 12623,
+      "leave_group": "pass",
+      "leave_source": "pass",
+      "source": "ec3d_projection",
+      "spacing": 1.1822379157241756,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        1,
+        10
+      ],
+      "truth": "pass",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 13387,
+      "group": "ec3d_projection/Vidit",
+      "last": 13443,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6625232950766178,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        3,
+        1
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 13444,
+      "group": "ec3d_projection/Vidit",
+      "last": 13498,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6014979022243035,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        3,
+        2
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 13499,
+      "group": "ec3d_projection/Vidit",
+      "last": 13553,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.4916147624268038,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        3,
+        3
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 13554,
+      "group": "ec3d_projection/Vidit",
+      "last": 13609,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6368264663594234,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        3,
+        4
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    },
+    {
+      "anchors": [
+        1.1614643085290735,
+        1.1308081733403565
+      ],
+      "first": 13610,
+      "group": "ec3d_projection/Vidit",
+      "last": 13668,
+      "leave_group": "fail",
+      "leave_source": "fail",
+      "source": "ec3d_projection",
+      "spacing": 0.6213426129171404,
+      "supports": [
+        12067,
+        12117
+      ],
+      "trial": [
+        "Vidit",
+        3,
+        5
+      ],
+      "truth": "fail",
+      "view": "standardized_front"
+    }
+  ],
+  "source_sha256": "31a33671784d6499351e92df17e22d486a24f70b46f6ef856ffe6d309896fdd9"
+}

@@ -5,10 +5,14 @@ from dataclasses import replace
 from pathlib import Path
 
 from run_c_candidate_study import PEOPLE
-from study_c_side_pushups import ROOT, read, write_json
+from study_c_side_pushups import ROOT, read, sha256, write_json
 
 from movesight.coaching._core.rules.personal_knee import bottom_ratio
-from movesight.coaching.config import KneeSpacingReference, load_config
+from movesight.coaching.config import (
+    DEFAULT_KNEE_FAIL_FRACTION,
+    KneeSpacingReference,
+    load_config,
+)
 from movesight.coaching.engine import RuleBasedCoachingEngine
 from movesight.coaching.public_sample import closed_event
 from movesight.coaching.research import _prepare
@@ -16,14 +20,40 @@ from movesight.coaching.runtime import FakeClock, SequentialIds
 from movesight.contracts import models as dto
 
 
-def run(measurements, out, example=None):
-    if out.exists() or (example is not None and example.exists()):
+def run(measurements, out, example=None, transfer=None):
+    if out.exists() or (
+        example is not None and (example.exists() or example.resolve() == out.resolve())
+    ):
         raise FileExistsError("Use new output paths")
     exp = read(measurements)["true_frontal"]
+    expected = {r["trial"]: r["prediction"] for r in exp["rows"]}
+    table = exp["metrics"]
+    fraction = DEFAULT_KNEE_FAIL_FRACTION
+    if transfer is not None:
+        fitted = read(transfer)
+        if fitted["source_sha256"] != sha256(measurements):
+            raise ValueError("Transferred limits and measured source differ")
+        fraction, pass_min = fitted["folds"]["source/true_frontal"]["limits"]
+        if pass_min != 0.90:
+            raise ValueError(
+                "The transferred pass band is unsupported by this public profile"
+            )
+        votes = {
+            r["trial"]: r["leave_source"]
+            for r in fitted["rows"]
+            if r["source"] == "true_frontal"
+        }
+        if votes.keys() != expected.keys():
+            raise ValueError(
+                "Transferred query IDs differ from the registered frontal cohort"
+            )
+        expected = votes
+        table = fitted["cohorts"]["true_frontal"]["leave_source"]
     base = load_config(ROOT / "configs/experimental_shoulder_travel.json")
     reps, _ = _prepare(ROOT / "data/public/rehab26", list(PEOPLE), "offline")
     native = {r.identity: r for r in reps if r.check == "squat_knee_alignment"}
     cases = []
+    example_config = None
     for person, cam in sorted({(r["group"], r["view"]) for r in exp["rows"]}):
         ref = sorted(
             (r for r in exp["supports"] if (r["group"], r["view"]) == (person, cam)),
@@ -49,14 +79,17 @@ def run(measurements, out, example=None):
             ref[0]["last"],
             ref[1]["last"],
             *values,
+            fail_fraction=fraction,
         )
         cfg = replace(
             base,
             rules=replace(base.rules, squat_knee_reference=bound),
-            config_version="c-coaching-0.9.3-personal-knee-research",
+            config_version="c-coaching-0.9.3-transfer-knee-research"
+            if transfer
+            else "c-coaching-0.9.3-personal-knee-research",
         )
-        if example is not None and not cases:
-            write_json(example, cfg.to_dict())
+        if example is not None and example_config is None:
+            example_config = cfg.to_dict()
         for row in (r for r in exp["rows"] if (r["group"], r["view"]) == (person, cam)):
             rep = native[row["trial"]]
             ctx = replace(rep.context(cfg), session_id=session, set_id="front")
@@ -108,10 +141,10 @@ def run(measurements, out, example=None):
             if (
                 final.stage != "final"
                 or engine.open_rep_ids
-                or c.verdict != row["prediction"]
+                or c.verdict != expected[rep.identity]
             ):
                 raise ValueError(
-                    f"Public replay differs for {rep.identity}: {c.verdict}/{c.reason_code} vs {row['prediction']}"
+                    f"Public replay differs for {rep.identity}: {c.verdict}/{c.reason_code} vs {expected[rep.identity]}"
                 )
             cases.append(
                 {
@@ -123,7 +156,11 @@ def run(measurements, out, example=None):
                     "configuration": cfg.digest(),
                 }
             )
-    write_json(out, {"cases": cases, "metrics": exp["metrics"]})
+    if len(cases) != len(expected):
+        raise ValueError("Incomplete public replay")
+    write_json(out, {"cases": cases, "metrics": table})
+    if example_config is not None:
+        write_json(example, example_config)
     print("Public replay matched", len(cases), "frontal camera outcomes")
 
 
@@ -132,5 +169,10 @@ if __name__ == "__main__":
     p.add_argument("--measurements", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--example-config", type=Path)
+    p.add_argument(
+        "--transfer",
+        type=Path,
+        help="Use the limits chosen only on the other source's people",
+    )
     args = p.parse_args()
-    run(args.measurements, args.out, args.example_config)
+    run(args.measurements, args.out, args.example_config, args.transfer)

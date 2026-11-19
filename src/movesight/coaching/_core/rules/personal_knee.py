@@ -4,12 +4,13 @@ from itertools import pairwise
 from math import isfinite
 from statistics import median
 
+from ..config import DEFAULT_KNEE_FAIL_FRACTION
 from ..contracts.reference import CheckResult, Metric
 
 JOINTS = (23, 24, 25, 26, 27, 28)
 
 
-def reference_band(value, references):
+def reference_band(value, references, fail_fraction=DEFAULT_KNEE_FAIL_FRACTION):
     if len(references) != 2 or any(
         v is None or not isfinite(v) or v <= 0 for v in references
     ):
@@ -19,7 +20,7 @@ def reference_band(value, references):
         return "unknown", "KNEE_REFERENCES_DISAGREE"
     if value is None or not isfinite(value) or value < 0:
         return "unknown", "UNRESOLVED_FRONTAL_SPACING"
-    if value <= 0.825 * lo:
+    if value <= fail_fraction * lo:
         return "fail", "EXPERIMENTAL_PERSONAL_KNEE_NARROWING"
     if 0.9 * hi <= value <= 1.25 * lo:
         return "pass", None
@@ -149,7 +150,7 @@ def evaluate(samples, rep, ctx, rules, final):
     if reason:
         return abstain(reason)
     refs = (reference.first_spacing, reference.second_spacing)
-    verdict, reason = reference_band(value, refs)
+    verdict, reason = reference_band(value, refs, reference.fail_fraction)
     metrics = (
         Metric("bottom_knee_to_ankle_spacing", value, "ratio", JOINTS),
         Metric("first_confirmed_knee_spacing", refs[0], "ratio", JOINTS),

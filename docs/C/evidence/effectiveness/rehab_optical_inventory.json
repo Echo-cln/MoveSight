@@ -1,0 +1,4892 @@
+{
+  "by_camera17_orientation": {
+    "front": {
+      "parallel_depth": {
+        "fail": {
+          "PM_008": 17,
+          "PM_022": 10,
+          "PM_029": 10,
+          "PM_038": 7,
+          "PM_043": 10,
+          "PM_105": 10,
+          "PM_113": 10,
+          "PM_118": 11,
+          "PM_126": 10
+        },
+        "pass": {},
+        "unknown": {
+          "PM_038": 3
+        }
+      },
+      "symmetry": {
+        "fail": {
+          "PM_113": 7
+        },
+        "pass": {
+          "PM_008": 16,
+          "PM_029": 10,
+          "PM_043": 5,
+          "PM_113": 2,
+          "PM_118": 10,
+          "PM_126": 10
+        },
+        "unknown": {
+          "PM_008": 1,
+          "PM_022": 10,
+          "PM_038": 10,
+          "PM_043": 5,
+          "PM_105": 10,
+          "PM_113": 1,
+          "PM_118": 1
+        }
+      }
+    },
+    "half-profile": {
+      "parallel_depth": {
+        "fail": {
+          "PM_008": 9,
+          "PM_022": 12,
+          "PM_029": 10,
+          "PM_038": 6,
+          "PM_043": 10,
+          "PM_105": 11,
+          "PM_113": 8,
+          "PM_118": 12,
+          "PM_126": 10
+        },
+        "pass": {},
+        "unknown": {
+          "PM_008": 1,
+          "PM_038": 4
+        }
+      },
+      "symmetry": {
+        "fail": {
+          "PM_105": 1
+        },
+        "pass": {
+          "PM_008": 9,
+          "PM_029": 9,
+          "PM_038": 1,
+          "PM_043": 7,
+          "PM_113": 6,
+          "PM_118": 9,
+          "PM_126": 10
+        },
+        "unknown": {
+          "PM_008": 1,
+          "PM_022": 12,
+          "PM_029": 1,
+          "PM_038": 9,
+          "PM_043": 3,
+          "PM_105": 10,
+          "PM_113": 2,
+          "PM_118": 3
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "cam17": "front",
+      "frames": [
+        100,
+        220
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3400218891279953,
+          0.393559595467854
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 3.305,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        230,
+        350
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.303726644299998,
+          0.3710698779813424
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 3.641,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        370,
+        480
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2966687476095412,
+          0.37432041788857745
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 3.194,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        500,
+        605
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.334078987523157,
+          0.41756162969961597
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 3.594,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        620,
+        715
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2995177276384532,
+          0.3986417872162792
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 4.987,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1430,
+        1570
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5705343139694098,
+          0.6179164031844577
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 1.835,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1585,
+        1707
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.575797685110121,
+          0.6243347057221741
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 2.806,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1708,
+        1855
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5336777904692587,
+          0.5767740469404949
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 2.126,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1870,
+        1990
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5596824773317985,
+          0.6075580906185533
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 1.394,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2010,
+        2150
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5516339046188977,
+          0.6028810237990582
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 2.476,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2180,
+        2310
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5425515535936907,
+          0.6001510627698932
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 2.072,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2340,
+        2446
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5190502237284905,
+          0.5742528967304514
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 2.334,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2830,
+        2925
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.30319937991264634,
+          0.32978048391690623
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 2.431,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2940,
+        3030
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.1301770195337568,
+          0.19216290218337173
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 4.269,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        3040,
+        3140
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.18308103893596211,
+          0.2119430323680913
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 6.342,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        3160,
+        3255
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.09068445160151117,
+          0.1315825552030922
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 6.08,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        3270,
+        3360
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.20352507694850633,
+          0.24784367123796477
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 11.609,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3940,
+        4050
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5779560288484847,
+          0.6213473891402649
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 1.875,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4070,
+        4200
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5251194130359321,
+          0.5818045246505404
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 3.124,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4201,
+        4325
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.47113836973509954,
+          0.5385890701712308
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 4.161,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4326,
+        4450
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4773370374617294,
+          0.535380632300933
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 21,
+      "symmetry": {
+        "max_gap_deg": 4.743,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4451,
+        4575
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4478693907398282,
+          0.530076165804991
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 22,
+      "symmetry": {
+        "max_gap_deg": 10.09,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4660,
+        4740
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.12288473538307017,
+          0.18763690585610332
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 23,
+      "symmetry": {
+        "max_gap_deg": 4.42,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4760,
+        4855
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2093282045705895,
+          0.2493831769853848
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 24,
+      "symmetry": {
+        "max_gap_deg": 6.177,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4870,
+        4955
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.18010412313089288,
+          0.23757723789439597
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 25,
+      "symmetry": {
+        "max_gap_deg": 2.972,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        4970,
+        5050
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.29238613319569773,
+          0.351231428709473
+        ],
+        "verdict": "fail"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 26,
+      "symmetry": {
+        "max_gap_deg": 2.982,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        5060,
+        5150
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.04069723523242333,
+          0.11588068320306731
+        ],
+        "verdict": "unknown"
+      },
+      "person": "1",
+      "recording": "PM_008",
+      "rep": 27,
+      "symmetry": {
+        "max_gap_deg": 6.437,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        80,
+        160
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.22832788627088105,
+          0.2419442163312485
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 12.316,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        161,
+        250
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2338741943518429,
+          0.22975881785913188
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 11.789,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        251,
+        330
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23137144860737469,
+          0.23073531055146915
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 12.261,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        340,
+        420
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2294012853775182,
+          0.22209736762839552
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 11.436,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        425,
+        495
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.22310788184338576,
+          0.21608145235379483
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 10.856,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        770,
+        845
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.1767198629178138,
+          0.15864247563914588
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 8.087,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        846,
+        930
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.22416157026629807,
+          0.23181146496094826
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 9.331,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        965,
+        1050
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.22051270538280218,
+          0.21545097417649908
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 11.002,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1060,
+        1150
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.21906050064143706,
+          0.24264438380443468
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 11.723,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1160,
+        1230
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.25846511154035673,
+          0.24065675789168517
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 12.444,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1470,
+        1545
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.27624833187237174,
+          0.28091557831164965
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 10.088,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1555,
+        1640
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.29472216455972033,
+          0.30051734314576095
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 10.145,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1655,
+        1740
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2682545677681325,
+          0.25750007359208066
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 10.576,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1880,
+        1950
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.24597165341751262,
+          0.26646969407762533
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 11.718,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1960,
+        2040
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23462359798734103,
+          0.24690526640318136
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 11.819,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2060,
+        2140
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.24686257951895416,
+          0.25009973102006894
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 10.328,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2155,
+        2220
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.26346519682338165,
+          0.26470061717918525
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 11.112,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2290,
+        2375
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.19767609987295176,
+          0.22915131671152564
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 10.663,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2385,
+        2475
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.22417760051535152,
+          0.24106956800084067
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 10.272,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2485,
+        2570
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.20958068199442495,
+          0.2412695794032742
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 10.962,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2580,
+        2665
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.21321823718347266,
+          0.23237383326979508
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 21,
+      "symmetry": {
+        "max_gap_deg": 15.188,
+        "sustained_ms": 33,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2670,
+        2740
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.17424195563753053,
+          0.19729016302028018
+        ],
+        "verdict": "fail"
+      },
+      "person": "2",
+      "recording": "PM_022",
+      "rep": 22,
+      "symmetry": {
+        "max_gap_deg": 12.856,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        70,
+        200
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3551311032657862,
+          0.2876547732504147
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 6.653,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        210,
+        330
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3486546203757816,
+          0.3032826306403924
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 6.502,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        340,
+        460
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3288927446545499,
+          0.29784548476672773
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 4.476,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        461,
+        590
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3163335907779723,
+          0.2746377259809048
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 3.801,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        591,
+        720
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.282741834284262,
+          0.2277301164195835
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 7.232,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        940,
+        1030
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.21129876502908226,
+          0.18883379491526975
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 3.717,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1050,
+        1170
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3047015952881156,
+          0.269246627219009
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 7.885,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1171,
+        1280
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3141615589340614,
+          0.2603865505933045
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 6.334,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1281,
+        1380
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.38622649457470587,
+          0.3267655407609722
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 4.035,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1381,
+        1455
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.38340695808928316,
+          0.3546335878268041
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 6.248,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1790,
+        1900
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.30451180100561537,
+          0.3147814627633567
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 5.543,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1915,
+        2030
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3054343882060287,
+          0.30694496971894847
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 3.362,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2040,
+        2155
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.27813037404822516,
+          0.2897785155900887
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 2.012,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2156,
+        2270
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.29469215979136576,
+          0.291149790124525
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 1.766,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2271,
+        2380
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23928384759131638,
+          0.21843555337296933
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 3.516,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2480,
+        2585
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.40510955110977326,
+          0.37332269850551614
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 4.294,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2586,
+        2690
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4443211819390363,
+          0.38118404754468643
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 4.898,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2691,
+        2800
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.36740267702979096,
+          0.35451408065638257
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 4.423,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2801,
+        2900
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.40367960775033723,
+          0.4034858706577986
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 3.537,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2901,
+        2980
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6043498579695341,
+          0.5890198752861214
+        ],
+        "verdict": "fail"
+      },
+      "person": "3",
+      "recording": "PM_029",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 23.622,
+        "sustained_ms": 67,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        130,
+        200
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5168547295824613,
+          0.5174541728079162
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 8.775,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        201,
+        280
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.32578370737832635,
+          0.3324083754604064
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 9.859,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        281,
+        370
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.27743458179262775,
+          0.28205179000730934
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 11.106,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        371,
+        450
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3499701822659239,
+          0.31266979164663605
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 10.589,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        451,
+        530
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.36740265490149004,
+          0.34340702453935157
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 9.97,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        630,
+        745
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23832059812224146,
+          0.2262079247508342
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 10.49,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        746,
+        840
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.09187783510521555,
+          0.07277173391703123
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 10.329,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        841,
+        940
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.11454360414959998,
+          0.09236026060556979
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 12.253,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        941,
+        1030
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.022290285787294913,
+          -0.00012583496546901592
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 10.208,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1031,
+        1120
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.10604187302007761,
+          0.030610916317034515
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 11.438,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1380,
+        1450
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3031941145138716,
+          0.2972596034884632
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 9.067,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1490,
+        1555
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.32977938377112753,
+          0.3061766617752086
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 9.885,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1556,
+        1645
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2788320662762901,
+          0.24379103452689366
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 9.545,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1646,
+        1725
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3475012598950077,
+          0.28844604579081895
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 8.668,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1740,
+        1820
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.20253296597907886,
+          0.16889676742732787
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 8.394,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1860,
+        1957
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.08319662783548613,
+          0.08682498623132723
+        ],
+        "verdict": "fail"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 12.825,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1958,
+        2060
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.04573854158085198,
+          -0.00041898256599356954
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 9.642,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2061,
+        2150
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.0384345705758993,
+          0.03376826403227475
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 9.181,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2160,
+        2255
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.02820277766873101,
+          0.016002327718698306
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 7.383,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2275,
+        2350
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.026907806514838234,
+          0.017669872343290514
+        ],
+        "verdict": "unknown"
+      },
+      "person": "4",
+      "recording": "PM_038",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 8.372,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        335,
+        420
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4798207025837596,
+          0.4778192772096058
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 10.879,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        470,
+        560
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.49134060451013767,
+          0.5149736702237766
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 11.066,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        570,
+        650
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.450931112965467,
+          0.4703869289651695
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 12.511,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        665,
+        805
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.31627313594841494,
+          0.28484543942942786
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 13.285,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        850,
+        935
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.34317741756445536,
+          0.34597440068979374
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 9.695,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1430,
+        1520
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.324149999515874,
+          0.3642562218969178
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 4.987,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1521,
+        1609
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3113496670127138,
+          0.3194291767896047
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 3.722,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1610,
+        1700
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.29008883373919697,
+          0.286678536419992
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 2.633,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1701,
+        1790
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.21239640626977727,
+          0.20138295870235481
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 3.337,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1791,
+        1878
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23282508152720052,
+          0.19936950199156578
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 5.206,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2250,
+        2355
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.29234758809237693,
+          0.30941329889228525
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 8.122,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2370,
+        2460
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.32336403304508815,
+          0.32861909379550674
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 6.977,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2461,
+        2565
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.34128321004575735,
+          0.34211448247268017
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 10.021,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2566,
+        2670
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3062725703403571,
+          0.31722670964268485
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 8.193,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2671,
+        2780
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2616944147597291,
+          0.2796972985889941
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 7.675,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2860,
+        2950
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.28034784873739266,
+          0.27908693769865767
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 5.95,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2970,
+        3065
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23867816206415568,
+          0.23588902592897806
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 3.409,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3066,
+        3160
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.14452654353319114,
+          0.12653662627232454
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 3.973,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3161,
+        3252
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.1401381404996138,
+          0.12396216210162195
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 3.433,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3253,
+        3340
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.17108685571402474,
+          0.1415711747457116
+        ],
+        "verdict": "fail"
+      },
+      "person": "5",
+      "recording": "PM_043",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 5.285,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        10,
+        115
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.35975031645552885,
+          0.3613239330577864
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 14.173,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        116,
+        205
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3061167092349804,
+          0.30797924146210004
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 13.158,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        206,
+        300
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2865484857306025,
+          0.29176218197488346
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 11.703,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        301,
+        390
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2896194576769966,
+          0.2964187814919728
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 14.403,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        391,
+        480
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.27785440568131775,
+          0.29879567688572845
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 13.349,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        790,
+        885
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2996083973472231,
+          0.29610605084056896
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 10.243,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        915,
+        1015
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3552006117981548,
+          0.35136602203517187
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 10.932,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1016,
+        1120
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3293684914371688,
+          0.3263471296415513
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 11.328,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1121,
+        1210
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3159105657773491,
+          0.3071677342183424
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 10.837,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1211,
+        1295
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.34678724006175315,
+          0.3491317235090538
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 9.778,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1700,
+        1790
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6908112696401294,
+          0.7316044684896338
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 17.457,
+        "sustained_ms": 233,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1850,
+        1950
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.48661604991136576,
+          0.5375892850134224
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 10.126,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1951,
+        2060
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.48553691598924714,
+          0.50071504305034
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 10.659,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2061,
+        2175
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3800250585475491,
+          0.3996643031855416
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 11.521,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2176,
+        2280
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4792136780149576,
+          0.49366519727059527
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 12.426,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2281,
+        2370
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4072307812499514,
+          0.41732648880557005
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 11.429,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2810,
+        2900
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3446555364479739,
+          0.3678147701128583
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 9.133,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2901,
+        2990
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.44025308445141126,
+          0.44667600527619566
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 10.031,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        2991,
+        3090
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2752655766868697,
+          0.2758811311964735
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 10.046,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        3091,
+        3190
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3094440088742135,
+          0.29046507425250256
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 12.304,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        3191,
+        3270
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.31469687670502056,
+          0.284233420394435
+        ],
+        "verdict": "fail"
+      },
+      "person": "6",
+      "recording": "PM_105",
+      "rep": 21,
+      "symmetry": {
+        "max_gap_deg": 13.378,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        95,
+        210
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.31496967051556,
+          0.3786237668980751
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 7.485,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        211,
+        360
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3449048619369084,
+          0.41028746349982825
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 7.625,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        361,
+        510
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3005996325391488,
+          0.36510857733946295
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 15.416,
+        "sustained_ms": 133,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        511,
+        650
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2488931756148433,
+          0.2941086313163809
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 15.675,
+        "sustained_ms": 267,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        651,
+        805
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2066449769972313,
+          0.23243231798040254
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 16.761,
+        "sustained_ms": 300,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        955,
+        1045
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.26253589002429956,
+          0.31378231595977235
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 13.823,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1046,
+        1145
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.242864446053972,
+          0.25030501607453115
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 17.361,
+        "sustained_ms": 267,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1146,
+        1250
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.23152451786015085,
+          0.24050777422354822
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 24.783,
+        "sustained_ms": 367,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1251,
+        1360
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.27613754869862933,
+          0.30208930081283564
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 25.446,
+        "sustained_ms": 400,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1361,
+        1465
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.26293819865041135,
+          0.23041509884884182
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 24.186,
+        "sustained_ms": 300,
+        "verdict": "fail"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1680,
+        1805
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.20518187424684436,
+          0.2500252444945634
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 6.644,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1870,
+        2000
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.1685333899483392,
+          0.20041406335509757
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 6.839,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2001,
+        2150
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2633184709303951,
+          0.3083580632939485
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 4.967,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2151,
+        2300
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.209025904845923,
+          0.2860660072866873
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 6.542,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2301,
+        2460
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.20808930905439885,
+          0.25787803876193344
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 5.669,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2461,
+        2600
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.21515511168786963,
+          0.27851043544768944
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 5.479,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3020,
+        3110
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2812754853545535,
+          0.2754434761860126
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 15.856,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3160,
+        3255
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2802883451078695,
+          0.24620474061689732
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 9.499,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3290,
+        3400
+      ],
+      "mocap_erroneous": true,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.22318188382330165,
+          0.24010370818658552
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 12.616,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3401,
+        3500
+      ],
+      "mocap_erroneous": true,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.40593941607627304,
+          0.4666727481987248
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 18.736,
+        "sustained_ms": 67,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3520,
+        3640
+      ],
+      "mocap_erroneous": true,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3275915587713578,
+          0.3596903774583967
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 21,
+      "symmetry": {
+        "max_gap_deg": 4.626,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3670,
+        3770
+      ],
+      "mocap_erroneous": true,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.24277395697129803,
+          0.2631355587411617
+        ],
+        "verdict": "fail"
+      },
+      "person": "8",
+      "recording": "PM_113",
+      "rep": 22,
+      "symmetry": {
+        "max_gap_deg": 10.229,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        30,
+        130
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5418474860476685,
+          0.5237455915927985
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 6.493,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        131,
+        205
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5626430779340482,
+          0.5358414945370945
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 7.608,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        206,
+        290
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5423148623089308,
+          0.5037478279128319
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 6.742,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        291,
+        375
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.534826729803922,
+          0.507298538542118
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 5.698,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        376,
+        460
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5513603408468777,
+          0.5195552490593461
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 3.429,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        461,
+        545
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5190125180212884,
+          0.4894607584484104
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 5.51,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        770,
+        835
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.462147972429411,
+          0.41642286472742435
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 4.498,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        836,
+        910
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.44336676960559684,
+          0.403609050595774
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 4.66,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        911,
+        975
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.504969760057745,
+          0.4771062521625206
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 7.338,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        976,
+        1045
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4108777627451045,
+          0.3442199120866725
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 7.493,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1046,
+        1110
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.42584984793416153,
+          0.375383496843914
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 19.166,
+        "sustained_ms": 34,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1450,
+        1535
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5466350755248996,
+          0.5364174026194672
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 6.586,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1536,
+        1630
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6416885735799822,
+          0.6201136402968287
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 6.883,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1670,
+        1740
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6106107541611371,
+          0.6059557593589209
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 5.904,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1770,
+        1840
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.539015325460688,
+          0.5338737129594062
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 5.713,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1841,
+        1930
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5132169482855079,
+          0.5112586998079035
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 7.773,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1931,
+        2010
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4808056705431581,
+          0.4733546776865188
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 8.08,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2011,
+        2080
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.433907561584416,
+          0.41653704381211965
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 7.061,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2100,
+        2165
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.49048922198875894,
+          0.44678546413861614
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 6.739,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2166,
+        2230
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5101930232969909,
+          0.480128575455719
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 5.964,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2231,
+        2300
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4809603330820678,
+          0.4460881322525305
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 21,
+      "symmetry": {
+        "max_gap_deg": 7.931,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2301,
+        2375
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.44517553344370325,
+          0.39082474872303313
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 22,
+      "symmetry": {
+        "max_gap_deg": 8.33,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2376,
+        2430
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.3949992498386116,
+          0.35976886732452357
+        ],
+        "verdict": "fail"
+      },
+      "person": "9",
+      "recording": "PM_118",
+      "rep": 23,
+      "symmetry": {
+        "max_gap_deg": 8.643,
+        "sustained_ms": 0,
+        "verdict": "unknown"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        200,
+        310
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6611710128015925,
+          0.6961627011796865
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 1,
+      "symmetry": {
+        "max_gap_deg": 2.262,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        340,
+        470
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6848529405329818,
+          0.711491539930693
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 2,
+      "symmetry": {
+        "max_gap_deg": 3.158,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        480,
+        600
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6679057682532737,
+          0.6953367760899286
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 3,
+      "symmetry": {
+        "max_gap_deg": 2.678,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        620,
+        740
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6524647121573095,
+          0.6728107308352979
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 4,
+      "symmetry": {
+        "max_gap_deg": 3.824,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        760,
+        880
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.675011345009874,
+          0.6934335438436743
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 5,
+      "symmetry": {
+        "max_gap_deg": 4.129,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        900,
+        995
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.7030299327235309,
+          0.7076074485785503
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 6,
+      "symmetry": {
+        "max_gap_deg": 2.887,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        996,
+        1110
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.4151098385168662,
+          0.42848225436309406
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 7,
+      "symmetry": {
+        "max_gap_deg": 2.813,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1130,
+        1225
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6110249582263929,
+          0.5982548845798661
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 8,
+      "symmetry": {
+        "max_gap_deg": 3.935,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1250,
+        1340
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5836563393315074,
+          0.5642749473409054
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 9,
+      "symmetry": {
+        "max_gap_deg": 3.264,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "front",
+      "frames": [
+        1360,
+        1460
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.2621645694882332,
+          0.26525909270028286
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 10,
+      "symmetry": {
+        "max_gap_deg": 4.516,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        1880,
+        1990
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6990448613332244,
+          0.7307665862839868
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 11,
+      "symmetry": {
+        "max_gap_deg": 2.436,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2010,
+        2140
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.7037700072936418,
+          0.7396031681059521
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 12,
+      "symmetry": {
+        "max_gap_deg": 2.915,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2160,
+        2290
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.7023902040349044,
+          0.7343878303476977
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 13,
+      "symmetry": {
+        "max_gap_deg": 2.481,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2320,
+        2450
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.7665125637658861,
+          0.7843858772436387
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 14,
+      "symmetry": {
+        "max_gap_deg": 2.034,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2470,
+        2590
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.7806538691771502,
+          0.7923434077105856
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 15,
+      "symmetry": {
+        "max_gap_deg": 4.538,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2630,
+        2730
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5240508339972362,
+          0.5468441794956079
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 16,
+      "symmetry": {
+        "max_gap_deg": 3.405,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2750,
+        2860
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.476963395913081,
+          0.4894506064336133
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 17,
+      "symmetry": {
+        "max_gap_deg": 4.214,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        2880,
+        2980
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.6706348294037799,
+          0.6842117899404664
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 18,
+      "symmetry": {
+        "max_gap_deg": 3.45,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3000,
+        3110
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5572541999416021,
+          0.5879874949804603
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 19,
+      "symmetry": {
+        "max_gap_deg": 2.814,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    },
+    {
+      "cam17": "half-profile",
+      "frames": [
+        3120,
+        3240
+      ],
+      "mocap_erroneous": false,
+      "parallel_depth": {
+        "bilateral_parallel_ms": 0.0,
+        "lowest_height_over_thigh": [
+          0.5155150304723835,
+          0.5315465905480861
+        ],
+        "verdict": "fail"
+      },
+      "person": "7",
+      "recording": "PM_126",
+      "rep": 20,
+      "symmetry": {
+        "max_gap_deg": 3.296,
+        "sustained_ms": 0,
+        "verdict": "pass"
+      }
+    }
+  ],
+  "scope": "Reference inventory only. Both knees from the same OptiTrack skeleton at 30Hz; the hip centre is a single anatomical definition. No RGB detection is used to estimate a rule score.",
+  "segmentation_sha256": "72c70bc7e56eafb132452a850f7a56d21c3cb4a602bab1e98370f9b606567100",
+  "sources": {
+    "PM_008": {
+      "leg": [
+        -0.006913273822997765,
+        0.8838337568521731,
+        0.07521354241918435
+      ],
+      "sha256": "f52efe4b798b04099e62dfcf60d40ab961e9a6c1ac8d129d3d05f96c3e78e1a2",
+      "trunk": [
+        0.04635722652295919,
+        0.4566694023388018,
+        -0.06176450821632872
+      ]
+    },
+    "PM_022": {
+      "leg": [
+        -0.01894571431164963,
+        0.8669676169424865,
+        0.13980966773194936
+      ],
+      "sha256": "115c8b7257b51b514bd2639097c4dcd2b518397e05da99ac25c09cc16cf9a67a",
+      "trunk": [
+        -0.024053522490226235,
+        0.47333607645633335,
+        0.02697603981538214
+      ]
+    },
+    "PM_029": {
+      "leg": [
+        -0.03911304265794011,
+        0.9208262551046524,
+        0.05410462988118688
+      ],
+      "sha256": "97c6d4f355e9dc5801118b3ce95e00cd19153881518ef7a3859da698506409f8",
+      "trunk": [
+        0.016710202750795166,
+        0.47229302246062665,
+        -0.031401761017436865
+      ]
+    },
+    "PM_038": {
+      "leg": [
+        0.0,
+        0.7260402583284893,
+        0.05865125210313585
+      ],
+      "sha256": "1f64df0724917c4976d3fce6dbb61266d2e2769aec9eede1701435188dd9c48f",
+      "trunk": [
+        -0.06159786416208081,
+        0.45029881785502024,
+        0.08487867630998282
+      ]
+    },
+    "PM_043": {
+      "leg": [
+        -0.0305216527061853,
+        0.8945688261116027,
+        0.06885735620887132
+      ],
+      "sha256": "5f46c556c27e8cc99dacc26b26fd0ca70518d93e479a11e15760fbd23dae375d",
+      "trunk": [
+        0.06430581658916934,
+        0.4402079008203506,
+        -0.0751702510057695
+      ]
+    },
+    "PM_105": {
+      "leg": [
+        -0.009175667466868681,
+        0.9621607938492152,
+        0.07825525764985738
+      ],
+      "sha256": "0e2c1292400da38f37085c98996eeeeebef59176e9d2dfff697bc1b101e687be",
+      "trunk": [
+        0.07109383829385102,
+        0.44399281971749116,
+        -0.07266758537929238
+      ]
+    },
+    "PM_113": {
+      "leg": [
+        -0.08957589188428197,
+        0.7802253450029261,
+        0.0792023488347135
+      ],
+      "sha256": "042633a23971abdd244a920fd2d40d43a9653aee71abd85b449be3d50230d55b",
+      "trunk": [
+        0.02693029905825814,
+        0.38975430835487124,
+        -0.0003396357288255568
+      ]
+    },
+    "PM_118": {
+      "leg": [
+        -0.023946702682489968,
+        0.9185765300620414,
+        0.09501974934838463
+      ],
+      "sha256": "c0f7c03e52b651f771a0dcc2fbc7fc3c5243f3f833c6d8ee267a6e860b43d142",
+      "trunk": [
+        0.02060803448423515,
+        0.43795569651813016,
+        -0.04582885599387364
+      ]
+    },
+    "PM_126": {
+      "leg": [
+        -0.07977945145214585,
+        0.8987177383116897,
+        0.11699274435588632
+      ],
+      "sha256": "280a0aa0819c25180bf2e8a25c31fc7ee55f68ea839f15afbe1146f15a320d05",
+      "trunk": [
+        -0.020189634518086003,
+        0.4123679617182945,
+        -0.0020234626600061367
+      ]
+    }
+  }
+}

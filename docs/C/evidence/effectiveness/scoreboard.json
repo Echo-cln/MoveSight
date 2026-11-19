@@ -1,0 +1,504 @@
+{
+  "all_six_reach_target_in_listed_panels": false,
+  "items": {
+    "pushup_range": {
+      "all_repetitions": 132,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.8695652173913043,
+          "people": 4,
+          "precision": 0.8333333333333334,
+          "recall": 0.9090909090909091,
+          "support": 11
+        },
+        "pass": {
+          "abstention_rate": 0.06666666666666667,
+          "abstentions": 6,
+          "f1": 0.9479768786127167,
+          "people": 19,
+          "precision": 0.9879518072289156,
+          "recall": 0.9111111111111111,
+          "support": 90
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 10,
+          "pass": 1
+        },
+        "pass": {
+          "fail": 2,
+          "pass": 82,
+          "unknown": 6
+        },
+        "unknown": {
+          "fail": 3,
+          "pass": 20,
+          "unknown": 8
+        }
+      },
+      "coverage": 0.9405940594059405,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.7541051599645571,
+      "false_positive": 2,
+      "false_positive_rate": 0.022222222222222223,
+      "known_control_seconds": 159.129,
+      "known_reference": 101,
+      "macro_f1": 0.9087710480020106,
+      "meets_numeric_target_in_this_panel": true,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.7447293447293448,
+          0.9761904761904762
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 2966
+      },
+      "rejected_known": 6,
+      "scope": "Nested participant-separated refits on previously studied ordinary floor videos; one visual reader; trunk combines sag and pike.",
+      "source": "floor_supplement.json/cohorts/mendeley/range",
+      "subjects": 20,
+      "unknown_reference": 31,
+      "wrong_pass": 1
+    },
+    "pushup_trunk_control": {
+      "all_repetitions": 132,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.19444444444444445,
+          "abstentions": 7,
+          "f1": 0.75,
+          "people": 11,
+          "precision": 0.8571428571428571,
+          "recall": 0.6666666666666666,
+          "support": 36
+        },
+        "pass": {
+          "abstention_rate": 0.018867924528301886,
+          "abstentions": 1,
+          "f1": 0.9056603773584906,
+          "people": 14,
+          "precision": 0.9056603773584906,
+          "recall": 0.9056603773584906,
+          "support": 53
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 24,
+          "pass": 5,
+          "unknown": 7
+        },
+        "pass": {
+          "fail": 4,
+          "pass": 48,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 8,
+          "pass": 29,
+          "unknown": 6
+        }
+      },
+      "coverage": 0.9101123595505618,
+      "false_corrections_per_minute_of_rated_control_intervals": 2.806032970887408,
+      "false_positive": 4,
+      "false_positive_rate": 0.07547169811320754,
+      "known_control_seconds": 85.53,
+      "known_reference": 89,
+      "macro_f1": 0.8278301886792453,
+      "meets_numeric_target_in_this_panel": false,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.6938775510204082,
+          0.9310461192350956
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 3000
+      },
+      "rejected_known": 8,
+      "scope": "Nested participant-separated refits on previously studied ordinary floor videos; one visual reader; trunk combines sag and pike.",
+      "source": "floor_supplement.json/cohorts/mendeley/trunk",
+      "subjects": 20,
+      "unknown_reference": 43,
+      "wrong_pass": 5
+    },
+    "squat_depth": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9714285714285714,
+          "people": 2,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.5,
+          "abstentions": 1,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "fail": 1,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 8,
+          "unknown": 5
+        }
+      },
+      "coverage": 0.9473684210526316,
+      "false_corrections_per_minute_of_rated_control_intervals": 16.513761467889907,
+      "false_positive": 1,
+      "false_positive_rate": 0.5,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 0.4857142857142857,
+      "meets_numeric_target_in_this_panel": false,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.4,
+          0.49056603773584906
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 2036
+      },
+      "rejected_known": 1,
+      "scope": "Original side smartphone, consensus of three optical hip definitions; parallel thigh depth target.",
+      "source": "thigh_transfer.json/capital_phone",
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "squat_knee_alignment": {
+      "all_repetitions": 41,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.18181818181818182,
+          "abstentions": 2,
+          "f1": 0.9,
+          "people": 5,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "support": 11
+        },
+        "pass": {
+          "abstention_rate": 0.2,
+          "abstentions": 6,
+          "f1": 0.8888888888888888,
+          "people": 5,
+          "precision": 1.0,
+          "recall": 0.8,
+          "support": 30
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 9,
+          "unknown": 2
+        },
+        "pass": {
+          "pass": 24,
+          "unknown": 6
+        },
+        "unknown": {}
+      },
+      "coverage": 0.8048780487804879,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 74.93333333333334,
+      "known_reference": 41,
+      "macro_f1": 0.8944444444444444,
+      "meets_numeric_target_in_this_panel": true,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.8210526315789474,
+          0.9589490968801313
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 3000
+      },
+      "rejected_known": 8,
+      "scope": "Thresholds fit exclusively on EC3D subjects, tested on frontal REHAB26. Two earlier confirmed supports per subject and setup, excluded from scoring. Public replay matches all transferred outcomes; the original fixed-band replay uses the same 41 queries.",
+      "source": "knee_group_transfer.json/cohorts/true_frontal/leave_source",
+      "subjects": 5,
+      "unknown_reference": 0,
+      "wrong_pass": 0
+    },
+    "squat_symmetry": {
+      "all_repetitions": 31,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.21052631578947367,
+          "people": 1,
+          "precision": 0.16666666666666666,
+          "recall": 0.2857142857142857,
+          "support": 7
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.21052631578947367,
+          "people": 2,
+          "precision": 0.2857142857142857,
+          "recall": 0.16666666666666666,
+          "support": 12
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 2,
+          "pass": 5
+        },
+        "pass": {
+          "fail": 10,
+          "pass": 2
+        },
+        "unknown": {
+          "fail": 7,
+          "pass": 4,
+          "unknown": 1
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 17.208413001912046,
+      "false_positive": 10,
+      "false_positive_rate": 0.8333333333333334,
+      "known_control_seconds": 34.86666666666667,
+      "known_reference": 19,
+      "macro_f1": 0.21052631578947367,
+      "meets_numeric_target_in_this_panel": false,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.18181818181818182,
+          0.21052631578947367
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 2129
+      },
+      "rejected_known": 0,
+      "scope": "Frontal RGB with OptiTrack, subject-held-out candidate. The deployed experimental guard abstains on all 31.",
+      "source": "symmetry_fit.json/cohorts/rehab/leave_group",
+      "subjects": 3,
+      "unknown_reference": 12,
+      "wrong_pass": 5
+    },
+    "squat_torso_control": {
+      "all_repetitions": 76,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.16,
+          "abstentions": 4,
+          "f1": 0.9130434782608695,
+          "people": 6,
+          "precision": 1.0,
+          "recall": 0.84,
+          "support": 25
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 21,
+          "unknown": 4
+        },
+        "pass": {
+          "pass": 3
+        },
+        "unknown": {
+          "fail": 6,
+          "pass": 14,
+          "unknown": 28
+        }
+      },
+      "coverage": 0.8571428571428572,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 7.279999999999999,
+      "known_reference": 28,
+      "macro_f1": 0.9565217391304348,
+      "meets_numeric_target_in_this_panel": true,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.9166666666666667,
+          1.0
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 2673
+      },
+      "rejected_known": 4,
+      "scope": "Reconstructed Kinect versus Vicon, not a side-phone acceptance test.",
+      "source": "knee_torso.json/torso/ui_native_pitch",
+      "subjects": 10,
+      "unknown_reference": 48,
+      "wrong_pass": 0
+    }
+  },
+  "supplementary": {
+    "squat_torso_control_public_single_view": {
+      "blocks": {
+        "first_001": {
+          "all_repetitions": 2,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "unknown": 2
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 2,
+          "wrong_pass": 0
+        },
+        "first_selected": {
+          "all_repetitions": 5,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 6.2,
+          "known_reference": 5,
+          "macro_f1": 1.0,
+          "rejected_known": 0,
+          "subjects": 3,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        },
+        "second_selected": {
+          "all_repetitions": 2,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1
+            },
+            "pass": {
+              "pass": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 1.9,
+          "known_reference": 2,
+          "macro_f1": 1.0,
+          "rejected_known": 0,
+          "subjects": 2,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        }
+      },
+      "scope": "Same-person anatomical scan versus a rendered single view. The first exploratory panel, the prospectively selected following panel and the two indeterminate first-person trials stay separate. No phone population estimate.",
+      "source": "move4d_public_torso.json"
+    }
+  },
+  "target": 0.85,
+  "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events."
+}

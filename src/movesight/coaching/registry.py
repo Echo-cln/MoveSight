@@ -7,7 +7,7 @@ from dataclasses import asdict, replace
 from movesight.contracts.models import AssessmentProfile, CheckDefinition, SetContext
 from movesight.contracts.validation import validate
 from ._core.contracts.checks import CHECKS as _CHECKS, PROFILES, PROFILE_VERSIONS
-from .config import CoachingConfig
+from .config import CoachingConfig, DEFAULT_KNEE_FAIL_FRACTION
 from .version import VERSION
 from ._core.rules.side_view import SHORTENING_FAIL, SHORTENING_LOAD, SHORTENING_PASS
 from ._core.rules.side_view import (FLOOR_EVIDENCE_GAP_MS, SAG_CAUTION_FRACTION, SAG_CAUTION_WINDOW_MS,
@@ -99,14 +99,15 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                               minimum_shoulder_excursion_in_upper_arms=.05)
         if key == "squat_knee_alignment" and config.rules.squat_knee_reference is not None:
             ref = config.rules.squat_knee_reference
-            item = replace(item, check_version="1.4.0", unit="ratio",
+            version = "1.4.0" if ref.fail_fraction == DEFAULT_KNEE_FAIL_FRACTION else "1.5.0"
+            item = replace(item, check_version=version, unit="ratio",
                 metric_definition="Bottom knee spacing divided by ankle spacing on five consecutive frontal frames at 30 Hz, compared with two earlier confirmed repetitions.",
-                pass_semantics="Within 90% to 125% of both references.", fail_semantics="At most 82.5% of each confirmed spacing.",
+                pass_semantics="Within 90% to 125% of both references.", fail_semantics=f"At most {100 * ref.fail_fraction:g}% of each confirmed spacing.",
                 unknown_conditions=("references disagree", "scope or timing differs", "insufficient observation", "between decision bands"))
             thresholds = {name: float(getattr(config.rules, name)) for name in
                           ("min_visibility", "min_presence", "min_view_confidence", "min_valid_coverage", "min_reference_length_px", "min_hip_width_ratio")}
             thresholds.update(first_spacing=ref.first_spacing, second_spacing=ref.second_spacing, reference_spread_max=.15,
-                              pass_min=.90, pass_max=1.25, fail_max=.825, minimum_coverage=.75,
+                              pass_min=.90, pass_max=1.25, fail_max=ref.fail_fraction, minimum_coverage=.75,
                               minimum_frame_interval_ms=25.,maximum_frame_interval_ms=42., minimum_hip_excursion_ratio=.05)
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,

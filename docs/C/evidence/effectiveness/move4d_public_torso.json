@@ -1,0 +1,294 @@
+{
+  "config_hash": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+  "metrics": {
+    "first_001": {
+      "classes": {
+        "fail": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {},
+        "unknown": {
+          "unknown": 2
+        }
+      },
+      "coverage": null,
+      "known": 0,
+      "macro_f1": null
+    },
+    "first_selected": {
+      "classes": {
+        "fail": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 1,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 4,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 1
+        },
+        "pass": {
+          "pass": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 1.0,
+      "known": 5,
+      "macro_f1": 1.0
+    },
+    "second_selected": {
+      "classes": {
+        "fail": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 1,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 1,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 1
+        },
+        "pass": {
+          "pass": 1
+        },
+        "unknown": {}
+      },
+      "coverage": 1.0,
+      "known": 2,
+      "macro_f1": 1.0
+    }
+  },
+  "plan_sha256": "8c7e41da1d0b7038eeee2ae2d321911404d1b5a25fbd8693003d96c15168ab1d",
+  "rows": [
+    {
+      "block": "first_001",
+      "camera_data_sha256": "80ea668fc55e289d045a1d313df9139daec8eb23f94ba059797f332baa524560",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        900,
+        2367
+      ],
+      "frames": [
+        27,
+        50,
+        70
+      ],
+      "full_visibility": "unknown",
+      "no_pose_frames": 0,
+      "person": "001",
+      "prediction": "unknown",
+      "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "truth": "unknown"
+    },
+    {
+      "block": "first_001",
+      "camera_data_sha256": "80ea668fc55e289d045a1d313df9139daec8eb23f94ba059797f332baa524560",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        2333,
+        3833
+      ],
+      "frames": [
+        70,
+        92,
+        114
+      ],
+      "full_visibility": "unknown",
+      "no_pose_frames": 0,
+      "person": "001",
+      "prediction": "unknown",
+      "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "truth": "unknown"
+    },
+    {
+      "block": "first_selected",
+      "camera_data_sha256": "395a7952032a3414b84ebd0f7d505e8bfd9b8a75987eb4b524cb907591456cef",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        167,
+        268
+      ],
+      "frames": [
+        5,
+        33,
+        53
+      ],
+      "full_visibility": "pass",
+      "no_pose_frames": 0,
+      "person": "002",
+      "prediction": "pass",
+      "reason": null,
+      "truth": "pass"
+    },
+    {
+      "block": "first_selected",
+      "camera_data_sha256": "395a7952032a3414b84ebd0f7d505e8bfd9b8a75987eb4b524cb907591456cef",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        1767,
+        1868
+      ],
+      "frames": [
+        53,
+        76,
+        100
+      ],
+      "full_visibility": "pass",
+      "no_pose_frames": 0,
+      "person": "002",
+      "prediction": "pass",
+      "reason": null,
+      "truth": "pass"
+    },
+    {
+      "block": "first_selected",
+      "camera_data_sha256": "1f68511de00cd63049750dca5031290e270518f08ceca05fa1c202144bed288d",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        2933,
+        3034
+      ],
+      "frames": [
+        60,
+        93,
+        116
+      ],
+      "full_visibility": "fail",
+      "no_pose_frames": 0,
+      "person": "006",
+      "prediction": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "fail"
+    },
+    {
+      "block": "first_selected",
+      "camera_data_sha256": "1be18ea71b7f34a0aa1d80010e73c7a1febc53d5b6fb556bfd01b09a8ecb099e",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        267,
+        368
+      ],
+      "frames": [
+        8,
+        32,
+        53
+      ],
+      "full_visibility": "pass",
+      "no_pose_frames": 0,
+      "person": "007",
+      "prediction": "pass",
+      "reason": null,
+      "truth": "pass"
+    },
+    {
+      "block": "first_selected",
+      "camera_data_sha256": "1be18ea71b7f34a0aa1d80010e73c7a1febc53d5b6fb556bfd01b09a8ecb099e",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        1767,
+        1868
+      ],
+      "frames": [
+        53,
+        78,
+        99
+      ],
+      "full_visibility": "pass",
+      "no_pose_frames": 0,
+      "person": "007",
+      "prediction": "pass",
+      "reason": null,
+      "truth": "pass"
+    },
+    {
+      "block": "second_selected",
+      "camera_data_sha256": "b89c29babc8e17429702b5d2410c75c31c874fdb531fce3506024edaa9216d34",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        1167,
+        1268
+      ],
+      "frames": [
+        35,
+        61,
+        92
+      ],
+      "full_visibility": "pass",
+      "no_pose_frames": 0,
+      "person": "011",
+      "prediction": "pass",
+      "reason": null,
+      "truth": "pass"
+    },
+    {
+      "block": "second_selected",
+      "camera_data_sha256": "de8a734fee780b2faeeff578d5973b06e7480f6564f37222d2611c121f6fa011",
+      "check_version": "1.1.0",
+      "evidence_ms": [
+        2400,
+        2501
+      ],
+      "frames": [
+        41,
+        76,
+        105
+      ],
+      "full_visibility": "unknown",
+      "no_pose_frames": 5,
+      "person": "012",
+      "prediction": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "fail"
+    }
+  ]
+}

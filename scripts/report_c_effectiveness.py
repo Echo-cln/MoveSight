@@ -1,0 +1,282 @@
+"""Rebuild the six-item research scoreboard from published per-repetition evidence."""
+
+import argparse
+import json
+import random
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "docs/C/evidence"
+TARGET = 0.85
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def subject_interval(rows, draws=3000):
+    """Resample subjects with replacement, preserving complete within-subject outcome counts."""
+    rng = random.Random(851119)
+    subjects = sorted({p for _, _, _, p in rows})
+    counts = []
+    for person in subjects:
+        g = Counter((t, v) for t, v, _, p in rows if p == person)
+        counts.append(
+            tuple(
+                g[t, v] for t in ("pass", "fail") for v in ("pass", "fail", "unknown")
+            )
+        )
+    values = []
+    for _ in range(draws):
+        tp, fp, up, miss, tn, un = map(
+            sum, zip(*rng.choices(counts, k=len(counts)), strict=True)
+        )
+        if not tp + fp + up or not tn + miss + un:
+            continue
+        values.append(
+            (2 * tp / (2 * tp + miss + fp + up) + 2 * tn / (2 * tn + fp + miss + un))
+            / 2
+        )
+    values.sort()
+    # Nearest empirical percentile. Draws lacking one truth class have undefined macro-F1.
+    limits = (
+        [values[round((len(values) - 1) * q)] for q in (0.025, 0.975)]
+        if values
+        else None
+    )
+    return {
+        "seed": 851119,
+        "resamples": draws,
+        "with_both_classes": len(values),
+        "percentile_95": limits,
+    }
+
+
+def summarize(rows):
+    """Rows contain reference, prediction, original duration in seconds and subject."""
+    report = {}
+    for label in ("fail", "pass", "unknown"):
+        report[label] = dict(
+            Counter(pred for truth, pred, _, _ in rows if truth == label)
+        )
+    for truth, pred, sec, person in rows:
+        if truth not in report or pred not in report or sec <= 0 or not person:
+            raise ValueError("Invalid input to the research scoreboard")
+    known = sum(sum(report[t].values()) for t in ("pass", "fail"))
+    rejected = sum(report[t].get("unknown", 0) for t in ("pass", "fail"))
+
+    def metrics(label, other):
+        votes = report[label]
+        total = sum(votes.values())
+        correct = votes.get(label, 0)
+        false = report[other].get(label, 0)
+        missed = total - correct
+        return {
+            "support": total,
+            "people": len({p for t, _, _, p in rows if t == label}),
+            "precision": correct / (correct + false) if correct + false else None,
+            "recall": correct / total if total else None,
+            "f1": 2 * correct / (2 * correct + false + missed) if total else None,
+            "abstentions": votes.get("unknown", 0),
+            "abstention_rate": votes.get("unknown", 0) / total if total else None,
+        }
+
+    cls = {t: metrics(t, o) for t, o in (("pass", "fail"), ("fail", "pass"))}
+    controls = cls["pass"]["support"]
+    valid_seconds = sum(sec for t, _, sec, _ in rows if t == "pass")
+    fp = report["pass"].get("fail", 0)
+    a, b = (cls[t]["f1"] for t in ("pass", "fail"))
+    return {
+        "all_repetitions": len(rows),
+        "subjects": len({p for _, _, _, p in rows}),
+        "known_reference": known,
+        "unknown_reference": sum(report["unknown"].values()),
+        "confusion": report,
+        "classes": cls,
+        "macro_f1": None if a is None or b is None else 0.5 * (a + b),
+        "coverage": 1 - rejected / known if known else None,
+        "false_positive": fp,
+        "false_positive_rate": fp / controls if controls else None,
+        "rejected_known": rejected,
+        "wrong_pass": report["fail"].get("pass", 0),
+        "known_control_seconds": valid_seconds,
+        "false_corrections_per_minute_of_rated_control_intervals": 60
+        * fp
+        / valid_seconds
+        if valid_seconds
+        else None,
+    }
+
+
+def build(base=BASE):
+    e = base / "effectiveness"
+    grouped = read(e / "floor_supplement.json")
+    rows = [r for r in grouped["rows"] if r["cohort"] == "mendeley"]
+    band = read(e / "knee_group_transfer.json")
+    depth = read(e / "thigh_transfer.json")["capital_phone"]
+    torso = read(e / "knee_torso.json")["torso"]["ui_native_pitch"]
+    scan_replay = read(e / "move4d_public_torso.json")
+    sym = read(e / "symmetry_fit.json")
+    durations = {}
+    for panel in ("reviewed", "confirmation"):
+        for r in read(base / "camera_followup" / f"ui_{panel}.json")["trials"]:
+            key = r["form"], r["rep"], r["person"]
+            if key in durations:
+                raise ValueError("Repeated UI-PRMD trial")
+            durations[key] = (r["optical_measurement"]["frames"] - 1) / 100.0
+    front = {
+        (r["clip"], r["first"]): (r["last"] - r["first"]) / 30
+        for r in read(base / "camera_followup/frontal_results.json")["rows"]
+    }
+    items = {}
+
+    def add(name, series, expected, source, scope):
+        s = summarize(series)
+        if (
+            s["confusion"] != expected["confusion"]
+            or s["known_reference"] != expected["known"]
+            or s["macro_f1"] != expected["macro_f1"]
+        ):
+            raise ValueError("Source metric disagreement for " + name)
+        items[name] = {
+            "source": source,
+            "scope": scope,
+            "meets_numeric_target_in_this_panel": s["macro_f1"] is not None
+            and s["macro_f1"] >= TARGET,
+            "person_resampled_metric": subject_interval(series),
+            **s,
+        }
+
+    add(
+        "squat_depth",
+        [
+            (
+                r["truth"],
+                r["prediction"],
+                (r["frames"][1] - r["frames"][0]) / 30,
+                r["group"],
+            )
+            for r in depth["rows"]
+        ],
+        depth["fixed_rule"],
+        "thigh_transfer.json/capital_phone",
+        "Original side smartphone, consensus of three optical hip definitions; parallel thigh depth target.",
+    )
+    add(
+        "squat_knee_alignment",
+        [
+            (r["truth"], r["leave_source"], (r["last"] - r["first"]) / 30, r["group"])
+            for r in band["rows"]
+            if r["source"] == "true_frontal"
+        ],
+        band["cohorts"]["true_frontal"]["leave_source"],
+        "knee_group_transfer.json/cohorts/true_frontal/leave_source",
+        "Thresholds fit exclusively on EC3D subjects, tested on frontal REHAB26. Two earlier confirmed supports per subject and setup, excluded from scoring. Public replay matches all transferred outcomes; the original fixed-band replay uses the same 41 queries.",
+    )
+    add(
+        "squat_symmetry",
+        [
+            (r["truth"], r["leave_group"], front[tuple(r["rep"])], r["group"])
+            for r in sym["rows"]
+            if r["source"] == "rehab"
+        ],
+        sym["cohorts"]["rehab"]["leave_group"],
+        "symmetry_fit.json/cohorts/rehab/leave_group",
+        "Frontal RGB with OptiTrack, subject-held-out candidate. The deployed experimental guard abstains on all 31.",
+    )
+    add(
+        "squat_torso_control",
+        [
+            (
+                r["truth"],
+                r["prediction"],
+                durations[*r["trial"], r["group"]],
+                r["group"],
+            )
+            for r in torso["rows"]
+        ],
+        torso["metrics"],
+        "knee_torso.json/torso/ui_native_pitch",
+        "Reconstructed Kinect versus Vicon, not a side-phone acceptance test.",
+    )
+    for name, t, normal in (
+        ("pushup_range", "range", "pass"),
+        ("pushup_trunk_control", "trunk", "straight"),
+    ):
+        batch = [
+            (
+                "unknown"
+                if r[t] == "unknown"
+                else "pass"
+                if r[t] == normal
+                else "fail",
+                r[t + "_final"],
+                (r["time_ms"][1] - r["time_ms"][0]) / 1000,
+                r["group"],
+            )
+            for r in rows
+        ]
+        add(
+            name,
+            batch,
+            grouped["cohorts"]["mendeley"][t],
+            "floor_supplement.json/cohorts/mendeley/" + t,
+            "Nested participant-separated refits on previously studied ordinary floor videos; one visual reader; trunk combines sag and pike.",
+        )
+    scan_blocks = {}
+    for block, original in scan_replay["metrics"].items():
+        rows = [r for r in scan_replay["rows"] if r["block"] == block]
+        panel = summarize(
+            [
+                (
+                    r["truth"],
+                    r["prediction"],
+                    (r["frames"][2] - r["frames"][0]) / 30,
+                    r["person"],
+                )
+                for r in rows
+            ]
+        )
+        if (
+            panel["confusion"] != original["confusion"]
+            or panel["macro_f1"] != original["macro_f1"]
+        ):
+            raise ValueError(
+                "Public torso scan metrics differ from the archived trials"
+            )
+        scan_blocks[block] = panel
+    return {
+        "target": TARGET,
+        "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
+        "all_six_reach_target_in_listed_panels": all(
+            v["meets_numeric_target_in_this_panel"] for v in items.values()
+        ),
+        "items": items,
+        "supplementary": {
+            "squat_torso_control_public_single_view": {
+                "source": "move4d_public_torso.json",
+                "scope": "Same-person anatomical scan versus a rendered single view. The first exploratory panel, the prospectively selected following panel and the two indeterminate first-person trials stay separate. No phone population estimate.",
+                "blocks": scan_blocks,
+            }
+        },
+    }
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    data = build()
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("x", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
+        f.write("\n")
+    for k, r in data["items"].items():
+        print(
+            k,
+            r["macro_f1"],
+            r["false_positive"],
+            r["rejected_known"],
+            r["false_corrections_per_minute_of_rated_control_intervals"],
+        )

@@ -17,7 +17,7 @@ from movesight.coaching.registry import definitions
 from movesight.contracts import models as dto
 
 
-def public_final(ctx, pairs, close, cfg):
+def public_final(ctx, pairs, close, cfg, check_id="pushup_range"):
     ctx, close = to_public(ctx), to_public(close)
     close = replace(
         close,
@@ -54,7 +54,7 @@ def public_final(ctx, pairs, close, cfg):
     (final,) = engine.flush((close,), boundary, ctx).quality_events
     if final.stage != "final" or engine.open_rep_ids:
         raise ValueError("Missing closed-cycle result")
-    return next(c for c in final.checks if c.check_id == "pushup_range")
+    return next(c for c in final.checks if c.check_id == check_id)
 
 
 def run(features, fit_file, out):
