@@ -2,6 +2,7 @@
 
 import csv
 import itertools
+import subprocess
 import sys
 import unittest
 from importlib.util import find_spec
@@ -23,6 +24,23 @@ from study_c_two_positive_phone_transfer import fit_neighbors
 
 
 class PhoneAndTailEvidence(unittest.TestCase):
+    def test_reading_frozen_evidence_needs_no_training_libraries(self):
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; sys.modules.update(sklearn=None, scipy=None); "
+                "sys.path.insert(0, 'scripts'); "
+                "from study_c_floor_arm_reach import height; "
+                "from study_c_floor_tail_confirmation import locked_panel; "
+                "assert locked_panel()[0]",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
     def test_tail_windows_reserve_source_time_and_close_on_native_successor(self):
         times = list(range(0, 20001, 50))
         self.assertEqual(windows(times, len(times) - 35), [])

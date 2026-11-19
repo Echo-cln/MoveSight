@@ -8,8 +8,6 @@ from statistics import median
 
 import numpy as np
 from fetch_c_fms_timed_pilot import EVIDENCE
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
 from study_c_grouped_floor import score
 from study_c_side_pushups import ROOT, read, sha256, write_json
 from study_c_upper_arm import CONFIG, clips, floor
@@ -113,6 +111,9 @@ def actual_floors():
 
 
 def fit_parameters(rows, *, binary=False):
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+
     classes = defaultdict(set)
     chunks = []
     for r in rows:
