@@ -1,0 +1,19 @@
+{
+  "doi": "10.17632/493s6f753v.2",
+  "activity": "SQUATS",
+  "participants": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006",
+    "007",
+    "008"
+  ],
+  "sampling": "First eight numerically ordered participants with SQUATS. Freeze before opening any coordinates. Report every selected person, segment, exclusion and ambiguous reference. Keep later files unopened for any later change to the estimator.",
+  "inputs": "For all eight acquire scanned anatomical landmarks (AL) and separate triangulated MediaPipe (KP3D) only. If a bounded byte range from KP2D gives an entire single-view trajectory with published calibration, try native two views on the first participant by pre-specified camera orientation (closest horizontal-axis frontal and side views, tie by camera index). Derivations from KP3D are calibrated orthographic projections and do not provide independent evidence for single-camera clinical performance.",
+  "timing": "Use source TRC units/axes/frame rate and anatomical names; verify the upright-to-bottom-to-upright cycle from KP3D only. Derive boundaries using bilateral hip height relative to ankles. Use standing peaks/troughs with a 5% excursion in both directions, endpoints above 65% of observed local excursion and at least 0.35 s apart; do not extrapolate partial cycles. Derive axes from standing bilateral anatomy and source vertical convention. Report actual selected indices.",
+  "outcomes": "Primary same-cycle references use scanned landmarks distinct from the MediaPipe points. Symmetry is <=8 degrees peak or >=15 degrees sustained for 100 ms beyond those bounds, otherwise unknown. Compare physical 3D absolute knee flexion disagreement; project the tracked 3D points to frontal as additional diagnostic. Depth is sustained bottom near/below parallel vs clearly high using normalized knee/hip height; apply existing vertical routine and consensus across available hip marker definitions. Torso is maximum increase in pitch vs upright using published conservative 25/40 degrees and 100 ms. Use named bilateral anatomical landmarks if present; report single-definition references and ambiguous cases separately. No threshold fitting on this source.",
+  "metrics": "Per item release full 3x3 including unknown reference outcomes, participant counts, false cue denominator, wrong passes, rejected positives and negatives, macro F1 with abstentions as misses and undefined if either truth class is absent. Never pool camera views of the same movement as independent replications. Confirmatory scope depends on endpoint and sensor mode, never transfer a multiview success to a monocular product."
+}
