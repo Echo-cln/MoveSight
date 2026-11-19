@@ -1,0 +1,25 @@
+{
+  "base": "c2620d2",
+  "checked": [
+    "s02 e04/e05",
+    "s04 e04/e05",
+    "52 previously scored UI-PRMD Kinect/Vicon trials"
+  ],
+  "ui": "Score all remaining 14 of the 66 measured optical episodes with the unchanged production research rule. Inspect normalized thigh shortening (hip/knee without the drifting ankle) and paired local joint angles as a diagnostic; define a candidate on the already seen examples before opening additional episodes. Retain trial-level outcomes for every comparator.",
+  "camera": {
+    "data": "REHAB24-6 synchronized camera17 RGB and independent OptiTrack knees; use author frontal segments only and exclude mocap_erroneous. This is an independent detector observation of already reviewed optical recordings; not a new-subject test for the prior research.",
+    "selection": "Acquire PM_113 (the only known camera-panel positive person) then the smallest camera17 member of the eight other available people with cached 3D and valid frontal references, then a second such control where budget permits. Use all complete front repetitions in each included movie, no tuning on their results.",
+    "hypotheses": [
+      "Existing image x/y shortening and angle confirmation, using a Lite pose detector with real visibility and presence and a frontal profile.",
+      "Single-camera diagnostic: estimate bilateral flexion difference in x/y/depth-proxy coordinates, using x,z in image-width units and y in image-height units. Use the existing 8 degree pass, 15 degree fail, 100ms stable, 75% coverage and max-gap checks. Record abstentions and false alarms.",
+      "Model world-landmark bilateral angle diagnostic, using the same visibility and timestamps. Never label a detector result with a model-derived reference."
+    ],
+    "reference": "Calculate absolute left/right knee flexion gap from optical hip/knee/ankle joints independently, timestamped at 30 Hz, with all-frame maximum <=8 degrees for a small case and >=15 degrees for >=100ms for a positive. Middle/bad-marker cases separate.",
+    "release": "Candidate must show gains on actual RGB against independent optical data and avoid new false cues on controls; diagnostic monocular depth is not a physical measurement."
+  },
+  "floor": {
+    "existing": "For old Mendeley standard floor clips, sample the last complete new top-bottom-top cycle from every bad-labelled unique source in the local cache with usable footage after the last frozen repetition. Treat authors' whole-clip tags only as sampling strata. Blind-review all source windows and collect matching good-labelled source controls for new credible errors. Distinguish reused people from previously unrepresented error identities.",
+    "targeted": "Seek external footage linked to subtype or coach intervention. Use first eligible fixed windows by source sequence; do not count recording IDs as participant IDs without an author mapping. Annotate separate range, hip deviation and support before scores."
+  },
+  "budget": "Prefer cached files. Limit new retained source data to approximately 105 MB this round in addition to the previous 90.9 MB; referenced external media stays local."
+}
