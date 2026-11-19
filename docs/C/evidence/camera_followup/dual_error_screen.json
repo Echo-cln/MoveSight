@@ -1,0 +1,696 @@
+{
+  "confirmation": {
+    "matched_reps": [
+      {
+        "camera_first": 50,
+        "camera_last": 110,
+        "camera_turn": 81,
+        "matched_optical_valley_frame": 204,
+        "optical_first": 84,
+        "optical_last": 327,
+        "person": "08",
+        "reference": {
+          "anterior": {
+            "max_gap_deg": 6.158,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "midpoint": {
+            "max_gap_deg": 4.43,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 4.437,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "resolutions": {
+          "1080x1920": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.042202206591899105,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "1440x2560": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04220220659189844,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "2160x3840": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.042202206591899105,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "900x1600": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04220220659189888,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          }
+        },
+        "verdict_agreement_across_dimensions": true
+      },
+      {
+        "camera_first": 111,
+        "camera_last": 169,
+        "camera_turn": 142,
+        "matched_optical_valley_frame": 452,
+        "optical_first": 328,
+        "optical_last": 563,
+        "person": "08",
+        "reference": {
+          "anterior": {
+            "max_gap_deg": 40.046,
+            "sustained_ms": 766,
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "max_gap_deg": 19.226,
+            "sustained_ms": 375,
+            "verdict": "fail"
+          },
+          "posterior": {
+            "max_gap_deg": 3.571,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "resolutions": {
+          "1080x1920": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04039062688359507,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "1440x2560": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04039062688359518,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "2160x3840": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04039062688359507,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "900x1600": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04039062688359496,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          }
+        },
+        "verdict_agreement_across_dimensions": true
+      },
+      {
+        "camera_first": 170,
+        "camera_last": 243,
+        "camera_turn": 202,
+        "matched_optical_valley_frame": 688,
+        "optical_first": 564,
+        "optical_last": 859,
+        "person": "08",
+        "reference": {
+          "anterior": {
+            "max_gap_deg": 42.123,
+            "sustained_ms": 858,
+            "verdict": "fail"
+          },
+          "midpoint": {
+            "max_gap_deg": 19.82,
+            "sustained_ms": 425,
+            "verdict": "fail"
+          },
+          "posterior": {
+            "max_gap_deg": 2.315,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "resolutions": {
+          "1080x1920": {
+            "bilateral_shortening": {
+              "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+              "verdict": "unknown"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04658946960432275
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "1440x2560": {
+            "bilateral_shortening": {
+              "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+              "verdict": "unknown"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.046589469604322864
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "2160x3840": {
+            "bilateral_shortening": {
+              "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+              "verdict": "unknown"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04658946960432275
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "900x1600": {
+            "bilateral_shortening": {
+              "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+              "verdict": "unknown"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.04658946960432264
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "verdict_agreement_across_dimensions": true
+      },
+      {
+        "camera_first": 244,
+        "camera_last": 341,
+        "camera_turn": 301,
+        "matched_optical_valley_frame": 1088,
+        "optical_first": 860,
+        "optical_last": 1251,
+        "person": "08",
+        "reference": {
+          "anterior": {
+            "max_gap_deg": 14.498,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "midpoint": {
+            "max_gap_deg": 6.849,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "posterior": {
+            "max_gap_deg": 4.268,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "resolutions": {
+          "1080x1920": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.038717170865236294,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "1440x2560": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.038717170865236517,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "2160x3840": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.038717170865236294,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "900x1600": {
+            "bilateral_shortening": {
+              "reason": null,
+              "verdict": "pass"
+            },
+            "metrics": {
+              "bilateral_leg_observation_coverage": 1.0,
+              "loaded_sample_coverage": 1.0,
+              "maximum_bilateral_shortening_difference": 0.038717170865236517,
+              "stable_evidence_duration": 100
+            },
+            "projected_knee_angles": {
+              "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+              "verdict": "fail"
+            },
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          }
+        },
+        "verdict_agreement_across_dimensions": true
+      }
+    ],
+    "profile": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+    "subjects": [
+      {
+        "clock": {
+          "accepted": true,
+          "alternative": 0.41859,
+          "camera_complete_cycles": 5,
+          "camera_valleys": [
+            24,
+            81,
+            142,
+            202,
+            301
+          ],
+          "correlation": 0.98734,
+          "lag_frames": -29,
+          "lag_ms": -967,
+          "margin": 0.56875,
+          "one_to_one": true,
+          "optical_valleys_on_30hz": [
+            51,
+            113,
+            172,
+            272
+          ],
+          "rejected": [
+            [
+              4,
+              24,
+              49,
+              "outside paired observation"
+            ]
+          ],
+          "timed_matches": 4
+        },
+        "independent_optical_cycles": [
+          {
+            "first": 80,
+            "last": 323,
+            "optical": {
+              "max_gap_deg": 4.43,
+              "sustained_ms": 0,
+              "verdict": "pass"
+            },
+            "turn": 204
+          },
+          {
+            "first": 324,
+            "last": 563,
+            "optical": {
+              "max_gap_deg": 19.226,
+              "sustained_ms": 375,
+              "verdict": "fail"
+            },
+            "turn": 452
+          },
+          {
+            "first": 564,
+            "last": 863,
+            "optical": {
+              "max_gap_deg": 19.82,
+              "sustained_ms": 425,
+              "verdict": "fail"
+            },
+            "turn": 688
+          },
+          {
+            "first": 864,
+            "last": 1243,
+            "optical": {
+              "max_gap_deg": 6.849,
+              "sustained_ms": 0,
+              "verdict": "pass"
+            },
+            "turn": 1088
+          }
+        ],
+        "person": "08"
+      }
+    ],
+    "tables_1080x1920": {
+      "fail": {
+        "unknown": 2
+      },
+      "pass": {
+        "unknown": 2
+      },
+      "unknown": {}
+    }
+  },
+  "confirmation_sha": {
+    "02_markerbased_data/08/Squat.trc": {
+      "bytes": 1538167,
+      "sha256": "ec44aaa3c430b4a6cc793dfb45ecc92a04bb7a319ef867fba9c323f70f7b5f71"
+    },
+    "03_markerless_data/08/front/Squat.csv": {
+      "bytes": 502957,
+      "sha256": "87bcf9d1b0f946ba83d9aeb0d94354d0ce672733aff2fee5c15766ca3782f2cb"
+    }
+  },
+  "screen": [
+    {
+      "complete_cycles": [
+        {
+          "first": 40,
+          "last": 243,
+          "midpoint": {
+            "max_gap_deg": 5.065,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 136
+        },
+        {
+          "first": 244,
+          "last": 539,
+          "midpoint": {
+            "max_gap_deg": 6.433,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 408
+        }
+      ],
+      "measurement": {
+        "anterior": {
+          "max_gap_deg": 8.232,
+          "sustained_ms": 0,
+          "verdict": "unknown"
+        },
+        "midpoint": {
+          "max_gap_deg": 6.706,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "posterior": {
+          "max_gap_deg": 5.894,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        }
+      },
+      "person": "05"
+    },
+    {
+      "complete_cycles": [
+        {
+          "first": 256,
+          "last": 595,
+          "midpoint": {
+            "max_gap_deg": 4.264,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 488
+        }
+      ],
+      "measurement": {
+        "anterior": {
+          "max_gap_deg": 5.533,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "midpoint": {
+          "max_gap_deg": 4.264,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "posterior": {
+          "max_gap_deg": 3.831,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        }
+      },
+      "person": "06"
+    },
+    {
+      "complete_cycles": [
+        {
+          "first": 52,
+          "last": 279,
+          "midpoint": {
+            "max_gap_deg": 2.651,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 160
+        },
+        {
+          "first": 280,
+          "last": 515,
+          "midpoint": {
+            "max_gap_deg": 2.183,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 408
+        },
+        {
+          "first": 516,
+          "last": 707,
+          "midpoint": {
+            "max_gap_deg": 2.992,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 636
+        }
+      ],
+      "measurement": {
+        "anterior": {
+          "max_gap_deg": 3.968,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "midpoint": {
+          "max_gap_deg": 3.68,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        },
+        "posterior": {
+          "max_gap_deg": 3.456,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        }
+      },
+      "person": "07"
+    },
+    {
+      "complete_cycles": [
+        {
+          "first": 80,
+          "last": 323,
+          "midpoint": {
+            "max_gap_deg": 4.43,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "turn": 204
+        },
+        {
+          "first": 324,
+          "last": 563,
+          "midpoint": {
+            "max_gap_deg": 19.226,
+            "sustained_ms": 375,
+            "verdict": "fail"
+          },
+          "turn": 452
+        }
+      ],
+      "measurement": {
+        "anterior": {
+          "max_gap_deg": 42.123,
+          "sustained_ms": 766,
+          "verdict": "fail"
+        },
+        "midpoint": {
+          "max_gap_deg": 19.82,
+          "sustained_ms": 425,
+          "verdict": "fail"
+        },
+        "posterior": {
+          "max_gap_deg": 5.206,
+          "sustained_ms": 0,
+          "verdict": "pass"
+        }
+      },
+      "person": "08"
+    }
+  ],
+  "screening_sha": {
+    "02_markerbased_data/05/Squat.trc": {
+      "bytes": 769249,
+      "sha256": "056094a0b1194eed3776fbe5311b0b8949754e89fc5cfe9741cc951c329ad905"
+    },
+    "02_markerbased_data/06/Squat.trc": {
+      "bytes": 769249,
+      "sha256": "808626f72901534d23cd79c6b16c5364b433d8768cce9ac5adb49e45a2dcf8a2"
+    },
+    "02_markerbased_data/07/Squat.trc": {
+      "bytes": 769254,
+      "sha256": "09c85a4672e97fc9a35fdb25eff99d9e7af37f5d93f91b520b843f44c1f569dc"
+    },
+    "02_markerbased_data/08/Squat.trc": {
+      "bytes": 769246,
+      "sha256": "9b789d48b503a80cb3be55933eab918ff468f4f214a7ca245785f7366bc8b9b1"
+    }
+  },
+  "selected": [
+    "08"
+  ]
+}

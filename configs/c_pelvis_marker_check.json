@@ -1,0 +1,5 @@
+{
+  "trigger": "In the 08 marker table the separation between anterior hip markers varies from 0.292 to 0.425 m. The two midpoint positives disappear with posterior-only hips. A post-result check of the reference is needed.",
+  "method": "Within each cycle take the upright template from the first and last fifth: use the frame closest in six inter-marker distances to their medians. For each of four iliac markers in turn, fit a proper 3D rigid transform from the other three template markers to each frame, predict the held-out marker, and repeat the independent midpoint knee-gap calculation with just that marker replaced. Report residuals and all four verdicts. No treatment is used by the production rule.",
+  "controls": "All 32 confirmed camera/optical paired cycles from the new two-phone dataset. As a cross-dataset diagnostic use all 76 previously acquired UI-PRMD optical trials, including robust s02 and the previously definition-sensitive s04. Retain the measured verdict and distinguish sensitivity from a proven source marker error."
+}
