@@ -1,6 +1,7 @@
 """Regression checks for real-data denominators, blind review and phase exclusions."""
 
 import csv
+import hashlib
 import io
 import json
 import sys
@@ -22,6 +23,117 @@ from score_c_reread_predictions import evaluate
 
 
 class EffectivenessReportTests(unittest.TestCase):
+    def test_continuous_calibration_excludes_the_person_and_retains_every_reference(
+        self,
+    ):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        for task, panels, source in (
+            (
+                "symmetry",
+                {
+                    "rgb_to_rgb": 31,
+                    "projected_to_rgb": 31,
+                    "projected_to_projected": 98,
+                },
+                "fold_training_leg_observations",
+            ),
+            (
+                "depth",
+                {
+                    "per_rep_identity": 32,
+                    "fixed_setup_identity": 32,
+                    "per_rep_ridge": 32,
+                    "fixed_setup_ridge": 32,
+                },
+                "fold_training_frames",
+            ),
+        ):
+            data = json.loads((base / f"continuous_{task}.json").read_bytes())
+            self.assertEqual(
+                data["plan_sha256"],
+                hashlib.sha256(
+                    (ROOT / "configs/c_continuous_leg_optics.json").read_bytes()
+                ).hexdigest(),
+            )
+            for panel, n in panels.items():
+                block = data["methods"][panel]
+                self.assertEqual(len(block["rows"]), n)
+                self.assertEqual(
+                    len({(r["person"], *r["frames"]) for r in block["rows"]}), n
+                )
+                for person, training in block[source].items():
+                    self.assertNotIn(person, training)
+                    self.assertTrue(all(v > 0 for v in training.values()))
+                recalculated = summarize(
+                    [
+                        (
+                            r["truth"],
+                            r["decision"],
+                            (r["frames"][1] - r["frames"][0]) / 30,
+                            r["person"],
+                        )
+                        for r in block["rows"]
+                    ]
+                )
+                self.assertEqual(recalculated, block["metrics"])
+        depth = json.loads((base / "continuous_depth.json").read_bytes())["methods"][
+            "per_rep_ridge"
+        ]
+        self.assertEqual(
+            {r["person"] for r in depth["rows"] if r["truth"] == "pass"}, {"02"}
+        )
+        self.assertEqual(depth["metrics"]["confusion"]["pass"], {"fail": 2})
+
+    def test_camera_error_timing_requires_actual_optical_window_overlap(self):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        bundle = json.loads((base / "signed_gap_timing.json").read_bytes())
+        self.assertEqual(
+            bundle["plan_sha256"],
+            hashlib.sha256(
+                (ROOT / "configs/c_signed_gap_localization.json").read_bytes()
+            ).hexdigest(),
+        )
+        self.assertEqual(
+            bundle["continuous_sha256"],
+            hashlib.sha256(
+                (base / "continuous_symmetry.json").read_bytes()
+            ).hexdigest(),
+        )
+        native = bundle["methods"]["per_leg_rgb_to_rgb"]["panels"]["unaltered"]
+        for method in bundle["methods"].values():
+            for person, training in method["training_observations"].items():
+                self.assertNotIn(person, training)
+            for panel in method["panels"].values():
+                counted = 0
+                for r in panel["rows"]:
+                    frames = [
+                        round(i * 1000 / 30)
+                        for i in range(r["frames"][0], r["frames"][1] + 1)
+                    ]
+
+                    def supported(intervals, frames):
+                        timestamps = set()
+                        for a, m, b in intervals:
+                            self.assertGreaterEqual(m - a, 100)
+                            self.assertLessEqual(m, b)
+                            timestamps.update(t for t in frames if a <= t <= b)
+                        return timestamps
+
+                    both = supported(r["optical_runs_ms"], frames) & supported(
+                        r["predicted_runs_ms"], frames
+                    )
+                    self.assertEqual(len(both), r["overlap_frames"])
+                    counted += bool(both) and r["truth"] == r["decision"] == "fail"
+                self.assertEqual(counted, panel["localized_error_reps"])
+        self.assertEqual(
+            (native["detected_reference_errors"], native["localized_error_reps"]),
+            (7, 4),
+        )
+        self.assertEqual(
+            (native["metrics"]["false_positive"], native["metrics"]["rejected_known"]),
+            (2, 8),
+        )
+
     def test_squat_screens_keep_the_same_cumulative_byte_budget_and_control_people(
         self,
     ):

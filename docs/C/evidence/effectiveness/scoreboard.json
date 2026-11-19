@@ -248,60 +248,62 @@
         "fail": {
           "abstention_rate": 0.0,
           "abstentions": 0,
-          "f1": 0.21052631578947367,
+          "f1": 0.875,
           "people": 1,
-          "precision": 0.16666666666666666,
-          "recall": 0.2857142857142857,
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
           "support": 7
         },
         "pass": {
-          "abstention_rate": 0.0,
-          "abstentions": 0,
-          "f1": 0.21052631578947367,
+          "abstention_rate": 0.6666666666666666,
+          "abstentions": 8,
+          "f1": 0.2857142857142857,
           "people": 2,
-          "precision": 0.2857142857142857,
+          "precision": 1.0,
           "recall": 0.16666666666666666,
           "support": 12
         }
       },
       "confusion": {
         "fail": {
-          "fail": 2,
-          "pass": 5
+          "fail": 7
         },
         "pass": {
-          "fail": 10,
-          "pass": 2
+          "fail": 2,
+          "pass": 2,
+          "unknown": 8
         },
         "unknown": {
-          "fail": 7,
-          "pass": 4,
-          "unknown": 1
+          "pass": 6,
+          "unknown": 6
         }
       },
-      "coverage": 1.0,
-      "false_corrections_per_minute_of_rated_control_intervals": 17.208413001912046,
-      "false_positive": 10,
-      "false_positive_rate": 0.8333333333333334,
+      "coverage": 0.5789473684210527,
+      "detected_reference_errors": 7,
+      "false_corrections_per_minute_of_rated_control_intervals": 3.4416826003824093,
+      "false_positive": 2,
+      "false_positive_rate": 0.16666666666666666,
       "known_control_seconds": 34.86666666666667,
       "known_reference": 19,
-      "macro_f1": 0.21052631578947367,
+      "localized_reference_errors": 4,
+      "macro_f1": 0.5803571428571428,
       "meets_numeric_target_in_this_panel": false,
       "person_resampled_metric": {
         "percentile_95": [
-          0.18181818181818182,
-          0.21052631578947367
+          0.4666666666666667,
+          0.5803571428571428
         ],
         "resamples": 3000,
         "seed": 851119,
         "with_both_classes": 2129
       },
-      "rejected_known": 0,
-      "scope": "Frontal RGB with OptiTrack, subject-held-out candidate. The deployed experimental guard abstains on all 31.",
-      "source": "symmetry_fit.json/cohorts/rehab/leave_group",
+      "rejected_known": 8,
+      "scope": "Real frontal RGB vs OptiTrack. Shared per-leg calibration on frames from other captured people, with the original physical cutoffs. All confirmed errors come from one subject. Retrospective research candidate.",
+      "source": "continuous_symmetry.json/methods/rgb_to_rgb",
       "subjects": 3,
+      "timing_source": "signed_gap_timing.json/methods/per_leg_rgb_to_rgb/panels/unaltered",
       "unknown_reference": 12,
-      "wrong_pass": 5
+      "wrong_pass": 0
     },
     "squat_torso_control": {
       "all_repetitions": 76,
@@ -549,6 +551,67 @@
       "meets_numeric_target_in_this_panel": true,
       "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",
       "source": "external_floor_hips.json"
+    },
+    "squat_symmetry_previous_rep_classifier": {
+      "all_repetitions": 31,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.21052631578947367,
+          "people": 1,
+          "precision": 0.16666666666666666,
+          "recall": 0.2857142857142857,
+          "support": 7
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.21052631578947367,
+          "people": 2,
+          "precision": 0.2857142857142857,
+          "recall": 0.16666666666666666,
+          "support": 12
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 2,
+          "pass": 5
+        },
+        "pass": {
+          "fail": 10,
+          "pass": 2
+        },
+        "unknown": {
+          "fail": 7,
+          "pass": 4,
+          "unknown": 1
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 17.208413001912046,
+      "false_positive": 10,
+      "false_positive_rate": 0.8333333333333334,
+      "known_control_seconds": 34.86666666666667,
+      "known_reference": 19,
+      "macro_f1": 0.21052631578947367,
+      "meets_numeric_target_in_this_panel": false,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.18181818181818182,
+          0.21052631578947367
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 2129
+      },
+      "rejected_known": 0,
+      "scope": "Frontal RGB with OptiTrack, subject-held-out candidate. The deployed experimental guard abstains on all 31.",
+      "source": "symmetry_fit.json/cohorts/rehab/leave_group",
+      "subjects": 3,
+      "unknown_reference": 12,
+      "wrong_pass": 5
     },
     "squat_torso_control_public_single_view": {
       "blocks": {

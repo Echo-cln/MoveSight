@@ -176,7 +176,7 @@ def build(base=BASE):
         "Thresholds fit exclusively on EC3D subjects, tested on frontal REHAB26. Two earlier confirmed supports per subject and setup, excluded from scoring. Public replay matches all transferred outcomes; the original fixed-band replay uses the same 41 queries.",
     )
     add(
-        "squat_symmetry",
+        "squat_symmetry_rep_classifier",
         [
             (r["truth"], r["leave_group"], front[tuple(r["rep"])], r["group"])
             for r in sym["rows"]
@@ -186,6 +186,30 @@ def build(base=BASE):
         "symmetry_fit.json/cohorts/rehab/leave_group",
         "Frontal RGB with OptiTrack, subject-held-out candidate. The deployed experimental guard abstains on all 31.",
     )
+    previous_symmetry = items.pop("squat_symmetry_rep_classifier")
+    continuous = read(e / "continuous_symmetry.json")["methods"]["rgb_to_rgb"]
+    timing = read(e / "signed_gap_timing.json")["methods"]["per_leg_rgb_to_rgb"][
+        "panels"
+    ]["unaltered"]
+    series = [
+        (r["truth"], r["decision"], (r["frames"][1] - r["frames"][0]) / 30, r["person"])
+        for r in continuous["rows"]
+    ]
+    metric = summarize(series)
+    if metric != continuous["metrics"] or metric != timing["metrics"]:
+        raise ValueError(
+            "Signed-angle and localization panels must refer to the same real recordings"
+        )
+    items["squat_symmetry"] = {
+        **metric,
+        "source": "continuous_symmetry.json/methods/rgb_to_rgb",
+        "scope": "Real frontal RGB vs OptiTrack. Shared per-leg calibration on frames from other captured people, with the original physical cutoffs. All confirmed errors come from one subject. Retrospective research candidate.",
+        "meets_numeric_target_in_this_panel": metric["macro_f1"] >= TARGET,
+        "person_resampled_metric": subject_interval(series),
+        "localized_reference_errors": timing["localized_error_reps"],
+        "detected_reference_errors": timing["detected_reference_errors"],
+        "timing_source": "signed_gap_timing.json/methods/per_leg_rgb_to_rgb/panels/unaltered",
+    }
     add(
         "squat_torso_control",
         [
@@ -283,6 +307,7 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "squat_symmetry_previous_rep_classifier": previous_symmetry,
             "pushup_trunk_external_fallback": {
                 "source": "external_floor_hips.json",
                 "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",

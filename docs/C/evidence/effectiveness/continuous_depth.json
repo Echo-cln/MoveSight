@@ -1,0 +1,4103 @@
+{
+  "anchors": [
+    "midpoint",
+    "anterior",
+    "posterior"
+  ],
+  "inputs": {
+    "02": {
+      "camera_sha256": "873de4c6f87e15461fb354b2a1be94ef9ee95cb93114931f103d1b1be417d0da",
+      "lag_frames": -2,
+      "optical_sha256": "de79332adf3b9c12053de5826692ba5f3c6a76dd881ca9eaca92a0c2672a2938",
+      "setup_side": "right_side"
+    },
+    "04": {
+      "camera_sha256": "9674ee5359550b57c90f117b3693f290d0b14764bb5ec7d40124e1ebaa3f6596",
+      "lag_frames": 4,
+      "optical_sha256": "cf68b7aae7592423f818eb7b1cac3813da9ab5e5a46929ef3679d351de75d882",
+      "setup_side": "left_side"
+    },
+    "08": {
+      "camera_sha256": "f524f71de14ea4c13f60b9ec77078496126b1807e51fc92e02dc43bdefd70f92",
+      "lag_frames": -26,
+      "optical_sha256": "ec44aaa3c430b4a6cc793dfb45ecc92a04bb7a319ef867fba9c323f70f7b5f71",
+      "setup_side": "left_side"
+    }
+  },
+  "methods": {
+    "fixed_setup_identity": {
+      "fold_training_frames": {},
+      "metrics": {
+        "all_repetitions": 32,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9714285714285714,
+            "people": 2,
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "support": 17
+          },
+          "pass": {
+            "abstention_rate": 0.5,
+            "abstentions": 1,
+            "f1": 0.0,
+            "people": 1,
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 17
+          },
+          "pass": {
+            "fail": 1,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 9,
+            "unknown": 4
+          }
+        },
+        "coverage": 0.9473684210526316,
+        "false_corrections_per_minute_of_rated_control_intervals": 16.513761467889907,
+        "false_positive": 1,
+        "false_positive_rate": 0.5,
+        "known_control_seconds": 3.6333333333333333,
+        "known_reference": 19,
+        "macro_f1": 0.4857142857142857,
+        "rejected_known": 1,
+        "subjects": 3,
+        "unknown_reference": 13,
+        "wrong_pass": 0
+      },
+      "rows": [
+        {
+          "anchor_leg_mae": [
+            0.08005,
+            0.0724,
+            0.13189,
+            0.10654,
+            0.11593,
+            0.11443
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            34,
+            79
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            128,
+            311
+          ],
+          "per_rep_side": null,
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07666,
+            0.06451,
+            0.14575,
+            0.11998,
+            0.10741,
+            0.10695
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            80,
+            131
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            312,
+            519
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06575,
+            0.06845,
+            0.1218,
+            0.10295,
+            0.09547,
+            0.10294
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            132,
+            193
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            520,
+            767
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07665,
+            0.07252,
+            0.13833,
+            0.11545,
+            0.1106,
+            0.11631
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            194,
+            245
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            768,
+            975
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07206,
+            0.07532,
+            0.1099,
+            0.08846,
+            0.1078,
+            0.11063
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            246,
+            307
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            976,
+            1223
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08031,
+            0.06903,
+            0.15246,
+            0.13222,
+            0.11438,
+            0.11631
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            308,
+            356
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1224,
+            1419
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07065,
+            0.07836,
+            0.09521,
+            0.07441,
+            0.09527,
+            0.10421
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            357,
+            425
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1420,
+            1695
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08081,
+            0.07462,
+            0.14739,
+            0.12596,
+            0.11928,
+            0.12167
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            426,
+            476
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1696,
+            1899
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08244,
+            0.08403,
+            0.12481,
+            0.10333,
+            0.11762,
+            0.12203
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            477,
+            534
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1900,
+            2131
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.0754,
+            0.08211,
+            0.1138,
+            0.09277,
+            0.10767,
+            0.11477
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            535,
+            594
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2132,
+            2371
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07614,
+            0.08125,
+            0.11932,
+            0.09557,
+            0.109,
+            0.11329
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            595,
+            653
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2372,
+            2607
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07391,
+            0.07768,
+            0.10206,
+            0.08116,
+            0.10342,
+            0.10761
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            654,
+            719
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2608,
+            2871
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07945,
+            0.07616,
+            0.14402,
+            0.12752,
+            0.11645,
+            0.12328
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            720,
+            775
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2872,
+            3095
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07642,
+            0.07687,
+            0.13243,
+            0.10686,
+            0.1128,
+            0.1145
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            776,
+            836
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3096,
+            3339
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08674,
+            0.07692,
+            0.15134,
+            0.13163,
+            0.11795,
+            0.1181
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            837,
+            891
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3340,
+            3559
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03072,
+            0.04433,
+            0.1345,
+            0.14893,
+            0.03933,
+            0.03242
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            7,
+            59
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            44,
+            255
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.04379,
+            0.03835,
+            0.0579,
+            0.05317,
+            0.06709,
+            0.06453
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            60,
+            136
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            256,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02797,
+            0.02631,
+            0.02349,
+            0.0269,
+            0.05877,
+            0.04948
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            137,
+            205
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            839
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02559,
+            0.04531,
+            0.14193,
+            0.17051,
+            0.06028,
+            0.05152
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            206,
+            250
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            840,
+            1019
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03315,
+            0.03258,
+            0.04573,
+            0.0496,
+            0.05185,
+            0.04869
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            251,
+            329
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1020,
+            1335
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02244,
+            0.02307,
+            0.0283,
+            0.03122,
+            0.04768,
+            0.04507
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            330,
+            403
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1336,
+            1631
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.01691,
+            0.02073,
+            0.02145,
+            0.04865,
+            0.04459,
+            0.04101
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            404,
+            461
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1632,
+            1863
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02288,
+            0.02432,
+            0.01897,
+            0.02763,
+            0.03949,
+            0.04335
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            462,
+            536
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1864,
+            2163
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02466,
+            0.02155,
+            0.04111,
+            0.05317,
+            0.04939,
+            0.04853
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            537,
+            596
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2164,
+            2403
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02684,
+            0.02738,
+            0.0231,
+            0.0275,
+            0.04692,
+            0.04553
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            597,
+            666
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2404,
+            2683
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02538,
+            0.02991,
+            0.0244,
+            0.03798,
+            0.0494,
+            0.04141
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            667,
+            739
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2684,
+            2975
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03219,
+            0.02894,
+            0.01949,
+            0.02648,
+            0.05326,
+            0.05054
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            740,
+            813
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2976,
+            3271
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03003,
+            0.02491,
+            0.02028,
+            0.0242,
+            0.05563,
+            0.05376
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            814,
+            882
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3272,
+            3547
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03401,
+            0.04021,
+            0.11626,
+            0.11613,
+            0.07264,
+            0.07275
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            51,
+            107
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            100,
+            327
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09632,
+            0.03134,
+            0.2032,
+            0.11762,
+            0.03995,
+            0.04353
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            108,
+            166
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            328,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07762,
+            0.03434,
+            0.18464,
+            0.12166,
+            0.05037,
+            0.04876
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            167,
+            236
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            843
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02852,
+            0.02357,
+            0.05845,
+            0.04623,
+            0.06559,
+            0.05847
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            237,
+            334
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            844,
+            1235
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        }
+      ]
+    },
+    "fixed_setup_ridge": {
+      "fold_training_frames": {
+        "02": {
+          "04": 876,
+          "08": 284
+        },
+        "04": {
+          "02": 858,
+          "08": 284
+        },
+        "08": {
+          "02": 858,
+          "04": 876
+        }
+      },
+      "metrics": {
+        "all_repetitions": 32,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9444444444444444,
+            "people": 2,
+            "precision": 0.8947368421052632,
+            "recall": 1.0,
+            "support": 17
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 17
+          },
+          "pass": {
+            "fail": 2
+          },
+          "unknown": {
+            "fail": 12,
+            "unknown": 1
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 33.027522935779814,
+        "false_positive": 2,
+        "false_positive_rate": 1.0,
+        "known_control_seconds": 3.6333333333333333,
+        "known_reference": 19,
+        "macro_f1": 0.4722222222222222,
+        "rejected_known": 0,
+        "subjects": 3,
+        "unknown_reference": 13,
+        "wrong_pass": 0
+      },
+      "rows": [
+        {
+          "anchor_leg_mae": [
+            0.10477,
+            0.09554,
+            0.18049,
+            0.12964,
+            0.08193,
+            0.08051
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            34,
+            79
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            128,
+            311
+          ],
+          "per_rep_side": null,
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10723,
+            0.09686,
+            0.1924,
+            0.14983,
+            0.07102,
+            0.07471
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            80,
+            131
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            312,
+            519
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09263,
+            0.09056,
+            0.16848,
+            0.14211,
+            0.05787,
+            0.06663
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            132,
+            193
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            520,
+            767
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10689,
+            0.09153,
+            0.18712,
+            0.14349,
+            0.06958,
+            0.07796
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            194,
+            245
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            768,
+            975
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09152,
+            0.08874,
+            0.15583,
+            0.12872,
+            0.06338,
+            0.06937
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            246,
+            307
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            976,
+            1223
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.11194,
+            0.10166,
+            0.20147,
+            0.15732,
+            0.07849,
+            0.08526
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            308,
+            356
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1224,
+            1419
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08142,
+            0.09198,
+            0.13384,
+            0.12013,
+            0.05142,
+            0.06164
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            357,
+            425
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1420,
+            1695
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10942,
+            0.1108,
+            0.18812,
+            0.16908,
+            0.08451,
+            0.09048
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            426,
+            476
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1696,
+            1899
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09778,
+            0.10753,
+            0.16091,
+            0.15022,
+            0.07746,
+            0.08538
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            477,
+            534
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1900,
+            2131
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09626,
+            0.09645,
+            0.15889,
+            0.12698,
+            0.06427,
+            0.07375
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            535,
+            594
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2132,
+            2371
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09662,
+            0.10275,
+            0.16259,
+            0.1346,
+            0.06863,
+            0.07634
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            595,
+            653
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2372,
+            2607
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08658,
+            0.09306,
+            0.14341,
+            0.12459,
+            0.06084,
+            0.06689
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            654,
+            719
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2608,
+            2871
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10876,
+            0.10324,
+            0.18996,
+            0.16001,
+            0.08081,
+            0.09032
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            720,
+            775
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2872,
+            3095
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10309,
+            0.10004,
+            0.17678,
+            0.14606,
+            0.07402,
+            0.07935
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            776,
+            836
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3096,
+            3339
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.11786,
+            0.10558,
+            0.19737,
+            0.16459,
+            0.08193,
+            0.08482
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            837,
+            891
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3340,
+            3559
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05202,
+            0.07563,
+            0.07739,
+            0.10917,
+            0.04278,
+            0.04672
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            7,
+            59
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            44,
+            255
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08207,
+            0.05667,
+            0.22445,
+            0.16612,
+            0.03214,
+            0.02824
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            60,
+            136
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            256,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06074,
+            0.05253,
+            0.16253,
+            0.13023,
+            0.04176,
+            0.03565
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            137,
+            205
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            839
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03749,
+            0.07629,
+            0.07344,
+            0.13056,
+            0.02174,
+            0.02309
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            206,
+            250
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            840,
+            1019
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.0756,
+            0.06431,
+            0.19082,
+            0.16648,
+            0.05305,
+            0.04881
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            251,
+            329
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1020,
+            1335
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05918,
+            0.05053,
+            0.18328,
+            0.13925,
+            0.04128,
+            0.04043
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            330,
+            403
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1336,
+            1631
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.04364,
+            0.04161,
+            0.10249,
+            0.09223,
+            0.0446,
+            0.04357
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            404,
+            461
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1632,
+            1863
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06991,
+            0.05168,
+            0.1613,
+            0.12978,
+            0.05158,
+            0.04737
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            462,
+            536
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1864,
+            2163
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05273,
+            0.04118,
+            0.09644,
+            0.08479,
+            0.0414,
+            0.03553
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            537,
+            596
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2164,
+            2403
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06273,
+            0.05195,
+            0.14583,
+            0.12583,
+            0.04749,
+            0.04245
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            597,
+            666
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2404,
+            2683
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06196,
+            0.05794,
+            0.12227,
+            0.12596,
+            0.05332,
+            0.05347
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            667,
+            739
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2684,
+            2975
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06959,
+            0.05103,
+            0.15492,
+            0.13992,
+            0.04296,
+            0.03482
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            740,
+            813
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2976,
+            3271
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.0668,
+            0.04774,
+            0.13403,
+            0.1234,
+            0.04542,
+            0.03929
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            814,
+            882
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3272,
+            3547
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.04746,
+            0.05653,
+            0.10148,
+            0.10841,
+            0.01642,
+            0.01942
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            51,
+            107
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            100,
+            327
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.13711,
+            0.04964,
+            0.22413,
+            0.10236,
+            0.05348,
+            0.04002
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            108,
+            166
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            328,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.12617,
+            0.05151,
+            0.20287,
+            0.10573,
+            0.04223,
+            0.03522
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            167,
+            236
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            843
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05437,
+            0.04836,
+            0.06497,
+            0.05172,
+            0.0436,
+            0.04924
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            237,
+            334
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            844,
+            1235
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        }
+      ]
+    },
+    "per_rep_identity": {
+      "fold_training_frames": {},
+      "metrics": {
+        "all_repetitions": 32,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9714285714285714,
+            "people": 2,
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "support": 17
+          },
+          "pass": {
+            "abstention_rate": 0.5,
+            "abstentions": 1,
+            "f1": 0.0,
+            "people": 1,
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 17
+          },
+          "pass": {
+            "fail": 1,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 8,
+            "unknown": 5
+          }
+        },
+        "coverage": 0.9473684210526316,
+        "false_corrections_per_minute_of_rated_control_intervals": 16.513761467889907,
+        "false_positive": 1,
+        "false_positive_rate": 0.5,
+        "known_control_seconds": 3.6333333333333333,
+        "known_reference": 19,
+        "macro_f1": 0.4857142857142857,
+        "rejected_known": 1,
+        "subjects": 3,
+        "unknown_reference": 13,
+        "wrong_pass": 0
+      },
+      "rows": [
+        {
+          "anchor_leg_mae": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 0.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            34,
+            79
+          ],
+          "longest_gap_ms": null,
+          "optical_frames": [
+            128,
+            311
+          ],
+          "per_rep_side": null,
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07666,
+            0.06451,
+            0.14575,
+            0.11998,
+            0.10741,
+            0.10695
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            80,
+            131
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            312,
+            519
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06575,
+            0.06845,
+            0.1218,
+            0.10295,
+            0.09547,
+            0.10294
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            132,
+            193
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            520,
+            767
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07665,
+            0.07252,
+            0.13833,
+            0.11545,
+            0.1106,
+            0.11631
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            194,
+            245
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            768,
+            975
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07206,
+            0.07532,
+            0.1099,
+            0.08846,
+            0.1078,
+            0.11063
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            246,
+            307
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            976,
+            1223
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08031,
+            0.06903,
+            0.15246,
+            0.13222,
+            0.11438,
+            0.11631
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            308,
+            356
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1224,
+            1419
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07065,
+            0.07836,
+            0.09521,
+            0.07441,
+            0.09527,
+            0.10421
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            357,
+            425
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1420,
+            1695
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08081,
+            0.07462,
+            0.14739,
+            0.12596,
+            0.11928,
+            0.12167
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            426,
+            476
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1696,
+            1899
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08244,
+            0.08403,
+            0.12481,
+            0.10333,
+            0.11762,
+            0.12203
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            477,
+            534
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1900,
+            2131
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.0754,
+            0.08211,
+            0.1138,
+            0.09277,
+            0.10767,
+            0.11477
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            535,
+            594
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2132,
+            2371
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07614,
+            0.08125,
+            0.11932,
+            0.09557,
+            0.109,
+            0.11329
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            595,
+            653
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2372,
+            2607
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07391,
+            0.07768,
+            0.10206,
+            0.08116,
+            0.10342,
+            0.10761
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            654,
+            719
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2608,
+            2871
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07945,
+            0.07616,
+            0.14402,
+            0.12752,
+            0.11645,
+            0.12328
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            720,
+            775
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2872,
+            3095
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07642,
+            0.07687,
+            0.13243,
+            0.10686,
+            0.1128,
+            0.1145
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            776,
+            836
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3096,
+            3339
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08674,
+            0.07692,
+            0.15134,
+            0.13163,
+            0.11795,
+            0.1181
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            837,
+            891
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3340,
+            3559
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03072,
+            0.04433,
+            0.1345,
+            0.14893,
+            0.03933,
+            0.03242
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            7,
+            59
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            44,
+            255
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.04379,
+            0.03835,
+            0.0579,
+            0.05317,
+            0.06709,
+            0.06453
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            60,
+            136
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            256,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02797,
+            0.02631,
+            0.02349,
+            0.0269,
+            0.05877,
+            0.04948
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            137,
+            205
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            839
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02559,
+            0.04531,
+            0.14193,
+            0.17051,
+            0.06028,
+            0.05152
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            206,
+            250
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            840,
+            1019
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03315,
+            0.03258,
+            0.04573,
+            0.0496,
+            0.05185,
+            0.04869
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            251,
+            329
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1020,
+            1335
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02244,
+            0.02307,
+            0.0283,
+            0.03122,
+            0.04768,
+            0.04507
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            330,
+            403
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1336,
+            1631
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.01691,
+            0.02073,
+            0.02145,
+            0.04865,
+            0.04459,
+            0.04101
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            404,
+            461
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1632,
+            1863
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02288,
+            0.02432,
+            0.01897,
+            0.02763,
+            0.03949,
+            0.04335
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            462,
+            536
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1864,
+            2163
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02466,
+            0.02155,
+            0.04111,
+            0.05317,
+            0.04939,
+            0.04853
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            537,
+            596
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2164,
+            2403
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02684,
+            0.02738,
+            0.0231,
+            0.0275,
+            0.04692,
+            0.04553
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            597,
+            666
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2404,
+            2683
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02538,
+            0.02991,
+            0.0244,
+            0.03798,
+            0.0494,
+            0.04141
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            667,
+            739
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2684,
+            2975
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03219,
+            0.02894,
+            0.01949,
+            0.02648,
+            0.05326,
+            0.05054
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            740,
+            813
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2976,
+            3271
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03003,
+            0.02491,
+            0.02028,
+            0.0242,
+            0.05563,
+            0.05376
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            814,
+            882
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3272,
+            3547
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03401,
+            0.04021,
+            0.11626,
+            0.11613,
+            0.07264,
+            0.07275
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            51,
+            107
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            100,
+            327
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09632,
+            0.03134,
+            0.2032,
+            0.11762,
+            0.03995,
+            0.04353
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            108,
+            166
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            328,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07762,
+            0.03434,
+            0.18464,
+            0.12166,
+            0.05037,
+            0.04876
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            167,
+            236
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            843
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.02852,
+            0.02357,
+            0.05845,
+            0.04623,
+            0.06559,
+            0.05847
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            237,
+            334
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            844,
+            1235
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        }
+      ]
+    },
+    "per_rep_ridge": {
+      "fold_training_frames": {
+        "02": {
+          "04": 876,
+          "08": 284
+        },
+        "04": {
+          "02": 812,
+          "08": 284
+        },
+        "08": {
+          "02": 812,
+          "04": 876
+        }
+      },
+      "metrics": {
+        "all_repetitions": 32,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9444444444444444,
+            "people": 2,
+            "precision": 0.8947368421052632,
+            "recall": 1.0,
+            "support": 17
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 17
+          },
+          "pass": {
+            "fail": 2
+          },
+          "unknown": {
+            "fail": 11,
+            "unknown": 2
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 33.027522935779814,
+        "false_positive": 2,
+        "false_positive_rate": 1.0,
+        "known_control_seconds": 3.6333333333333333,
+        "known_reference": 19,
+        "macro_f1": 0.4722222222222222,
+        "rejected_known": 0,
+        "subjects": 3,
+        "unknown_reference": 13,
+        "wrong_pass": 0
+      },
+      "rows": [
+        {
+          "anchor_leg_mae": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 0.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            34,
+            79
+          ],
+          "longest_gap_ms": null,
+          "optical_frames": [
+            128,
+            311
+          ],
+          "per_rep_side": null,
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10723,
+            0.09686,
+            0.1924,
+            0.14983,
+            0.07102,
+            0.07471
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            80,
+            131
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            312,
+            519
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09263,
+            0.09056,
+            0.16848,
+            0.14211,
+            0.05787,
+            0.06663
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            132,
+            193
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            520,
+            767
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10689,
+            0.09153,
+            0.18712,
+            0.14349,
+            0.06958,
+            0.07796
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            194,
+            245
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            768,
+            975
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09152,
+            0.08874,
+            0.15583,
+            0.12872,
+            0.06338,
+            0.06937
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "unknown",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            246,
+            307
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            976,
+            1223
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.11194,
+            0.10166,
+            0.20147,
+            0.15732,
+            0.07849,
+            0.08526
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            308,
+            356
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1224,
+            1419
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08142,
+            0.09198,
+            0.13384,
+            0.12013,
+            0.05142,
+            0.06164
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            357,
+            425
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1420,
+            1695
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10942,
+            0.1108,
+            0.18812,
+            0.16908,
+            0.08451,
+            0.09048
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            426,
+            476
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1696,
+            1899
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09778,
+            0.10753,
+            0.16091,
+            0.15022,
+            0.07746,
+            0.08538
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            477,
+            534
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1900,
+            2131
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09626,
+            0.09645,
+            0.15889,
+            0.12698,
+            0.06427,
+            0.07375
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            535,
+            594
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2132,
+            2371
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.09662,
+            0.10275,
+            0.16259,
+            0.1346,
+            0.06863,
+            0.07634
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            595,
+            653
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2372,
+            2607
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08658,
+            0.09306,
+            0.14341,
+            0.12459,
+            0.06084,
+            0.06689
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            654,
+            719
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2608,
+            2871
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10876,
+            0.10324,
+            0.18996,
+            0.16001,
+            0.08081,
+            0.09032
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            720,
+            775
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2872,
+            3095
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.10309,
+            0.10004,
+            0.17678,
+            0.14606,
+            0.07402,
+            0.07935
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            776,
+            836
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3096,
+            3339
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "unknown"
+        },
+        {
+          "anchor_leg_mae": [
+            0.11786,
+            0.10558,
+            0.19737,
+            0.16459,
+            0.08193,
+            0.08482
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "right_side",
+          "frames": [
+            837,
+            891
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3340,
+            3559
+          ],
+          "per_rep_side": "right_side",
+          "person": "02",
+          "truth": "pass"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05142,
+            0.07557,
+            0.07666,
+            0.10933,
+            0.0423,
+            0.04645
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            7,
+            59
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            44,
+            255
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.08165,
+            0.05669,
+            0.22293,
+            0.16573,
+            0.03212,
+            0.0282
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            60,
+            136
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            256,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06011,
+            0.05253,
+            0.16101,
+            0.12978,
+            0.04173,
+            0.03569
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            137,
+            205
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            839
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.03685,
+            0.07611,
+            0.07266,
+            0.13071,
+            0.02142,
+            0.02277
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            206,
+            250
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            840,
+            1019
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.07511,
+            0.06445,
+            0.1891,
+            0.16592,
+            0.05302,
+            0.04889
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            251,
+            329
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1020,
+            1335
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05872,
+            0.05062,
+            0.18176,
+            0.13871,
+            0.04122,
+            0.04055
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            330,
+            403
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1336,
+            1631
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.04294,
+            0.04139,
+            0.10111,
+            0.09165,
+            0.04425,
+            0.04348
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            404,
+            461
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1632,
+            1863
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.0692,
+            0.0516,
+            0.15962,
+            0.12943,
+            0.0513,
+            0.04725
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            462,
+            536
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            1864,
+            2163
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05215,
+            0.04101,
+            0.09514,
+            0.08428,
+            0.04105,
+            0.03533
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            537,
+            596
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2164,
+            2403
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.062,
+            0.05177,
+            0.14427,
+            0.12519,
+            0.04726,
+            0.04244
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            597,
+            666
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2404,
+            2683
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06132,
+            0.05796,
+            0.12077,
+            0.12548,
+            0.0531,
+            0.05341
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            667,
+            739
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2684,
+            2975
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06903,
+            0.05095,
+            0.15339,
+            0.13953,
+            0.04261,
+            0.03452
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            740,
+            813
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            2976,
+            3271
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.06623,
+            0.04777,
+            0.13251,
+            0.12314,
+            0.04516,
+            0.03918
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            814,
+            882
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            3272,
+            3547
+          ],
+          "per_rep_side": "left_side",
+          "person": "04",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.04754,
+            0.05801,
+            0.10218,
+            0.11014,
+            0.01586,
+            0.01976
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            51,
+            107
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            100,
+            327
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.13534,
+            0.04916,
+            0.22261,
+            0.1033,
+            0.05147,
+            0.03816
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            108,
+            166
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            328,
+            563
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.12523,
+            0.0517,
+            0.20247,
+            0.10677,
+            0.04097,
+            0.03407
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            167,
+            236
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            564,
+            843
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        },
+        {
+          "anchor_leg_mae": [
+            0.05554,
+            0.04998,
+            0.06684,
+            0.05435,
+            0.04382,
+            0.04945
+          ],
+          "bilateral_ms_by_anchor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "coverage": 1.0,
+          "decision": "fail",
+          "fixed_setup_side": "left_side",
+          "frames": [
+            237,
+            334
+          ],
+          "longest_gap_ms": 34.0,
+          "optical_frames": [
+            844,
+            1235
+          ],
+          "per_rep_side": "left_side",
+          "person": "08",
+          "truth": "fail"
+        }
+      ]
+    }
+  },
+  "plan_sha256": "bb682a727d745462ebeb906e99a2e6e9a74734d50d5b7ca74b46ad82def49663",
+  "segmentation_sha256": "5c79b0a534ded07e46c6bb964def206dc4f9f09143fbed0e4de15ea920516a9b"
+}
