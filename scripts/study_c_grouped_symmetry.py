@@ -64,6 +64,27 @@ def feature(xy, valid):
     return values.tolist()
 
 
+def capital_trials():
+    """Read the frozen, time-matched front-phone repetitions and their optical labels."""
+    initial = read(EVIDENCE / "dual_results.json")
+    later = read(EVIDENCE / "dual_error_screen.json")
+    for person, seconds in (("02", 30), ("04", 30), ("08", 12)):
+        rel = f"03_markerless_data/{person}/front/Squat.csv"
+        root = CACHE if seconds == 30 else CACHE / "first_12s"
+        lock = (
+            initial["source_prefixes"] if seconds == 30 else later["confirmation_sha"]
+        )[rel]
+        if sha256(root / rel) != lock["sha256"]:
+            raise ValueError("Front camera data changed")
+        points = camera(root / rel, person, seconds)
+        panel = initial if seconds == 30 else later["confirmation"]
+        for r in (r for r in panel["matched_reps"] if r["person"] == person):
+            a, b = r["camera_first"], r["camera_last"]
+            ref = consensus(v["verdict"] for v in r["reference"].values())
+            pred = consensus(v["verdict"] for v in r["resolutions"].values())
+            yield person, (a, b), points[a : b + 1], ref, pred
+
+
 def assemble():
     rows = []
 
@@ -97,32 +118,16 @@ def assemble():
             raw[:, :, :2] * IMAGE_SIZE,
             ok.all(axis=1),
         )
-    initial = read(EVIDENCE / "dual_results.json")
-    later = read(EVIDENCE / "dual_error_screen.json")
-    for person, seconds in (("02", 30), ("04", 30), ("08", 12)):
-        rel = f"03_markerless_data/{person}/front/Squat.csv"
-        root = CACHE if seconds == 30 else CACHE / "first_12s"
-        lock = (
-            initial["source_prefixes"] if seconds == 30 else later["confirmation_sha"]
-        )[rel]
-        if sha256(root / rel) != lock["sha256"]:
-            raise ValueError("Front camera data changed")
-        points = camera(root / rel, person, seconds)
-        panel = initial if seconds == 30 else later["confirmation"]
-        for r in (r for r in panel["matched_reps"] if r["person"] == person):
-            a, b = r["camera_first"], r["camera_last"]
-            raw = points[a : b + 1]
-            ref = consensus(v["verdict"] for v in r["reference"].values())
-            pred = consensus(v["verdict"] for v in r["resolutions"].values())
-            add(
-                "capital",
-                person,
-                [a, b],
-                ref,
-                pred,
-                raw[:, :, :2],
-                (raw[:, :, 2] >= 0.6).all(axis=1),
-            )
+    for person, (a, b), raw, ref, pred in capital_trials():
+        add(
+            "capital",
+            person,
+            [a, b],
+            ref,
+            pred,
+            raw[:, :, :2],
+            (raw[:, :, 2] >= 0.6).all(axis=1),
+        )
     order = read(EVIDENCE / "ui_reviewed.json")["selection"]["chosen"]
     for panel in ("reviewed", "confirmation"):
         old = read(EVIDENCE / f"ui_{panel}.json")

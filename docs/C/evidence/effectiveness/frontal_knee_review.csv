@@ -1,0 +1,10 @@
+recording,first,last,reference,first_camera_confirmation_frame,optical_confirmation_or_deepest_control_frame,note
+PM_113,211,360,pass,354,281,"At frame 354 both legs look close to extended. At 281 the hips are visibly lower and both projected knees are farther outward than the detector places them."
+PM_113,361,510,fail,384,509,"Both feet and knees are in frame at both times. The detector has a more level hip line than the projected skeleton at 509."
+PM_113,511,650,fail,514,514,"Both anchors are the same source frame. The camera and optical value identify opposite legs. Both shoes and knees are visible."
+PM_113,651,805,fail,668,799,"Both anchors show separated feet and an upright posture. On the image-right leg the two hip projections differ while each landmark set follows that same leg."
+PM_113,1046,1145,fail,1145,1140,"The two frames look very similar, both knees in frame. The cyan hips have a greater difference in height than the orange hips."
+PM_113,1146,1250,fail,1149,1149,"Identical source frame for both anchors. Markers appear on the same two legs, yet the computed more-flexed side differs."
+PM_113,1251,1360,fail,1257,1343,"Both anchors show near-standing posture. At 1343 the projected image-right hip is lower while the detector's hip heights look similar."
+PM_113,1361,1465,fail,1383,1450,"Both knees and shoes remain visible. At 1450 the projected image-right hip and the detector hip differ in their position."
+PM_118,30,130,pass,61,85,"Both knees are bent at 61, more so at 85. Both knees and shoes are visible. The two overlays follow the same legs."

@@ -121,6 +121,8 @@ def build(base=BASE):
     timed_fms = read(e / "fms_timed_depth.json")
     trunk_fms = read(e / "fms_trunk_frames.json")
     frame_transfer = read(e / "fms_trunk_nested.json")
+    four_cameras = read(e / "fms_four_rgb.json")
+    frontal_stance = read(e / "frontal_stance_geometry.json")
     posture = read(e / "fms_posture_features.json")
     optical_transfer = read(e / "vicon_angle_transfer.json")
     sym = read(e / "symmetry_fit.json")
@@ -228,7 +230,10 @@ def build(base=BASE):
         for r in continuous["rows"]
     ]
     metric = summarize(series)
-    if metric != continuous["metrics"] or metric != timing["metrics"]:
+    signed_timing = read(e / "frontal_knee_alignment.json")["rgb"]["methods"][
+        "image_legs"
+    ]
+    if any(metric != panel["metrics"] for panel in (continuous, timing, signed_timing)):
         raise ValueError(
             "Signed-angle and localization panels must refer to the same real recordings"
         )
@@ -240,6 +245,18 @@ def build(base=BASE):
         "person_resampled_metric": subject_interval(series),
         "localized_reference_errors": timing["localized_error_reps"],
         "detected_reference_errors": timing["detected_reference_errors"],
+        "localized_same_side_errors": signed_timing["same_side_overlap_reps"],
+        "sustained_same_side_errors": signed_timing["sustained_same_side_reps"],
+        "same_side_frames_on_detected_errors": signed_timing[
+            "same_side_frames_on_reference_errors"
+        ],
+        "opposite_side_frames_on_detected_errors": signed_timing[
+            "opposite_side_frames_on_detected_errors"
+        ],
+        "optical_active_frames_on_reference_errors": signed_timing[
+            "total_active_optical_frames_on_reference_errors"
+        ],
+        "signed_timing_source": "frontal_knee_alignment.json/rgb/methods/image_legs",
         "timing_source": "signed_gap_timing.json/methods/per_leg_rgb_to_rgb/panels/unaltered",
     }
     add(
@@ -380,6 +397,18 @@ def build(base=BASE):
                 },
             },
             "squat_symmetry_previous_rep_classifier": previous_symmetry,
+            "squat_symmetry_external_phones": {
+                "source": "frontal_stance_geometry.json/capital_phones",
+                "scope": "32 matched frontal phone squats. The three optical hip definitions agree on 25 normal episodes. Seven references are indeterminate.",
+                "models": {
+                    k: v["metrics"] for k, v in frontal_stance["capital_phones"].items()
+                },
+            },
+            "squat_symmetry_four_fms_cameras": {
+                "source": "fms_four_rgb.json",
+                "scope": "Four squats selected by the side depth device. The author clock pairs both devices. All four lack an agreed reference. Keep the single-device scores separate.",
+                "models_by_reference": four_cameras["metrics"],
+            },
             "squat_symmetry_vicon_training": {
                 "source": "vicon_angle_transfer.json",
                 "scope": "Calibrate from 76 Vicon trials; test the same 31 actual frontal RGB intervals. A correct error label also needs time overlap to count as localized.",

@@ -286,8 +286,11 @@
       "known_control_seconds": 34.86666666666667,
       "known_reference": 19,
       "localized_reference_errors": 4,
+      "localized_same_side_errors": 0,
       "macro_f1": 0.5803571428571428,
       "meets_numeric_target_in_this_panel": false,
+      "opposite_side_frames_on_detected_errors": 30,
+      "optical_active_frames_on_reference_errors": 80,
       "person_resampled_metric": {
         "percentile_95": [
           0.4666666666666667,
@@ -298,9 +301,12 @@
         "with_both_classes": 2129
       },
       "rejected_known": 8,
+      "same_side_frames_on_detected_errors": 0,
       "scope": "Real frontal RGB vs OptiTrack. Shared per-leg calibration on frames from other captured people, with the original physical cutoffs. All confirmed errors come from one subject. Retrospective research candidate.",
+      "signed_timing_source": "frontal_knee_alignment.json/rgb/methods/image_legs",
       "source": "continuous_symmetry.json/methods/rgb_to_rgb",
       "subjects": 3,
+      "sustained_same_side_errors": 0,
       "timing_source": "signed_gap_timing.json/methods/per_leg_rgb_to_rgb/panels/unaltered",
       "unknown_reference": 12,
       "wrong_pass": 0
@@ -2242,6 +2248,371 @@
       "primary_method": "fitted_band",
       "scope": "Prospective confirmation on one actual side image from each of 20 further people, rated by a certified FMS expert. No per-minute quantity or duration can be estimated from a still.",
       "source": "fms_confirmed_depth.json"
+    },
+    "squat_symmetry_external_phones": {
+      "models": {
+        "legs": {
+          "all_repetitions": 32,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.8,
+              "abstentions": 20,
+              "f1": 0.27586206896551724,
+              "people": 3,
+              "precision": 1.0,
+              "recall": 0.16,
+              "support": 25
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 1,
+              "pass": 4,
+              "unknown": 20
+            },
+            "unknown": {
+              "fail": 1,
+              "pass": 2,
+              "unknown": 4
+            }
+          },
+          "coverage": 0.19999999999999996,
+          "false_corrections_per_minute_of_rated_control_intervals": 1.1889035667107002,
+          "false_positive": 1,
+          "false_positive_rate": 0.04,
+          "known_control_seconds": 50.46666666666667,
+          "known_reference": 25,
+          "macro_f1": null,
+          "rejected_known": 20,
+          "subjects": 3,
+          "unknown_reference": 7,
+          "wrong_pass": 0
+        },
+        "stance": {
+          "all_repetitions": 32,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 25
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 25
+            },
+            "unknown": {
+              "pass": 7
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 50.46666666666667,
+          "known_reference": 25,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 3,
+          "unknown_reference": 7,
+          "wrong_pass": 0
+        }
+      },
+      "scope": "32 matched frontal phone squats. The three optical hip definitions agree on 25 normal episodes. Seven references are indeterminate.",
+      "source": "frontal_stance_geometry.json/capital_phones"
+    },
+    "squat_symmetry_four_fms_cameras": {
+      "models_by_reference": {
+        "both_device_known": {
+          "legs": {
+            "all_repetitions": 4,
+            "classes": {
+              "fail": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": null,
+                "recall": null,
+                "support": 0
+              },
+              "pass": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": null,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": {
+              "fail": {},
+              "pass": {},
+              "unknown": {
+                "pass": 1,
+                "unknown": 3
+              }
+            },
+            "coverage": null,
+            "false_corrections_per_minute_of_rated_control_intervals": null,
+            "false_positive": 0,
+            "false_positive_rate": null,
+            "known_control_seconds": 0,
+            "known_reference": 0,
+            "macro_f1": null,
+            "rejected_known": 0,
+            "subjects": 4,
+            "unknown_reference": 4,
+            "wrong_pass": 0
+          },
+          "stance": {
+            "all_repetitions": 4,
+            "classes": {
+              "fail": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": null,
+                "recall": null,
+                "support": 0
+              },
+              "pass": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": null,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": {
+              "fail": {},
+              "pass": {},
+              "unknown": {
+                "pass": 2,
+                "unknown": 2
+              }
+            },
+            "coverage": null,
+            "false_corrections_per_minute_of_rated_control_intervals": null,
+            "false_positive": 0,
+            "false_positive_rate": null,
+            "known_control_seconds": 0,
+            "known_reference": 0,
+            "macro_f1": null,
+            "rejected_known": 0,
+            "subjects": 4,
+            "unknown_reference": 4,
+            "wrong_pass": 0
+          }
+        },
+        "front_band": {
+          "legs": {
+            "all_repetitions": 4,
+            "classes": {
+              "fail": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": null,
+                "recall": null,
+                "support": 0
+              },
+              "pass": {
+                "abstention_rate": 0.5,
+                "abstentions": 1,
+                "f1": 0.6666666666666666,
+                "people": 2,
+                "precision": 1.0,
+                "recall": 0.5,
+                "support": 2
+              }
+            },
+            "confusion": {
+              "fail": {},
+              "pass": {
+                "pass": 1,
+                "unknown": 1
+              },
+              "unknown": {
+                "unknown": 2
+              }
+            },
+            "coverage": 0.5,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 3.9333220000000004,
+            "known_reference": 2,
+            "macro_f1": null,
+            "rejected_known": 1,
+            "subjects": 4,
+            "unknown_reference": 2,
+            "wrong_pass": 0
+          },
+          "stance": {
+            "all_repetitions": 4,
+            "classes": {
+              "fail": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": null,
+                "recall": null,
+                "support": 0
+              },
+              "pass": {
+                "abstention_rate": 0.5,
+                "abstentions": 1,
+                "f1": 0.6666666666666666,
+                "people": 2,
+                "precision": 1.0,
+                "recall": 0.5,
+                "support": 2
+              }
+            },
+            "confusion": {
+              "fail": {},
+              "pass": {
+                "pass": 1,
+                "unknown": 1
+              },
+              "unknown": {
+                "pass": 1,
+                "unknown": 1
+              }
+            },
+            "coverage": 0.5,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 3.9333220000000004,
+            "known_reference": 2,
+            "macro_f1": null,
+            "rejected_known": 1,
+            "subjects": 4,
+            "unknown_reference": 2,
+            "wrong_pass": 0
+          }
+        },
+        "side_band": {
+          "legs": {
+            "all_repetitions": 4,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.75,
+                "abstentions": 3,
+                "f1": 0.0,
+                "people": 4,
+                "precision": null,
+                "recall": 0.0,
+                "support": 4
+              },
+              "pass": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": 0.0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "pass": 1,
+                "unknown": 3
+              },
+              "pass": {},
+              "unknown": {}
+            },
+            "coverage": 0.25,
+            "false_corrections_per_minute_of_rated_control_intervals": null,
+            "false_positive": 0,
+            "false_positive_rate": null,
+            "known_control_seconds": 0,
+            "known_reference": 4,
+            "macro_f1": null,
+            "rejected_known": 3,
+            "subjects": 4,
+            "unknown_reference": 0,
+            "wrong_pass": 1
+          },
+          "stance": {
+            "all_repetitions": 4,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.5,
+                "abstentions": 2,
+                "f1": 0.0,
+                "people": 4,
+                "precision": null,
+                "recall": 0.0,
+                "support": 4
+              },
+              "pass": {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "f1": null,
+                "people": 0,
+                "precision": 0.0,
+                "recall": null,
+                "support": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "pass": 2,
+                "unknown": 2
+              },
+              "pass": {},
+              "unknown": {}
+            },
+            "coverage": 0.5,
+            "false_corrections_per_minute_of_rated_control_intervals": null,
+            "false_positive": 0,
+            "false_positive_rate": null,
+            "known_control_seconds": 0,
+            "known_reference": 4,
+            "macro_f1": null,
+            "rejected_known": 2,
+            "subjects": 4,
+            "unknown_reference": 0,
+            "wrong_pass": 2
+          }
+        }
+      },
+      "scope": "Four squats selected by the side depth device. The author clock pairs both devices. All four lack an agreed reference. Keep the single-device scores separate.",
+      "source": "fms_four_rgb.json"
     },
     "squat_symmetry_previous_rep_classifier": {
       "all_repetitions": 31,
