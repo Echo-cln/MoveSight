@@ -40,7 +40,7 @@ def heights(frames, side, size, rules):
     return smooth_supported(v[:, None])[:, 0]
 
 
-def decide(v, t, offset):
+def decide(v, t, offset, width=0.075):
     good, coverage, gap = temporal_support(v[:, None], t)
     if offset is None or coverage < 0.75 or gap is None or gap > 100:
         return "unknown"
@@ -48,10 +48,10 @@ def decide(v, t, offset):
     runs = np.split(ids, np.flatnonzero(np.diff(ids) > 1) + 1)
     if any(len(r) and t[r[-1]] - t[r[0]] >= 100 for r in runs):
         return "pass"
-    return "fail" if good.all() and (v > offset + 0.075).all() else "unknown"
+    return "fail" if good.all() and (v > offset + width).all() else "unknown"
 
 
-def run(fit, out):
+def run(fit, out, model=None):
     if out.exists():
         raise FileExistsError(out)
     expert = read(fit)
@@ -59,6 +59,21 @@ def run(fit, out):
         p > "s10" for p in expert["development_people"]
     ):
         raise ValueError("Incorrect external development group")
+    models = {
+        "unchanged": {"offset": 0.0, "width": 0.075},
+        "external_offset": {"offset": expert["calibrated_offset"], "width": 0.075},
+    }
+    source_people = expert["development_people"]
+    design = PLAN
+    if model is not None:
+        frozen = read(model)
+        design = ROOT / "configs/c_fms_depth_confirmation.json"
+        if frozen["development_sha256"] != sha256(fit) or frozen[
+            "registration_sha256"
+        ] != sha256(design):
+            raise ValueError("FMS calibration has different registered inputs")
+        models = frozen["models"]
+        source_people = frozen["people"]
     rules = load_config(ROOT / "configs/experimental_shoulder_travel.json").rules
     trials, sources = depth_trials(rules)
     rows = []
@@ -77,11 +92,8 @@ def run(fit, out):
                     heights(raw[a : b + 1], side, np.asarray(size), rules)
                     for size in sizes
                 ]
-                for method, offset in (
-                    ("unchanged", 0.0),
-                    ("external_offset", expert["calibrated_offset"]),
-                ):
-                    votes = [decide(v, r["t"], offset) for v in features]
+                for method, params in models.items():
+                    votes = [decide(v, r["t"], **params) for v in features]
                     predictions[mode + "_" + method] = (
                         consensus(votes) if votes else "unknown"
                     )
@@ -119,10 +131,14 @@ def run(fit, out):
     write_json(
         out,
         {
-            "plan_sha256": sha256(PLAN),
+            "plan_sha256": sha256(design),
             "expert_fit_sha256": sha256(fit),
-            "offset": expert["calibrated_offset"],
-            "training_people": expert["development_people"],
+            **(
+                {"offset": expert["calibrated_offset"]}
+                if model is None
+                else {"model_sha256": sha256(model), "models": models}
+            ),
+            "training_people": source_people,
             "capital_inputs": sources,
             "metrics": totals,
             "rows": rows,
@@ -136,5 +152,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fit", type=Path, default=EVIDENCE / "fms_expert_depth.json")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--model", type=Path, help="Fitted band from the initial 25 FMS participants"
+    )
     args = parser.parse_args()
-    run(args.fit, args.out)
+    run(args.fit, args.out, args.model)

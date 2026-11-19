@@ -1,0 +1,1963 @@
+{
+  "blocks": {
+    "first25_to_reviewed20": {
+      "metrics": {
+        "binary": {
+          "classes": {
+            "fail": {
+              "f1": 0.7368421052631579,
+              "fn_including_abstention": 2,
+              "fp": 3,
+              "n": 9,
+              "precision": 0.7,
+              "recall": 0.7777777777777778,
+              "tp": 7,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.5555555555555556,
+              "fn_including_abstention": 6,
+              "fp": 2,
+              "n": 11,
+              "precision": 0.7142857142857143,
+              "recall": 0.45454545454545453,
+              "tp": 5,
+              "unknown": 3
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 7,
+              "pass": 2
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 5,
+              "unknown": 3
+            },
+            "unknown": {}
+          },
+          "coverage": 0.85,
+          "known": 20,
+          "macro_f1": 0.6461988304093567
+        },
+        "geometry": {
+          "classes": {
+            "fail": {
+              "f1": 0.8,
+              "fn_including_abstention": 1,
+              "fp": 3,
+              "n": 9,
+              "precision": 0.7272727272727273,
+              "recall": 0.8888888888888888,
+              "tp": 8,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.6666666666666666,
+              "fn_including_abstention": 5,
+              "fp": 1,
+              "n": 11,
+              "precision": 0.8571428571428571,
+              "recall": 0.5454545454545454,
+              "tp": 6,
+              "unknown": 2
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 8,
+              "pass": 1
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 6,
+              "unknown": 2
+            },
+            "unknown": {}
+          },
+          "coverage": 0.9,
+          "known": 20,
+          "macro_f1": 0.7333333333333334
+        },
+        "ordinal": {
+          "classes": {
+            "fail": {
+              "f1": 0.8235294117647058,
+              "fn_including_abstention": 2,
+              "fp": 1,
+              "n": 9,
+              "precision": 0.875,
+              "recall": 0.7777777777777778,
+              "tp": 7,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.631578947368421,
+              "fn_including_abstention": 5,
+              "fp": 2,
+              "n": 11,
+              "precision": 0.75,
+              "recall": 0.5454545454545454,
+              "tp": 6,
+              "unknown": 4
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 7,
+              "pass": 2
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 6,
+              "unknown": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.8,
+          "known": 20,
+          "macro_f1": 0.7275541795665634
+        },
+        "raw_geometry": {
+          "classes": {
+            "fail": {
+              "f1": 0.8,
+              "fn_including_abstention": 1,
+              "fp": 3,
+              "n": 9,
+              "precision": 0.7272727272727273,
+              "recall": 0.8888888888888888,
+              "tp": 8,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 3,
+              "fp": 1,
+              "n": 11,
+              "precision": 0.8888888888888888,
+              "recall": 0.7272727272727273,
+              "tp": 8,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 8,
+              "pass": 1
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 8
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "known": 20,
+          "macro_f1": 0.8
+        }
+      },
+      "rows": [
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.19673216491749357,
+          "expert_hip_height": "Lower",
+          "features": [
+            -0.1476469694855457,
+            0.8084959445445467,
+            -0.7014238197267858,
+            0.2927285732536586,
+            0.1856751324776679
+          ],
+          "geometry": "pass",
+          "image": "side_s35_m01_20210526145711_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.04878754177039954,
+          "person": "s35",
+          "primary_height": -0.1476469694855457,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.939858578935108,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.3012517776073544,
+            0.8920808419561758,
+            -0.1621428389090961,
+            0.427959918905674,
+            0.11164991168150687
+          ],
+          "geometry": "fail",
+          "image": "side_s37_m01_20210526170324_e1_i0070_r0069.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.910120551841433,
+          "person": "s37",
+          "primary_height": 0.3012517776073544,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9885912571007537,
+          "expert_hip_height": "Equal",
+          "features": [
+            -0.0390682919166601,
+            0.8810033448689301,
+            -0.5071681327922749,
+            0.01767086078071855,
+            0.5757608413504702
+          ],
+          "geometry": "pass",
+          "image": "side_s38_m01_20210527151206_e1_i0135_r0134.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9329897479435115,
+          "person": "s38",
+          "primary_height": -0.0390682919166601,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.2754853197645567,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.25018032495506604,
+            0.7886812851668136,
+            -0.39793856139159267,
+            0.6883125794146088,
+            -0.1034506505564661
+          ],
+          "geometry": "fail",
+          "image": "side_s41_m01_20210527190948_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.1961384455019635,
+          "person": "s41",
+          "primary_height": 0.25018032495506604,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.017818495455884098,
+          "expert_hip_height": "Equal",
+          "features": [
+            -0.09098894683925522,
+            0.7312600803219963,
+            -0.7458059152282365,
+            0.3283446121943506,
+            -0.14049244364340388
+          ],
+          "geometry": "pass",
+          "image": "side_s42_m01_20210528151636_e1_i0115_r0114.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.006310446756938611,
+          "person": "s42",
+          "primary_height": -0.09098894683925522,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.23367264412186006,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.10321193925794273,
+            0.8889331851409784,
+            -0.3638421739275715,
+            0.5940625650588043,
+            -0.00036366248512155675
+          ],
+          "geometry": "pass",
+          "image": "side_s43_m01_20210528161143_e1_i0080_r0252.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.14030013500425986,
+          "person": "s43",
+          "primary_height": 0.10321193925794273,
+          "raw_geometry": "pass",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6288370847486531,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.27589191550124126,
+            0.7959393970136619,
+            -0.3622876024164023,
+            0.3883434827577459,
+            -0.07507487813692504
+          ],
+          "geometry": "fail",
+          "image": "side_s44_m01_20210528192105_e1_i0105_r0104.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.5085746000096102,
+          "person": "s44",
+          "primary_height": 0.27589191550124126,
+          "raw_geometry": "fail",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9997965808500919,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.7747019069939969,
+            0.8278069766673991,
+            0.28656017588327076,
+            0.10994375986617234,
+            -5.3004505437182955e-05
+          ],
+          "geometry": "fail",
+          "image": "side_s45_m01_20210528223342_e1_i0055_r0191.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9997048345116999,
+          "person": "s45",
+          "primary_height": 0.7747019069939969,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9999734863984366,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.9265355196468007,
+            0.8760185190823614,
+            0.6302259715738677,
+            -0.047131347690719146,
+            -0.08437031928437015
+          ],
+          "geometry": "fail",
+          "image": "side_s47_m01_20210529101022_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9999586603996612,
+          "person": "s47",
+          "primary_height": 0.9265355196468006,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Equal",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s48_m01_20210529105720_e1_i0125_r0124.jpg",
+          "inverted": true,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s48",
+          "primary_height": -0.8254833098312635,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9999673330929321,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.8043677983146047,
+            0.7894540229205583,
+            0.2703276112591568,
+            0.0014621187354223973,
+            0.11831069806799341
+          ],
+          "geometry": "fail",
+          "image": "side_s49_m01_20210529140455_e1_i0100_r0099.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9999572853689566,
+          "person": "s49",
+          "primary_height": 0.8043677983146047,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.005534891169428291,
+          "expert_hip_height": "Lower",
+          "features": [
+            -0.21394172741797013,
+            0.877438964442311,
+            -0.6563026070325005,
+            0.4507150322103788,
+            -0.08716612398803482
+          ],
+          "geometry": "pass",
+          "image": "side_s51_m01_20210529155542_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.0013972378713058731,
+          "person": "s51",
+          "primary_height": -0.21394172741797013,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6736730875957597,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.20208158419816746,
+            0.7521509024498114,
+            -0.4933992194823721,
+            0.36108580338471863,
+            0.029300574041439337
+          ],
+          "geometry": "fail",
+          "image": "side_s52_m01_20210529165435_e1_i0100_r0099.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.5433558729837741,
+          "person": "s52",
+          "primary_height": 0.20208158419816746,
+          "raw_geometry": "fail",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.27462159396418284,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.10578470083434735,
+            0.8846716585949246,
+            -0.37001397324360324,
+            0.5142947757970951,
+            -0.00466448837006942
+          ],
+          "geometry": "pass",
+          "image": "side_s53_m01_20210529185927_e1_i0065_r0064.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.16476279969778296,
+          "person": "s53",
+          "primary_height": 0.10578470083434735,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9966772756415675,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.5441111442620499,
+            0.8228079556169616,
+            -0.029128564987629314,
+            0.2722747154455252,
+            0.0805166511624659
+          ],
+          "geometry": "fail",
+          "image": "side_s54_m01_20210529193446_e1_i0150_r0149.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9953747932331353,
+          "person": "s54",
+          "primary_height": 0.5441111442620499,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.8517944084732114,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.3295680096376477,
+            0.7411557020245444,
+            -0.3895658101269065,
+            0.46265078211219535,
+            0.014823572466824655
+          ],
+          "geometry": "fail",
+          "image": "side_s57_m01_20210530105535_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.7961183470023202,
+          "person": "s57",
+          "primary_height": 0.3295680096376477,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6808685179995204,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.21884495456493666,
+            0.558413255231539,
+            -0.6872480962092441,
+            0.3155870311023057,
+            -0.015064515602207482
+          ],
+          "geometry": "fail",
+          "image": "side_s59_m01_20210530150500_e1_i0085_r0084.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.5839054608954087,
+          "person": "s59",
+          "primary_height": 0.21884495456493666,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Lower",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s60_m01_20210530154921_e1_i0080_r0079.jpg",
+          "inverted": true,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s60",
+          "primary_height": -0.5211556172763188,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.3575235055810072,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.030588095892917114,
+            0.7756866260994056,
+            -0.6070961668962942,
+            0.27619105245075315,
+            0.06518742597815935
+          ],
+          "geometry": "pass",
+          "image": "side_s61_m01_20210530162248_e1_i0070_r0069.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.17898632204269413,
+          "person": "s61",
+          "primary_height": 0.030588095892917114,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": 0.5317231869677151,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.1677334384761233,
+            0.9302512606978348,
+            -0.20569047379264832,
+            0.6053768190921369,
+            0.041041289829412235
+          ],
+          "geometry": "fail",
+          "image": "side_s62_m01_20210530201044_e1_i0155_r0154.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.4036660524878704,
+          "person": "s62",
+          "primary_height": 0.1677334384761233,
+          "raw_geometry": "fail",
+          "reference": "pass"
+        }
+      ]
+    },
+    "leave_person_out_45": {
+      "metrics": {
+        "binary": {
+          "classes": {
+            "fail": {
+              "f1": 0.75,
+              "fn_including_abstention": 5,
+              "fp": 3,
+              "n": 17,
+              "precision": 0.8,
+              "recall": 0.7058823529411765,
+              "tp": 12,
+              "unknown": 2
+            },
+            "pass": {
+              "f1": 0.76,
+              "fn_including_abstention": 9,
+              "fp": 3,
+              "n": 28,
+              "precision": 0.8636363636363636,
+              "recall": 0.6785714285714286,
+              "tp": 19,
+              "unknown": 6
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 12,
+              "pass": 3,
+              "unknown": 2
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 19,
+              "unknown": 6
+            },
+            "unknown": {}
+          },
+          "coverage": 0.8222222222222222,
+          "known": 45,
+          "macro_f1": 0.755
+        },
+        "geometry": {
+          "classes": {
+            "fail": {
+              "f1": 0.8235294117647058,
+              "fn_including_abstention": 3,
+              "fp": 3,
+              "n": 17,
+              "precision": 0.8235294117647058,
+              "recall": 0.8235294117647058,
+              "tp": 14,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 0.8235294117647058,
+              "fn_including_abstention": 7,
+              "fp": 2,
+              "n": 28,
+              "precision": 0.9130434782608695,
+              "recall": 0.75,
+              "tp": 21,
+              "unknown": 4
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 14,
+              "pass": 2,
+              "unknown": 1
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 21,
+              "unknown": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.8888888888888888,
+          "known": 45,
+          "macro_f1": 0.8235294117647058
+        },
+        "ordinal": {
+          "classes": {
+            "fail": {
+              "f1": 0.6923076923076923,
+              "fn_including_abstention": 8,
+              "fp": 0,
+              "n": 17,
+              "precision": 1.0,
+              "recall": 0.5294117647058824,
+              "tp": 9,
+              "unknown": 4
+            },
+            "pass": {
+              "f1": 0.8148148148148148,
+              "fn_including_abstention": 6,
+              "fp": 4,
+              "n": 28,
+              "precision": 0.8461538461538461,
+              "recall": 0.7857142857142857,
+              "tp": 22,
+              "unknown": 6
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 9,
+              "pass": 4,
+              "unknown": 4
+            },
+            "pass": {
+              "pass": 22,
+              "unknown": 6
+            },
+            "unknown": {}
+          },
+          "coverage": 0.7777777777777778,
+          "known": 45,
+          "macro_f1": 0.7535612535612535
+        },
+        "raw_geometry": {
+          "classes": {
+            "fail": {
+              "f1": 0.8235294117647058,
+              "fn_including_abstention": 3,
+              "fp": 3,
+              "n": 17,
+              "precision": 0.8235294117647058,
+              "recall": 0.8235294117647058,
+              "tp": 14,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.8727272727272727,
+              "fn_including_abstention": 4,
+              "fp": 3,
+              "n": 28,
+              "precision": 0.8888888888888888,
+              "recall": 0.8571428571428571,
+              "tp": 24,
+              "unknown": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 14,
+              "pass": 3
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 24,
+              "unknown": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 0.9777777777777777,
+          "known": 45,
+          "macro_f1": 0.8481283422459893
+        }
+      },
+      "rows": [
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Higher",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s01_m01_20210522141331_e1_i0105_r0104.jpg",
+          "inverted": true,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s01",
+          "primary_height": -0.8970213541514966,
+          "raw_geometry": "pass",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.2229946945422493,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.11223315830407982,
+            0.8135062589116654,
+            -0.4865794527798065,
+            0.45236867640847866,
+            -0.09202919918911062
+          ],
+          "geometry": "pass",
+          "image": "side_s02_m01_20210522152056_e1_i0115_r0114.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.1246380029305132,
+          "person": "s02",
+          "primary_height": 0.11223315830407982,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.17362513731740514,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.056341105909842856,
+            0.6651463939025115,
+            -0.7080518016313908,
+            0.33102860669823875,
+            -0.09161228434714626
+          ],
+          "geometry": "pass",
+          "image": "side_s03_m01_20210522162053_e1_i0085_r0084.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.08820689337434895,
+          "person": "s03",
+          "primary_height": 0.056341105909842856,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.23189117006710502,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.14506308091885156,
+            0.7619521866121416,
+            -0.5302517480207416,
+            0.3379511857426626,
+            -0.10599043709866189
+          ],
+          "geometry": "pass",
+          "image": "side_s05_m01_20210523083706_e1_i0160_r0159.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.1335994964462806,
+          "person": "s05",
+          "primary_height": 0.14506308091885156,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": 0.5071101678919421,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.15867510968861226,
+            0.9421920266560717,
+            -0.18132588426764007,
+            0.566316411235622,
+            0.105581465736338
+          ],
+          "geometry": "fail",
+          "image": "side_s08_m01_20210523135253_e1_i0120_r0119.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.37710933260094615,
+          "person": "s08",
+          "primary_height": 0.15867510968861226,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.2393758194666804,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.06431304476425573,
+            0.6465058524495961,
+            -0.7197508719932284,
+            0.32226934988371736,
+            -0.04151829175739708
+          ],
+          "geometry": "pass",
+          "image": "side_s09_m01_20210523144931_e1_i0085_r0084.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.13609137002025273,
+          "person": "s09",
+          "primary_height": 0.06431304476425573,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Lower",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s10_m01_20210523160146_e1_i0200_r0199.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s10",
+          "primary_height": null,
+          "raw_geometry": "unknown",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.060280696102680165,
+          "expert_hip_height": "Lower",
+          "features": [
+            -0.12542660250043483,
+            0.8865093553897342,
+            -0.5702484534239382,
+            0.5905741661433461,
+            0.00217372977399518
+          ],
+          "geometry": "pass",
+          "image": "side_s11_m01_20210523173108_e1_i0075_r0138.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.01928108762933495,
+          "person": "s11",
+          "primary_height": -0.12542660250043483,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.40959031937136214,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.1487983977376812,
+            0.8445527877243364,
+            -0.40384308555541765,
+            0.3876630390123966,
+            0.08261098044433218
+          ],
+          "geometry": "pass",
+          "image": "side_s12_m01_20210523182748_e1_i0065_r0064.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.28047503988951583,
+          "person": "s12",
+          "primary_height": 0.1487983977376812,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.11354006162375696,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.03046291215498384,
+            0.8453293631130121,
+            -0.5082463740672335,
+            0.4530361608546567,
+            -0.07554534515636101
+          ],
+          "geometry": "pass",
+          "image": "side_s13_m01_20210523191035_e1_i0125_r0124.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.04877530523516772,
+          "person": "s13",
+          "primary_height": 0.03046291215498384,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.2661286290863246,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.03255200250225135,
+            0.9149561006243503,
+            -0.3735558650768569,
+            0.5328713457468385,
+            0.08678557252694974
+          ],
+          "geometry": "pass",
+          "image": "side_s14_m01_20210523200528_e1_i0100_r0099.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.15818262194141366,
+          "person": "s14",
+          "primary_height": 0.03255200250225135,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6542465748392939,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.2602627204728288,
+            0.8346810396130788,
+            -0.31451782733259576,
+            0.3882302450793157,
+            0.0898584219201856
+          ],
+          "geometry": "fail",
+          "image": "side_s15_m01_20210524080259_e1_i0165_r0164.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.5487588907462855,
+          "person": "s15",
+          "primary_height": 0.2602627204728288,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.040297201269083094,
+          "expert_hip_height": "Equal",
+          "features": [
+            -0.07779339193027826,
+            0.7826919089653145,
+            -0.6814113795410423,
+            0.4459782681599159,
+            -0.1337430606179686
+          ],
+          "geometry": "pass",
+          "image": "side_s16_m01_20210524090146_e1_i0115_r0114.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.009950166861162558,
+          "person": "s16",
+          "primary_height": -0.07779339193027826,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.993317393116602,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.6286946277293812,
+            0.36687898225294563,
+            -0.49277071081098245,
+            0.15472503562356232,
+            -0.09246338160821967
+          ],
+          "geometry": "fail",
+          "image": "side_s20_m01_20210524161038_e1_i0075_r0074.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9941901911692416,
+          "person": "s20",
+          "primary_height": 0.6286946277293812,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Lower",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s21_m01_20210524165748_e1_i0120_r0119.jpg",
+          "inverted": true,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s21",
+          "primary_height": -0.5879212679324061,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.34344551275300583,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.08348373852310377,
+            0.8229069222791161,
+            -0.4974934325493129,
+            0.517105290825531,
+            0.041382473705699946
+          ],
+          "geometry": "pass",
+          "image": "side_s22_m01_20210524190647_e1_i0105_r0104.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.22091809835415935,
+          "person": "s22",
+          "primary_height": 0.08348373852310377,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.39724100390023276,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.13970310055759724,
+            0.750359572439273,
+            -0.5497198977103674,
+            0.44536246982914396,
+            -0.014151923288582958
+          ],
+          "geometry": "pass",
+          "image": "side_s23_m01_20210525080828_e1_i0105_r0104.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.26937942835308315,
+          "person": "s23",
+          "primary_height": 0.13970310055759722,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.7558309101260028,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.2881231556496653,
+            0.8417624148672646,
+            -0.27442377223188164,
+            0.27115271322846346,
+            0.24863888559970745
+          ],
+          "geometry": "fail",
+          "image": "side_s24_m01_20210525091115_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.6721989966739945,
+          "person": "s24",
+          "primary_height": 0.2881231556496653,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.41471637556055274,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.13546527914173329,
+            0.6781043007268377,
+            -0.6363312516156573,
+            0.45253099309290784,
+            -0.07577093773175055
+          ],
+          "geometry": "pass",
+          "image": "side_s25_m01_20210525100908_e1_i0110_r0109.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.27623282660146425,
+          "person": "s25",
+          "primary_height": 0.13546527914173329,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.03628769512143526,
+          "expert_hip_height": "Lower",
+          "features": [
+            -0.11562553967683167,
+            0.8486133146859361,
+            -0.6235868617929619,
+            0.38881003908127365,
+            0.008098459799907852
+          ],
+          "geometry": "pass",
+          "image": "side_s26_m01_20210525140302_e1_i0120_r0119.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.01158163806773052,
+          "person": "s26",
+          "primary_height": -0.11562553967683167,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.4138172889785807,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.1651275887473149,
+            0.643816918247119,
+            -0.6483634139689366,
+            0.3193254447078489,
+            0.012213811325484032
+          ],
+          "geometry": "fail",
+          "image": "side_s27_m01_20210525150123_e1_i0120_r0119.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.30301429460604584,
+          "person": "s27",
+          "primary_height": 0.1651275887473149,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.22827905238404167,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.016706895405794214,
+            0.6661907437722605,
+            -0.7345473298127331,
+            0.44329991436819327,
+            -0.03783177835940595
+          ],
+          "geometry": "pass",
+          "image": "side_s29_m01_20210525170720_e1_i0150_r0149.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.11342557506366122,
+          "person": "s29",
+          "primary_height": 0.016706895405794214,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": 0.45492192860879577,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.14024241384657432,
+            0.772747125569973,
+            -0.5200693390336203,
+            0.4365145132787982,
+            0.05499396254685386
+          ],
+          "geometry": "pass",
+          "image": "side_s30_m01_20210525193737_e1_i0105_r0104.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.32890168516456314,
+          "person": "s30",
+          "primary_height": 0.14024241384657432,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.866032986782171,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.3544029569774264,
+            0.8890269123891585,
+            -0.11306309415454831,
+            0.6394003770762735,
+            -0.018235874490383264
+          ],
+          "geometry": "fail",
+          "image": "side_s33_m01_20210526095452_e1_i0085_r0084.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.8090553058374256,
+          "person": "s33",
+          "primary_height": 0.3544029569774264,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.3363781741677746,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.12783094517736854,
+            0.6521840855717751,
+            -0.6684721708905602,
+            0.32577708139441475,
+            0.02488805025010017
+          ],
+          "geometry": "pass",
+          "image": "side_s34_m01_20210526140932_e1_i0115_r0114.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.2268338090613132,
+          "person": "s34",
+          "primary_height": 0.12783094517736854,
+          "raw_geometry": "pass",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.05366485272837096,
+          "expert_hip_height": "Lower",
+          "features": [
+            -0.1476469694855457,
+            0.8084959445445467,
+            -0.7014238197267858,
+            0.2927285732536586,
+            0.1856751324776679
+          ],
+          "geometry": "pass",
+          "image": "side_s35_m01_20210526145711_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.01935818588160193,
+          "person": "s35",
+          "primary_height": -0.1476469694855457,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.7632550057320612,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.3012517776073544,
+            0.8920808419561758,
+            -0.1621428389090961,
+            0.427959918905674,
+            0.11164991168150687
+          ],
+          "geometry": "fail",
+          "image": "side_s37_m01_20210526170324_e1_i0070_r0069.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.6659796488926232,
+          "person": "s37",
+          "primary_height": 0.3012517776073544,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.7410075727570306,
+          "expert_hip_height": "Equal",
+          "features": [
+            -0.0390682919166601,
+            0.8810033448689301,
+            -0.5071681327922749,
+            0.01767086078071855,
+            0.5757608413504702
+          ],
+          "geometry": "pass",
+          "image": "side_s38_m01_20210527151206_e1_i0135_r0134.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.20376799421741462,
+          "person": "s38",
+          "primary_height": -0.0390682919166601,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6504258616229421,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.25018032495506604,
+            0.7886812851668136,
+            -0.39793856139159267,
+            0.6883125794146088,
+            -0.1034506505564661
+          ],
+          "geometry": "fail",
+          "image": "side_s41_m01_20210527190948_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.544049503871312,
+          "person": "s41",
+          "primary_height": 0.25018032495506604,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.028859592691452107,
+          "expert_hip_height": "Equal",
+          "features": [
+            -0.09098894683925522,
+            0.7312600803219963,
+            -0.7458059152282365,
+            0.3283446121943506,
+            -0.14049244364340388
+          ],
+          "geometry": "pass",
+          "image": "side_s42_m01_20210528151636_e1_i0115_r0114.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.006352246668974561,
+          "person": "s42",
+          "primary_height": -0.09098894683925522,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.2723204712111106,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.10321193925794273,
+            0.8889331851409784,
+            -0.3638421739275715,
+            0.5940625650588043,
+            -0.00036366248512155675
+          ],
+          "geometry": "pass",
+          "image": "side_s43_m01_20210528161143_e1_i0080_r0252.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.16502615392652425,
+          "person": "s43",
+          "primary_height": 0.10321193925794273,
+          "raw_geometry": "pass",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6034043101453042,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.27589191550124126,
+            0.7959393970136619,
+            -0.3622876024164023,
+            0.3883434827577459,
+            -0.07507487813692504
+          ],
+          "geometry": "fail",
+          "image": "side_s44_m01_20210528192105_e1_i0105_r0104.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.4788660914398928,
+          "person": "s44",
+          "primary_height": 0.27589191550124126,
+          "raw_geometry": "fail",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9926875234702386,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.7747019069939969,
+            0.8278069766673991,
+            0.28656017588327076,
+            0.10994375986617234,
+            -5.3004505437182955e-05
+          ],
+          "geometry": "fail",
+          "image": "side_s45_m01_20210528223342_e1_i0055_r0191.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.976000974221207,
+          "person": "s45",
+          "primary_height": 0.7747019069939969,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.997671507537376,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.9265355196468007,
+            0.8760185190823614,
+            0.6302259715738677,
+            -0.047131347690719146,
+            -0.08437031928437015
+          ],
+          "geometry": "fail",
+          "image": "side_s47_m01_20210529101022_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9823420619128461,
+          "person": "s47",
+          "primary_height": 0.9265355196468006,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Equal",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s48_m01_20210529105720_e1_i0125_r0124.jpg",
+          "inverted": true,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s48",
+          "primary_height": -0.8254833098312635,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9961944870702234,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.8043677983146047,
+            0.7894540229205583,
+            0.2703276112591568,
+            0.0014621187354223973,
+            0.11831069806799341
+          ],
+          "geometry": "fail",
+          "image": "side_s49_m01_20210529140455_e1_i0100_r0099.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9886955011278735,
+          "person": "s49",
+          "primary_height": 0.8043677983146047,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.010326630313905016,
+          "expert_hip_height": "Lower",
+          "features": [
+            -0.21394172741797013,
+            0.877438964442311,
+            -0.6563026070325005,
+            0.4507150322103788,
+            -0.08716612398803482
+          ],
+          "geometry": "pass",
+          "image": "side_s51_m01_20210529155542_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.002231585485794081,
+          "person": "s51",
+          "primary_height": -0.21394172741797013,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": 0.5228134411010766,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.20208158419816746,
+            0.7521509024498114,
+            -0.4933992194823721,
+            0.36108580338471863,
+            0.029300574041439337
+          ],
+          "geometry": "fail",
+          "image": "side_s52_m01_20210529165435_e1_i0100_r0099.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.40820075860680466,
+          "person": "s52",
+          "primary_height": 0.20208158419816746,
+          "raw_geometry": "fail",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.3053930865067531,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.10578470083434735,
+            0.8846716585949246,
+            -0.37001397324360324,
+            0.5142947757970951,
+            -0.00466448837006942
+          ],
+          "geometry": "pass",
+          "image": "side_s53_m01_20210529185927_e1_i0065_r0064.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.18081513468457372,
+          "person": "s53",
+          "primary_height": 0.10578470083434735,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.9589132157063686,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.5441111442620499,
+            0.8228079556169616,
+            -0.029128564987629314,
+            0.2722747154455252,
+            0.0805166511624659
+          ],
+          "geometry": "fail",
+          "image": "side_s54_m01_20210529193446_e1_i0150_r0149.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.9256087357878368,
+          "person": "s54",
+          "primary_height": 0.5441111442620499,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.825334106164,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.3295680096376477,
+            0.7411557020245444,
+            -0.3895658101269065,
+            0.46265078211219535,
+            0.014823572466824655
+          ],
+          "geometry": "fail",
+          "image": "side_s57_m01_20210530105535_e1_i0095_r0094.jpg",
+          "inverted": false,
+          "ordinal": "fail",
+          "ordinal_error_probability": 0.7773149361174152,
+          "person": "s57",
+          "primary_height": 0.3295680096376477,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.5825775359242393,
+          "expert_hip_height": "Higher",
+          "features": [
+            0.21884495456493666,
+            0.558413255231539,
+            -0.6872480962092441,
+            0.3155870311023057,
+            -0.015064515602207482
+          ],
+          "geometry": "fail",
+          "image": "side_s59_m01_20210530150500_e1_i0085_r0084.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.48999653290651346,
+          "person": "s59",
+          "primary_height": 0.21884495456493666,
+          "raw_geometry": "fail",
+          "reference": "fail"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "unknown",
+          "binary_error_probability": null,
+          "expert_hip_height": "Lower",
+          "features": null,
+          "geometry": "unknown",
+          "image": "side_s60_m01_20210530154921_e1_i0080_r0079.jpg",
+          "inverted": true,
+          "ordinal": "unknown",
+          "ordinal_error_probability": null,
+          "person": "s60",
+          "primary_height": -0.5211556172763188,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "pass",
+          "binary_error_probability": 0.14735977960313962,
+          "expert_hip_height": "Lower",
+          "features": [
+            0.030588095892917114,
+            0.7756866260994056,
+            -0.6070961668962942,
+            0.27619105245075315,
+            0.06518742597815935
+          ],
+          "geometry": "pass",
+          "image": "side_s61_m01_20210530162248_e1_i0070_r0069.jpg",
+          "inverted": false,
+          "ordinal": "pass",
+          "ordinal_error_probability": 0.07643946276801393,
+          "person": "s61",
+          "primary_height": 0.030588095892917114,
+          "raw_geometry": "pass",
+          "reference": "pass"
+        },
+        {
+          "band": {
+            "offset": 0.15,
+            "width": 0.0
+          },
+          "binary": "fail",
+          "binary_error_probability": 0.6296618502711333,
+          "expert_hip_height": "Equal",
+          "features": [
+            0.1677334384761233,
+            0.9302512606978348,
+            -0.20569047379264832,
+            0.6053768190921369,
+            0.041041289829412235
+          ],
+          "geometry": "fail",
+          "image": "side_s62_m01_20210530201044_e1_i0155_r0154.jpg",
+          "inverted": false,
+          "ordinal": "unknown",
+          "ordinal_error_probability": 0.5311522982743397,
+          "person": "s62",
+          "primary_height": 0.1677334384761233,
+          "raw_geometry": "fail",
+          "reference": "pass"
+        }
+      ]
+    }
+  },
+  "development_people": [
+    "s01",
+    "s02",
+    "s03",
+    "s05",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s29",
+    "s30",
+    "s33",
+    "s34"
+  ],
+  "frozen_band_sha256": "9e7fd9b7c6c21f5675c4acf14871637a6113e3dc9f9d57cded898defec396b74",
+  "original_confirmation_people": [
+    "s35",
+    "s37",
+    "s38",
+    "s41",
+    "s42",
+    "s43",
+    "s44",
+    "s45",
+    "s47",
+    "s48",
+    "s49",
+    "s51",
+    "s52",
+    "s53",
+    "s54",
+    "s57",
+    "s59",
+    "s60",
+    "s61",
+    "s62"
+  ],
+  "plan_sha256": "f51e0fc28077d8c0e4d77fbb5e1a0a0d5012ea89d4a35a38cb02975106367c67"
+}

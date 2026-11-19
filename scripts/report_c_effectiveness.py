@@ -118,6 +118,8 @@ def build(base=BASE):
     torso = read(e / "knee_torso.json")["torso"]["ui_native_pitch"]
     scan_replay = read(e / "move4d_public_torso.json")
     external_hips = read(e / "external_floor_hips.json")
+    posture = read(e / "fms_posture_features.json")
+    optical_transfer = read(e / "vicon_angle_transfer.json")
     sym = read(e / "symmetry_fit.json")
     durations = {}
     for panel in ("reviewed", "confirmation"):
@@ -150,7 +152,7 @@ def build(base=BASE):
         }
 
     add(
-        "squat_depth",
+        "previous_squat_depth",
         [
             (
                 r["truth"],
@@ -164,6 +166,33 @@ def build(base=BASE):
         "thigh_transfer.json/capital_phone",
         "Original side smartphone, consensus of three optical hip definitions; parallel thigh depth target.",
     )
+    previous_depth = items.pop("previous_squat_depth")
+    transfer = read(e / "fms_confirm_to_capital.json")
+    public = read(e / "expert_depth_public.json")
+    series = []
+    for r, q in zip(transfer["rows"], public["rows"], strict=True):
+        pred = r["predictions"]["per_rep_fitted_band"]
+        if (r["person"], r["frames"], r["truth"], pred) != (
+            q["person"],
+            q["frames"],
+            q["truth"],
+            q["measurements"]["per_rep"]["decision"],
+        ):
+            raise ValueError("Public depth replay differs from held-source predictions")
+        series.append(
+            (r["truth"], pred, (r["frames"][1] - r["frames"][0]) / 30, r["person"])
+        )
+    m = summarize(series)
+    if m != transfer["metrics"]["per_rep_fitted_band"]:
+        raise ValueError("Optical depth report does not rebuild")
+    items["squat_depth"] = {
+        **m,
+        "source": "fms_confirm_to_capital.json/metrics/per_rep_fitted_band",
+        "scope": "Original side phone vs independent optical parallel depth. The offset was fitted only on FMS expert keyframes. Both confirmed parallel trials belong to subject 02. Fresh FMS subjects separately scored below the research target.",
+        "meets_numeric_target_in_this_panel": m["macro_f1"] >= TARGET,
+        "person_resampled_metric": subject_interval(series),
+    }
+    keyframes = read(e / "fms_confirmed_depth.json")
     add(
         "squat_knee_alignment",
         [
@@ -307,7 +336,40 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "squat_depth_previous_unadjusted_height": previous_depth,
+            "squat_depth_unseen_expert_keyframes": {
+                "source": "fms_confirmed_depth.json",
+                "scope": "Prospective confirmation on one actual side image from each of 20 further people, rated by a certified FMS expert. No per-minute quantity or duration can be estimated from a still.",
+                "primary_method": keyframes["primary_method"],
+                "methods": keyframes["metrics"],
+                "meets_numeric_target_in_this_panel": keyframes["metrics"][
+                    keyframes["primary_method"]
+                ]["macro_f1"]
+                >= TARGET,
+            },
+            "squat_depth_reviewed_expert_keyframes": {
+                "source": "fms_posture_features.json",
+                "scope": "Retrospective after reviewing the 20-person confirmation. Geometry rejects corroborated inverted poses. Raw geometry omits the inversion check. The 45-person comparison refits the band on each training fold.",
+                "blocks": {
+                    name: block["metrics"] for name, block in posture["blocks"].items()
+                },
+            },
             "squat_symmetry_previous_rep_classifier": previous_symmetry,
+            "squat_symmetry_vicon_training": {
+                "source": "vicon_angle_transfer.json",
+                "scope": "Calibrate from 76 Vicon trials; test the same 31 actual frontal RGB intervals. A correct error label also needs time overlap to count as localized.",
+                "blocks": {
+                    name: {
+                        k: m[k]
+                        for k in (
+                            "metrics",
+                            "detected_reference_errors",
+                            "localized_error_reps",
+                        )
+                    }
+                    for name, m in optical_transfer["methods"].items()
+                },
+            },
             "pushup_trunk_external_fallback": {
                 "source": "external_floor_hips.json",
                 "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",

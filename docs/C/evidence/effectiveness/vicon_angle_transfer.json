@@ -1,0 +1,2407 @@
+{
+  "methods": {
+    "vicon_and_other_rgb": {
+      "detected_reference_errors": 5,
+      "localized_error_reps": 0,
+      "metrics": {
+        "all_repetitions": 31,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.2857142857142857,
+            "abstentions": 2,
+            "f1": 0.625,
+            "people": 1,
+            "precision": 0.5555555555555556,
+            "recall": 0.7142857142857143,
+            "support": 7
+          },
+          "pass": {
+            "abstention_rate": 0.5,
+            "abstentions": 6,
+            "f1": 0.2857142857142857,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "support": 12
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5,
+            "unknown": 2
+          },
+          "pass": {
+            "fail": 4,
+            "pass": 2,
+            "unknown": 6
+          },
+          "unknown": {
+            "fail": 1,
+            "pass": 2,
+            "unknown": 9
+          }
+        },
+        "coverage": 0.5789473684210527,
+        "false_corrections_per_minute_of_rated_control_intervals": 6.8833652007648185,
+        "false_positive": 4,
+        "false_positive_rate": 0.3333333333333333,
+        "known_control_seconds": 34.86666666666667,
+        "known_reference": 19,
+        "macro_f1": 0.45535714285714285,
+        "rejected_known": 8,
+        "subjects": 3,
+        "unknown_reference": 12,
+        "wrong_pass": 0
+      },
+      "offset_ms_for_detected": [
+        -3900,
+        -2766,
+        -1433,
+        -1234,
+        2100
+      ],
+      "rows": [
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            130,
+            200
+          ],
+          "leg_mae_deg": [
+            14.18888,
+            9.36824
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 6.2829,
+          "truth": "unknown"
+        },
+        {
+          "decision": "pass",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            201,
+            280
+          ],
+          "leg_mae_deg": [
+            13.89479,
+            8.69551
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 5.81219,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            281,
+            370
+          ],
+          "leg_mae_deg": [
+            11.98371,
+            3.5942
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 8.97473,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            371,
+            450
+          ],
+          "leg_mae_deg": [
+            15.11739,
+            8.36104
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 7.41035,
+          "truth": "unknown"
+        },
+        {
+          "decision": "pass",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            451,
+            530
+          ],
+          "leg_mae_deg": [
+            16.31028,
+            10.19511
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 7.0486,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            630,
+            745
+          ],
+          "leg_mae_deg": [
+            10.90138,
+            7.85038
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 3.72486,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            746,
+            840
+          ],
+          "leg_mae_deg": [
+            12.10931,
+            7.65418
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 5.30683,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            841,
+            940
+          ],
+          "leg_mae_deg": [
+            11.84488,
+            7.41061
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 5.43233,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            941,
+            1030
+          ],
+          "leg_mae_deg": [
+            13.82019,
+            8.28963
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 5.707,
+          "truth": "unknown"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1031,
+            1120
+          ],
+          "leg_mae_deg": [
+            13.99552,
+            7.50499
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [
+            [
+              37167,
+              37267,
+              37333
+            ]
+          ],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 7.68154,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            95,
+            210
+          ],
+          "leg_mae_deg": [
+            10.07096,
+            12.22228
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 3.8196,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            211,
+            360
+          ],
+          "leg_mae_deg": [
+            8.98885,
+            10.39846
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 3.19701,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": -3900,
+          "frames": [
+            361,
+            510
+          ],
+          "leg_mae_deg": [
+            12.14747,
+            10.54538
+          ],
+          "optical_runs_ms": [
+            [
+              16867,
+              16967,
+              17000
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              12967,
+              13067,
+              13100
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 7.92677,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            511,
+            650
+          ],
+          "leg_mae_deg": [
+            16.25529,
+            11.70522
+          ],
+          "optical_runs_ms": [
+            [
+              17033,
+              17133,
+              17300
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 12.66932,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": -2766,
+          "frames": [
+            651,
+            805
+          ],
+          "leg_mae_deg": [
+            15.86187,
+            10.50269
+          ],
+          "optical_runs_ms": [
+            [
+              26533,
+              26633,
+              26833
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              23767,
+              23867,
+              24033
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 10.41482,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            955,
+            1045
+          ],
+          "leg_mae_deg": [
+            12.4105,
+            12.44381
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 6.97143,
+          "truth": "unknown"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": -1433,
+          "frames": [
+            1046,
+            1145
+          ],
+          "leg_mae_deg": [
+            13.97628,
+            12.49777
+          ],
+          "optical_runs_ms": [
+            [
+              37900,
+              38000,
+              38167
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              36467,
+              36567,
+              36667
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 8.32947,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": 2100,
+          "frames": [
+            1146,
+            1250
+          ],
+          "leg_mae_deg": [
+            25.59819,
+            17.44958
+          ],
+          "optical_runs_ms": [
+            [
+              38200,
+              38300,
+              38567
+            ],
+            [
+              41300,
+              41400,
+              41667
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              40300,
+              40400,
+              40433
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 11.09254,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": -1234,
+          "frames": [
+            1251,
+            1360
+          ],
+          "leg_mae_deg": [
+            25.42356,
+            16.8483
+          ],
+          "optical_runs_ms": [
+            [
+              44667,
+              44767,
+              45067
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              43433,
+              43533,
+              43633
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 13.86203,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1361,
+            1465
+          ],
+          "leg_mae_deg": [
+            25.44144,
+            14.38959
+          ],
+          "optical_runs_ms": [
+            [
+              48233,
+              48333,
+              48533
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 12.76151,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            30,
+            130
+          ],
+          "leg_mae_deg": [
+            12.89466,
+            21.21152
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              3500,
+              3600,
+              3633
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 8.32062,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            131,
+            205
+          ],
+          "leg_mae_deg": [
+            12.65708,
+            18.93413
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              6100,
+              6200,
+              6200
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 6.53076,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            206,
+            290
+          ],
+          "leg_mae_deg": [
+            9.70335,
+            17.66301
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              7533,
+              7633,
+              7667
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 8.0004,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            291,
+            375
+          ],
+          "leg_mae_deg": [
+            11.4815,
+            16.44952
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.77156,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            376,
+            460
+          ],
+          "leg_mae_deg": [
+            11.06245,
+            16.47324
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              14467,
+              14567,
+              14633
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 6.33897,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            461,
+            545
+          ],
+          "leg_mae_deg": [
+            14.37206,
+            14.83216
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.75523,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            770,
+            835
+          ],
+          "leg_mae_deg": [
+            16.88236,
+            18.5684
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 4.09297,
+          "truth": "pass"
+        },
+        {
+          "decision": "pass",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            836,
+            910
+          ],
+          "leg_mae_deg": [
+            16.95661,
+            17.75298
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 2.99952,
+          "truth": "pass"
+        },
+        {
+          "decision": "pass",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            911,
+            975
+          ],
+          "leg_mae_deg": [
+            14.11591,
+            11.82852
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 4.24451,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            976,
+            1045
+          ],
+          "leg_mae_deg": [
+            15.1785,
+            18.31526
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.49436,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1046,
+            1110
+          ],
+          "leg_mae_deg": [
+            18.37132,
+            18.55959
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.73196,
+          "truth": "unknown"
+        }
+      ],
+      "training_leg_observations": {
+        "4": {
+          "rgb/8": 2444,
+          "rgb/9": 1714,
+          "ui/s01": 2856,
+          "ui/s02": 3556,
+          "ui/s03": 4278,
+          "ui/s04": 3528,
+          "ui/s05": 5330,
+          "ui/s06": 5170,
+          "ui/s07": 4234,
+          "ui/s08": 3964,
+          "ui/s09": 4794,
+          "ui/s10": 4080
+        },
+        "8": {
+          "rgb/4": 1784,
+          "rgb/9": 1714,
+          "ui/s01": 2856,
+          "ui/s02": 3556,
+          "ui/s03": 4278,
+          "ui/s04": 3528,
+          "ui/s05": 5330,
+          "ui/s06": 5170,
+          "ui/s07": 4234,
+          "ui/s08": 3964,
+          "ui/s09": 4794,
+          "ui/s10": 4080
+        },
+        "9": {
+          "rgb/4": 1784,
+          "rgb/8": 2444,
+          "ui/s01": 2856,
+          "ui/s02": 3556,
+          "ui/s03": 4278,
+          "ui/s04": 3528,
+          "ui/s05": 5330,
+          "ui/s06": 5170,
+          "ui/s07": 4234,
+          "ui/s08": 3964,
+          "ui/s09": 4794,
+          "ui/s10": 4080
+        }
+      }
+    },
+    "vicon_only": {
+      "detected_reference_errors": 2,
+      "localized_error_reps": 0,
+      "metrics": {
+        "all_repetitions": 31,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.7142857142857143,
+            "abstentions": 5,
+            "f1": 0.26666666666666666,
+            "people": 1,
+            "precision": 0.25,
+            "recall": 0.2857142857142857,
+            "support": 7
+          },
+          "pass": {
+            "abstention_rate": 0.4166666666666667,
+            "abstentions": 5,
+            "f1": 0.15384615384615385,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "support": 12
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 5
+          },
+          "pass": {
+            "fail": 6,
+            "pass": 1,
+            "unknown": 5
+          },
+          "unknown": {
+            "fail": 5,
+            "pass": 1,
+            "unknown": 6
+          }
+        },
+        "coverage": 0.4736842105263158,
+        "false_corrections_per_minute_of_rated_control_intervals": 10.325047801147228,
+        "false_positive": 6,
+        "false_positive_rate": 0.5,
+        "known_control_seconds": 34.86666666666667,
+        "known_reference": 19,
+        "macro_f1": 0.21025641025641026,
+        "rejected_known": 10,
+        "subjects": 3,
+        "unknown_reference": 12,
+        "wrong_pass": 0
+      },
+      "offset_ms_for_detected": [
+        -1200,
+        2100
+      ],
+      "rows": [
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            130,
+            200
+          ],
+          "leg_mae_deg": [
+            17.2484,
+            12.99508
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 8.03133,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            201,
+            280
+          ],
+          "leg_mae_deg": [
+            18.77585,
+            12.68953
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 8.71476,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            281,
+            370
+          ],
+          "leg_mae_deg": [
+            18.65577,
+            7.01483
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 12.19219,
+          "truth": "unknown"
+        },
+        {
+          "decision": "pass",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            371,
+            450
+          ],
+          "leg_mae_deg": [
+            17.07138,
+            10.91093
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 7.29021,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            451,
+            530
+          ],
+          "leg_mae_deg": [
+            20.46893,
+            13.26893
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 9.26012,
+          "truth": "unknown"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            630,
+            745
+          ],
+          "leg_mae_deg": [
+            12.42321,
+            11.76392
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [
+            [
+              22833,
+              22933,
+              23667
+            ]
+          ],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 5.93757,
+          "truth": "unknown"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            746,
+            840
+          ],
+          "leg_mae_deg": [
+            14.52157,
+            12.31473
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [
+            [
+              26033,
+              26133,
+              26200
+            ]
+          ],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 6.49573,
+          "truth": "unknown"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            841,
+            940
+          ],
+          "leg_mae_deg": [
+            13.86742,
+            13.76084
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [
+            [
+              29333,
+              29433,
+              29600
+            ],
+            [
+              29700,
+              29800,
+              30233
+            ]
+          ],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 6.96327,
+          "truth": "unknown"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            941,
+            1030
+          ],
+          "leg_mae_deg": [
+            17.96167,
+            15.24237
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [
+            [
+              32467,
+              32567,
+              32667
+            ],
+            [
+              32800,
+              32900,
+              32933
+            ]
+          ],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 7.28045,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1031,
+            1120
+          ],
+          "leg_mae_deg": [
+            16.1641,
+            11.47314
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "4",
+          "predicted_runs_ms": [],
+          "recording": "PM_038",
+          "signed_gap_mae_deg": 5.81977,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            95,
+            210
+          ],
+          "leg_mae_deg": [
+            18.14849,
+            16.70926
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 4.25464,
+          "truth": "pass"
+        },
+        {
+          "decision": "pass",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            211,
+            360
+          ],
+          "leg_mae_deg": [
+            16.82553,
+            13.09162
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 4.14142,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            361,
+            510
+          ],
+          "leg_mae_deg": [
+            20.55163,
+            14.18346
+          ],
+          "optical_runs_ms": [
+            [
+              16867,
+              16967,
+              17000
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 7.00951,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            511,
+            650
+          ],
+          "leg_mae_deg": [
+            27.48881,
+            21.0605
+          ],
+          "optical_runs_ms": [
+            [
+              17033,
+              17133,
+              17300
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 9.06347,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            651,
+            805
+          ],
+          "leg_mae_deg": [
+            26.62957,
+            19.45116
+          ],
+          "optical_runs_ms": [
+            [
+              26533,
+              26633,
+              26833
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 9.13088,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            955,
+            1045
+          ],
+          "leg_mae_deg": [
+            14.51193,
+            16.35934
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 6.98967,
+          "truth": "unknown"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1046,
+            1145
+          ],
+          "leg_mae_deg": [
+            20.40292,
+            21.08075
+          ],
+          "optical_runs_ms": [
+            [
+              37900,
+              38000,
+              38167
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 7.0698,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": 2100,
+          "frames": [
+            1146,
+            1250
+          ],
+          "leg_mae_deg": [
+            28.49487,
+            23.53401
+          ],
+          "optical_runs_ms": [
+            [
+              38200,
+              38300,
+              38567
+            ],
+            [
+              41300,
+              41400,
+              41667
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              40300,
+              40400,
+              40433
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 9.46886,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": -1200,
+          "frames": [
+            1251,
+            1360
+          ],
+          "leg_mae_deg": [
+            29.57752,
+            22.39793
+          ],
+          "optical_runs_ms": [
+            [
+              44667,
+              44767,
+              45067
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [
+            [
+              43467,
+              43567,
+              43600
+            ]
+          ],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 11.20903,
+          "truth": "fail"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1361,
+            1465
+          ],
+          "leg_mae_deg": [
+            27.16945,
+            20.28605
+          ],
+          "optical_runs_ms": [
+            [
+              48233,
+              48333,
+              48533
+            ]
+          ],
+          "overlap_frames": 0,
+          "person": "8",
+          "predicted_runs_ms": [],
+          "recording": "PM_113",
+          "signed_gap_mae_deg": 9.13879,
+          "truth": "fail"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            30,
+            130
+          ],
+          "leg_mae_deg": [
+            15.41452,
+            23.95509
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              3467,
+              3567,
+              3767
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 9.18843,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            131,
+            205
+          ],
+          "leg_mae_deg": [
+            15.25977,
+            21.38527
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              4800,
+              4900,
+              4967
+            ],
+            [
+              6033,
+              6133,
+              6233
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 8.34187,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            206,
+            290
+          ],
+          "leg_mae_deg": [
+            11.75954,
+            20.45679
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              7433,
+              7533,
+              7733
+            ],
+            [
+              8833,
+              8933,
+              9000
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 9.22992,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            291,
+            375
+          ],
+          "leg_mae_deg": [
+            14.05453,
+            19.01196
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              11700,
+              11800,
+              11900
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 7.29635,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            376,
+            460
+          ],
+          "leg_mae_deg": [
+            13.36795,
+            19.78342
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              13300,
+              13400,
+              13400
+            ],
+            [
+              14367,
+              14467,
+              14700
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 8.35022,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            461,
+            545
+          ],
+          "leg_mae_deg": [
+            16.61148,
+            17.92944
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              16167,
+              16267,
+              16267
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 8.59429,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            770,
+            835
+          ],
+          "leg_mae_deg": [
+            18.30088,
+            21.71688
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.86566,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            836,
+            910
+          ],
+          "leg_mae_deg": [
+            23.38124,
+            22.86793
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.12357,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            911,
+            975
+          ],
+          "leg_mae_deg": [
+            15.45452,
+            13.86486
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 5.52695,
+          "truth": "pass"
+        },
+        {
+          "decision": "unknown",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            976,
+            1045
+          ],
+          "leg_mae_deg": [
+            18.37634,
+            23.10069
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 6.80027,
+          "truth": "pass"
+        },
+        {
+          "decision": "fail",
+          "first_confirmation_offset_ms": null,
+          "frames": [
+            1046,
+            1110
+          ],
+          "leg_mae_deg": [
+            24.59625,
+            23.49837
+          ],
+          "optical_runs_ms": [],
+          "overlap_frames": 0,
+          "person": "9",
+          "predicted_runs_ms": [
+            [
+              36733,
+              36833,
+              36867
+            ]
+          ],
+          "recording": "PM_118",
+          "signed_gap_mae_deg": 6.23945,
+          "truth": "unknown"
+        }
+      ],
+      "training_leg_observations": {
+        "4": {
+          "ui/s01": 2856,
+          "ui/s02": 3556,
+          "ui/s03": 4278,
+          "ui/s04": 3528,
+          "ui/s05": 5330,
+          "ui/s06": 5170,
+          "ui/s07": 4234,
+          "ui/s08": 3964,
+          "ui/s09": 4794,
+          "ui/s10": 4080
+        },
+        "8": {
+          "ui/s01": 2856,
+          "ui/s02": 3556,
+          "ui/s03": 4278,
+          "ui/s04": 3528,
+          "ui/s05": 5330,
+          "ui/s06": 5170,
+          "ui/s07": 4234,
+          "ui/s08": 3964,
+          "ui/s09": 4794,
+          "ui/s10": 4080
+        },
+        "9": {
+          "ui/s01": 2856,
+          "ui/s02": 3556,
+          "ui/s03": 4278,
+          "ui/s04": 3528,
+          "ui/s05": 5330,
+          "ui/s06": 5170,
+          "ui/s07": 4234,
+          "ui/s08": 3964,
+          "ui/s09": 4794,
+          "ui/s10": 4080
+        }
+      }
+    }
+  },
+  "plan_sha256": "b0f0088fa9d8022b934eda947f5880eb5dab75e95c78e7fa6e527a457aaed11d",
+  "training_episodes": [
+    {
+      "form": "correct",
+      "native_frames": 227,
+      "panel": "reviewed",
+      "person": "s01",
+      "reason": null,
+      "rep": 3,
+      "sha256": "23c69a2b225b19641162ec99c2bfe880402137d2d311210827230c4dd505e170",
+      "usable_leg_observations": 454
+    },
+    {
+      "form": "correct",
+      "native_frames": 249,
+      "panel": "reviewed",
+      "person": "s02",
+      "reason": null,
+      "rep": 3,
+      "sha256": "c24622b34d115bb2f58af2a6e8aebb61c467354a7d18941d194f09d1edbe6fce",
+      "usable_leg_observations": 498
+    },
+    {
+      "form": "correct",
+      "native_frames": 272,
+      "panel": "reviewed",
+      "person": "s03",
+      "reason": null,
+      "rep": 3,
+      "sha256": "6b6107e2663621b9f52132752f05b5bc6a1a6f3b63f4f08e69d3fb76566cf95c",
+      "usable_leg_observations": 544
+    },
+    {
+      "form": "correct",
+      "native_frames": 234,
+      "panel": "reviewed",
+      "person": "s04",
+      "reason": null,
+      "rep": 3,
+      "sha256": "db94c8556b80c87e987b1f1bce805d8dd386bc8321ad64e16bbf89aa85240740",
+      "usable_leg_observations": 468
+    },
+    {
+      "form": "correct",
+      "native_frames": 305,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 3,
+      "sha256": "db123c13387ccc09e1bfa5b76801c4c64d144edc045727fa7b9b142a4c44fd41",
+      "usable_leg_observations": 610
+    },
+    {
+      "form": "correct",
+      "native_frames": 301,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 4,
+      "sha256": "e635bb584ec9aa6e5979c36533eda2b6158f06f0111e19fab546685ea3cd1400",
+      "usable_leg_observations": 602
+    },
+    {
+      "form": "correct",
+      "native_frames": 287,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 5,
+      "sha256": "307024510881d99252962af9cf463f98e753adf5a3fa6f965d8b5cd71ee59545",
+      "usable_leg_observations": 574
+    },
+    {
+      "form": "correct",
+      "native_frames": 287,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 3,
+      "sha256": "801841316b28c9b16f439e0752d68441de327a6ad185f8a966e53f5e6360bfe6",
+      "usable_leg_observations": 574
+    },
+    {
+      "form": "correct",
+      "native_frames": 296,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 4,
+      "sha256": "bdab6e71ac260004f523204108f822750ef5cc24e63c2ba504b2404814638c9b",
+      "usable_leg_observations": 592
+    },
+    {
+      "form": "correct",
+      "native_frames": 305,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 5,
+      "sha256": "97eb2358355daeaf579cf33494dffa509f9824c4060ec7d3c45b70e7b1d2abe2",
+      "usable_leg_observations": 610
+    },
+    {
+      "form": "correct",
+      "native_frames": 388,
+      "panel": "reviewed",
+      "person": "s07",
+      "reason": null,
+      "rep": 3,
+      "sha256": "576db5042d4be8fb7df944e316a611274e23e84465d02db595fa5df130603ca2",
+      "usable_leg_observations": 776
+    },
+    {
+      "form": "correct",
+      "native_frames": 375,
+      "panel": "reviewed",
+      "person": "s07",
+      "reason": null,
+      "rep": 4,
+      "sha256": "4f6034cd6e44545dea2a1becd42220f3de122d102546efdb2f9062abc2d6f01f",
+      "usable_leg_observations": 750
+    },
+    {
+      "form": "correct",
+      "native_frames": 379,
+      "panel": "reviewed",
+      "person": "s07",
+      "reason": null,
+      "rep": 5,
+      "sha256": "e7c2c2fa50ea2cb66166e38899bad67f1eba8ae41f2f62422b004a0aa3c4f1ca",
+      "usable_leg_observations": 758
+    },
+    {
+      "form": "correct",
+      "native_frames": 239,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 3,
+      "sha256": "ee79cab95f5300733beddbb600ab84edc146bcef5c247f85a1fa7c184f912a77",
+      "usable_leg_observations": 478
+    },
+    {
+      "form": "correct",
+      "native_frames": 236,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 4,
+      "sha256": "50ef38c51accecfaa6bb10a1fca61a8c559931b1d97ed413e92ca0ae07a373eb",
+      "usable_leg_observations": 472
+    },
+    {
+      "form": "correct",
+      "native_frames": 244,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 5,
+      "sha256": "6f3f065a17ec58dc33c11a6e053793839236e02df5a48cf5bfb4b63f1968e98a",
+      "usable_leg_observations": 488
+    },
+    {
+      "form": "correct",
+      "native_frames": 293,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 3,
+      "sha256": "5559f5007d4e876890e5c8fd6f5114518b743877bd8c3f2d4cd7595a4652da8e",
+      "usable_leg_observations": 586
+    },
+    {
+      "form": "correct",
+      "native_frames": 283,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 4,
+      "sha256": "bf6a47cbac569dad8cbb76161b104b7932c9489e64e9cb5c179638b22a9b2014",
+      "usable_leg_observations": 566
+    },
+    {
+      "form": "correct",
+      "native_frames": 286,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 5,
+      "sha256": "88292027d6573af470814389c74bd7c55d504d87931181c062e5537fbcdc73e0",
+      "usable_leg_observations": 572
+    },
+    {
+      "form": "correct",
+      "native_frames": 235,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 3,
+      "sha256": "d7cbb2d6cfcb6d752042e137bc6631aec253533f19e3fa329b856dd6e0c16e4c",
+      "usable_leg_observations": 470
+    },
+    {
+      "form": "correct",
+      "native_frames": 246,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 4,
+      "sha256": "321453ec799a9359c7b35691c786a11bc7f5a84f52823e7b294f540ff9f9bb45",
+      "usable_leg_observations": 492
+    },
+    {
+      "form": "correct",
+      "native_frames": 246,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 5,
+      "sha256": "aac989439e2ac3e87af3a7d51bc3b60eb6e087e0eb5e51bf4dbc1e34b9a359e3",
+      "usable_leg_observations": 492
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 217,
+      "panel": "reviewed",
+      "person": "s01",
+      "reason": null,
+      "rep": 1,
+      "sha256": "199ba06afe67685ee9fb1968420bde9a549fb284558d0d13c4707cb6e79ad7ea",
+      "usable_leg_observations": 434
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 218,
+      "panel": "reviewed",
+      "person": "s01",
+      "reason": null,
+      "rep": 2,
+      "sha256": "9672582d706f00561e60eab3ccdfdc113a5019d92f9bc3f93b9360d9d530d1b4",
+      "usable_leg_observations": 436
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 253,
+      "panel": "reviewed",
+      "person": "s01",
+      "reason": null,
+      "rep": 4,
+      "sha256": "cf7c7bc10e192c15a6cd106fc8981a9006d9937d659ac8a54005c262dcb08c00",
+      "usable_leg_observations": 506
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 249,
+      "panel": "reviewed",
+      "person": "s01",
+      "reason": null,
+      "rep": 5,
+      "sha256": "9cebbb663d037189495e1fe7cbf4277fedadc76a9189120eb451fa65a2f52bbb",
+      "usable_leg_observations": 498
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 281,
+      "panel": "reviewed",
+      "person": "s02",
+      "reason": null,
+      "rep": 1,
+      "sha256": "c677eb569d84257594850faa3854988c59d3459ef9cda7a2665fb767e22ee8e9",
+      "usable_leg_observations": 562
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 301,
+      "panel": "reviewed",
+      "person": "s02",
+      "reason": null,
+      "rep": 2,
+      "sha256": "d4f0874012796ab88fb3074f6122d855cfd644909f6afb6546f72b3f019fb9b3",
+      "usable_leg_observations": 602
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 310,
+      "panel": "reviewed",
+      "person": "s02",
+      "reason": null,
+      "rep": 4,
+      "sha256": "674a73c892f3b8ddf74a24447049b35d06a2e2a751421b6e94a1ad12edc24c96",
+      "usable_leg_observations": 620
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 336,
+      "panel": "reviewed",
+      "person": "s02",
+      "reason": null,
+      "rep": 5,
+      "sha256": "743e35678fc02d281a8e204e040f5bb22c2ce6d41badb853b2030a5170170858",
+      "usable_leg_observations": 672
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 371,
+      "panel": "reviewed",
+      "person": "s03",
+      "reason": null,
+      "rep": 1,
+      "sha256": "ebfd52c91e6e156873a054a99ef37bf2d317974c487e4b8fe947a78055d2d679",
+      "usable_leg_observations": 742
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 296,
+      "panel": "reviewed",
+      "person": "s03",
+      "reason": null,
+      "rep": 2,
+      "sha256": "fa7d78ec04f2d8eac28328b0164757e8f81c37c807c6d5a653ab1bc30d5872af",
+      "usable_leg_observations": 592
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 411,
+      "panel": "reviewed",
+      "person": "s03",
+      "reason": null,
+      "rep": 4,
+      "sha256": "3451bfbf341bdb0c96ef322b99b36d82c9e541e2acbec19f61f9e2a118e93f61",
+      "usable_leg_observations": 822
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 410,
+      "panel": "reviewed",
+      "person": "s03",
+      "reason": null,
+      "rep": 5,
+      "sha256": "b0aa4af6c5507f252f37ae09cf3ae72b9ae8920f3a2cd76cb66b2f95b0724ab0",
+      "usable_leg_observations": 820
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 224,
+      "panel": "reviewed",
+      "person": "s04",
+      "reason": null,
+      "rep": 1,
+      "sha256": "7e587e12caf81e9c54d1dc46900f6fcf56bcdb5c65def66087a83a9c1aef84b5",
+      "usable_leg_observations": 448
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 303,
+      "panel": "reviewed",
+      "person": "s04",
+      "reason": null,
+      "rep": 2,
+      "sha256": "a7ed16d8d72ff67a348858ff64df398cddd390e5d233b6510dd90870f756a6c2",
+      "usable_leg_observations": 606
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 274,
+      "panel": "reviewed",
+      "person": "s04",
+      "reason": null,
+      "rep": 4,
+      "sha256": "924a0e7360898ca7051e7c43ee9a61587d87fcd8c4c874c91535f6087d9a4db6",
+      "usable_leg_observations": 548
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 393,
+      "panel": "reviewed",
+      "person": "s04",
+      "reason": null,
+      "rep": 5,
+      "sha256": "a06b2719b4461bb843f7325d6ce29484833752ff5380f84bd5d9c3d67216d2de",
+      "usable_leg_observations": 786
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 265,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 1,
+      "sha256": "c9d1013b80fc05c22877d42fad87b46a802c235b956341fb28fbe74f68163a30",
+      "usable_leg_observations": 530
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 288,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 2,
+      "sha256": "40c218b09ddcf3e6ed04a711d0cb3f74e8bcb8dcac3f5e07cedc31a4e8a69b77",
+      "usable_leg_observations": 576
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 264,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 3,
+      "sha256": "60e5ba8631b05820c50dd266fa28f7d6a153fb5bdde01ebd7ee72e83e63b15ec",
+      "usable_leg_observations": 528
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 314,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 4,
+      "sha256": "26e76dda92af0cced2a7158ae3e072678ec66e37870c0e96421c725e8b6b6028",
+      "usable_leg_observations": 628
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 316,
+      "panel": "reviewed",
+      "person": "s05",
+      "reason": null,
+      "rep": 5,
+      "sha256": "e9b54c01845e0108ebb2218a315f38a6ca0d5921d0f16b50f783d0bbf1354800",
+      "usable_leg_observations": 632
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 271,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 1,
+      "sha256": "840b566e28d3bfeb55ed6a06168a190891c75b8929c7a3ab85e63a80778c1ffc",
+      "usable_leg_observations": 542
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 284,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 2,
+      "sha256": "7f6193f165263204e179dbe9d3e400a44042e5c63c783e9e2cb1ca3a6cba4e99",
+      "usable_leg_observations": 568
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 268,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 3,
+      "sha256": "1b5db9fd0df91d9c45dab8556670f28cb5b8692313801f62f1031dbedb814e87",
+      "usable_leg_observations": 536
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 257,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 4,
+      "sha256": "4f698fd94aaa58c2e426c30902fc2ae71392cda6c6862cd4413de0c8204832ec",
+      "usable_leg_observations": 514
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 331,
+      "panel": "reviewed",
+      "person": "s06",
+      "reason": null,
+      "rep": 5,
+      "sha256": "8936a9ddc190ea85ffe7ea6104cb7ea2b4145912e6dc778c3032f7d494e6621f",
+      "usable_leg_observations": 662
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 225,
+      "panel": "reviewed",
+      "person": "s07",
+      "reason": null,
+      "rep": 1,
+      "sha256": "c39424ad265c0465c7985a9120e19f443464e7a272ff1136e1753181f568e0a7",
+      "usable_leg_observations": 450
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 221,
+      "panel": "reviewed",
+      "person": "s07",
+      "reason": null,
+      "rep": 2,
+      "sha256": "7390fbcbc7b6cc5737a26796a863bdc2bedc1cabcb1e00e3c4825c223d9560e4",
+      "usable_leg_observations": 442
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 248,
+      "panel": "reviewed",
+      "person": "s07",
+      "reason": null,
+      "rep": 3,
+      "sha256": "3aad5b0e1ef07b4f7ef9d8c022bebb80540602ae2f7b24e2ff2662ce070579ae",
+      "usable_leg_observations": 496
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 200,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 1,
+      "sha256": "3a0438bb9945f4be78fb92dd19d9f04c70d81ca2029a48feaf0713226ed73c5f",
+      "usable_leg_observations": 400
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 206,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 2,
+      "sha256": "8c86f8f05196074e0d231486a7eb32b667a00fa235d0d03832e89b5d6e6ecf18",
+      "usable_leg_observations": 412
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 220,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 3,
+      "sha256": "3de5a87cb814a205d7901372778f6eeea15f26384d35ea8ea256ee569f23ad28",
+      "usable_leg_observations": 440
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 233,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 4,
+      "sha256": "7a12dc09298a72f9a9defac02b2946adae9edc73a057005cc381d51e9bfd40d3",
+      "usable_leg_observations": 466
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 196,
+      "panel": "reviewed",
+      "person": "s08",
+      "reason": null,
+      "rep": 5,
+      "sha256": "372c64bf71209a725365ca8e2b36d51c2f0b5e696feeb74138dad015378ba319",
+      "usable_leg_observations": 392
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 250,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 1,
+      "sha256": "62c9507bb17de1fc946e48d18d4e6e7b841949b906459c41e3b6357c5be967c8",
+      "usable_leg_observations": 500
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 256,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 2,
+      "sha256": "1592a3359793b01b5f915a5572157b45811b480b7db0aa30cc9625859186aca5",
+      "usable_leg_observations": 512
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 268,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 3,
+      "sha256": "711714c06c35f5ecca085bed33c2ead8c1df370a6f912f5e9cfb80e2faed2b25",
+      "usable_leg_observations": 536
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 290,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 4,
+      "sha256": "11584264600c81665b701b42bbba387076760a4c3b10095a592c9e35ed21a695",
+      "usable_leg_observations": 580
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 210,
+      "panel": "reviewed",
+      "person": "s09",
+      "reason": null,
+      "rep": 5,
+      "sha256": "77566f6c9183386ebed7ac52b6c4d72d863cfc2bc5299e3b18589c5a5b9afc9e",
+      "usable_leg_observations": 420
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 210,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 1,
+      "sha256": "db0d326cdba18342273368d1dd90e34e73b895870a66ebea16a7a0846e34ed1b",
+      "usable_leg_observations": 420
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 207,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 2,
+      "sha256": "7376c068c1c96490585465bd24902d28077c56574fa9eaf005f3138ac7f38cc4",
+      "usable_leg_observations": 414
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 213,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 3,
+      "sha256": "717df5e3f9258fb66ff414bd24444d2676df3787312d3f35b74780a3d61a54b5",
+      "usable_leg_observations": 426
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 231,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 4,
+      "sha256": "e1c0e012e4528ca0cf29226066f4687d6d106db3f0401c9d3ad9d7e1bc65cac8",
+      "usable_leg_observations": 462
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 228,
+      "panel": "reviewed",
+      "person": "s10",
+      "reason": null,
+      "rep": 5,
+      "sha256": "721de423a7d03664efebbcc8de39d1de0d6081b790461114e89d4c2cec043b70",
+      "usable_leg_observations": 456
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 264,
+      "panel": "confirmation",
+      "person": "s01",
+      "reason": null,
+      "rep": 6,
+      "sha256": "3d00c70249b6c963558bf741987f5c97a44d2e8371abdc0eb8418426489c5071",
+      "usable_leg_observations": 528
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 301,
+      "panel": "confirmation",
+      "person": "s02",
+      "reason": null,
+      "rep": 6,
+      "sha256": "defe6beb0f8a40c4c1a62efd62e2ad7a44a9fadba21adab9f0c97977c3acd3a2",
+      "usable_leg_observations": 602
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 379,
+      "panel": "confirmation",
+      "person": "s03",
+      "reason": null,
+      "rep": 6,
+      "sha256": "2d4355f4d2809bb5db109951ff43ac28043cc40d324c379511788dc323a29eef",
+      "usable_leg_observations": 758
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 336,
+      "panel": "confirmation",
+      "person": "s04",
+      "reason": null,
+      "rep": 6,
+      "sha256": "44b12980d9df0d3c3843900bf485136fb0182187b49be4c1a601d6b96bc2e721",
+      "usable_leg_observations": 672
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 325,
+      "panel": "confirmation",
+      "person": "s05",
+      "reason": null,
+      "rep": 6,
+      "sha256": "50e1435ea7d27250fe8fdff4e920332002705897a066cee19ac1112f8c486d7d",
+      "usable_leg_observations": 650
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 286,
+      "panel": "confirmation",
+      "person": "s06",
+      "reason": null,
+      "rep": 6,
+      "sha256": "69aab9bdb834092dd54259c985159528cd73e95f3dde2c76e24cf42a07bafef1",
+      "usable_leg_observations": 572
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 281,
+      "panel": "confirmation",
+      "person": "s07",
+      "reason": null,
+      "rep": 6,
+      "sha256": "62c9e22ff011a3b949a08507a8e17f03664e33e3a0859f165397a826f24060b6",
+      "usable_leg_observations": 562
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 208,
+      "panel": "confirmation",
+      "person": "s08",
+      "reason": null,
+      "rep": 6,
+      "sha256": "f771a66a8b8d3d266d55170a878e32da231de546bd23db990c85ac11a92081df",
+      "usable_leg_observations": 416
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 261,
+      "panel": "confirmation",
+      "person": "s09",
+      "reason": null,
+      "rep": 6,
+      "sha256": "d0a81a7f6e9401f0e9d1cbfcbfd3f753902fc7d1ebf5177ead681d43d0576cce",
+      "usable_leg_observations": 522
+    },
+    {
+      "form": "incorrect",
+      "native_frames": 224,
+      "panel": "confirmation",
+      "person": "s10",
+      "reason": null,
+      "rep": 6,
+      "sha256": "84dcb860269c994fb2c76a697149bd4865b525ad19cd6d8d281bd663c46e644f",
+      "usable_leg_observations": 448
+    }
+  ]
+}

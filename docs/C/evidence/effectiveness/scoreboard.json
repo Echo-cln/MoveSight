@@ -132,19 +132,19 @@
         "fail": {
           "abstention_rate": 0.0,
           "abstentions": 0,
-          "f1": 0.9714285714285714,
+          "f1": 1.0,
           "people": 2,
-          "precision": 0.9444444444444444,
+          "precision": 1.0,
           "recall": 1.0,
           "support": 17
         },
         "pass": {
-          "abstention_rate": 0.5,
-          "abstentions": 1,
-          "f1": 0.0,
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
           "people": 1,
-          "precision": null,
-          "recall": 0.0,
+          "precision": 1.0,
+          "recall": 1.0,
           "support": 2
         }
       },
@@ -153,34 +153,34 @@
           "fail": 17
         },
         "pass": {
-          "fail": 1,
-          "unknown": 1
+          "pass": 2
         },
         "unknown": {
-          "fail": 8,
-          "unknown": 5
+          "fail": 5,
+          "pass": 5,
+          "unknown": 3
         }
       },
-      "coverage": 0.9473684210526316,
-      "false_corrections_per_minute_of_rated_control_intervals": 16.513761467889907,
-      "false_positive": 1,
-      "false_positive_rate": 0.5,
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
       "known_control_seconds": 3.6333333333333333,
       "known_reference": 19,
-      "macro_f1": 0.4857142857142857,
-      "meets_numeric_target_in_this_panel": false,
+      "macro_f1": 1.0,
+      "meets_numeric_target_in_this_panel": true,
       "person_resampled_metric": {
         "percentile_95": [
-          0.4,
-          0.49056603773584906
+          1.0,
+          1.0
         ],
         "resamples": 3000,
         "seed": 851119,
         "with_both_classes": 2036
       },
-      "rejected_known": 1,
-      "scope": "Original side smartphone, consensus of three optical hip definitions; parallel thigh depth target.",
-      "source": "thigh_transfer.json/capital_phone",
+      "rejected_known": 0,
+      "scope": "Original side phone vs independent optical parallel depth. The offset was fitted only on FMS expert keyframes. Both confirmed parallel trials belong to subject 02. Fresh FMS subjects separately scored below the research target.",
+      "source": "fms_confirm_to_capital.json/metrics/per_rep_fitted_band",
       "subjects": 3,
       "unknown_reference": 13,
       "wrong_pass": 0
@@ -552,6 +552,513 @@
       "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",
       "source": "external_floor_hips.json"
     },
+    "squat_depth_previous_unadjusted_height": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9714285714285714,
+          "people": 2,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.5,
+          "abstentions": 1,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "fail": 1,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 8,
+          "unknown": 5
+        }
+      },
+      "coverage": 0.9473684210526316,
+      "false_corrections_per_minute_of_rated_control_intervals": 16.513761467889907,
+      "false_positive": 1,
+      "false_positive_rate": 0.5,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 0.4857142857142857,
+      "meets_numeric_target_in_this_panel": false,
+      "person_resampled_metric": {
+        "percentile_95": [
+          0.4,
+          0.49056603773584906
+        ],
+        "resamples": 3000,
+        "seed": 851119,
+        "with_both_classes": 2036
+      },
+      "rejected_known": 1,
+      "scope": "Original side smartphone, consensus of three optical hip definitions; parallel thigh depth target.",
+      "source": "thigh_transfer.json/capital_phone",
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "squat_depth_reviewed_expert_keyframes": {
+      "blocks": {
+        "first25_to_reviewed20": {
+          "binary": {
+            "classes": {
+              "fail": {
+                "f1": 0.7368421052631579,
+                "fn_including_abstention": 2,
+                "fp": 3,
+                "n": 9,
+                "precision": 0.7,
+                "recall": 0.7777777777777778,
+                "tp": 7,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.5555555555555556,
+                "fn_including_abstention": 6,
+                "fp": 2,
+                "n": 11,
+                "precision": 0.7142857142857143,
+                "recall": 0.45454545454545453,
+                "tp": 5,
+                "unknown": 3
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 7,
+                "pass": 2
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 5,
+                "unknown": 3
+              },
+              "unknown": {}
+            },
+            "coverage": 0.85,
+            "known": 20,
+            "macro_f1": 0.6461988304093567
+          },
+          "geometry": {
+            "classes": {
+              "fail": {
+                "f1": 0.8,
+                "fn_including_abstention": 1,
+                "fp": 3,
+                "n": 9,
+                "precision": 0.7272727272727273,
+                "recall": 0.8888888888888888,
+                "tp": 8,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.6666666666666666,
+                "fn_including_abstention": 5,
+                "fp": 1,
+                "n": 11,
+                "precision": 0.8571428571428571,
+                "recall": 0.5454545454545454,
+                "tp": 6,
+                "unknown": 2
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 8,
+                "pass": 1
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 6,
+                "unknown": 2
+              },
+              "unknown": {}
+            },
+            "coverage": 0.9,
+            "known": 20,
+            "macro_f1": 0.7333333333333334
+          },
+          "ordinal": {
+            "classes": {
+              "fail": {
+                "f1": 0.8235294117647058,
+                "fn_including_abstention": 2,
+                "fp": 1,
+                "n": 9,
+                "precision": 0.875,
+                "recall": 0.7777777777777778,
+                "tp": 7,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.631578947368421,
+                "fn_including_abstention": 5,
+                "fp": 2,
+                "n": 11,
+                "precision": 0.75,
+                "recall": 0.5454545454545454,
+                "tp": 6,
+                "unknown": 4
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 7,
+                "pass": 2
+              },
+              "pass": {
+                "fail": 1,
+                "pass": 6,
+                "unknown": 4
+              },
+              "unknown": {}
+            },
+            "coverage": 0.8,
+            "known": 20,
+            "macro_f1": 0.7275541795665634
+          },
+          "raw_geometry": {
+            "classes": {
+              "fail": {
+                "f1": 0.8,
+                "fn_including_abstention": 1,
+                "fp": 3,
+                "n": 9,
+                "precision": 0.7272727272727273,
+                "recall": 0.8888888888888888,
+                "tp": 8,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.8,
+                "fn_including_abstention": 3,
+                "fp": 1,
+                "n": 11,
+                "precision": 0.8888888888888888,
+                "recall": 0.7272727272727273,
+                "tp": 8,
+                "unknown": 0
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 8,
+                "pass": 1
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 8
+              },
+              "unknown": {}
+            },
+            "coverage": 1.0,
+            "known": 20,
+            "macro_f1": 0.8
+          }
+        },
+        "leave_person_out_45": {
+          "binary": {
+            "classes": {
+              "fail": {
+                "f1": 0.75,
+                "fn_including_abstention": 5,
+                "fp": 3,
+                "n": 17,
+                "precision": 0.8,
+                "recall": 0.7058823529411765,
+                "tp": 12,
+                "unknown": 2
+              },
+              "pass": {
+                "f1": 0.76,
+                "fn_including_abstention": 9,
+                "fp": 3,
+                "n": 28,
+                "precision": 0.8636363636363636,
+                "recall": 0.6785714285714286,
+                "tp": 19,
+                "unknown": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 12,
+                "pass": 3,
+                "unknown": 2
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 19,
+                "unknown": 6
+              },
+              "unknown": {}
+            },
+            "coverage": 0.8222222222222222,
+            "known": 45,
+            "macro_f1": 0.755
+          },
+          "geometry": {
+            "classes": {
+              "fail": {
+                "f1": 0.8235294117647058,
+                "fn_including_abstention": 3,
+                "fp": 3,
+                "n": 17,
+                "precision": 0.8235294117647058,
+                "recall": 0.8235294117647058,
+                "tp": 14,
+                "unknown": 1
+              },
+              "pass": {
+                "f1": 0.8235294117647058,
+                "fn_including_abstention": 7,
+                "fp": 2,
+                "n": 28,
+                "precision": 0.9130434782608695,
+                "recall": 0.75,
+                "tp": 21,
+                "unknown": 4
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 14,
+                "pass": 2,
+                "unknown": 1
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 21,
+                "unknown": 4
+              },
+              "unknown": {}
+            },
+            "coverage": 0.8888888888888888,
+            "known": 45,
+            "macro_f1": 0.8235294117647058
+          },
+          "ordinal": {
+            "classes": {
+              "fail": {
+                "f1": 0.6923076923076923,
+                "fn_including_abstention": 8,
+                "fp": 0,
+                "n": 17,
+                "precision": 1.0,
+                "recall": 0.5294117647058824,
+                "tp": 9,
+                "unknown": 4
+              },
+              "pass": {
+                "f1": 0.8148148148148148,
+                "fn_including_abstention": 6,
+                "fp": 4,
+                "n": 28,
+                "precision": 0.8461538461538461,
+                "recall": 0.7857142857142857,
+                "tp": 22,
+                "unknown": 6
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 9,
+                "pass": 4,
+                "unknown": 4
+              },
+              "pass": {
+                "pass": 22,
+                "unknown": 6
+              },
+              "unknown": {}
+            },
+            "coverage": 0.7777777777777778,
+            "known": 45,
+            "macro_f1": 0.7535612535612535
+          },
+          "raw_geometry": {
+            "classes": {
+              "fail": {
+                "f1": 0.8235294117647058,
+                "fn_including_abstention": 3,
+                "fp": 3,
+                "n": 17,
+                "precision": 0.8235294117647058,
+                "recall": 0.8235294117647058,
+                "tp": 14,
+                "unknown": 0
+              },
+              "pass": {
+                "f1": 0.8727272727272727,
+                "fn_including_abstention": 4,
+                "fp": 3,
+                "n": 28,
+                "precision": 0.8888888888888888,
+                "recall": 0.8571428571428571,
+                "tp": 24,
+                "unknown": 1
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 14,
+                "pass": 3
+              },
+              "pass": {
+                "fail": 3,
+                "pass": 24,
+                "unknown": 1
+              },
+              "unknown": {}
+            },
+            "coverage": 0.9777777777777777,
+            "known": 45,
+            "macro_f1": 0.8481283422459893
+          }
+        }
+      },
+      "scope": "Retrospective after reviewing the 20-person confirmation. Geometry rejects corroborated inverted poses. Raw geometry omits the inversion check. The 45-person comparison refits the band on each training fold.",
+      "source": "fms_posture_features.json"
+    },
+    "squat_depth_unseen_expert_keyframes": {
+      "meets_numeric_target_in_this_panel": false,
+      "methods": {
+        "fitted_band": {
+          "classes": {
+            "fail": {
+              "f1": 0.8,
+              "fn_including_abstention": 1,
+              "fp": 3,
+              "n": 9,
+              "precision": 0.7272727272727273,
+              "recall": 0.8888888888888888,
+              "tp": 8,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 3,
+              "fp": 1,
+              "n": 11,
+              "precision": 0.8888888888888888,
+              "recall": 0.7272727272727273,
+              "tp": 8,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 8,
+              "pass": 1
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 8
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "known": 20,
+          "macro_f1": 0.8
+        },
+        "fixed_width": {
+          "classes": {
+            "fail": {
+              "f1": 0.8235294117647058,
+              "fn_including_abstention": 2,
+              "fp": 1,
+              "n": 9,
+              "precision": 0.875,
+              "recall": 0.7777777777777778,
+              "tp": 7,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 3,
+              "fp": 1,
+              "n": 11,
+              "precision": 0.8888888888888888,
+              "recall": 0.7272727272727273,
+              "tp": 8,
+              "unknown": 2
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 7,
+              "pass": 1,
+              "unknown": 1
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 8,
+              "unknown": 2
+            },
+            "unknown": {}
+          },
+          "coverage": 0.85,
+          "known": 20,
+          "macro_f1": 0.8117647058823529
+        },
+        "original": {
+          "classes": {
+            "fail": {
+              "f1": 0.8,
+              "fn_including_abstention": 1,
+              "fp": 3,
+              "n": 9,
+              "precision": 0.7272727272727273,
+              "recall": 0.8888888888888888,
+              "tp": 8,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 0.7777777777777778,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 11,
+              "precision": 1.0,
+              "recall": 0.6363636363636364,
+              "tp": 7,
+              "unknown": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 8,
+              "unknown": 1
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 7,
+              "unknown": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 0.9,
+          "known": 20,
+          "macro_f1": 0.788888888888889
+        }
+      },
+      "primary_method": "fitted_band",
+      "scope": "Prospective confirmation on one actual side image from each of 20 further people, rated by a certified FMS expert. No per-minute quantity or duration can be estimated from a still.",
+      "source": "fms_confirmed_depth.json"
+    },
     "squat_symmetry_previous_rep_classifier": {
       "all_repetitions": 31,
       "classes": {
@@ -612,6 +1119,120 @@
       "subjects": 3,
       "unknown_reference": 12,
       "wrong_pass": 5
+    },
+    "squat_symmetry_vicon_training": {
+      "blocks": {
+        "vicon_and_other_rgb": {
+          "detected_reference_errors": 5,
+          "localized_error_reps": 0,
+          "metrics": {
+            "all_repetitions": 31,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.2857142857142857,
+                "abstentions": 2,
+                "f1": 0.625,
+                "people": 1,
+                "precision": 0.5555555555555556,
+                "recall": 0.7142857142857143,
+                "support": 7
+              },
+              "pass": {
+                "abstention_rate": 0.5,
+                "abstentions": 6,
+                "f1": 0.2857142857142857,
+                "people": 2,
+                "precision": 1.0,
+                "recall": 0.16666666666666666,
+                "support": 12
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 5,
+                "unknown": 2
+              },
+              "pass": {
+                "fail": 4,
+                "pass": 2,
+                "unknown": 6
+              },
+              "unknown": {
+                "fail": 1,
+                "pass": 2,
+                "unknown": 9
+              }
+            },
+            "coverage": 0.5789473684210527,
+            "false_corrections_per_minute_of_rated_control_intervals": 6.8833652007648185,
+            "false_positive": 4,
+            "false_positive_rate": 0.3333333333333333,
+            "known_control_seconds": 34.86666666666667,
+            "known_reference": 19,
+            "macro_f1": 0.45535714285714285,
+            "rejected_known": 8,
+            "subjects": 3,
+            "unknown_reference": 12,
+            "wrong_pass": 0
+          }
+        },
+        "vicon_only": {
+          "detected_reference_errors": 2,
+          "localized_error_reps": 0,
+          "metrics": {
+            "all_repetitions": 31,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.7142857142857143,
+                "abstentions": 5,
+                "f1": 0.26666666666666666,
+                "people": 1,
+                "precision": 0.25,
+                "recall": 0.2857142857142857,
+                "support": 7
+              },
+              "pass": {
+                "abstention_rate": 0.4166666666666667,
+                "abstentions": 5,
+                "f1": 0.15384615384615385,
+                "people": 2,
+                "precision": 1.0,
+                "recall": 0.08333333333333333,
+                "support": 12
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 2,
+                "unknown": 5
+              },
+              "pass": {
+                "fail": 6,
+                "pass": 1,
+                "unknown": 5
+              },
+              "unknown": {
+                "fail": 5,
+                "pass": 1,
+                "unknown": 6
+              }
+            },
+            "coverage": 0.4736842105263158,
+            "false_corrections_per_minute_of_rated_control_intervals": 10.325047801147228,
+            "false_positive": 6,
+            "false_positive_rate": 0.5,
+            "known_control_seconds": 34.86666666666667,
+            "known_reference": 19,
+            "macro_f1": 0.21025641025641026,
+            "rejected_known": 10,
+            "subjects": 3,
+            "unknown_reference": 12,
+            "wrong_pass": 0
+          }
+        }
+      },
+      "scope": "Calibrate from 76 Vicon trials; test the same 31 actual frontal RGB intervals. A correct error label also needs time overlap to count as localized.",
+      "source": "vicon_angle_transfer.json"
     },
     "squat_torso_control_public_single_view": {
       "blocks": {

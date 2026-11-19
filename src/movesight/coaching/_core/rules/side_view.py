@@ -1,13 +1,12 @@
 """Six versioned experimental projection rules with shared observation gates.
 
-Thresholds in RuleSettings are synthetic development settings, not established
-fitness standards. The default safe configuration therefore refuses to grade
-them. Depth/range needs B's turning-phase evidence and a closed, completed rep;
-trunk alignment may yield a stable local failure before the rep closes.
+The default configuration returns unknown. Opt-in modes use the evidence
+and thresholds in their versioned definitions. Depth and range require
+a completed repetition; trunk alignment can flag a sustained local error.
 """
 from collections import Counter
 from dataclasses import dataclass, replace
-from itertools import groupby
+from itertools import groupby, pairwise
 from math import isfinite, atan2, degrees, hypot
 from statistics import median
 from typing import Callable, Sequence
@@ -27,6 +26,9 @@ from .floor_trunk import supplement as supplement_floor_trunk
 from .personal_knee import evaluate as evaluate_personal_knee
 
 Sample = tuple[PoseFrame, MotionFrame]
+EXPERT_THIGH_HEIGHT = 0.15
+THIGH_EVIDENCE_GAP_MS = 100
+INVERTED_SQUAT_MIN_PX = 5
 SAG_WINDOW_MS = 200
 FLOOR_EVIDENCE_GAP_MS = 100
 SAG_CAUTION_FRACTION = .5
@@ -84,6 +86,9 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
         if score is None or not isfinite(score) or not settings.min_view_confidence <= score <= 1:
             return invalid("UNCERTAIN_VIEW")
     joints = _JOINTS[check_id][pose.view]
+    thigh_height = check_id == "squat_depth" and settings.squat_depth_mode == "expert_thigh_height"
+    if thigh_height:
+        joints = joints[:2]
     points = tuple(pose.landmarks[i] for i in joints)
     limit = settings.pushup_trunk_max_shoulder_span_ratio if check_id == "pushup_trunk_control" else None
     required = points
@@ -112,7 +117,7 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
         if ratio is None or ratio >= limit:
             return replace(invalid("UNRESOLVED_TRUNK_PROJECTION", joints), trunk_span_ratio=ratio)
     shortening = check_id == "squat_symmetry" and settings.squat_symmetry_mode == "bilateral_shortening"
-    if settings.projection_observability_enabled and not shortening and not (
+    if settings.projection_observability_enabled and not shortening and not thigh_height and not (
             check_id=="squat_depth" and settings.squat_depth_mode=="personal_excursion"):
         groups=(points[:],) if check_id in ("squat_depth","pushup_range","pushup_trunk_control") else (
             ((points[0],points[2],points[4]),(points[1],points[3],points[5]))
@@ -122,7 +127,23 @@ def _observe(index: int, pose: PoseFrame, motion: MotionFrame, check_id: str,
                for group in groups):
             return invalid("UNRESOLVED_PROJECTED_SEGMENT",joints)
     spans = None
-    if shortening:
+    if thigh_height:
+        hip, knee = points
+        side = int(pose.view == "right_side")
+        shoulder, ankle = (pose.landmarks[j + side] for j in (11, 27))
+        corroborated = all(
+            p is not None and 0 <= p.x <= 1 and 0 <= p.y <= 1
+            and settings.min_visibility <= p.visibility <= 1
+            and (p.presence is None or settings.min_presence <= p.presence <= 1)
+            for p in (shoulder, ankle)
+        )
+        if (corroborated and (shoulder.y - hip.y) * height >= INVERTED_SQUAT_MIN_PX
+                and (knee.y - ankle.y) * height >= INVERTED_SQUAT_MIN_PX):
+            return invalid("INVERTED_SQUAT_PROJECTION", joints)
+        dx, dy = (knee.x - hip.x) * width, (knee.y - hip.y) * height
+        length = hypot(dx, dy)
+        value = dy / length if length >= max(5.0, settings.min_reference_length_px) else None
+    elif shortening:
         lengths = frontal_leg_spans(tuple(pixel_point(p, width, height) for p in points),
                                     settings.min_reference_length_px,
                                     max(settings.min_reference_length_px, settings.min_hip_width_ratio*width))
@@ -335,6 +356,96 @@ def _relative_depth_rows(rows, selected, settings):
     return transformed, extra, None
 
 
+def _expert_thigh_result(rows, selected, rep, start, end, settings):
+    check = "squat_depth"
+    valid = [row for row in rows if row.angle is not None]
+    if len(valid) < settings.min_valid_samples or len(valid) / len(rows) < max(
+        0.75, settings.min_valid_coverage
+    ):
+        return _unknown(check, start, end, _reason(rows))
+    times = [start, *(row.t_ms for row in valid), end]
+    if max(b - a for a, b in pairwise(times)) > min(
+        THIGH_EVIDENCE_GAP_MS, settings.max_gap_ms
+    ):
+        return _unknown(check, start, end, "TRACKING_GAP")
+    if len({p.meta.width / p.meta.height for p, _ in selected}) != 1:
+        return _unknown(check, start, end, "VIEW_GEOMETRY_CHANGED")
+    # Index by original camera frame so an omitted observation breaks both
+    # filtering and dwell time just as an explicit missing landmark does.
+    raw = [
+        replace(row, index=pose.meta.frame_id)
+        for row, (pose, _) in zip(rows, selected, strict=True)
+    ]
+    if any(b.index <= a.index for a, b in pairwise(raw)):
+        return _unknown(check, start, end, "TRACKING_GAP")
+    smoothed = []
+    for _, group in groupby(
+        enumerate(raw),
+        key=lambda indexed: (
+            indexed[1].angle is not None,
+            indexed[1].index - indexed[0],
+        ),
+    ):
+        run = [row for _, row in group]
+        if run[0].angle is None:
+            smoothed.extend(run)
+            continue
+        for i, row in enumerate(run):
+            local = run[max(0, i - 2) : i + 3]
+            smoothed.append(replace(row, angle=median(q.angle for q in local)))
+    passing = _stable(
+        smoothed,
+        lambda h: h <= EXPERT_THIGH_HEIGHT,
+        settings,
+        min_ms=100,
+        max_gap_ms=THIGH_EVIDENCE_GAP_MS,
+    )
+    measured = _metrics(
+        check, smoothed, passing, unit="ratio", feature="vertical_thigh_fraction"
+    )
+
+    def confidence(observations):
+        return (
+            min(r.confidence for r in observations)
+            if all(r.confidence is not None for r in observations)
+            else None
+        )
+
+    if passing:
+        return CheckResult(
+            check,
+            "pass",
+            None,
+            passing[0].t_ms,
+            min(end, passing[-1].t_ms + 1),
+            confidence(passing),
+            None,
+            measured,
+        )
+    complete = (
+        len(valid) == len(smoothed)
+        and raw[0].index == rep.start_frame_id
+        and rep.end_frame_id == raw[-1].index + 1
+        and raw[-1].index - raw[0].index + 1 == len(raw)
+    )
+    if (
+        complete
+        and valid[-1].t_ms - valid[0].t_ms >= max(100, settings.stable_window_ms)
+        and all(row.angle > EXPERT_THIGH_HEIGHT for row in smoothed)
+    ):
+        return CheckResult(
+            check,
+            "fail",
+            "EXPERIMENTAL_SHALLOW_THIGH_HEIGHT",
+            start,
+            end,
+            confidence(valid),
+            "medium",
+            measured,
+        )
+    return _unknown(check, start, end, "BORDERLINE_OR_UNSTABLE_EVIDENCE", measured)
+
+
 def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
               context: SetContext, settings: RuleSettings, final: bool) -> CheckResult:
     start, end = _bounds(rep, samples)
@@ -363,6 +474,8 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
     if len(known_views) > 1:
         return _unknown(check_id, start, end, "VIEW_CHANGED")
     rows = [_observe(i, p, m, check_id, settings) for i, (p, m) in enumerate(selected)]
+    if check_id == "squat_depth" and settings.squat_depth_mode == "expert_thigh_height":
+        return _expert_thigh_result(rows, selected, rep, start, end, settings)
     if shortening:
         if len({p.meta.width / p.meta.height for p, _ in selected}) != 1:
             return _unknown(check_id, start, end, "VIEW_GEOMETRY_CHANGED")

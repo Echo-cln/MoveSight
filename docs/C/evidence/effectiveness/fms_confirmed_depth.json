@@ -1,0 +1,463 @@
+{
+  "capture_sha256": "8349526d3b4ab4aa01439bdbad69fca5c94c9d8b9a5d28871929f9f4257a9a1a",
+  "fit_sha256": "9e7fd9b7c6c21f5675c4acf14871637a6113e3dc9f9d57cded898defec396b74",
+  "index_sha256": "4b23489ca0fed8e65fe72442facf39819e0c4bab1f4322764afa938a180d6400",
+  "metrics": {
+    "fitted_band": {
+      "classes": {
+        "fail": {
+          "f1": 0.8,
+          "fn_including_abstention": 1,
+          "fp": 3,
+          "n": 9,
+          "precision": 0.7272727272727273,
+          "recall": 0.8888888888888888,
+          "tp": 8,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 0.8,
+          "fn_including_abstention": 3,
+          "fp": 1,
+          "n": 11,
+          "precision": 0.8888888888888888,
+          "recall": 0.7272727272727273,
+          "tp": 8,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 8,
+          "pass": 1
+        },
+        "pass": {
+          "fail": 3,
+          "pass": 8
+        },
+        "unknown": {}
+      },
+      "coverage": 1.0,
+      "known": 20,
+      "macro_f1": 0.8
+    },
+    "fixed_width": {
+      "classes": {
+        "fail": {
+          "f1": 0.8235294117647058,
+          "fn_including_abstention": 2,
+          "fp": 1,
+          "n": 9,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "tp": 7,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.8,
+          "fn_including_abstention": 3,
+          "fp": 1,
+          "n": 11,
+          "precision": 0.8888888888888888,
+          "recall": 0.7272727272727273,
+          "tp": 8,
+          "unknown": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 7,
+          "pass": 1,
+          "unknown": 1
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 8,
+          "unknown": 2
+        },
+        "unknown": {}
+      },
+      "coverage": 0.85,
+      "known": 20,
+      "macro_f1": 0.8117647058823529
+    },
+    "original": {
+      "classes": {
+        "fail": {
+          "f1": 0.8,
+          "fn_including_abstention": 1,
+          "fp": 3,
+          "n": 9,
+          "precision": 0.7272727272727273,
+          "recall": 0.8888888888888888,
+          "tp": 8,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.7777777777777778,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 11,
+          "precision": 1.0,
+          "recall": 0.6363636363636364,
+          "tp": 7,
+          "unknown": 1
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 8,
+          "unknown": 1
+        },
+        "pass": {
+          "fail": 3,
+          "pass": 7,
+          "unknown": 1
+        },
+        "unknown": {}
+      },
+      "coverage": 0.9,
+      "known": 20,
+      "macro_f1": 0.788888888888889
+    }
+  },
+  "models": {
+    "fitted_band": {
+      "offset": 0.15,
+      "width": 0.0
+    },
+    "fixed_width": {
+      "offset": 0.15,
+      "width": 0.075
+    },
+    "original": {
+      "offset": 0.075,
+      "width": 0.075
+    }
+  },
+  "plan_sha256": "34cd9e9432292548587eac8cc5453168316b18329ffbc99d236cad1e79b85102",
+  "primary_method": "fitted_band",
+  "rows": [
+    {
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s35_m01_20210526145711_e1_i0095_r0094.jpg",
+      "original": "pass",
+      "person": "s35",
+      "primary_height": -0.1476469694855457,
+      "reference": "pass",
+      "source_frame_indices": [
+        95,
+        94
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s37_m01_20210526170324_e1_i0070_r0069.jpg",
+      "original": "fail",
+      "person": "s37",
+      "primary_height": 0.3012517776073544,
+      "reference": "fail",
+      "source_frame_indices": [
+        70,
+        69
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s38_m01_20210527151206_e1_i0135_r0134.jpg",
+      "original": "pass",
+      "person": "s38",
+      "primary_height": -0.0390682919166601,
+      "reference": "pass",
+      "source_frame_indices": [
+        135,
+        134
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s41_m01_20210527190948_e1_i0095_r0094.jpg",
+      "original": "fail",
+      "person": "s41",
+      "primary_height": 0.25018032495506604,
+      "reference": "fail",
+      "source_frame_indices": [
+        95,
+        94
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s42_m01_20210528151636_e1_i0115_r0114.jpg",
+      "original": "pass",
+      "person": "s42",
+      "primary_height": -0.09098894683925522,
+      "reference": "pass",
+      "source_frame_indices": [
+        115,
+        114
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s43_m01_20210528161143_e1_i0080_r0252.jpg",
+      "original": "unknown",
+      "person": "s43",
+      "primary_height": 0.10321193925794273,
+      "reference": "fail",
+      "source_frame_indices": [
+        80,
+        252
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s44_m01_20210528192105_e1_i0105_r0104.jpg",
+      "original": "fail",
+      "person": "s44",
+      "primary_height": 0.27589191550124126,
+      "reference": "pass",
+      "source_frame_indices": [
+        105,
+        104
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s45_m01_20210528223342_e1_i0055_r0191.jpg",
+      "original": "fail",
+      "person": "s45",
+      "primary_height": 0.7747019069939969,
+      "reference": "fail",
+      "source_frame_indices": [
+        55,
+        191
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s47_m01_20210529101022_e1_i0095_r0094.jpg",
+      "original": "fail",
+      "person": "s47",
+      "primary_height": 0.9265355196468006,
+      "reference": "fail",
+      "source_frame_indices": [
+        95,
+        94
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s48_m01_20210529105720_e1_i0125_r0124.jpg",
+      "original": "pass",
+      "person": "s48",
+      "primary_height": -0.8254833098312635,
+      "reference": "pass",
+      "source_frame_indices": [
+        125,
+        124
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s49_m01_20210529140455_e1_i0100_r0099.jpg",
+      "original": "fail",
+      "person": "s49",
+      "primary_height": 0.8043677983146047,
+      "reference": "fail",
+      "source_frame_indices": [
+        100,
+        99
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s51_m01_20210529155542_e1_i0095_r0094.jpg",
+      "original": "pass",
+      "person": "s51",
+      "primary_height": -0.21394172741797013,
+      "reference": "pass",
+      "source_frame_indices": [
+        95,
+        94
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "fail",
+      "fixed_width": "unknown",
+      "image": "side_s52_m01_20210529165435_e1_i0100_r0099.jpg",
+      "original": "fail",
+      "person": "s52",
+      "primary_height": 0.20208158419816746,
+      "reference": "pass",
+      "source_frame_indices": [
+        100,
+        99
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s53_m01_20210529185927_e1_i0065_r0064.jpg",
+      "original": "unknown",
+      "person": "s53",
+      "primary_height": 0.10578470083434735,
+      "reference": "pass",
+      "source_frame_indices": [
+        65,
+        64
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s54_m01_20210529193446_e1_i0150_r0149.jpg",
+      "original": "fail",
+      "person": "s54",
+      "primary_height": 0.5441111442620499,
+      "reference": "fail",
+      "source_frame_indices": [
+        150,
+        149
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "fail",
+      "image": "side_s57_m01_20210530105535_e1_i0095_r0094.jpg",
+      "original": "fail",
+      "person": "s57",
+      "primary_height": 0.3295680096376477,
+      "reference": "fail",
+      "source_frame_indices": [
+        95,
+        94
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "fitted_band": "fail",
+      "fixed_width": "unknown",
+      "image": "side_s59_m01_20210530150500_e1_i0085_r0084.jpg",
+      "original": "fail",
+      "person": "s59",
+      "primary_height": 0.21884495456493666,
+      "reference": "fail",
+      "source_frame_indices": [
+        85,
+        84
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s60_m01_20210530154921_e1_i0080_r0079.jpg",
+      "original": "pass",
+      "person": "s60",
+      "primary_height": -0.5211556172763188,
+      "reference": "pass",
+      "source_frame_indices": [
+        80,
+        79
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "fitted_band": "pass",
+      "fixed_width": "pass",
+      "image": "side_s61_m01_20210530162248_e1_i0070_r0069.jpg",
+      "original": "pass",
+      "person": "s61",
+      "primary_height": 0.030588095892917114,
+      "reference": "pass",
+      "source_frame_indices": [
+        70,
+        69
+      ],
+      "status": "paired"
+    },
+    {
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "fitted_band": "fail",
+      "fixed_width": "unknown",
+      "image": "side_s62_m01_20210530201044_e1_i0155_r0154.jpg",
+      "original": "fail",
+      "person": "s62",
+      "primary_height": 0.1677334384761233,
+      "reference": "pass",
+      "source_frame_indices": [
+        155,
+        154
+      ],
+      "status": "paired"
+    }
+  ],
+  "source": "Xing et al. LLM-FMS, original side RGB keyframe vs one certified FMS expert’s m01/r02 decision."
+}

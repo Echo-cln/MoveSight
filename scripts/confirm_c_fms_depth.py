@@ -12,6 +12,28 @@ DEVELOPMENT = EVIDENCE / "fms_expert_depth.json"
 MODEL = EVIDENCE / "fms_depth_band.json"
 
 
+def fit_band(rows, widths):
+    answers = []
+    for i in range(-20, 21):
+        offset = i / 40
+        for width in widths:
+            stat = score(
+                [r["reference"] for r in rows],
+                [decide(r["primary_height"], offset, width) for r in rows],
+                ("pass", "fail"),
+            )
+            rank = (
+                stat["macro_f1"],
+                -stat["classes"]["fail"]["fp"],
+                width,
+                -abs(offset),
+                -offset,
+            )
+            answers.append((rank, offset, width))
+    _, offset, width = max(answers)
+    return {"offset": offset, "width": width}
+
+
 def fit(development, out):
     if out.exists():
         raise FileExistsError(out)
@@ -21,31 +43,10 @@ def fit(development, out):
     if len(set(persons)) != len(rows) or len(rows) != 25:
         raise ValueError("The calibration requires exactly the registered 25 people")
 
-    def candidate(widths):
-        answers = []
-        for i in range(-20, 21):
-            offset = i / 40
-            for width in widths:
-                stat = score(
-                    [r["reference"] for r in rows],
-                    [decide(r["primary_height"], offset, width) for r in rows],
-                    ("pass", "fail"),
-                )
-                rank = (
-                    stat["macro_f1"],
-                    -stat["classes"]["fail"]["fp"],
-                    width,
-                    -abs(offset),
-                    -offset,
-                )
-                answers.append((rank, offset, width))
-        _, offset, width = max(answers)
-        return {"offset": offset, "width": width}
-
     models = {
         "original": {"offset": data["calibrated_offset"], "width": 0.075},
-        "fixed_width": candidate([0.075]),
-        "fitted_band": candidate([0.0, 0.025, 0.05, 0.075]),
+        "fixed_width": fit_band(rows, [0.075]),
+        "fitted_band": fit_band(rows, [0.0, 0.025, 0.05, 0.075]),
     }
     write_json(
         out,

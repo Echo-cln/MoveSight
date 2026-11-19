@@ -119,7 +119,7 @@ class RuleSettings:
             _number(self.pushup_trunk_sag_min_ratio, "pushup_trunk_sag_min_ratio", .01, .25)
         if self.pushup_trunk_max_shoulder_span_ratio is not None:
             _number(self.pushup_trunk_max_shoulder_span_ratio, "pushup_trunk_max_shoulder_span_ratio", .01, 10)
-        if self.squat_depth_mode not in ("knee_angle", "personal_excursion"):
+        if self.squat_depth_mode not in ("knee_angle", "personal_excursion", "expert_thigh_height"):
             raise ValueError("unsupported squat_depth_mode")
         if self.squat_depth_reference_ratio is not None:
             _number(self.squat_depth_reference_ratio, "squat_depth_reference_ratio", .03, 1)

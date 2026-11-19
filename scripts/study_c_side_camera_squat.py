@@ -215,7 +215,7 @@ def facing(points, rules):
     return "right_side" if sum(signs) > 0 else "left_side"
 
 
-def camera_checks(raw, person, first, turn, side, size, cfg, *, hz=30):
+def camera_inputs(raw, person, first, turn, side, size, cfg, *, hz=30):
     ctx = SetContext(
         person,
         "side",
@@ -277,6 +277,11 @@ def camera_checks(raw, person, first, turn, side, size, cfg, *, hz=30):
         1,
         None,
     )
+    return ctx, pairs, rep
+
+
+def camera_checks(raw, person, first, turn, side, size, cfg, *, hz=30):
+    ctx, pairs, rep = camera_inputs(raw, person, first, turn, side, size, cfg, hz=hz)
     return {
         r.check_id: {
             "verdict": r.verdict,

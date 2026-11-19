@@ -1,0 +1,1056 @@
+{
+  "capital_inputs": {
+    "02": {
+      "camera_sha256": "873de4c6f87e15461fb354b2a1be94ef9ee95cb93114931f103d1b1be417d0da",
+      "lag_frames": -2,
+      "optical_sha256": "de79332adf3b9c12053de5826692ba5f3c6a76dd881ca9eaca92a0c2672a2938",
+      "setup_side": "right_side"
+    },
+    "04": {
+      "camera_sha256": "9674ee5359550b57c90f117b3693f290d0b14764bb5ec7d40124e1ebaa3f6596",
+      "lag_frames": 4,
+      "optical_sha256": "cf68b7aae7592423f818eb7b1cac3813da9ab5e5a46929ef3679d351de75d882",
+      "setup_side": "left_side"
+    },
+    "08": {
+      "camera_sha256": "f524f71de14ea4c13f60b9ec77078496126b1807e51fc92e02dc43bdefd70f92",
+      "lag_frames": -26,
+      "optical_sha256": "ec44aaa3c430b4a6cc793dfb45ecc92a04bb7a319ef867fba9c323f70f7b5f71",
+      "setup_side": "left_side"
+    }
+  },
+  "expert_fit_sha256": "269862464a4e72cf7f161524eeb9d7426e1ebe5faa8f173cf307b71e9627c751",
+  "metrics": {
+    "fixed_setup_fitted_band": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "pass": 2
+        },
+        "unknown": {
+          "fail": 5,
+          "pass": 5,
+          "unknown": 3
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 1.0,
+      "rejected_known": 0,
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "fixed_setup_fixed_width": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "pass": 2
+        },
+        "unknown": {
+          "pass": 5,
+          "unknown": 8
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 1.0,
+      "rejected_known": 0,
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "fixed_setup_original": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.5,
+          "abstentions": 1,
+          "f1": 0.6666666666666666,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "pass": 1,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 5,
+          "pass": 1,
+          "unknown": 7
+        }
+      },
+      "coverage": 0.9473684210526316,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 0.8333333333333333,
+      "rejected_known": 1,
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "per_rep_fitted_band": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "pass": 2
+        },
+        "unknown": {
+          "fail": 5,
+          "pass": 5,
+          "unknown": 3
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 1.0,
+      "rejected_known": 0,
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "per_rep_fixed_width": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "pass": 2
+        },
+        "unknown": {
+          "pass": 5,
+          "unknown": 8
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 1.0,
+      "rejected_known": 0,
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    },
+    "per_rep_original": {
+      "all_repetitions": 32,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 17
+        },
+        "pass": {
+          "abstention_rate": 0.5,
+          "abstentions": 1,
+          "f1": 0.6666666666666666,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17
+        },
+        "pass": {
+          "pass": 1,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 5,
+          "pass": 1,
+          "unknown": 7
+        }
+      },
+      "coverage": 0.9473684210526316,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.6333333333333333,
+      "known_reference": 19,
+      "macro_f1": 0.8333333333333333,
+      "rejected_known": 1,
+      "subjects": 3,
+      "unknown_reference": 13,
+      "wrong_pass": 0
+    }
+  },
+  "model_sha256": "9e7fd9b7c6c21f5675c4acf14871637a6113e3dc9f9d57cded898defec396b74",
+  "models": {
+    "fitted_band": {
+      "offset": 0.15,
+      "width": 0.0
+    },
+    "fixed_width": {
+      "offset": 0.15,
+      "width": 0.075
+    },
+    "original": {
+      "offset": 0.075,
+      "width": 0.075
+    }
+  },
+  "plan_sha256": "34cd9e9432292548587eac8cc5453168316b18329ffbc99d236cad1e79b85102",
+  "rows": [
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        34,
+        79
+      ],
+      "optical_frames": [
+        128,
+        311
+      ],
+      "per_rep_side": null,
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "unknown",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "unknown",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        80,
+        131
+      ],
+      "optical_frames": [
+        312,
+        519
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "fail"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        132,
+        193
+      ],
+      "optical_frames": [
+        520,
+        767
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "unknown",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "unknown",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        194,
+        245
+      ],
+      "optical_frames": [
+        768,
+        975
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        246,
+        307
+      ],
+      "optical_frames": [
+        976,
+        1223
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "pass",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "pass"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        308,
+        356
+      ],
+      "optical_frames": [
+        1224,
+        1419
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "fail"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        357,
+        425
+      ],
+      "optical_frames": [
+        1420,
+        1695
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "unknown",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "unknown",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        426,
+        476
+      ],
+      "optical_frames": [
+        1696,
+        1899
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "fail"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        477,
+        534
+      ],
+      "optical_frames": [
+        1900,
+        2131
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "fail"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        535,
+        594
+      ],
+      "optical_frames": [
+        2132,
+        2371
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "unknown",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "unknown",
+        "per_rep_original": "fail"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        595,
+        653
+      ],
+      "optical_frames": [
+        2372,
+        2607
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        654,
+        719
+      ],
+      "optical_frames": [
+        2608,
+        2871
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        720,
+        775
+      ],
+      "optical_frames": [
+        2872,
+        3095
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "unknown"
+      },
+      "truth": "pass"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        776,
+        836
+      ],
+      "optical_frames": [
+        3096,
+        3339
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "unknown",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "unknown"
+      },
+      "truth": "unknown"
+    },
+    {
+      "fixed_setup_side": "right_side",
+      "frames": [
+        837,
+        891
+      ],
+      "optical_frames": [
+        3340,
+        3559
+      ],
+      "per_rep_side": "right_side",
+      "person": "02",
+      "predictions": {
+        "fixed_setup_fitted_band": "pass",
+        "fixed_setup_fixed_width": "pass",
+        "fixed_setup_original": "pass",
+        "per_rep_fitted_band": "pass",
+        "per_rep_fixed_width": "pass",
+        "per_rep_original": "pass"
+      },
+      "truth": "pass"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        7,
+        59
+      ],
+      "optical_frames": [
+        44,
+        255
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        60,
+        136
+      ],
+      "optical_frames": [
+        256,
+        563
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        137,
+        205
+      ],
+      "optical_frames": [
+        564,
+        839
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        206,
+        250
+      ],
+      "optical_frames": [
+        840,
+        1019
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        251,
+        329
+      ],
+      "optical_frames": [
+        1020,
+        1335
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        330,
+        403
+      ],
+      "optical_frames": [
+        1336,
+        1631
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        404,
+        461
+      ],
+      "optical_frames": [
+        1632,
+        1863
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        462,
+        536
+      ],
+      "optical_frames": [
+        1864,
+        2163
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        537,
+        596
+      ],
+      "optical_frames": [
+        2164,
+        2403
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        597,
+        666
+      ],
+      "optical_frames": [
+        2404,
+        2683
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        667,
+        739
+      ],
+      "optical_frames": [
+        2684,
+        2975
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        740,
+        813
+      ],
+      "optical_frames": [
+        2976,
+        3271
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        814,
+        882
+      ],
+      "optical_frames": [
+        3272,
+        3547
+      ],
+      "per_rep_side": "left_side",
+      "person": "04",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        51,
+        107
+      ],
+      "optical_frames": [
+        100,
+        327
+      ],
+      "per_rep_side": "left_side",
+      "person": "08",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        108,
+        166
+      ],
+      "optical_frames": [
+        328,
+        563
+      ],
+      "per_rep_side": "left_side",
+      "person": "08",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        167,
+        236
+      ],
+      "optical_frames": [
+        564,
+        843
+      ],
+      "per_rep_side": "left_side",
+      "person": "08",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    },
+    {
+      "fixed_setup_side": "left_side",
+      "frames": [
+        237,
+        334
+      ],
+      "optical_frames": [
+        844,
+        1235
+      ],
+      "per_rep_side": "left_side",
+      "person": "08",
+      "predictions": {
+        "fixed_setup_fitted_band": "fail",
+        "fixed_setup_fixed_width": "fail",
+        "fixed_setup_original": "fail",
+        "per_rep_fitted_band": "fail",
+        "per_rep_fixed_width": "fail",
+        "per_rep_original": "fail"
+      },
+      "truth": "fail"
+    }
+  ],
+  "training_people": [
+    "s01",
+    "s02",
+    "s03",
+    "s05",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s29",
+    "s30",
+    "s33",
+    "s34"
+  ]
+}

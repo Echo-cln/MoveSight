@@ -23,6 +23,95 @@ from score_c_reread_predictions import evaluate
 
 
 class EffectivenessReportTests(unittest.TestCase):
+    def test_fms_confirmation_keeps_all_new_people_and_source_expert_categories(self):
+        b = ROOT / "docs/C/evidence/effectiveness"
+
+        def read(name):
+            return json.loads((b / name).read_bytes())
+
+        first = read("fms_expert_index.json")
+        second = read("fms_confirmation_index.json")
+        locked = read("fms_depth_band.json")
+        result = read("fms_confirmed_depth.json")
+        inventory = first["expert_inventory"]
+        self.assertEqual(
+            (len(inventory), len({r["person"] for r in inventory})), (135, 45)
+        )
+        intended = {
+            r["person"]
+            for r in first["first_episode_per_person"]
+            if r["status"] == "study_byte_cap"
+        }
+        self.assertEqual({r["person"] for r in result["rows"]}, intended)
+        self.assertFalse(set(locked["people"]) & intended)
+        self.assertEqual(
+            second["both_studies_distinct_bytes"],
+            first["registered_net_bytes"] + second["net_new_bytes"],
+        )
+        self.assertEqual(second["net_new_bytes"], 2232346)
+        self.assertEqual(
+            result["fit_sha256"],
+            hashlib.sha256((b / "fms_depth_band.json").read_bytes()).hexdigest(),
+        )
+        for r in result["rows"]:
+            self.assertEqual(
+                r["reference"],
+                {"Higher": "fail", "Equal": "pass", "Lower": "pass"}[
+                    r["expert_hip_height"]
+                ],
+            )
+            val = r["primary_height"]
+            params = locked["models"]["fitted_band"]
+            verdict = (
+                "unknown"
+                if val is None
+                else "pass"
+                if val <= params["offset"]
+                else "fail"
+                if val > params["offset"] + params["width"]
+                else "unknown"
+            )
+            self.assertEqual(verdict, r["fitted_band"])
+        self.assertEqual(
+            result["metrics"]["fitted_band"]["confusion"],
+            {
+                "fail": {"fail": 8, "pass": 1},
+                "pass": {"pass": 8, "fail": 3},
+                "unknown": {},
+            },
+        )
+
+    def test_phone_depth_uses_external_fit_and_all_frozen_optical_intervals(self):
+        b = ROOT / "docs/C/evidence/effectiveness"
+        pub = json.loads((b / "expert_depth_public.json").read_bytes())
+        full = json.loads((b / "fms_confirm_to_capital.json").read_bytes())
+        frozen = json.loads((b / "thigh_transfer.json").read_bytes())["capital_phone"][
+            "rows"
+        ]
+        truth = {(r["group"], *r["frames"]): r["truth"] for r in frozen}
+        self.assertEqual(
+            full["model_sha256"],
+            hashlib.sha256((b / "fms_depth_band.json").read_bytes()).hexdigest(),
+        )
+        self.assertEqual(
+            pub["reference_sha256"],
+            hashlib.sha256(
+                (b / "fms_confirm_to_capital.json").read_bytes()
+            ).hexdigest(),
+        )
+        for r, p in zip(full["rows"], pub["rows"], strict=True):
+            self.assertEqual(truth.pop((r["person"], *r["frames"])), r["truth"])
+            for k in ("per_rep", "fixed_setup"):
+                self.assertEqual(
+                    p["measurements"][k]["decision"],
+                    r["predictions"][k + "_fitted_band"],
+                )
+        self.assertFalse(truth)
+        self.assertEqual(
+            full["metrics"]["per_rep_fitted_band"]["confusion"]["unknown"],
+            {"unknown": 3, "pass": 5, "fail": 5},
+        )
+
     def test_continuous_calibration_excludes_the_person_and_retains_every_reference(
         self,
     ):
@@ -83,6 +172,52 @@ class EffectivenessReportTests(unittest.TestCase):
             {r["person"] for r in depth["rows"] if r["truth"] == "pass"}, {"02"}
         )
         self.assertEqual(depth["metrics"]["confusion"]["pass"], {"fail": 2})
+
+    def test_retrospective_inversion_guard_keeps_all_expert_people_and_the_frozen_result(
+        self,
+    ):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        archive = json.loads((base / "fms_posture_features.json").read_bytes())
+        original = json.loads((base / "fms_confirmed_depth.json").read_bytes())
+        confirmation = archive["blocks"]["first25_to_reviewed20"]
+        all_people = archive["blocks"]["leave_person_out_45"]["rows"]
+        self.assertEqual(
+            confirmation["metrics"]["raw_geometry"], original["metrics"]["fitted_band"]
+        )
+        self.assertEqual(len({r["person"] for r in all_people}), 45)
+        self.assertEqual(archive["frozen_band_sha256"], original["fit_sha256"])
+        self.assertEqual(
+            {r["person"] for r in all_people if r["inverted"]},
+            {"s01", "s21", "s48", "s60"},
+        )
+        for r, prior in zip(confirmation["rows"], original["rows"], strict=True):
+            self.assertEqual(
+                (r["image"], r["reference"]), (prior["image"], prior["reference"])
+            )
+            self.assertEqual(
+                r["geometry"], "unknown" if r["inverted"] else prior["fitted_band"]
+            )
+        self.assertEqual(
+            confirmation["metrics"]["geometry"]["confusion"]["pass"]["unknown"], 2
+        )
+
+    def test_vicon_calibration_keeps_sources_disjoint_and_checks_evidence_timing(self):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        study = json.loads((base / "vicon_angle_transfer.json").read_bytes())
+        episodes = {
+            (r["person"], r["form"], r["rep"]) for r in study["training_episodes"]
+        }
+        self.assertEqual((len(episodes), len({s for s, _, _ in episodes})), (76, 10))
+        for block in study["methods"].values():
+            self.assertEqual(len(block["rows"]), 31)
+            for person, others in block["training_leg_observations"].items():
+                self.assertNotIn("rgb/" + person, others)
+            localized = sum(
+                r["overlap_frames"] > 0
+                for r in block["rows"]
+                if r["decision"] == r["truth"] == "fail"
+            )
+            self.assertEqual(localized, block["localized_error_reps"])
 
     def test_camera_error_timing_requires_actual_optical_window_overlap(self):
         base = ROOT / "docs/C/evidence/effectiveness"

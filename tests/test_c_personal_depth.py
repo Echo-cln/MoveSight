@@ -116,6 +116,82 @@ class PersonalDepthTests(unittest.TestCase):
                 settings(**change)
 
 
+class ExpertThighDepthTests(unittest.TestCase):
+    def setUp(self):
+        self.rules = RuleSettings(
+            experimental_rules_enabled=True, squat_depth_mode="expert_thigh_height"
+        )
+
+    def rows(self, delta):
+        rows = []
+        for pose, motion in make_samples([100] * 9):
+            points = list(pose.landmarks)
+            points[25] = replace(points[25], y=points[23].y + delta)
+            points[27] = None
+            rows.append((replace(pose, landmarks=tuple(points)), motion))
+        return rows
+
+    def test_public_definition_and_complete_thigh_observation_with_no_ankle(self):
+        meta = definitions(CoachingConfig(rules=self.rules))["squat_depth"]
+        self.assertEqual(
+            (meta.check_version, meta.required_landmarks, meta.unit),
+            ("1.4.0", (23, 24, 25, 26), "ratio"),
+        )
+        self.assertEqual(meta.threshold_config["expert_vertical_thigh_fraction"], 0.15)
+        deep = assess(self.rows(0.0), self.rules)
+        shallow = assess(self.rows(0.2), self.rules)
+        self.assertEqual((deep.verdict, shallow.verdict), ("pass", "fail"))
+        self.assertEqual(shallow.reason_code, "EXPERIMENTAL_SHALLOW_THIGH_HEIGHT")
+        self.assertTrue(
+            any(m.unit == "ratio" and m.landmark_ids == (23, 25) for m in deep.metrics)
+        )
+        self.assertEqual(
+            assess(
+                self.rows(0.0), replace(self.rules, experimental_rules_enabled=False)
+            ).reason_code,
+            "RULE_NOT_VALIDATED",
+        )
+
+    def test_upside_down_skeleton_is_rejected_when_both_extra_joints_corroborate_it(
+        self,
+    ):
+        rows = []
+        for p, m in self.rows(0.0):
+            pts = list(p.landmarks)
+            pts[11] = replace(pts[23], y=0.85)
+            pts[27] = replace(pts[25], y=0.1)
+            rows.append((replace(p, landmarks=tuple(pts)), m))
+        result = assess(rows, self.rules)
+        self.assertEqual(
+            (result.verdict, result.reason_code),
+            ("unknown", "INVERTED_SQUAT_PROJECTION"),
+        )
+
+    def test_hidden_or_omitted_frames_cannot_establish_a_whole_cycle_shallow_result(
+        self,
+    ):
+        rows = self.rows(0.2)
+        pose, motion = rows[4]
+        points = list(pose.landmarks)
+        points[25] = None
+        rows[4] = (replace(pose, landmarks=tuple(points)), motion)
+        self.assertEqual(assess(rows, self.rules).verdict, "unknown")
+        self.assertEqual(assess(rows[:4] + rows[5:], self.rules).verdict, "unknown")
+        clean = self.rows(0.2)
+        self.assertEqual(
+            evaluate_checks(clean, rep(clean), context(), self.rules, final=False)[
+                0
+            ].verdict,
+            "unknown",
+        )
+        self.assertEqual(
+            evaluate_checks(clean, rep(clean, status="aborted"), context(), self.rules)[
+                0
+            ].verdict,
+            "unknown",
+        )
+
+
 class ConservativeKneeTests(unittest.TestCase):
     def test_sustained_intermediate_deviation_is_not_hidden_by_good_majority(self):
         rows=front_samples('squat_knee_alignment',[0]*14+[15]*3+[0]*14)

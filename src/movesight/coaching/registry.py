@@ -9,7 +9,10 @@ from movesight.contracts.validation import validate
 from ._core.contracts.checks import CHECKS as _CHECKS, PROFILES, PROFILE_VERSIONS
 from .config import CoachingConfig, DEFAULT_KNEE_FAIL_FRACTION
 from .version import VERSION
-from ._core.rules.side_view import SHORTENING_FAIL, SHORTENING_LOAD, SHORTENING_PASS
+from ._core.rules.side_view import (
+    EXPERT_THIGH_HEIGHT, INVERTED_SQUAT_MIN_PX, THIGH_EVIDENCE_GAP_MS,
+    SHORTENING_FAIL, SHORTENING_LOAD, SHORTENING_PASS,
+)
 from ._core.rules.side_view import (FLOOR_EVIDENCE_GAP_MS, SAG_CAUTION_FRACTION, SAG_CAUTION_WINDOW_MS,
     SAG_WINDOW_MS, SHORT_EXCURSION_MAX_DEG, SHORT_EXCURSION_MIN_TURN_DEG)
 from ._core.geometry import HIP_DROP_MIN_HORIZONTAL, HIP_DROP_MIN_ALONG, HIP_DROP_MAX_ALONG
@@ -38,13 +41,43 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                 ("squat_depth_deficit_pass_max","squat_depth_deficit_fail_min")})
             if config.rules.squat_depth_reference_ratio is not None:
                 thresholds['squat_depth_reference_ratio'] = config.rules.squat_depth_reference_ratio
+        if key == "squat_depth" and config.rules.squat_depth_mode == "expert_thigh_height":
+            item = replace(
+                item,
+                check_version="1.4.0",
+                unit="ratio",
+                metric_definition="Signed downward hip-to-knee image height divided by projected thigh length, after local median filtering on the observed side. Visible shoulder and ankle observations can reject an inverted skeleton.",
+                pass_semantics="The visible thigh reaches the expert-calibrated height for a sustained window.",
+                fail_semantics="The entire completed repetition stays above the calibrated height.",
+                unknown_conditions=item.unknown_conditions
+                + ("incomplete thigh observations, inverted skeleton or insufficient dwell",),
+            )
+            joints = (23, 24, 25, 26)
+            thresholds = {
+                name: float(getattr(config.rules, name))
+                for name in (
+                    "min_visibility",
+                    "min_presence",
+                    "min_view_confidence",
+                    "min_valid_samples",
+                )
+            }
+            thresholds.update(
+                max_gap_ms=min(THIGH_EVIDENCE_GAP_MS, config.rules.max_gap_ms),
+                min_valid_coverage=max(0.75, config.rules.min_valid_coverage),
+                stable_window_ms=max(100, config.rules.stable_window_ms),
+                min_reference_length_px=max(5.0, config.rules.min_reference_length_px),
+                expert_vertical_thigh_fraction=EXPERT_THIGH_HEIGHT,
+                median_radius_frames=2.0,
+                inversion_min_vertical_px=float(INVERTED_SQUAT_MIN_PX),
+            )
         if key == "squat_knee_alignment" and config.rules.squat_knee_conservative_pass:
             item = replace(item, check_version="1.2.0",
                 pass_semantics="Small inward displacement without a sustained unresolved deviation.")
             thresholds['squat_knee_conservative_pass'] = 1.0
         if config.rules.projection_observability_enabled and key in (
                 "squat_depth","pushup_range","pushup_trunk_control","squat_symmetry") and not (
-                (key=="squat_depth" and config.rules.squat_depth_mode=="personal_excursion") or
+                (key=="squat_depth" and config.rules.squat_depth_mode in ("personal_excursion","expert_thigh_height")) or
                 (key=="squat_symmetry" and config.rules.squat_symmetry_mode=="bilateral_shortening")):
             item=replace(item,check_version="1.3.0",
                 unknown_conditions=item.unknown_conditions+("unresolved projected angle segments",))
