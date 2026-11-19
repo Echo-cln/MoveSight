@@ -144,6 +144,21 @@ def camera_decision(angles, t, ref, rules):
     }
 
 
+def compatible_decision(decisions, t, ref, rules):
+    """Keep the decision and signed time windows shared by compatible phone canvases."""
+    votes = {d["decision"] for d in decisions}
+    decision = votes.pop() if len(votes) == 1 else "unknown"
+    common = np.zeros(len(t), int)
+    if decisions:
+        masks = np.stack([marked_sides(d["windows_ms"], t) for d in decisions])
+        common = np.where((masks == masks[0]).all(axis=0), masks[0], 0)
+    windows = signed_runs(
+        np.where(common, common * rules.squat_symmetry_fail_min_deg, np.nan), t, rules
+    )
+    pred = {"decision": decision, "windows_ms": windows}
+    return {**pred, **signed_comparison(pred, ref, t, rules)}
+
+
 def rehab_rows(rules):
     trials, _ = frontal_trials(rules, retain_points=True)
     original = load_capture(ORIGINAL)
@@ -272,31 +287,17 @@ def capital_rows(rules):
                 changes[k].append(samples)
                 cs[k] = chord_summary(samples)
         methods = {}
-        signed = []
+        compatible = []
         for size in DIMS:
             xy, valid = pixel_joints(pts, size, False)
             value = image_inverse(np.where(valid[:, :, None], xy, np.nan), size)
             decision = camera_decision(value, t, active, rules)
             methods["x".join(map(str, size))] = decision
             if size in available[person]:
-                signed.append((decision, marked_sides(decision["windows_ms"], t)))
-        votes = {d["decision"] for d, _ in signed}
-        unanimous = votes.pop() if len(votes) == 1 else "unknown"
-        common = np.zeros(len(t), int)
-        if signed:
-            masks = np.stack([mask for _, mask in signed])
-            common = np.where((masks == masks[0]).all(axis=0), masks[0], 0)
-        # Only localized windows common to every compatible canvas carry a direction.
-        windows = signed_runs(
-            np.where(common, common * rules.squat_symmetry_fail_min_deg, np.nan),
-            t,
-            rules,
+                compatible.append(decision)
+        methods["compatible_size_consensus"] = compatible_decision(
+            compatible, t, active, rules
         )
-        pred = {"decision": unanimous, "windows_ms": windows}
-        methods["compatible_size_consensus"] = {
-            **pred,
-            **signed_comparison(pred, active, t, rules),
-        }
         rows.append(
             {
                 "panel": "Capital_phone",
@@ -315,13 +316,7 @@ def capital_rows(rules):
     return rows, {k: chord_summary(np.concatenate(v)) for k, v in changes.items()}
 
 
-def run(out):
-    if out.exists():
-        raise FileExistsError(out)
-    rules = load_config(RULES).rules
-    rehab, primary = rehab_rows(rules)
-    phones, other = capital_rows(rules)
-    all_rows = rehab + phones
+def score_panels(all_rows):
     tables = {}
     for panel in sorted({r["panel"] for r in all_rows}):
         subset = [r for r in all_rows if r["panel"] == panel]
@@ -348,6 +343,17 @@ def run(out):
                 ),
             }
             print(panel, method, stats["macro_f1"], stats["confusion"])
+    return tables
+
+
+def run(out):
+    if out.exists():
+        raise FileExistsError(out)
+    rules = load_config(RULES).rules
+    rehab, primary = rehab_rows(rules)
+    phones, other = capital_rows(rules)
+    all_rows = rehab + phones
+    tables = score_panels(all_rows)
     out.mkdir(parents=True)
     path = out / "repetitions.jsonl"
     write_jsonl(path, all_rows)

@@ -18,8 +18,17 @@ from study_c_ankle_grounded_knees import (
     inverse,
 )
 from study_c_capital_upper_calibration import residuals
+from study_c_endpoint_knees import endpoint_angles
 from study_c_frontal_context import exchange, mean_difference, pose_features
 from study_c_projection_knee_ambiguity import angle, fit_camera, intersections, project
+from study_c_scan_endpoint_transfer import learned_estimates, training_targets
+from study_c_scan_endpoint_transfer import residuals as native_endpoint_residuals
+from study_c_single_view_endpoint_depth import (
+    backproject_depth,
+    depth_coordinates,
+    pelvis_depth_ratio,
+    projected_controls,
+)
 
 EVIDENCE = ROOT / "docs/C/evidence/effectiveness"
 
@@ -160,3 +169,130 @@ class FrontalCameraGeometry(unittest.TestCase):
         self.assertEqual(r["unconstrained"]["with_opposite_verdict_run"], 7)
         self.assertEqual(r["ankle_position"]["with_feasible_reference_run"], 7)
         self.assertEqual(r["ankle_position"]["with_opposite_verdict_run"], 0)
+
+    def test_endpoint_cosine_rejects_nonphysical_and_unobserved_chords(self):
+        angles, impossible = endpoint_angles(
+            np.array([5.0, 9.0, np.nan, np.inf, 5.0]),
+            np.array([3.0, 3.0, 3.0, 3.0, -3.0]),
+            np.full(5, 4.0),
+        )
+        self.assertAlmostEqual(angles[0], 90)
+        self.assertTrue(np.isnan(angles[1:]).all())
+        np.testing.assert_equal(impossible, [False, True, False, False, False])
+
+    def test_metric_camera_depth_recovers_each_endpoint_on_its_ray(self):
+        p = np.array(
+            [[920.0, 0.0, 410.0, 5.0], [0.0, 920.0, 290.0, 12.0], [0.0, 0.0, 1.0, 0.17]]
+        )
+        xyz = np.array(
+            [
+                [
+                    [-0.15, 0.20, 3.1],
+                    [0.18, 0.22, 2.9],
+                    [-0.16, 0.45, 2.8],
+                    [0.20, 0.44, 2.76],
+                    [-0.18, 0.77, 3.0],
+                    [0.22, 0.78, 3.05],
+                ]
+            ]
+        )
+        image = project(p, xyz)
+        np.testing.assert_allclose(
+            backproject_depth(4 * p, image, depth_coordinates(4 * p, xyz)),
+            xyz,
+            atol=1e-12,
+        )
+        measured, impossible = projected_controls(p, image, xyz, False)
+        np.testing.assert_allclose(
+            measured, angle(xyz[:, :2], xyz[:, 2:4], xyz[:, 4:]), atol=1e-9
+        )
+        self.assertFalse(impossible.any())
+
+    def test_width_depth_ratio_needs_standing_observations(self):
+        xy = np.zeros((12, 6, 2))
+        xy[:, 1, 0] = 50
+        xy[:, 4:, 1] = 100
+        xy[8:, 1, 0] = 100
+        xy[8:, 4:, 1] = 40
+        np.testing.assert_allclose(pelvis_depth_ratio(xy), [1] * 8 + [0.5] * 4)
+        xy[:10] = np.nan
+        self.assertTrue(np.isnan(pelvis_depth_ratio(xy)).all())
+
+    def test_scan_calibration_quantities_reconstruct_both_reference_angles(self):
+        source = np.array(
+            [
+                [-0.16, 0, 3.1],
+                [0.17, 0.02, 2.95],
+                [-0.17, 0.35, 2.85],
+                [0.18, 0.34, 2.80],
+                [-0.2, 0.75, 3.0],
+                [0.19, 0.76, 3.05],
+            ]
+        )
+        xyz = np.tile(source[None], (30, 1, 1))
+        xyz[:, 2:4, 2] -= 0.03 * np.sin(np.linspace(0, np.pi, 30))[:, None]
+        p = np.array(
+            [[1200.0, 0.0, 500.0, 0.0], [0.0, 1200.0, 500.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+        )
+        xyz_px = project(p, xyz)
+        observed = xyz_px + np.array(
+            [[11, -7], [-13, 6], [1, 1], [5, 4], [-4, 5], [6, 3]]
+        )
+        targets = training_targets(p, observed, xyz, (1000, 1000))
+        corrected, methods = learned_estimates(observed, (1000, 1000), targets)
+        ends = [0, 1, 4, 5]
+        np.testing.assert_allclose(corrected[:, ends], xyz_px[:, ends], atol=1e-10)
+        angles, impossible = methods["full"]
+        np.testing.assert_allclose(
+            angles, angle(xyz[:, :2], xyz[:, 2:4], xyz[:, 4:]), atol=1e-9
+        )
+        self.assertFalse(impossible.any())
+        missing = observed.copy()
+        missing[5, 4] = np.nan
+        _, masked = learned_estimates(missing, (1000, 1000), targets)
+        self.assertTrue(np.isnan(masked["full"][0][5, 0]))
+
+    def test_rendered_endpoint_errors_are_in_each_original_frame_pixels(self):
+        raw = np.zeros((3, 6, 2))
+        expected = raw.copy()
+        expected[:, :, 1] = 10
+        errors = native_endpoint_residuals(
+            raw, expected, np.array([True, False, True]), np.array([0.3, 0.5, 0.4])
+        )
+        np.testing.assert_allclose(errors["hip"], [3, 3, 4, 4])
+        np.testing.assert_allclose(errors["ankle"], [3, 3, 4, 4])
+
+    def test_endpoint_panels_preserve_people_and_separate_optical_diagnostics(self):
+        def evidence(folder):
+            path = EVIDENCE / folder
+            summary = json.loads((path / "summary.json").read_bytes())
+            self.assertEqual(
+                hashlib.sha256((path / "repetitions.jsonl").read_bytes()).hexdigest(),
+                summary["repetitions_sha256"],
+            )
+            return summary
+
+        single = evidence("single_view_endpoint_depth")
+        self.assertEqual(
+            single["training_repetitions"],
+            {"ideal": 98, "mixed_real": 31, "mixed_unique": 98},
+        )
+        for key, counts in single["fit_leg_frames_by_person"].items():
+            self.assertNotIn(key.split("/", 1)[1], counts)
+        self.assertEqual(
+            single["tables"]["REHAB24"]["optical_individual_depths/replace_both"][
+                "same_side_frames"
+            ],
+            80,
+        )
+        transferred = evidence("scan_endpoint_transfer")
+        self.assertEqual(len(transferred["source_scans"]), 16)
+        self.assertNotIn("001", transferred["fit_leg_frames_by_person"]["bell/001"])
+        self.assertEqual(
+            transferred["tables"]["Capital"]["bell/full"]["metrics"]["known_reference"],
+            28,
+        )
+        self.assertEqual(
+            transferred["tables"]["REHAB24"]["bell/full"]["metrics"]["known_reference"],
+            19,
+        )

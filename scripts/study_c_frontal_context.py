@@ -144,6 +144,7 @@ def real_inputs(extension, rules):
             valid &= (raw[:, :, 3] >= 0.75) & (raw[:, :, 4] >= rules.min_presence)
             r["inputs"] = pose_features(xy, valid, raw[:, :, 2] * IMAGE_SIZE[0])
         r["observed_xy"] = np.where(valid[:, :6, None], xy[:, :6], np.nan)
+        r["observed_shoulders"] = np.where(valid[:, 6:8, None], xy[:, 6:8], np.nan)
     return data
 
 

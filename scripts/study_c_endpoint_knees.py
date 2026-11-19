@@ -77,15 +77,26 @@ def compare_direct(gap, native):
     }
 
 
+def endpoint_angles(chord, thigh, shin):
+    """Interior angles from endpoint distance, preserving impossible and missing observations."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        cosine = np.where(
+            (thigh > 0) & (shin > 0) & (chord >= 0),
+            (thigh * thigh + shin * shin - chord * chord) / (2 * thigh * shin),
+            np.nan,
+        )
+    impossible = np.isfinite(cosine) & (abs(cosine) > 1 + 1e-9)
+    # Tiny floating-point overshoot is legitimate; a physically impossible triangle is missing evidence.
+    usable = np.isfinite(cosine) & ~impossible
+    angles = np.degrees(np.arccos(np.clip(np.where(usable, cosine, np.nan), -1, 1)))
+    return angles, impossible
+
+
 def endpoint_gap(skeleton, lengths, scale=None):
     chord = np.linalg.norm(skeleton[:, :2] - skeleton[:, 4:6], axis=2)
     if scale is not None:
         chord = chord / scale[:, None]
-    a, b = lengths.T
-    cosine = (a * a + b * b - chord * chord) / (2 * a * b)
-    impossible = np.isfinite(cosine) & (abs(cosine) > 1 + 1e-9)
-    # Tiny floating-point overshoot is legitimate; a physically impossible triangle is missing evidence.
-    angles = np.degrees(np.arccos(np.clip(np.where(impossible, np.nan, cosine), -1, 1)))
+    angles, impossible = endpoint_angles(chord, *lengths.T)
     return angles[:, 0] - angles[:, 1], impossible
 
 
