@@ -5,6 +5,7 @@ import json
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from dataclasses import replace
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -123,14 +124,18 @@ def load_capture(path, *, mirror=False):
 
 
 def current_result(
-    raw, first, times, context, cfg, *, image_size=IMAGE_SIZE, has_presence=True, components=False
+    raw, first, times, context, cfg, *, image_size=IMAGE_SIZE, has_presence=True, components=False,
+    frame_ids=None, public=False
 ):
+    ids = list(range(first, first + len(raw))) if frame_ids is None else list(frame_ids)
+    if len(ids) != len(raw) or not ids or ids[0] != first or any(a >= b for a, b in pairwise(ids)):
+        raise ValueError("Invalid original frame IDs for frontal replay")
     analysis = AnalysisContext(context)
     name = f"{context.session_id}-{first}"
     pairs = []
     for n, points in enumerate(raw):
         ts = int(times[n])
-        meta = FrameMeta("1.0.1", context.session_id, first + n, ts, *image_size, ts * 1_000_000)
+        meta = FrameMeta("1.0.1", context.session_id, ids[n], ts, *image_size, ts * 1_000_000)
         joints = [None] * 33
         for j, point in zip(JOINTS, points, strict=True):
             if np.isfinite(point[: 5 if has_presence else 4]).all():
@@ -175,11 +180,15 @@ def current_result(
         int(times[0]),
         end,
         first,
-        first + len(raw),
+        ids[-1] + 1,
         1,
         None,
     )
-    (check,) = evaluate_checks(pairs, closed, context, cfg.rules)
+    if public:
+        from replay_c_grouped_range import public_final
+        check = public_final(context, pairs, closed, cfg, "squat_symmetry")
+    else:
+        (check,) = evaluate_checks(pairs, closed, context, cfg.rules)
     result = {
         "verdict": check.verdict,
         "reason": check.reason_code,

@@ -1,0 +1,243 @@
+{
+  "config_digest": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+  "metrics": {
+    "consensus": {
+      "all_repetitions": 4,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": null,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": null,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {},
+        "unknown": {
+          "pass": 1,
+          "unknown": 3
+        }
+      },
+      "coverage": null,
+      "false_corrections_per_minute_of_rated_control_intervals": null,
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "known_control_seconds": 0,
+      "known_reference": 0,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 4,
+      "unknown_reference": 4,
+      "wrong_pass": 0
+    },
+    "front_reference": {
+      "all_repetitions": 4,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": null,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.5,
+          "abstentions": 1,
+          "f1": 0.6666666666666666,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "pass": 1,
+          "unknown": 1
+        },
+        "unknown": {
+          "unknown": 2
+        }
+      },
+      "coverage": 0.5,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 3.9333220000000004,
+      "known_reference": 2,
+      "macro_f1": null,
+      "rejected_known": 1,
+      "subjects": 4,
+      "unknown_reference": 2,
+      "wrong_pass": 0
+    },
+    "side_reference": {
+      "all_repetitions": 4,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.75,
+          "abstentions": 3,
+          "f1": 0.0,
+          "people": 4,
+          "precision": null,
+          "recall": 0.0,
+          "support": 4
+        },
+        "pass": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 1,
+          "unknown": 3
+        },
+        "pass": {},
+        "unknown": {}
+      },
+      "coverage": 0.25,
+      "false_corrections_per_minute_of_rated_control_intervals": null,
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "known_control_seconds": 0,
+      "known_reference": 4,
+      "macro_f1": null,
+      "rejected_known": 3,
+      "subjects": 4,
+      "unknown_reference": 0,
+      "wrong_pass": 1
+    }
+  },
+  "native_sha256": "eb284e60e752bd8096dcd8aad8ff9901db3df882aa736682bb5b21ba9158339f",
+  "poses_sha256": "821dcc305e12d3637e784be390233c13336e0087714499f96720d4bd069fb35d",
+  "rows": [
+    {
+      "check": {
+        "metrics": {
+          "bilateral_leg_observation_coverage": 1.0,
+          "loaded_sample_coverage": 1.0,
+          "maximum_bilateral_shortening_difference": 0.03124569320095294,
+          "stable_evidence_duration": 100
+        },
+        "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+        "verdict": "unknown"
+      },
+      "consensus": "unknown",
+      "duration_seconds": 2.333333,
+      "explicit_empty_rgb_inputs": 0,
+      "frame_ids": [
+        100,
+        170
+      ],
+      "front_reference": "pass",
+      "native_clock_ms": [
+        3656,
+        5989
+      ],
+      "person": "s37",
+      "received_images": 71,
+      "side_reference": "fail"
+    },
+    {
+      "check": {
+        "metrics": {
+          "bilateral_leg_observation_coverage": 1.0,
+          "loaded_sample_coverage": 1.0,
+          "maximum_bilateral_shortening_difference": 0.023779815078482258,
+          "stable_evidence_duration": 100
+        },
+        "reason": null,
+        "verdict": "pass"
+      },
+      "consensus": "unknown",
+      "duration_seconds": 1.599989,
+      "explicit_empty_rgb_inputs": 0,
+      "frame_ids": [
+        219,
+        267
+      ],
+      "front_reference": "pass",
+      "native_clock_ms": [
+        7356,
+        8956
+      ],
+      "person": "s45",
+      "received_images": 49,
+      "side_reference": "fail"
+    },
+    {
+      "check": {
+        "metrics": {
+          "bilateral_leg_observation_coverage": 1.0,
+          "loaded_sample_coverage": 1.0,
+          "maximum_bilateral_shortening_difference": 0.03466475779738887,
+          "stable_evidence_duration": 133
+        },
+        "reason": "FRONTAL_FEATURES_DISAGREE",
+        "verdict": "unknown"
+      },
+      "consensus": "unknown",
+      "duration_seconds": 2.4,
+      "explicit_empty_rgb_inputs": 0,
+      "frame_ids": [
+        113,
+        183
+      ],
+      "front_reference": "unknown",
+      "native_clock_ms": [
+        4256,
+        6656
+      ],
+      "person": "s51",
+      "received_images": 71,
+      "side_reference": "fail"
+    },
+    {
+      "check": {
+        "metrics": {
+          "bilateral_leg_observation_coverage": 0.7142857142857143
+        },
+        "reason": "NO_PERSON",
+        "verdict": "unknown"
+      },
+      "consensus": "unknown",
+      "duration_seconds": 2.533311,
+      "explicit_empty_rgb_inputs": 19,
+      "frame_ids": [
+        118,
+        194
+      ],
+      "front_reference": "unknown",
+      "native_clock_ms": [
+        4123,
+        6656
+      ],
+      "person": "s60",
+      "received_images": 58,
+      "side_reference": "fail"
+    }
+  ],
+  "scope": "Public C engine with offline author episode bounds and the recorded millisecond clock; no external A/B/D participants."
+}

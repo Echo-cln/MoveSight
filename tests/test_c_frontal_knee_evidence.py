@@ -129,6 +129,14 @@ class FrontalKneeEvidence(unittest.TestCase):
 
     def test_disputed_cases_cannot_create_a_measured_positive_or_negative(self):
         panel = read("fms_four_rgb")
+        public = read("fms_four_public_symmetry")
+        self.assertEqual(
+            [(r["person"], r["check"]["verdict"]) for r in public["rows"]],
+            [(r["person"], r["models"]["legs"]["decision"]) for r in panel["rows"]],
+        )
+        self.assertEqual(
+            [r["explicit_empty_rgb_inputs"] for r in public["rows"]], [0, 0, 0, 19]
+        )
         self.assertTrue(all(r["side_band"] != r["front_band"] for r in panel["rows"]))
         for m in panel["metrics"]["both_device_known"].values():
             self.assertEqual((m["known_reference"], m["unknown_reference"]), (0, 4))
@@ -152,6 +160,37 @@ class FrontalKneeEvidence(unittest.TestCase):
         joined = read("frontal_stance_geometry")["joined_optical_windows"]
         self.assertEqual(sum(len(r["repetitions"]) for r in joined), 8)
         self.assertEqual(len(joined), 6)
+
+    def test_two_source_calibration_keeps_both_query_populations_separate(self):
+        d = read("front_knee_crosscalibration")
+        native = read("native_knee_duration")
+        self.assertEqual(
+            d["native_sha256"],
+            hashlib.sha256(
+                (EVIDENCE / "native_knee_duration.json").read_bytes()
+            ).hexdigest(),
+        )
+        self.assertEqual(len(d["ui_folds"]), 10)
+        for subject, fold in d["ui_folds"].items():
+            self.assertNotIn(subject, fold["trained_people"])
+            self.assertEqual(len(fold["inner_scores"]), 9)
+        for subject, fold in d["rehab_folds"].items():
+            for people in fold["first_stage_training"].values():
+                self.assertNotIn(subject, people)
+                self.assertEqual(len(people), 2)
+        for trials in native["training_repetitions"].values():
+            for held, people in trials.items():
+                self.assertNotIn(held, people)
+        results = d["panels"]["rehab_rgb"]
+        self.assertEqual(len(results["rows"]), 31)
+        self.assertEqual(
+            results["metrics"]["reference"]["confusion"]["fail"], {"pass": 7}
+        )
+        transferred = native["methods"]["rehab_projected_stance"]["by_reference"][
+            "midpoint"
+        ]
+        self.assertEqual(transferred["confusion"]["fail"], {"fail": 5})
+        self.assertEqual(transferred["false_positive"], 7)
 
 
 if __name__ == "__main__":

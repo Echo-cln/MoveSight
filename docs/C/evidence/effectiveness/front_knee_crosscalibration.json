@@ -1,0 +1,5073 @@
+{
+  "fms_sha256": "0d0a51a47f31b926abe4141f44d1d68ae2d743a0ba41c0229889473fc1a7eb73",
+  "full_first_stage": {
+    "legs": {
+      "4": 1784,
+      "8": 2444,
+      "9": 1714
+    },
+    "stance": {
+      "4": 1784,
+      "8": 2444,
+      "9": 1714
+    }
+  },
+  "full_second_stage": {
+    "inner_scores": [
+      {
+        "c": 0.1,
+        "cutoff": 0.5,
+        "false_positive": 6,
+        "macro_f1": 0.6172607879924954,
+        "rejected_known": 0
+      },
+      {
+        "c": 0.1,
+        "cutoff": 0.6,
+        "false_positive": 5,
+        "macro_f1": 0.6282051282051282,
+        "rejected_known": 7
+      },
+      {
+        "c": 0.1,
+        "cutoff": 0.7,
+        "false_positive": 4,
+        "macro_f1": 0.2272727272727273,
+        "rejected_known": 59
+      },
+      {
+        "c": 1.0,
+        "cutoff": 0.5,
+        "false_positive": 6,
+        "macro_f1": 0.7377410468319558,
+        "rejected_known": 0
+      },
+      {
+        "c": 1.0,
+        "cutoff": 0.6,
+        "false_positive": 5,
+        "macro_f1": 0.6968709256844849,
+        "rejected_known": 5
+      },
+      {
+        "c": 1.0,
+        "cutoff": 0.7,
+        "false_positive": 4,
+        "macro_f1": 0.556896551724138,
+        "rejected_known": 10
+      },
+      {
+        "c": 10.0,
+        "cutoff": 0.5,
+        "false_positive": 5,
+        "macro_f1": 0.7023139462163852,
+        "rejected_known": 0
+      },
+      {
+        "c": 10.0,
+        "cutoff": 0.6,
+        "false_positive": 4,
+        "macro_f1": 0.7210743801652892,
+        "rejected_known": 3
+      },
+      {
+        "c": 10.0,
+        "cutoff": 0.7,
+        "false_positive": 2,
+        "macro_f1": 0.7666666666666666,
+        "rejected_known": 6
+      }
+    ],
+    "selected": {
+      "c": 10.0,
+      "cutoff": 0.7,
+      "false_positive": 2,
+      "macro_f1": 0.7666666666666666,
+      "rejected_known": 6
+    },
+    "trained_people": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10"
+    ]
+  },
+  "native_sha256": "9f299b9818f6882dad480dbacf472f9d4014fc7190d0022926b72c2bb8c022f6",
+  "panels": {
+    "capital_phone": {
+      "metrics": {
+        "reference": {
+          "all_repetitions": 32,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 25
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 25
+            },
+            "unknown": {
+              "pass": 7
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 50.46666666666667,
+          "known_reference": 25,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 3,
+          "unknown_reference": 7,
+          "wrong_pass": 0
+        }
+      },
+      "per_person": {
+        "02": {
+          "all_repetitions": 15,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 15
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 15
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 28.333333333333332,
+          "known_reference": 15,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        },
+        "04": {
+          "all_repetitions": 13,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 9
+            },
+            "unknown": {
+              "pass": 4
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 20.133333333333333,
+          "known_reference": 9,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "08": {
+          "all_repetitions": 4,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 1
+            },
+            "unknown": {
+              "pass": 3
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 2.0,
+          "known_reference": 1,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 3,
+          "wrong_pass": 0
+        }
+      },
+      "rows": [
+        {
+          "decision": "pass",
+          "features": [
+            13.171923839037973,
+            12.775764322875247,
+            6.2789848305736236,
+            5.594734830454474
+          ],
+          "id": [
+            10,
+            57
+          ],
+          "p_error": 0.08267456529125652,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.5666666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.535306518580377,
+            10.210684709154066,
+            5.534320827997966,
+            4.853220939590823
+          ],
+          "id": [
+            58,
+            110
+          ],
+          "p_error": 0.0711231977157139,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.7333333333333334
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.14272728504669,
+            11.810226699490244,
+            5.677915876857674,
+            5.1380287345371425
+          ],
+          "id": [
+            111,
+            172
+          ],
+          "p_error": 0.07111117866721953,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 2.033333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.833708617676017,
+            9.862294505024408,
+            4.913103268495268,
+            4.695748528674429
+          ],
+          "id": [
+            173,
+            229
+          ],
+          "p_error": 0.06922785826347679,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.8666666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            14.28853594219953,
+            12.406014205967672,
+            6.04206847803766,
+            5.909015282462298
+          ],
+          "id": [
+            230,
+            285
+          ],
+          "p_error": 0.08563882588614795,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.8333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.387890634801892,
+            10.036524756768245,
+            5.9020990868506615,
+            5.693953640704285
+          ],
+          "id": [
+            286,
+            339
+          ],
+          "p_error": 0.0895702143657971,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.7666666666666666
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.007317587967556,
+            9.956951669648959,
+            5.72011001265793,
+            5.5021985489998
+          ],
+          "id": [
+            340,
+            397
+          ],
+          "p_error": 0.08462682412153756,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.9
+        },
+        {
+          "decision": "pass",
+          "features": [
+            13.720584735259038,
+            12.657762056471,
+            6.172011907737156,
+            6.136003364186564
+          ],
+          "id": [
+            398,
+            455
+          ],
+          "p_error": 0.091093870947278,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.9
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.216753176846247,
+            10.999370194028444,
+            5.801884212899446,
+            5.661517432860236
+          ],
+          "id": [
+            456,
+            512
+          ],
+          "p_error": 0.08510177445249677,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.8666666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.10334099729127,
+            8.380380367834903,
+            6.728938831500522,
+            6.58940811763362
+          ],
+          "id": [
+            513,
+            572
+          ],
+          "p_error": 0.11223464822742613,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.9666666666666666
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.15815234480506,
+            14.104436139790096,
+            4.920645208405251,
+            4.905073348147045
+          ],
+          "id": [
+            573,
+            631
+          ],
+          "p_error": 0.06671199541328993,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.9333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.99460529838462,
+            7.600577020642575,
+            4.957910886898112,
+            4.574218266380407
+          ],
+          "id": [
+            632,
+            690
+          ],
+          "p_error": 0.07230491975159463,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.9333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            17.227959913152418,
+            16.960366732299278,
+            7.768402859232246,
+            7.608804769488344
+          ],
+          "id": [
+            691,
+            752
+          ],
+          "p_error": 0.11603664926227755,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 2.033333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.665855949396516,
+            9.206065428972558,
+            6.293338877420993,
+            5.784322045714538
+          ],
+          "id": [
+            753,
+            814
+          ],
+          "p_error": 0.09131402686672947,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 2.033333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.85871044393474,
+            8.201246886435712,
+            5.65671585414689,
+            5.311581055707615
+          ],
+          "id": [
+            815,
+            874
+          ],
+          "p_error": 0.08551516575083455,
+          "person": "02",
+          "reference": "pass",
+          "seconds": 1.9666666666666666
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.000305966125765,
+            7.652298340381918,
+            4.538510294113047,
+            4.400166115611423
+          ],
+          "id": [
+            24,
+            80
+          ],
+          "p_error": 0.07084809683037371,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 1.8666666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.428511597521606,
+            6.852460544273313,
+            5.355925850431801,
+            5.212055635712451
+          ],
+          "id": [
+            81,
+            139
+          ],
+          "p_error": 0.08622835701146388,
+          "person": "04",
+          "reference": "unknown",
+          "seconds": 1.9333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.540273529817597,
+            5.03607002599216,
+            5.7259013272443635,
+            5.435980860996775
+          ],
+          "id": [
+            140,
+            202
+          ],
+          "p_error": 0.09283407970550794,
+          "person": "04",
+          "reference": "unknown",
+          "seconds": 2.066666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.36743404736822,
+            7.174395825545105,
+            5.031043578917839,
+            4.957797849026975
+          ],
+          "id": [
+            203,
+            267
+          ],
+          "p_error": 0.07959471887143703,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.1333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.087923253866791,
+            6.597607894886096,
+            6.499063676364311,
+            6.474951622912222
+          ],
+          "id": [
+            268,
+            337
+          ],
+          "p_error": 0.11445921113180704,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.3
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.4029979138720705,
+            5.760787662518396,
+            5.683676227516564,
+            5.6557763561456245
+          ],
+          "id": [
+            338,
+            408
+          ],
+          "p_error": 0.09728035008272724,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.3333333333333335
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.621480550956505,
+            6.06212491476893,
+            4.784885465561543,
+            4.55627113709714
+          ],
+          "id": [
+            409,
+            472
+          ],
+          "p_error": 0.07599803901119288,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.1
+        },
+        {
+          "decision": "pass",
+          "features": [
+            5.944723141934418,
+            4.958164586567577,
+            5.133358181161181,
+            4.881049559842127
+          ],
+          "id": [
+            473,
+            542
+          ],
+          "p_error": 0.08313752936264374,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.3
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.318700515603723,
+            8.271265124589547,
+            7.728130840386855,
+            7.596836507941613
+          ],
+          "id": [
+            543,
+            599
+          ],
+          "p_error": 0.1384878232133133,
+          "person": "04",
+          "reference": "unknown",
+          "seconds": 1.8666666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.152363852918313,
+            7.782979949675337,
+            6.217877619842909,
+            5.973060022047414
+          ],
+          "id": [
+            600,
+            677
+          ],
+          "p_error": 0.10046760128404306,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.566666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.337524876646341,
+            9.505827725574733,
+            6.0111605601439315,
+            5.969892872364647
+          ],
+          "id": [
+            678,
+            752
+          ],
+          "p_error": 0.09508769652197882,
+          "person": "04",
+          "reference": "unknown",
+          "seconds": 2.466666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.412686511322576,
+            8.292367918284867,
+            6.617306212746238,
+            6.263511270422554
+          ],
+          "id": [
+            753,
+            824
+          ],
+          "p_error": 0.1042023042415469,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.3666666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.248853973578775,
+            8.419742394808821,
+            6.164696934655234,
+            5.822581651307919
+          ],
+          "id": [
+            825,
+            890
+          ],
+          "p_error": 0.09491070560252511,
+          "person": "04",
+          "reference": "pass",
+          "seconds": 2.1666666666666665
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.068222662794795,
+            11.160141048270177,
+            6.74587308934434,
+            6.631100383335102
+          ],
+          "id": [
+            50,
+            110
+          ],
+          "p_error": 0.10571231239761285,
+          "person": "08",
+          "reference": "pass",
+          "seconds": 2.0
+        },
+        {
+          "decision": "pass",
+          "features": [
+            13.92446903099696,
+            12.234596465803321,
+            4.749539920401016,
+            4.395894162978478
+          ],
+          "id": [
+            111,
+            169
+          ],
+          "p_error": 0.06158702820203703,
+          "person": "08",
+          "reference": "unknown",
+          "seconds": 1.9333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.823994860864957,
+            10.355702933521016,
+            7.044619219675636,
+            6.979613773155763
+          ],
+          "id": [
+            170,
+            243
+          ],
+          "p_error": 0.11720075109244785,
+          "person": "08",
+          "reference": "unknown",
+          "seconds": 2.433333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            19.882183529414974,
+            18.11969514649465,
+            4.385166328603661,
+            4.349994682686498
+          ],
+          "id": [
+            244,
+            341
+          ],
+          "p_error": 0.05237205025097251,
+          "person": "08",
+          "reference": "unknown",
+          "seconds": 3.2333333333333334
+        }
+      ]
+    },
+    "fms_rgb": {
+      "metrics": {
+        "front_band": {
+          "all_repetitions": 4,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 2
+            },
+            "unknown": {
+              "pass": 2
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 3.9333220000000004,
+          "known_reference": 2,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 4,
+          "unknown_reference": 2,
+          "wrong_pass": 0
+        },
+        "reference": {
+          "all_repetitions": 4,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "pass": 4
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 4,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "side_band": {
+          "all_repetitions": 4,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 4,
+              "precision": null,
+              "recall": 0.0,
+              "support": 4
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 4
+            },
+            "pass": {},
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 4,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 4,
+          "unknown_reference": 0,
+          "wrong_pass": 4
+        }
+      },
+      "per_person": {
+        "s37": {
+          "all_repetitions": 1,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        },
+        "s45": {
+          "all_repetitions": 1,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        },
+        "s51": {
+          "all_repetitions": 1,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        },
+        "s60": {
+          "all_repetitions": 1,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        }
+      },
+      "rows": [
+        {
+          "decision": "pass",
+          "features": [
+            8.424193630669734,
+            7.925909735773388,
+            5.725432620761863,
+            5.489400136368076
+          ],
+          "front_band": "pass",
+          "id": [
+            100,
+            170
+          ],
+          "p_error": 0.08971290287079561,
+          "person": "s37",
+          "reference": "unknown",
+          "seconds": 2.333333,
+          "side_band": "fail"
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.64786649076899,
+            4.272284138042949,
+            8.31118397457221,
+            7.965359356346431
+          ],
+          "front_band": "pass",
+          "id": [
+            219,
+            267
+          ],
+          "p_error": 0.1592664488658803,
+          "person": "s45",
+          "reference": "unknown",
+          "seconds": 1.599989,
+          "side_band": "fail"
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.405930514024135,
+            8.709017043109725,
+            4.407814820225216,
+            3.704523614421295
+          ],
+          "front_band": "unknown",
+          "id": [
+            113,
+            183
+          ],
+          "p_error": 0.057624453343768825,
+          "person": "s51",
+          "reference": "unknown",
+          "seconds": 2.4,
+          "side_band": "fail"
+        },
+        {
+          "decision": "pass",
+          "features": [
+            16.095926984639064,
+            4.210372762224296,
+            8.059558324736688,
+            4.987376456475493
+          ],
+          "front_band": "unknown",
+          "id": [
+            118,
+            194
+          ],
+          "p_error": 0.07055971074579585,
+          "person": "s60",
+          "reference": "unknown",
+          "seconds": 2.533311,
+          "side_band": "fail"
+        }
+      ]
+    },
+    "rehab_rgb": {
+      "metrics": {
+        "reference": {
+          "all_repetitions": 31,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 7
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.7741935483870968,
+              "people": 2,
+              "precision": 0.631578947368421,
+              "recall": 1.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 7
+            },
+            "pass": {
+              "pass": 12
+            },
+            "unknown": {
+              "fail": 5,
+              "pass": 7
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 34.86666666666667,
+          "known_reference": 19,
+          "macro_f1": 0.3870967741935484,
+          "rejected_known": 0,
+          "subjects": 3,
+          "unknown_reference": 12,
+          "wrong_pass": 7
+        }
+      },
+      "per_person": {
+        "4": {
+          "all_repetitions": 10,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "fail": 4,
+              "pass": 6
+            }
+          },
+          "coverage": null,
+          "false_corrections_per_minute_of_rated_control_intervals": null,
+          "false_positive": 0,
+          "false_positive_rate": null,
+          "known_control_seconds": 0,
+          "known_reference": 0,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 10,
+          "wrong_pass": 0
+        },
+        "8": {
+          "all_repetitions": 10,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 7
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.36363636363636365,
+              "people": 1,
+              "precision": 0.2222222222222222,
+              "recall": 1.0,
+              "support": 2
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 7
+            },
+            "pass": {
+              "pass": 2
+            },
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 8.8,
+          "known_reference": 9,
+          "macro_f1": 0.18181818181818182,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 7
+        },
+        "9": {
+          "all_repetitions": 11,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 10
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 10
+            },
+            "unknown": {
+              "fail": 1
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 26.066666666666666,
+          "known_reference": 10,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        }
+      },
+      "rows": [
+        {
+          "decision": "pass",
+          "features": [
+            7.5759807076573225,
+            6.34701578467147,
+            14.53028117990745,
+            14.15811353656357
+          ],
+          "id": [
+            "PM_038",
+            130,
+            200
+          ],
+          "p_error": 0.39456671200455673,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.3333333333333335
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.616684195153624,
+            7.913237126729712,
+            14.515909944251467,
+            14.393422496203481
+          ],
+          "id": [
+            "PM_038",
+            201,
+            280
+          ],
+          "p_error": 0.38041405380097293,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.6333333333333333
+        },
+        {
+          "decision": "fail",
+          "features": [
+            5.351078488826332,
+            4.677180887131385,
+            18.04620881506219,
+            17.746910407231276
+          ],
+          "id": [
+            "PM_038",
+            281,
+            370
+          ],
+          "p_error": 0.5851011075192654,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.966666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.845523607719741,
+            5.7967875316657,
+            11.651449217147347,
+            11.412052735232512
+          ],
+          "id": [
+            "PM_038",
+            371,
+            450
+          ],
+          "p_error": 0.31470462779727526,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.6333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.732553713424409,
+            8.434625301986955,
+            13.34995801760365,
+            13.296369137274574
+          ],
+          "id": [
+            "PM_038",
+            451,
+            530
+          ],
+          "p_error": 0.34044121326770166,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.6333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.225048076067537,
+            9.369310240749655,
+            17.262135105010948,
+            17.246517295325635
+          ],
+          "id": [
+            "PM_038",
+            630,
+            745
+          ],
+          "p_error": 0.44773649980926383,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 3.8333333333333335
+        },
+        {
+          "decision": "fail",
+          "features": [
+            6.709091241099543,
+            5.83963598217079,
+            20.60146542750842,
+            20.2621423409488
+          ],
+          "id": [
+            "PM_038",
+            746,
+            840
+          ],
+          "p_error": 0.6447608673231051,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 3.1333333333333333
+        },
+        {
+          "decision": "fail",
+          "features": [
+            6.107303028467797,
+            5.085939611541761,
+            18.013251255182023,
+            17.40334439238515
+          ],
+          "id": [
+            "PM_038",
+            841,
+            940
+          ],
+          "p_error": 0.5543906625494627,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 3.3
+        },
+        {
+          "decision": "fail",
+          "features": [
+            7.435880220415129,
+            6.612811710018391,
+            18.512819936576964,
+            17.833557577947396
+          ],
+          "id": [
+            "PM_038",
+            941,
+            1030
+          ],
+          "p_error": 0.5402854730523313,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.966666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.610703464313275,
+            11.98772772004645,
+            18.281421223576103,
+            16.73449556390979
+          ],
+          "id": [
+            "PM_038",
+            1031,
+            1120
+          ],
+          "p_error": 0.38134574433873386,
+          "person": "4",
+          "reference": "unknown",
+          "seconds": 2.966666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.907441690304566,
+            11.015066918034023,
+            3.7214707622119656,
+            3.6146502693931
+          ],
+          "id": [
+            "PM_113",
+            95,
+            210
+          ],
+          "p_error": 0.22285132203409044,
+          "person": "8",
+          "reference": "pass",
+          "seconds": 3.8333333333333335
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.894592012239656,
+            15.479746950451016,
+            3.775572046049461,
+            3.6769959391976528
+          ],
+          "id": [
+            "PM_113",
+            211,
+            360
+          ],
+          "p_error": 0.22479481810672827,
+          "person": "8",
+          "reference": "pass",
+          "seconds": 4.966666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            21.620184535876547,
+            21.354041779762724,
+            4.284070649668603,
+            4.047996865252861
+          ],
+          "id": [
+            "PM_113",
+            361,
+            510
+          ],
+          "p_error": 0.23361674762955517,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 4.966666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            20.97480124430612,
+            20.798295541321465,
+            2.879039191848533,
+            2.60053411415154
+          ],
+          "id": [
+            "PM_113",
+            511,
+            650
+          ],
+          "p_error": 0.2089844837231424,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 4.633333333333334
+        },
+        {
+          "decision": "pass",
+          "features": [
+            25.51374570874607,
+            25.497686934118022,
+            3.761626932177406,
+            3.676284499802371
+          ],
+          "id": [
+            "PM_113",
+            651,
+            805
+          ],
+          "p_error": 0.2268265126761354,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 5.133333333333334
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.16117888583824,
+            14.32162491824937,
+            5.364959648845255,
+            4.248660412454214
+          ],
+          "id": [
+            "PM_113",
+            955,
+            1045
+          ],
+          "p_error": 0.24241599253857052,
+          "person": "8",
+          "reference": "unknown",
+          "seconds": 3.0
+        },
+        {
+          "decision": "pass",
+          "features": [
+            16.13189092572415,
+            15.130757683602724,
+            6.0500755407514735,
+            5.958781578892744
+          ],
+          "id": [
+            "PM_113",
+            1046,
+            1145
+          ],
+          "p_error": 0.26673716708024175,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 3.3
+        },
+        {
+          "decision": "pass",
+          "features": [
+            19.016718862507958,
+            18.868145839029637,
+            4.653113131043693,
+            4.6170263436131815
+          ],
+          "id": [
+            "PM_113",
+            1146,
+            1250
+          ],
+          "p_error": 0.24178999136959162,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 3.466666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            20.507008864947778,
+            20.3419676305423,
+            5.8135192085357525,
+            4.723759518515738
+          ],
+          "id": [
+            "PM_113",
+            1251,
+            1360
+          ],
+          "p_error": 0.2523488099075173,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 3.6333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            17.167653985493473,
+            16.903090631254372,
+            5.2537610597640265,
+            4.375298544232844
+          ],
+          "id": [
+            "PM_113",
+            1361,
+            1465
+          ],
+          "p_error": 0.24343774163642173,
+          "person": "8",
+          "reference": "fail",
+          "seconds": 3.466666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            16.921615772422427,
+            15.822499867846318,
+            7.85269871077042,
+            7.376206671384202
+          ],
+          "id": [
+            "PM_118",
+            30,
+            130
+          ],
+          "p_error": 0.1784077354235885,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 3.3333333333333335
+        },
+        {
+          "decision": "pass",
+          "features": [
+            13.605031402169374,
+            12.609919870872801,
+            8.995686065523149,
+            6.770248356478477
+          ],
+          "id": [
+            "PM_118",
+            131,
+            205
+          ],
+          "p_error": 0.192647499373246,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.466666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.894680244266112,
+            14.441770628566175,
+            3.490080047439852,
+            3.274441941948585
+          ],
+          "id": [
+            "PM_118",
+            206,
+            290
+          ],
+          "p_error": 0.11170808150599548,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.8
+        },
+        {
+          "decision": "pass",
+          "features": [
+            16.24267136591652,
+            14.297086586947842,
+            3.0785432011064997,
+            3.0664004862819003
+          ],
+          "id": [
+            "PM_118",
+            291,
+            375
+          ],
+          "p_error": 0.10690303408936579,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.8
+        },
+        {
+          "decision": "pass",
+          "features": [
+            17.963714421815325,
+            14.734818415775862,
+            6.456547971699315,
+            6.345940647649943
+          ],
+          "id": [
+            "PM_118",
+            376,
+            460
+          ],
+          "p_error": 0.1515958942332606,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.8
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.176310725820656,
+            10.241446280634818,
+            4.299158729520527,
+            3.2283533624984577
+          ],
+          "id": [
+            "PM_118",
+            461,
+            545
+          ],
+          "p_error": 0.12677009093017622,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.8
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.957983956248768,
+            7.56937470584981,
+            7.859593871830167,
+            7.859593871830167
+          ],
+          "id": [
+            "PM_118",
+            770,
+            835
+          ],
+          "p_error": 0.23062973646506282,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.1666666666666665
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.624473820013264,
+            11.099133053367666,
+            15.040799654950717,
+            13.93853653109238
+          ],
+          "id": [
+            "PM_118",
+            836,
+            910
+          ],
+          "p_error": 0.3937766420540165,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.466666666666667
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.994300365687508,
+            2.997394461312311,
+            10.706790744152945,
+            10.404062490128748
+          ],
+          "id": [
+            "PM_118",
+            911,
+            975
+          ],
+          "p_error": 0.3057903335866808,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.1333333333333333
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.23582342803428,
+            9.207318126125415,
+            8.83802412653974,
+            6.8106926639382195
+          ],
+          "id": [
+            "PM_118",
+            976,
+            1045
+          ],
+          "p_error": 0.2087082911256649,
+          "person": "9",
+          "reference": "pass",
+          "seconds": 2.3
+        },
+        {
+          "decision": "fail",
+          "features": [
+            16.875406479386868,
+            14.353878956738555,
+            28.476661134912572,
+            23.692234264609606
+          ],
+          "id": [
+            "PM_118",
+            1046,
+            1110
+          ],
+          "p_error": 0.7124835838151922,
+          "person": "9",
+          "reference": "unknown",
+          "seconds": 2.1333333333333333
+        }
+      ]
+    },
+    "ui_projection": {
+      "metrics": {
+        "hip_consensus": {
+          "all_repetitions": 76,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.3333333333333333,
+              "abstentions": 1,
+              "f1": 0.4,
+              "people": 2,
+              "precision": 0.2857142857142857,
+              "recall": 0.6666666666666666,
+              "support": 3
+            },
+            "pass": {
+              "abstention_rate": 0.02040816326530612,
+              "abstentions": 1,
+              "f1": 0.9347826086956522,
+              "people": 9,
+              "precision": 1.0,
+              "recall": 0.8775510204081632,
+              "support": 49
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2,
+              "unknown": 1
+            },
+            "pass": {
+              "fail": 5,
+              "pass": 43,
+              "unknown": 1
+            },
+            "unknown": {
+              "fail": 4,
+              "pass": 17,
+              "unknown": 3
+            }
+          },
+          "coverage": 0.9615384615384616,
+          "false_corrections_per_minute_of_rated_control_intervals": 2.310358105506354,
+          "false_positive": 5,
+          "false_positive_rate": 0.10204081632653061,
+          "known_control_seconds": 129.85,
+          "known_reference": 52,
+          "macro_f1": 0.6673913043478261,
+          "rejected_known": 2,
+          "subjects": 10,
+          "unknown_reference": 24,
+          "wrong_pass": 0
+        },
+        "reference": {
+          "all_repetitions": 76,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.6,
+              "abstentions": 3,
+              "f1": 0.3076923076923077,
+              "people": 3,
+              "precision": 0.25,
+              "recall": 0.4,
+              "support": 5
+            },
+            "pass": {
+              "abstention_rate": 0.031746031746031744,
+              "abstentions": 2,
+              "f1": 0.9322033898305084,
+              "people": 10,
+              "precision": 1.0,
+              "recall": 0.873015873015873,
+              "support": 63
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2,
+              "unknown": 3
+            },
+            "pass": {
+              "fail": 6,
+              "pass": 55,
+              "unknown": 2
+            },
+            "unknown": {
+              "fail": 3,
+              "pass": 5
+            }
+          },
+          "coverage": 0.9264705882352942,
+          "false_corrections_per_minute_of_rated_control_intervals": 2.133965619442798,
+          "false_positive": 6,
+          "false_positive_rate": 0.09523809523809523,
+          "known_control_seconds": 168.7,
+          "known_reference": 68,
+          "macro_f1": 0.6199478487614081,
+          "rejected_known": 5,
+          "subjects": 10,
+          "unknown_reference": 8,
+          "wrong_pass": 0
+        }
+      },
+      "per_person": {
+        "s01": {
+          "all_repetitions": 6,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 6
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 6
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 14.219999999999999,
+          "known_reference": 6,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        },
+        "s02": {
+          "all_repetitions": 6,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.8,
+              "people": 1,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 2
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.8,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "support": 3
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2
+            },
+            "pass": {
+              "fail": 1,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 1
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 7.001166861143524,
+          "false_positive": 1,
+          "false_positive_rate": 0.3333333333333333,
+          "known_control_seconds": 8.57,
+          "known_reference": 5,
+          "macro_f1": 0.8,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        },
+        "s03": {
+          "all_repetitions": 6,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {
+              "fail": 1,
+              "pass": 1
+            }
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 13.45,
+          "known_reference": 4,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 2,
+          "wrong_pass": 0
+        },
+        "s04": {
+          "all_repetitions": 6,
+          "classes": {
+            "fail": {
+              "abstention_rate": 1.0,
+              "abstentions": 2,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 2
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            }
+          },
+          "confusion": {
+            "fail": {
+              "unknown": 2
+            },
+            "pass": {
+              "pass": 4
+            },
+            "unknown": {}
+          },
+          "coverage": 0.6666666666666667,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 10.31,
+          "known_reference": 6,
+          "macro_f1": 0.5,
+          "rejected_known": 2,
+          "subjects": 1,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        },
+        "s05": {
+          "all_repetitions": 9,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.16666666666666666,
+              "abstentions": 1,
+              "f1": 0.9090909090909091,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "support": 6
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 5,
+              "unknown": 1
+            },
+            "unknown": {
+              "pass": 3
+            }
+          },
+          "coverage": 0.8333333333333334,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 18.42,
+          "known_reference": 6,
+          "macro_f1": null,
+          "rejected_known": 1,
+          "subjects": 1,
+          "unknown_reference": 3,
+          "wrong_pass": 0
+        },
+        "s06": {
+          "all_repetitions": 9,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.7142857142857143,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.5555555555555556,
+              "support": 9
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 4,
+              "pass": 5
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 9.316770186335404,
+          "false_positive": 4,
+          "false_positive_rate": 0.4444444444444444,
+          "known_control_seconds": 25.76,
+          "known_reference": 9,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        },
+        "s07": {
+          "all_repetitions": 7,
+          "classes": {
+            "fail": {
+              "abstention_rate": 1.0,
+              "abstentions": 1,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 1
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 5
+            }
+          },
+          "confusion": {
+            "fail": {
+              "unknown": 1
+            },
+            "pass": {
+              "pass": 5
+            },
+            "unknown": {
+              "fail": 1
+            }
+          },
+          "coverage": 0.8333333333333334,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 16.1,
+          "known_reference": 6,
+          "macro_f1": 0.5,
+          "rejected_known": 1,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        },
+        "s08": {
+          "all_repetitions": 9,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.125,
+              "abstentions": 1,
+              "f1": 0.9333333333333333,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "support": 8
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 7,
+              "unknown": 1
+            },
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": 0.875,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 17.68,
+          "known_reference": 8,
+          "macro_f1": null,
+          "rejected_known": 1,
+          "subjects": 1,
+          "unknown_reference": 1,
+          "wrong_pass": 0
+        },
+        "s09": {
+          "all_repetitions": 9,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.9411764705882353,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.8888888888888888,
+              "support": 9
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 1,
+              "pass": 8
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 2.512562814070352,
+          "false_positive": 1,
+          "false_positive_rate": 0.1111111111111111,
+          "known_control_seconds": 23.88,
+          "known_reference": 9,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        },
+        "s10": {
+          "all_repetitions": 9,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": null,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 1.0,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 9
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+          "false_positive": 0,
+          "false_positive_rate": 0.0,
+          "known_control_seconds": 20.31,
+          "known_reference": 9,
+          "macro_f1": null,
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 0,
+          "wrong_pass": 0
+        }
+      },
+      "rows": [
+        {
+          "decision": "pass",
+          "features": [
+            23.464167409537154,
+            23.10113925009169,
+            6.202592081081745,
+            5.948964040153067
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s01",
+            3
+          ],
+          "p_error": 0.07550458744516658,
+          "person": "s01",
+          "reference": "pass",
+          "seconds": 2.26
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.504519486037708,
+            6.121671286756268,
+            4.809648108524538,
+            4.433523988492041
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s01",
+            1
+          ],
+          "p_error": 0.07853743885129358,
+          "person": "s01",
+          "reference": "pass",
+          "seconds": 2.16
+        },
+        {
+          "decision": "pass",
+          "features": [
+            18.625351659601222,
+            15.809110278749685,
+            4.656508443275172,
+            4.618126614338152
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s01",
+            2
+          ],
+          "p_error": 0.06311635344233985,
+          "person": "s01",
+          "reference": "pass",
+          "seconds": 2.17
+        },
+        {
+          "decision": "pass",
+          "features": [
+            13.438364959366837,
+            9.515350001443366,
+            7.4994066104975,
+            7.413647737469296
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s01",
+            4
+          ],
+          "p_error": 0.12795221976598414,
+          "person": "s01",
+          "reference": "pass",
+          "seconds": 2.52
+        },
+        {
+          "decision": "pass",
+          "features": [
+            14.82025047603777,
+            14.054049907456715,
+            5.548887596317606,
+            5.10862929111562
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s01",
+            5
+          ],
+          "p_error": 0.07692520679448234,
+          "person": "s01",
+          "reference": "pass",
+          "seconds": 2.48
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.470447116390176,
+            9.815338598590074,
+            4.558029427587418,
+            4.336571837069577
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s01",
+            6
+          ],
+          "p_error": 0.07174075644514007,
+          "person": "s01",
+          "reference": "pass",
+          "seconds": 2.63
+        },
+        {
+          "decision": "pass",
+          "features": [
+            19.706131650210494,
+            16.936118786821027,
+            9.725359970718737,
+            8.48116626820777
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s02",
+            3
+          ],
+          "p_error": 0.3731340978819605,
+          "person": "s02",
+          "reference": "pass",
+          "seconds": 2.48
+        },
+        {
+          "decision": "fail",
+          "features": [
+            23.496530193198396,
+            23.096658950262196,
+            31.09691513421714,
+            10.893729619222032
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s02",
+            1
+          ],
+          "p_error": 0.5168498454031498,
+          "person": "s02",
+          "reference": "unknown",
+          "seconds": 2.8
+        },
+        {
+          "decision": "fail",
+          "features": [
+            18.47290212206198,
+            16.306446564964972,
+            16.674740872711844,
+            16.452682592330653
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s02",
+            2
+          ],
+          "p_error": 0.5313218122600432,
+          "person": "s02",
+          "reference": "pass",
+          "seconds": 3.0
+        },
+        {
+          "decision": "pass",
+          "features": [
+            35.92152622718669,
+            31.155511263446158,
+            12.048472507108505,
+            11.659449832624478
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s02",
+            4
+          ],
+          "p_error": 0.40499941402197726,
+          "person": "s02",
+          "reference": "pass",
+          "seconds": 3.09
+        },
+        {
+          "decision": "fail",
+          "features": [
+            151.28896357708942,
+            136.61505419037067,
+            81.35050929144896,
+            68.90473338102181
+          ],
+          "hip_consensus": "fail",
+          "id": [
+            "incorrect",
+            "s02",
+            5
+          ],
+          "p_error": 0.9786783656351771,
+          "person": "s02",
+          "reference": "fail",
+          "seconds": 3.35
+        },
+        {
+          "decision": "fail",
+          "features": [
+            681.8172475144879,
+            648.8634705586012,
+            103.3184712120681,
+            101.40735005095858
+          ],
+          "hip_consensus": "fail",
+          "id": [
+            "incorrect",
+            "s02",
+            6
+          ],
+          "p_error": 0.9262654301878329,
+          "person": "s02",
+          "reference": "fail",
+          "seconds": 3.0
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.137681636937359,
+            10.925712737233042,
+            7.3211700227743925,
+            4.784115552464268
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s03",
+            3
+          ],
+          "p_error": 0.07545081528846193,
+          "person": "s03",
+          "reference": "pass",
+          "seconds": 2.71
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.872136863288333,
+            9.003467261059583,
+            2.911936833129907,
+            2.886992056798933
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s03",
+            1
+          ],
+          "p_error": 0.05081463142403589,
+          "person": "s03",
+          "reference": "pass",
+          "seconds": 3.7
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.085485549893306,
+            12.139674767421823,
+            4.914428543222552,
+            4.58164315659998
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s03",
+            2
+          ],
+          "p_error": 0.06568451543573246,
+          "person": "s03",
+          "reference": "pass",
+          "seconds": 2.95
+        },
+        {
+          "decision": "pass",
+          "features": [
+            21.883046248923748,
+            15.245117324709184,
+            11.677670071159001,
+            6.130722893301048
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s03",
+            4
+          ],
+          "p_error": 0.08366260748849172,
+          "person": "s03",
+          "reference": "unknown",
+          "seconds": 4.1
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.53931190333472,
+            11.095672198901227,
+            2.8527757508699656,
+            2.738262203365612
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s03",
+            5
+          ],
+          "p_error": 0.047295053706947504,
+          "person": "s03",
+          "reference": "pass",
+          "seconds": 4.09
+        },
+        {
+          "decision": "fail",
+          "features": [
+            51.50061986376828,
+            34.56136983001525,
+            30.563651620298003,
+            28.15919256811584
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s03",
+            6
+          ],
+          "p_error": 0.8816240761998105,
+          "person": "s03",
+          "reference": "unknown",
+          "seconds": 3.78
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.155203549998276,
+            7.737869584303468,
+            3.3973382963931957,
+            3.335637646189051
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s04",
+            3
+          ],
+          "p_error": 0.29075010639684923,
+          "person": "s04",
+          "reference": "pass",
+          "seconds": 2.33
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.490850148428706,
+            6.375570034543955,
+            4.050864439494379,
+            3.856744231355809
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s04",
+            1
+          ],
+          "p_error": 0.2949737742007734,
+          "person": "s04",
+          "reference": "pass",
+          "seconds": 2.23
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.1087990996539645,
+            4.319209288016765,
+            6.1252742099857125,
+            5.394026690800413
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s04",
+            2
+          ],
+          "p_error": 0.30758386286678535,
+          "person": "s04",
+          "reference": "pass",
+          "seconds": 3.02
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.363620590360583,
+            8.137242315771473,
+            3.7253804082603783,
+            3.5575132889731704
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s04",
+            4
+          ],
+          "p_error": 0.2924740116808471,
+          "person": "s04",
+          "reference": "pass",
+          "seconds": 2.73
+        },
+        {
+          "decision": "unknown",
+          "features": [
+            22.169846652514096,
+            22.038200939175496,
+            18.29372485733202,
+            18.064390576949496
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s04",
+            5
+          ],
+          "p_error": 0.40280998170910676,
+          "person": "s04",
+          "reference": "fail",
+          "seconds": 3.92
+        },
+        {
+          "decision": "unknown",
+          "features": [
+            16.064446976405904,
+            15.803793457267844,
+            23.509471052596986,
+            23.509471052596986
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s04",
+            6
+          ],
+          "p_error": 0.4476413643409326,
+          "person": "s04",
+          "reference": "fail",
+          "seconds": 3.35
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.719171460180348,
+            8.458153588659755,
+            7.292521991905286,
+            6.9317016477895965
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s05",
+            3
+          ],
+          "p_error": 0.13080797821761514,
+          "person": "s05",
+          "reference": "pass",
+          "seconds": 3.04
+        },
+        {
+          "decision": "pass",
+          "features": [
+            21.621128245140426,
+            7.464260135231541,
+            7.860198774159379,
+            7.108204933009958
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s05",
+            4
+          ],
+          "p_error": 0.1101584728585466,
+          "person": "s05",
+          "reference": "pass",
+          "seconds": 3.0
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.403948253365712,
+            7.336437790465084,
+            8.982215550288961,
+            8.81815144937133
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s05",
+            5
+          ],
+          "p_error": 0.19381631694873658,
+          "person": "s05",
+          "reference": "pass",
+          "seconds": 2.86
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.465198111860104,
+            14.062835347177383,
+            8.153795915578707,
+            7.994997389027763
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s05",
+            1
+          ],
+          "p_error": 0.14891079315099537,
+          "person": "s05",
+          "reference": "unknown",
+          "seconds": 2.64
+        },
+        {
+          "decision": "pass",
+          "features": [
+            25.99462004075373,
+            23.851202162365396,
+            7.677291990612301,
+            6.897526249272945
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s05",
+            2
+          ],
+          "p_error": 0.09528863880250174,
+          "person": "s05",
+          "reference": "unknown",
+          "seconds": 2.87
+        },
+        {
+          "decision": "pass",
+          "features": [
+            4.252833313117286,
+            3.399010791526024,
+            8.39689837484589,
+            7.852254051612813
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s05",
+            3
+          ],
+          "p_error": 0.18352640704578746,
+          "person": "s05",
+          "reference": "unknown",
+          "seconds": 2.63
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.27914570957455,
+            4.3364303516673885,
+            9.95474142809162,
+            9.864620508314111
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s05",
+            4
+          ],
+          "p_error": 0.2486969648046049,
+          "person": "s05",
+          "reference": "pass",
+          "seconds": 3.13
+        },
+        {
+          "decision": "unknown",
+          "features": [
+            10.484982987675338,
+            9.52973489778634,
+            15.419945843412206,
+            15.124999900878574
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s05",
+            5
+          ],
+          "p_error": 0.5100452824609678,
+          "person": "s05",
+          "reference": "pass",
+          "seconds": 3.15
+        },
+        {
+          "decision": "pass",
+          "features": [
+            17.06147647596339,
+            15.30193831613196,
+            10.656653154562276,
+            10.161367890077514
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s05",
+            6
+          ],
+          "p_error": 0.21854857217686055,
+          "person": "s05",
+          "reference": "pass",
+          "seconds": 3.24
+        },
+        {
+          "decision": "fail",
+          "features": [
+            1322.1142480548333,
+            1213.8341895464075,
+            130.73332719203637,
+            114.75591188514215
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s06",
+            3
+          ],
+          "p_error": 0.9999851029910823,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.86
+        },
+        {
+          "decision": "pass",
+          "features": [
+            13.745043390500513,
+            4.2336477559305195,
+            3.6171911089107747,
+            3.021251018262644
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s06",
+            4
+          ],
+          "p_error": 0.1197394832432734,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.95
+        },
+        {
+          "decision": "fail",
+          "features": [
+            195.97030159092435,
+            128.58521193631046,
+            81.49795328611647,
+            45.381769862861454
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s06",
+            5
+          ],
+          "p_error": 0.9976110451470186,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 3.04
+        },
+        {
+          "decision": "pass",
+          "features": [
+            36.86953710830031,
+            23.375726285984896,
+            7.493761957480545,
+            6.301652322764296
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s06",
+            1
+          ],
+          "p_error": 0.17554192986911993,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.7
+        },
+        {
+          "decision": "fail",
+          "features": [
+            418.19046369529525,
+            198.39140553069427,
+            94.09443269352745,
+            81.2561668909958
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s06",
+            2
+          ],
+          "p_error": 0.9998893425467853,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.83
+        },
+        {
+          "decision": "pass",
+          "features": [
+            17.923678514587834,
+            17.899724717091303,
+            4.861408496467557,
+            4.158596136863995
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s06",
+            3
+          ],
+          "p_error": 0.13750859685464867,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.67
+        },
+        {
+          "decision": "pass",
+          "features": [
+            35.931196243912765,
+            17.939746841444858,
+            3.3952325757789072,
+            3.3952325757789072
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s06",
+            4
+          ],
+          "p_error": 0.11372001868926003,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.56
+        },
+        {
+          "decision": "pass",
+          "features": [
+            107.96390121230732,
+            30.054610448298902,
+            12.946780131331243,
+            8.871639777041464
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s06",
+            5
+          ],
+          "p_error": 0.2311094455341771,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 3.3
+        },
+        {
+          "decision": "fail",
+          "features": [
+            479.75630820785886,
+            336.8484653303683,
+            126.67821031592456,
+            10.126569295798104
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s06",
+            6
+          ],
+          "p_error": 0.9941206809493126,
+          "person": "s06",
+          "reference": "pass",
+          "seconds": 2.85
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.309173941260099,
+            6.326476426787224,
+            2.1997115038746324,
+            1.9925192800311524
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s07",
+            3
+          ],
+          "p_error": 0.17196657906855176,
+          "person": "s07",
+          "reference": "pass",
+          "seconds": 3.87
+        },
+        {
+          "decision": "pass",
+          "features": [
+            5.017358520199984,
+            4.7673868258865895,
+            2.2936688727676517,
+            2.266608598729162
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s07",
+            4
+          ],
+          "p_error": 0.17929177920517134,
+          "person": "s07",
+          "reference": "pass",
+          "seconds": 3.74
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.81804115900502,
+            5.255730671277277,
+            2.6635045398098027,
+            2.626258803477854
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s07",
+            5
+          ],
+          "p_error": 0.1826600496179367,
+          "person": "s07",
+          "reference": "pass",
+          "seconds": 3.78
+        },
+        {
+          "decision": "pass",
+          "features": [
+            6.238158081877103,
+            3.6196708062713014,
+            3.9420016057250233,
+            3.889389591231807
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s07",
+            1
+          ],
+          "p_error": 0.20146176051069473,
+          "person": "s07",
+          "reference": "pass",
+          "seconds": 2.24
+        },
+        {
+          "decision": "unknown",
+          "features": [
+            15.12641579498569,
+            7.516736921187061,
+            25.568190375115137,
+            24.812057847911227
+          ],
+          "hip_consensus": "fail",
+          "id": [
+            "incorrect",
+            "s07",
+            2
+          ],
+          "p_error": 0.6208677828343102,
+          "person": "s07",
+          "reference": "fail",
+          "seconds": 2.2
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.0510869923064945,
+            4.019495463277039,
+            4.895882631825932,
+            4.787174096671813
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s07",
+            3
+          ],
+          "p_error": 0.21435100235279497,
+          "person": "s07",
+          "reference": "pass",
+          "seconds": 2.47
+        },
+        {
+          "decision": "fail",
+          "features": [
+            26.39461465720032,
+            6.6206332147065865,
+            57.611155137531696,
+            22.380826355177245
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s07",
+            6
+          ],
+          "p_error": 0.7568246973869539,
+          "person": "s07",
+          "reference": "unknown",
+          "seconds": 2.8
+        },
+        {
+          "decision": "pass",
+          "features": [
+            5.415040262544721,
+            4.40280440242077,
+            3.3214227388255666,
+            2.870239509461753
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s08",
+            3
+          ],
+          "p_error": 0.0603592090820287,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 2.38
+        },
+        {
+          "decision": "pass",
+          "features": [
+            5.781902813267436,
+            4.765976702899238,
+            4.172589222254482,
+            4.1116223906343015
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s08",
+            4
+          ],
+          "p_error": 0.07781242687933554,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 2.35
+        },
+        {
+          "decision": "pass",
+          "features": [
+            5.164319871761279,
+            4.251293384870053,
+            4.972586403454533,
+            3.813190468506815
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "correct",
+            "s08",
+            5
+          ],
+          "p_error": 0.07528876556882569,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 2.43
+        },
+        {
+          "decision": "pass",
+          "features": [
+            14.573962306047079,
+            11.317327538883546,
+            6.764862499978777,
+            6.505179611366402
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s08",
+            1
+          ],
+          "p_error": 0.10634495836236461,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 1.99
+        },
+        {
+          "decision": "pass",
+          "features": [
+            26.97473529785853,
+            24.64609491285904,
+            6.016524802962374,
+            2.681400431111614
+          ],
+          "hip_consensus": "unknown",
+          "id": [
+            "incorrect",
+            "s08",
+            2
+          ],
+          "p_error": 0.036567709435129624,
+          "person": "s08",
+          "reference": "unknown",
+          "seconds": 2.05
+        },
+        {
+          "decision": "pass",
+          "features": [
+            12.071335400353732,
+            8.626571097670194,
+            4.421843046787333,
+            4.267719545688996
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s08",
+            3
+          ],
+          "p_error": 0.06989575397809696,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 2.19
+        },
+        {
+          "decision": "unknown",
+          "features": [
+            20.371645726474597,
+            17.536183146091616,
+            17.191701278042228,
+            16.14699130456011
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s08",
+            4
+          ],
+          "p_error": 0.49521545684344564,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 2.32
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.728387325609845,
+            9.200052763834577,
+            5.651117579555632,
+            5.110826637785954
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s08",
+            5
+          ],
+          "p_error": 0.08486214628524491,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 1.95
+        },
+        {
+          "decision": "pass",
+          "features": [
+            19.133329368921338,
+            15.249311928047206,
+            4.346976045501633,
+            4.269534024751923
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s08",
+            6
+          ],
+          "p_error": 0.05935692376058332,
+          "person": "s08",
+          "reference": "pass",
+          "seconds": 2.07
+        },
+        {
+          "decision": "pass",
+          "features": [
+            19.51663735705759,
+            12.569697947672267,
+            5.812853650006711,
+            5.718554506923987
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s09",
+            3
+          ],
+          "p_error": 0.204298925741599,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.92
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.394983186920086,
+            8.304345305701744,
+            6.862556656775517,
+            6.765701245329773
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s09",
+            4
+          ],
+          "p_error": 0.23691664681293353,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.82
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.194486149731503,
+            12.166517748398292,
+            4.53737368500652,
+            4.500041563159889
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s09",
+            5
+          ],
+          "p_error": 0.18654198595542615,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.85
+        },
+        {
+          "decision": "pass",
+          "features": [
+            26.10353939010747,
+            25.36301389386216,
+            3.5251211018649413,
+            3.513679874574663
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s09",
+            1
+          ],
+          "p_error": 0.1544166215923066,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.49
+        },
+        {
+          "decision": "pass",
+          "features": [
+            25.048055524126838,
+            18.244483326384312,
+            5.1953748549404875,
+            4.166720601925552
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s09",
+            2
+          ],
+          "p_error": 0.173962246099854,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.55
+        },
+        {
+          "decision": "pass",
+          "features": [
+            13.115875119880428,
+            11.875627390685196,
+            3.791444720282459,
+            3.679741098098497
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s09",
+            3
+          ],
+          "p_error": 0.17512877638896057,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.67
+        },
+        {
+          "decision": "fail",
+          "features": [
+            379.85386956038747,
+            88.84994681072438,
+            56.86377036246955,
+            40.1373911276705
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s09",
+            4
+          ],
+          "p_error": 0.6638315417956702,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.89
+        },
+        {
+          "decision": "pass",
+          "features": [
+            8.220968886785926,
+            7.379018613818033,
+            6.745595643510589,
+            5.75053503903373
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s09",
+            5
+          ],
+          "p_error": 0.2249336190463638,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.09
+        },
+        {
+          "decision": "pass",
+          "features": [
+            34.53587517045099,
+            18.883401494864003,
+            9.602529317722855,
+            9.351528715895627
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s09",
+            6
+          ],
+          "p_error": 0.2582686446683461,
+          "person": "s09",
+          "reference": "pass",
+          "seconds": 2.6
+        },
+        {
+          "decision": "pass",
+          "features": [
+            4.988603720134563,
+            3.709934761817024,
+            2.1726119245087094,
+            2.035734204540815
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s10",
+            3
+          ],
+          "p_error": 0.050111379553067756,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.34
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.6114251169612,
+            2.8635307056982526,
+            3.6739487510923734,
+            3.1848086654711043
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s10",
+            4
+          ],
+          "p_error": 0.05707239099499412,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.45
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.322364267531668,
+            3.0355255517874866,
+            3.6307109910927715,
+            3.3424785091611935
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "correct",
+            "s10",
+            5
+          ],
+          "p_error": 0.06059085861182711,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.45
+        },
+        {
+          "decision": "pass",
+          "features": [
+            11.007638492474157,
+            10.480610172307237,
+            5.47440271137147,
+            5.473253389321988
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s10",
+            1
+          ],
+          "p_error": 0.09116084796442955,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.09
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.117003018971829,
+            8.38740118490145,
+            6.375428046128629,
+            6.371980600903684
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s10",
+            2
+          ],
+          "p_error": 0.11443399645601988,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.06
+        },
+        {
+          "decision": "pass",
+          "features": [
+            9.70399572597971,
+            8.168693657833103,
+            6.815874946798969,
+            6.46250874123462
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s10",
+            3
+          ],
+          "p_error": 0.11573404115732606,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.12
+        },
+        {
+          "decision": "pass",
+          "features": [
+            7.495165140256304,
+            5.830483684144198,
+            4.683008369202305,
+            4.623659640739545
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s10",
+            4
+          ],
+          "p_error": 0.08256504191290458,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.3
+        },
+        {
+          "decision": "pass",
+          "features": [
+            15.535408567623335,
+            11.40470744162998,
+            4.19184362649984,
+            3.697597584806293
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s10",
+            5
+          ],
+          "p_error": 0.05685441788749363,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.27
+        },
+        {
+          "decision": "pass",
+          "features": [
+            10.234733668205408,
+            9.432000923334343,
+            4.836598597011685,
+            4.797567389625303
+          ],
+          "hip_consensus": "pass",
+          "id": [
+            "incorrect",
+            "s10",
+            6
+          ],
+          "p_error": 0.08049929594783618,
+          "person": "s10",
+          "reference": "pass",
+          "seconds": 2.23
+        }
+      ]
+    }
+  },
+  "plan_sha256": "82b29a288dc52adb05463c4bdca6d5a040c79d1ad22a84dca4a926c38f482003",
+  "rehab_folds": {
+    "4": {
+      "first_stage_training": {
+        "legs": {
+          "8": 2444,
+          "9": 1714
+        },
+        "stance": {
+          "8": 2444,
+          "9": 1714
+        }
+      },
+      "second_stage": {
+        "inner_scores": [
+          {
+            "c": 0.1,
+            "cutoff": 0.5,
+            "false_positive": 8,
+            "macro_f1": 0.5878787878787879,
+            "rejected_known": 0
+          },
+          {
+            "c": 0.1,
+            "cutoff": 0.6,
+            "false_positive": 6,
+            "macro_f1": 0.5650611071171818,
+            "rejected_known": 16
+          },
+          {
+            "c": 0.1,
+            "cutoff": 0.7,
+            "false_positive": 5,
+            "macro_f1": 0.16666666666666666,
+            "rejected_known": 61
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.5,
+            "false_positive": 11,
+            "macro_f1": 0.551789077212806,
+            "rejected_known": 0
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.6,
+            "false_positive": 5,
+            "macro_f1": 0.5939393939393939,
+            "rejected_known": 14
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.7,
+            "false_positive": 5,
+            "macro_f1": 0.5490196078431372,
+            "rejected_known": 22
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.5,
+            "false_positive": 9,
+            "macro_f1": 0.6302521008403361,
+            "rejected_known": 0
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.6,
+            "false_positive": 9,
+            "macro_f1": 0.6199488491048594,
+            "rejected_known": 4
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.7,
+            "false_positive": 6,
+            "macro_f1": 0.5862785862785863,
+            "rejected_known": 12
+          }
+        ],
+        "selected": {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 9,
+          "macro_f1": 0.6302521008403361,
+          "rejected_known": 0
+        },
+        "trained_people": [
+          "s01",
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09",
+          "s10"
+        ]
+      }
+    },
+    "8": {
+      "first_stage_training": {
+        "legs": {
+          "4": 1784,
+          "9": 1714
+        },
+        "stance": {
+          "4": 1784,
+          "9": 1714
+        }
+      },
+      "second_stage": {
+        "inner_scores": [
+          {
+            "c": 0.1,
+            "cutoff": 0.5,
+            "false_positive": 8,
+            "macro_f1": 0.6458333333333333,
+            "rejected_known": 0
+          },
+          {
+            "c": 0.1,
+            "cutoff": 0.6,
+            "false_positive": 4,
+            "macro_f1": 0.6798245614035088,
+            "rejected_known": 10
+          },
+          {
+            "c": 0.1,
+            "cutoff": 0.7,
+            "false_positive": 4,
+            "macro_f1": 0.5664335664335665,
+            "rejected_known": 21
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.5,
+            "false_positive": 9,
+            "macro_f1": 0.6302521008403361,
+            "rejected_known": 0
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.6,
+            "false_positive": 7,
+            "macro_f1": 0.6347826086956522,
+            "rejected_known": 6
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.7,
+            "false_positive": 5,
+            "macro_f1": 0.6232925952552121,
+            "rejected_known": 16
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.5,
+            "false_positive": 10,
+            "macro_f1": 0.615819209039548,
+            "rejected_known": 0
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.6,
+            "false_positive": 7,
+            "macro_f1": 0.6347826086956522,
+            "rejected_known": 6
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.7,
+            "false_positive": 6,
+            "macro_f1": 0.6287001287001287,
+            "rejected_known": 11
+          }
+        ],
+        "selected": {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.6798245614035088,
+          "rejected_known": 10
+        },
+        "trained_people": [
+          "s01",
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09",
+          "s10"
+        ]
+      }
+    },
+    "9": {
+      "first_stage_training": {
+        "legs": {
+          "4": 1784,
+          "8": 2444
+        },
+        "stance": {
+          "4": 1784,
+          "8": 2444
+        }
+      },
+      "second_stage": {
+        "inner_scores": [
+          {
+            "c": 0.1,
+            "cutoff": 0.5,
+            "false_positive": 7,
+            "macro_f1": 0.6018735362997658,
+            "rejected_known": 0
+          },
+          {
+            "c": 0.1,
+            "cutoff": 0.6,
+            "false_positive": 4,
+            "macro_f1": 0.560458958517211,
+            "rejected_known": 22
+          },
+          {
+            "c": 0.1,
+            "cutoff": 0.7,
+            "false_positive": 4,
+            "macro_f1": 0.18181818181818182,
+            "rejected_known": 62
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.5,
+            "false_positive": 6,
+            "macro_f1": 0.6172607879924954,
+            "rejected_known": 0
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.6,
+            "false_positive": 6,
+            "macro_f1": 0.6068376068376069,
+            "rejected_known": 6
+          },
+          {
+            "c": 1.0,
+            "cutoff": 0.7,
+            "false_positive": 4,
+            "macro_f1": 0.3921348314606742,
+            "rejected_known": 37
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.5,
+            "false_positive": 7,
+            "macro_f1": 0.6628099173553719,
+            "rejected_known": 0
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.6,
+            "false_positive": 6,
+            "macro_f1": 0.6121794871794872,
+            "rejected_known": 3
+          },
+          {
+            "c": 10.0,
+            "cutoff": 0.7,
+            "false_positive": 6,
+            "macro_f1": 0.5448717948717949,
+            "rejected_known": 7
+          }
+        ],
+        "selected": {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 7,
+          "macro_f1": 0.6628099173553719,
+          "rejected_known": 0
+        },
+        "trained_people": [
+          "s01",
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09",
+          "s10"
+        ]
+      }
+    }
+  },
+  "ui_folds": {
+    "s01": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6133056133056134,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6238095238095238,
+          "rejected_known": 7
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.19905956112852666,
+          "rejected_known": 55
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.7345565749235474,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6930333817126271,
+          "rejected_known": 5
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.6337412587412588,
+          "rejected_known": 9
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.6992376992376992,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.7178899082568808,
+          "rejected_known": 3
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 2,
+          "macro_f1": 0.7678899082568807,
+          "rejected_known": 5
+        }
+      ],
+      "selected": {
+        "c": 10.0,
+        "cutoff": 0.7,
+        "false_positive": 2,
+        "macro_f1": 0.7678899082568807,
+        "rejected_known": 5
+      },
+      "trained_people": [
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s02": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 7,
+          "macro_f1": 0.6997957794417972,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6545454545454545,
+          "rejected_known": 6
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.15492957746478872,
+          "rejected_known": 48
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 7,
+          "macro_f1": 0.6997957794417972,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.6912487708947885,
+          "rejected_known": 4
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.6767676767676767,
+          "rejected_known": 7
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6513833992094862,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 6,
+          "macro_f1": 0.6555023923444976,
+          "rejected_known": 1
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 5,
+          "macro_f1": 0.6690265486725664,
+          "rejected_known": 3
+        }
+      ],
+      "selected": {
+        "c": 0.1,
+        "cutoff": 0.5,
+        "false_positive": 7,
+        "macro_f1": 0.6997957794417972,
+        "rejected_known": 0
+      },
+      "trained_people": [
+        "s01",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s03": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6147157190635452,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6253822629969419,
+          "rejected_known": 7
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.23020527859237538,
+          "rejected_known": 55
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.735693215339233,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6944055944055945,
+          "rejected_known": 5
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.5537037037037037,
+          "rejected_known": 10
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 4,
+          "macro_f1": 0.7241379310344828,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.7190265486725664,
+          "rejected_known": 3
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 2,
+          "macro_f1": 0.7690265486725664,
+          "rejected_known": 5
+        }
+      ],
+      "selected": {
+        "c": 10.0,
+        "cutoff": 0.7,
+        "false_positive": 2,
+        "macro_f1": 0.7690265486725664,
+        "rejected_known": 5
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s04": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6508447304907482,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6690265486725664,
+          "rejected_known": 1
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.38888888888888884,
+          "rejected_known": 43
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.5806763285024155,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.5760233918128654,
+          "rejected_known": 1
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.5803571428571428,
+          "rejected_known": 4
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 3,
+          "macro_f1": 0.6214896214896215,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 3,
+          "macro_f1": 0.6169950738916257,
+          "rejected_known": 1
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 2,
+          "macro_f1": 0.631578947368421,
+          "rejected_known": 4
+        }
+      ],
+      "selected": {
+        "c": 0.1,
+        "cutoff": 0.6,
+        "false_positive": 5,
+        "macro_f1": 0.6690265486725664,
+        "rejected_known": 1
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s05": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6133056133056134,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6289308176100629,
+          "rejected_known": 6
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.18181818181818182,
+          "rejected_known": 56
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.7345565749235474,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.698058950395399,
+          "rejected_known": 4
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.5672897196261683,
+          "rejected_known": 7
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.6992376992376992,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 3,
+          "macro_f1": 0.7454545454545454,
+          "rejected_known": 3
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 3,
+          "macro_f1": 0.7454545454545454,
+          "rejected_known": 3
+        }
+      ],
+      "selected": {
+        "c": 10.0,
+        "cutoff": 0.6,
+        "false_positive": 3,
+        "macro_f1": 0.7454545454545454,
+        "rejected_known": 3
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s07",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s06": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 2,
+          "macro_f1": 0.6992864424057085,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 1,
+          "macro_f1": 0.7307692307692308,
+          "rejected_known": 6
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 1,
+          "macro_f1": 0.36475409836065575,
+          "rejected_known": 49
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 2,
+          "macro_f1": 0.8496176720475785,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 2,
+          "macro_f1": 0.7807692307692308,
+          "rejected_known": 4
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 1,
+          "macro_f1": 0.7307692307692308,
+          "rejected_known": 6
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 4,
+          "macro_f1": 0.7838827838827839,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 2,
+          "macro_f1": 0.8444055944055944,
+          "rejected_known": 3
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 2,
+          "macro_f1": 0.8393645189761695,
+          "rejected_known": 4
+        }
+      ],
+      "selected": {
+        "c": 1.0,
+        "cutoff": 0.5,
+        "false_positive": 2,
+        "macro_f1": 0.8496176720475785,
+        "rejected_known": 0
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s07": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6309523809523809,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6313594662218516,
+          "rejected_known": 4
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.2625,
+          "rejected_known": 50
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6309523809523809,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6363636363636364,
+          "rejected_known": 3
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.6392523364485981,
+          "rejected_known": 7
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.5649122807017544,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.5553571428571429,
+          "rejected_known": 2
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 5,
+          "macro_f1": 0.5553571428571429,
+          "rejected_known": 2
+        }
+      ],
+      "selected": {
+        "c": 1.0,
+        "cutoff": 0.7,
+        "false_positive": 4,
+        "macro_f1": 0.6392523364485981,
+        "rejected_known": 7
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s08",
+        "s09",
+        "s10"
+      ]
+    },
+    "s08": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.6117900790797988,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6274509803921569,
+          "rejected_known": 6
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.18181818181818182,
+          "rejected_known": 54
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.7333333333333334,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.696788648244959,
+          "rejected_known": 4
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.6372637263726373,
+          "rejected_known": 8
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.698058950395399,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.7216981132075472,
+          "rejected_known": 2
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 2,
+          "macro_f1": 0.7666666666666666,
+          "rejected_known": 5
+        }
+      ],
+      "selected": {
+        "c": 10.0,
+        "cutoff": 0.7,
+        "false_positive": 2,
+        "macro_f1": 0.7666666666666666,
+        "rejected_known": 5
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s09",
+        "s10"
+      ]
+    },
+    "s09": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.6289308176100629,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.6363636363636364,
+          "rejected_known": 8
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.18181818181818182,
+          "rejected_known": 53
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.7568681318681318,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.7153465346534653,
+          "rejected_known": 5
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.6307977736549165,
+          "rejected_known": 9
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.6974358974358974,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.691553544494721,
+          "rejected_known": 3
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.7107843137254901,
+          "rejected_known": 4
+        }
+      ],
+      "selected": {
+        "c": 1.0,
+        "cutoff": 0.5,
+        "false_positive": 5,
+        "macro_f1": 0.7568681318681318,
+        "rejected_known": 0
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s10"
+      ]
+    },
+    "s10": {
+      "inner_scores": [
+        {
+          "c": 0.1,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.610989010989011,
+          "rejected_known": 0
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6212121212121212,
+          "rejected_known": 7
+        },
+        {
+          "c": 0.1,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.18181818181818182,
+          "rejected_known": 53
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.5,
+          "false_positive": 6,
+          "macro_f1": 0.7326860841423948,
+          "rejected_known": 0
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.6,
+          "false_positive": 5,
+          "macro_f1": 0.6266666666666667,
+          "rejected_known": 6
+        },
+        {
+          "c": 1.0,
+          "cutoff": 0.7,
+          "false_positive": 4,
+          "macro_f1": 0.6307977736549165,
+          "rejected_known": 9
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.5,
+          "false_positive": 5,
+          "macro_f1": 0.6974358974358974,
+          "rejected_known": 0
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.6,
+          "false_positive": 4,
+          "macro_f1": 0.7160194174757282,
+          "rejected_known": 3
+        },
+        {
+          "c": 10.0,
+          "cutoff": 0.7,
+          "false_positive": 2,
+          "macro_f1": 0.7607843137254902,
+          "rejected_known": 6
+        }
+      ],
+      "selected": {
+        "c": 10.0,
+        "cutoff": 0.7,
+        "false_positive": 2,
+        "macro_f1": 0.7607843137254902,
+        "rejected_known": 6
+      },
+      "trained_people": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ]
+    }
+  }
+}

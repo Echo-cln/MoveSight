@@ -123,6 +123,8 @@ def build(base=BASE):
     frame_transfer = read(e / "fms_trunk_nested.json")
     four_cameras = read(e / "fms_four_rgb.json")
     frontal_stance = read(e / "frontal_stance_geometry.json")
+    native_knees = read(e / "native_knee_duration.json")
+    crosscalibration = read(e / "front_knee_crosscalibration.json")
     posture = read(e / "fms_posture_features.json")
     optical_transfer = read(e / "vicon_angle_transfer.json")
     sym = read(e / "symmetry_fit.json")
@@ -397,6 +399,21 @@ def build(base=BASE):
                 },
             },
             "squat_symmetry_previous_rep_classifier": previous_symmetry,
+            "squat_symmetry_native_calibration": {
+                "source": "native_knee_duration.json",
+                "scope": "76 paired Kinect and Vicon movements in ten people, using separate native clocks. Orthographic Kinect projections and depth-device estimates are separate input conditions.",
+                "midpoint_metrics": {
+                    k: v["by_reference"]["midpoint"]
+                    for k, v in native_knees["methods"].items()
+                },
+            },
+            "squat_symmetry_two_source_calibration": {
+                "source": "front_knee_crosscalibration.json",
+                "scope": "The optical calibration and any query subject in the image model are grouped independently.",
+                "references_by_source": {
+                    k: v["metrics"] for k, v in crosscalibration["panels"].items()
+                },
+            },
             "squat_symmetry_external_phones": {
                 "source": "frontal_stance_geometry.json/capital_phones",
                 "scope": "32 matched frontal phone squats. The three optical hip definitions agree on 25 normal episodes. Seven references are indeterminate.",
