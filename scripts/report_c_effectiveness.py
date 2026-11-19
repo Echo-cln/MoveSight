@@ -109,6 +109,36 @@ def summarize(rows):
     }
 
 
+def pooled_floor(range_rows, trunk_rows):
+    """Pool each distinct repetition once, preserving its subject, original clock and both labels."""
+    def key(r):
+        return r["clip"], *r["frames"]
+
+    ranges = {key(r): r for r in range_rows}
+    if len(ranges) != len(range_rows):
+        raise ValueError("Repeated floor range interval")
+    series = {"range_1_6": [], "trunk_1_8": []}
+    subtypes = {}
+    labels = {"sag": "fail", "pike": "fail", "straight": "pass", "unknown": "unknown"}
+    for r in trunk_rows:
+        arm = ranges.pop(key(r), None)
+        if arm is None or (arm["person"], arm["panel"]) != (r["person"], r["panel"]):
+            raise ValueError("Unpaired floor interval, panel or subject")
+        duration, person = r["duration_seconds"], r["person"]
+        series["range_1_6"].append((arm["truth"], arm["prior"], duration, person))
+        series["trunk_1_8"].append((labels[r["label"]], r["prior"], duration, person))
+        subtypes.setdefault(r["label"], Counter())[r["prior"]] += 1
+    if ranges:
+        raise ValueError("Missing floor trunk interval")
+    return {
+        **{
+            item: {**summarize(observations), "person_resampled_metric": subject_interval(observations)}
+            for item, observations in series.items()
+        },
+        "trunk_subtypes": {k: dict(v) for k, v in subtypes.items()},
+    }
+
+
 def build(base=BASE):
     e = base / "effectiveness"
     grouped = read(e / "floor_supplement.json")
@@ -406,6 +436,12 @@ def build(base=BASE):
     leg_pairs = read(e / "paired_leg_training.json")
     floor_cycle = read(e / "floor_cycle_direction.json")
     remaining = read(e / "floor_remaining/results.json")
+    previous_range = read(e / "floor_forearm_bound.json")["rows"]
+    pooled = pooled_floor(
+        [r for r in previous_range if r["panel"] in ("original", "unused", "tail")]
+        + remaining["rows"],
+        floor_donors["rows"],
+    )
     remaining_scores = {}
     for item, label in (("range", "prior"), ("range", "forearm_held"), ("trunk", "held_18")):
         scored = []
@@ -425,6 +461,11 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "all_reviewed_floor_repetitions": {
+                "source": "floor_forearm_bound.json, floor_remaining/results.json, floor_evidence_frame_transfer.json",
+                "scope": "All 260 distinct reviewed repetitions, 20 participant groups. Baseline person-held predictions only. Both items use the same native episode durations. Per-person resampling preserves the repeated participants across the four panels. The people and the visual review method were reused in development.",
+                **pooled,
+            },
             "squat_symmetry_leg_pair_training": {
                 "source": "paired_leg_training.json",
                 "scope": "Train on genuine pairs alone or add within-repetition leg time offsets from other people. Both evaluations use only simultaneous real frontal camera frames.",

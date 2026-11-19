@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from report_c_effectiveness import build, summarize
+from report_c_effectiveness import build, pooled_floor, summarize
 from score_c_floor_reader import (
     CLIPS,
     LABELS,
@@ -23,6 +23,17 @@ from score_c_reread_predictions import evaluate
 
 
 class EffectivenessReportTests(unittest.TestCase):
+    def test_floor_pool_rejects_repeated_intervals_and_mismatched_people(self):
+        identity = {"clip": "recording", "frames": [20, 50], "panel": "tail", "person": "one"}
+        arm = {**identity, "truth": "pass", "prior": "pass"}
+        trunk = {**identity, "label": "sag", "prior": "unknown", "duration_seconds": 1.0}
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            pooled_floor([arm, arm], [trunk])
+        with self.assertRaisesRegex(ValueError, "Unpaired"):
+            pooled_floor([arm], [{**trunk, "person": "two"}])
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            pooled_floor([arm], [])
+
     def test_fms_confirmation_keeps_all_new_people_and_source_expert_categories(self):
         b = ROOT / "docs/C/evidence/effectiveness"
 

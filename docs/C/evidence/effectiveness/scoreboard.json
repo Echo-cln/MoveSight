@@ -372,6 +372,151 @@
     }
   },
   "supplementary": {
+    "all_reviewed_floor_repetitions": {
+      "range_1_6": {
+        "all_repetitions": 260,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.03225806451612903,
+            "abstentions": 1,
+            "f1": 0.847457627118644,
+            "people": 6,
+            "precision": 0.8928571428571429,
+            "recall": 0.8064516129032258,
+            "support": 31
+          },
+          "pass": {
+            "abstention_rate": 0.045714285714285714,
+            "abstentions": 8,
+            "f1": 0.9534883720930233,
+            "people": 19,
+            "precision": 0.9704142011834319,
+            "recall": 0.9371428571428572,
+            "support": 175
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 25,
+            "pass": 5,
+            "unknown": 1
+          },
+          "pass": {
+            "fail": 3,
+            "pass": 164,
+            "unknown": 8
+          },
+          "unknown": {
+            "fail": 3,
+            "pass": 42,
+            "unknown": 9
+          }
+        },
+        "coverage": 0.9563106796116505,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.5892559007431171,
+        "false_positive": 3,
+        "false_positive_rate": 0.017142857142857144,
+        "known_control_seconds": 305.47,
+        "known_reference": 206,
+        "macro_f1": 0.9004729996058336,
+        "person_resampled_metric": {
+          "percentile_95": [
+            0.6686799912145838,
+            0.9626063591580833
+          ],
+          "resamples": 3000,
+          "seed": 851119,
+          "with_both_classes": 2995
+        },
+        "rejected_known": 9,
+        "subjects": 20,
+        "unknown_reference": 54,
+        "wrong_pass": 5
+      },
+      "scope": "All 260 distinct reviewed repetitions, 20 participant groups. Baseline person-held predictions only. Both items use the same native episode durations. Per-person resampling preserves the repeated participants across the four panels. The people and the visual review method were reused in development.",
+      "source": "floor_forearm_bound.json, floor_remaining/results.json, floor_evidence_frame_transfer.json",
+      "trunk_1_8": {
+        "all_repetitions": 260,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.03296703296703297,
+            "abstentions": 3,
+            "f1": 0.7532467532467533,
+            "people": 16,
+            "precision": 0.9206349206349206,
+            "recall": 0.6373626373626373,
+            "support": 91
+          },
+          "pass": {
+            "abstention_rate": 0.011494252873563218,
+            "abstentions": 1,
+            "f1": 0.8181818181818182,
+            "people": 16,
+            "precision": 0.7297297297297297,
+            "recall": 0.9310344827586207,
+            "support": 87
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 58,
+            "pass": 30,
+            "unknown": 3
+          },
+          "pass": {
+            "fail": 5,
+            "pass": 81,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 22,
+            "pass": 54,
+            "unknown": 6
+          }
+        },
+        "coverage": 0.9775280898876404,
+        "false_corrections_per_minute_of_rated_control_intervals": 2.1886467597084724,
+        "false_positive": 5,
+        "false_positive_rate": 0.05747126436781609,
+        "known_control_seconds": 137.071,
+        "known_reference": 178,
+        "macro_f1": 0.7857142857142858,
+        "person_resampled_metric": {
+          "percentile_95": [
+            0.6541416252939639,
+            0.8813005001923817
+          ],
+          "resamples": 3000,
+          "seed": 851119,
+          "with_both_classes": 3000
+        },
+        "rejected_known": 4,
+        "subjects": 20,
+        "unknown_reference": 82,
+        "wrong_pass": 30
+      },
+      "trunk_subtypes": {
+        "pike": {
+          "fail": 16,
+          "pass": 15
+        },
+        "sag": {
+          "fail": 42,
+          "pass": 15,
+          "unknown": 3
+        },
+        "straight": {
+          "fail": 5,
+          "pass": 81,
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 22,
+          "pass": 54,
+          "unknown": 6
+        }
+      }
+    },
     "floor_blind_unused_repetitions": {
       "external_spatial_diagnostics": {
         "ankle": {
