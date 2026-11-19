@@ -2,6 +2,7 @@
 
 from math import ceil, isfinite
 from statistics import median
+import itertools
 
 
 def vertical_depth(frame_ids, leg):
@@ -10,10 +11,10 @@ def vertical_depth(frame_ids, leg):
     if (
         n != len(leg)
         or n < 9
-        or any(b <= a for a, b in zip(frame_ids[:-1], frame_ids[1:], strict=True))
+        or any(b <= a for a, b in itertools.pairwise(frame_ids))
     ):
         return {"value": None, "reason": "invalid_timeline"}
-    if any(b - a != 1 for a, b in zip(frame_ids[:-1], frame_ids[1:], strict=True)):
+    if any(b - a != 1 for a, b in itertools.pairwise(frame_ids)):
         return {"value": None, "reason": "missing_source_frames"}
     projected = []
     for joints in leg:
