@@ -1,0 +1,1080 @@
+{
+  "calibrated_offset": 0.075,
+  "capture_sha256": "2d71ba30755bebeba0c7741d04f8574709ee1eb281bb28143fad822b6db287f6",
+  "development_people": [
+    "s01",
+    "s02",
+    "s03",
+    "s05",
+    "s08",
+    "s09",
+    "s10"
+  ],
+  "held_people": [
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s26",
+    "s27",
+    "s29",
+    "s30",
+    "s33",
+    "s34"
+  ],
+  "index_sha256": "d1c88bd82653ae9dd030b8eff0b80d37488c7206bc9e122c65aee63464d65bff",
+  "inventory_counts": {
+    "Equal": 38,
+    "Higher": 51,
+    "Lower": 46
+  },
+  "metrics": {
+    "all_paired": {
+      "bilateral": {
+        "classes": {
+          "fail": {
+            "f1": 0.36363636363636365,
+            "fn_including_abstention": 6,
+            "fp": 1,
+            "n": 8,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "tp": 2,
+            "unknown": 6
+          },
+          "pass": {
+            "f1": 0.1111111111111111,
+            "fn_including_abstention": 16,
+            "fp": 0,
+            "n": 17,
+            "precision": 1.0,
+            "recall": 0.058823529411764705,
+            "tp": 1,
+            "unknown": 15
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 6
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 1,
+            "unknown": 15
+          },
+          "unknown": {}
+        },
+        "coverage": 0.16,
+        "known": 25,
+        "macro_f1": 0.23737373737373738
+      },
+      "left": {
+        "classes": {
+          "fail": {
+            "f1": 0.6363636363636364,
+            "fn_including_abstention": 1,
+            "fp": 7,
+            "n": 8,
+            "precision": 0.5,
+            "recall": 0.875,
+            "tp": 7,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.36363636363636365,
+            "fn_including_abstention": 13,
+            "fp": 1,
+            "n": 17,
+            "precision": 0.8,
+            "recall": 0.23529411764705882,
+            "tp": 4,
+            "unknown": 6
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 7,
+            "pass": 1
+          },
+          "pass": {
+            "fail": 7,
+            "pass": 4,
+            "unknown": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.76,
+        "known": 25,
+        "macro_f1": 0.5
+      },
+      "offset_prediction": {
+        "classes": {
+          "fail": {
+            "f1": 0.8571428571428571,
+            "fn_including_abstention": 2,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 0.75,
+            "tp": 6,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 8,
+            "fp": 1,
+            "n": 17,
+            "precision": 0.9,
+            "recall": 0.5294117647058824,
+            "tp": 9,
+            "unknown": 8
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6,
+            "pass": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 9,
+            "unknown": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 0.64,
+        "known": 25,
+        "macro_f1": 0.7619047619047619
+      },
+      "primary": {
+        "classes": {
+          "fail": {
+            "f1": 0.6363636363636364,
+            "fn_including_abstention": 1,
+            "fp": 7,
+            "n": 8,
+            "precision": 0.5,
+            "recall": 0.875,
+            "tp": 7,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.36363636363636365,
+            "fn_including_abstention": 13,
+            "fp": 1,
+            "n": 17,
+            "precision": 0.8,
+            "recall": 0.23529411764705882,
+            "tp": 4,
+            "unknown": 6
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 7,
+            "pass": 1
+          },
+          "pass": {
+            "fail": 7,
+            "pass": 4,
+            "unknown": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.76,
+        "known": 25,
+        "macro_f1": 0.5
+      },
+      "right": {
+        "classes": {
+          "fail": {
+            "f1": 0.36363636363636365,
+            "fn_including_abstention": 6,
+            "fp": 1,
+            "n": 8,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "tp": 2,
+            "unknown": 6
+          },
+          "pass": {
+            "f1": 0.1111111111111111,
+            "fn_including_abstention": 16,
+            "fp": 0,
+            "n": 17,
+            "precision": 1.0,
+            "recall": 0.058823529411764705,
+            "tp": 1,
+            "unknown": 15
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 6
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 1,
+            "unknown": 15
+          },
+          "unknown": {}
+        },
+        "coverage": 0.16,
+        "known": 25,
+        "macro_f1": 0.23737373737373738
+      }
+    },
+    "development": {
+      "bilateral": {
+        "classes": {
+          "fail": {
+            "f1": 0.0,
+            "fn_including_abstention": 2,
+            "fp": 1,
+            "n": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 2
+          },
+          "pass": {
+            "f1": 0.0,
+            "fn_including_abstention": 5,
+            "fp": 0,
+            "n": 5,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "unknown": 2
+          },
+          "pass": {
+            "fail": 1,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.14285714285714285,
+        "known": 7,
+        "macro_f1": 0.0
+      },
+      "left": {
+        "classes": {
+          "fail": {
+            "f1": 0.4,
+            "fn_including_abstention": 1,
+            "fp": 2,
+            "n": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.0,
+            "fn_including_abstention": 5,
+            "fp": 1,
+            "n": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "pass": 1
+          },
+          "pass": {
+            "fail": 2,
+            "unknown": 3
+          },
+          "unknown": {}
+        },
+        "coverage": 0.5714285714285714,
+        "known": 7,
+        "macro_f1": 0.2
+      },
+      "offset_prediction": {
+        "classes": {
+          "fail": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.5,
+            "fn_including_abstention": 3,
+            "fp": 1,
+            "n": 5,
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "tp": 2,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "pass": 1
+          },
+          "pass": {
+            "pass": 2,
+            "unknown": 3
+          },
+          "unknown": {}
+        },
+        "coverage": 0.5714285714285714,
+        "known": 7,
+        "macro_f1": 0.5833333333333333
+      },
+      "primary": {
+        "classes": {
+          "fail": {
+            "f1": 0.4,
+            "fn_including_abstention": 1,
+            "fp": 2,
+            "n": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.0,
+            "fn_including_abstention": 5,
+            "fp": 1,
+            "n": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "pass": 1
+          },
+          "pass": {
+            "fail": 2,
+            "unknown": 3
+          },
+          "unknown": {}
+        },
+        "coverage": 0.5714285714285714,
+        "known": 7,
+        "macro_f1": 0.2
+      },
+      "right": {
+        "classes": {
+          "fail": {
+            "f1": 0.0,
+            "fn_including_abstention": 2,
+            "fp": 1,
+            "n": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 2
+          },
+          "pass": {
+            "f1": 0.0,
+            "fn_including_abstention": 5,
+            "fp": 0,
+            "n": 5,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "unknown": 2
+          },
+          "pass": {
+            "fail": 1,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.14285714285714285,
+        "known": 7,
+        "macro_f1": 0.0
+      }
+    },
+    "held_people": {
+      "bilateral": {
+        "classes": {
+          "fail": {
+            "f1": 0.5,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2,
+            "unknown": 4
+          },
+          "pass": {
+            "f1": 0.15384615384615385,
+            "fn_including_abstention": 11,
+            "fp": 0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "tp": 1,
+            "unknown": 11
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 4
+          },
+          "pass": {
+            "pass": 1,
+            "unknown": 11
+          },
+          "unknown": {}
+        },
+        "coverage": 0.16666666666666666,
+        "known": 18,
+        "macro_f1": 0.3269230769230769
+      },
+      "left": {
+        "classes": {
+          "fail": {
+            "f1": 0.7058823529411765,
+            "fn_including_abstention": 0,
+            "fp": 5,
+            "n": 6,
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.5,
+            "fn_including_abstention": 8,
+            "fp": 0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 4,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6
+          },
+          "pass": {
+            "fail": 5,
+            "pass": 4,
+            "unknown": 3
+          },
+          "unknown": {}
+        },
+        "coverage": 0.8333333333333334,
+        "known": 18,
+        "macro_f1": 0.6029411764705883
+      },
+      "offset_prediction": {
+        "classes": {
+          "fail": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.7368421052631579,
+            "fn_including_abstention": 5,
+            "fp": 0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.5833333333333334,
+            "tp": 7,
+            "unknown": 5
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 7,
+            "unknown": 5
+          },
+          "unknown": {}
+        },
+        "coverage": 0.6666666666666666,
+        "known": 18,
+        "macro_f1": 0.8229665071770335
+      },
+      "primary": {
+        "classes": {
+          "fail": {
+            "f1": 0.7058823529411765,
+            "fn_including_abstention": 0,
+            "fp": 5,
+            "n": 6,
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.5,
+            "fn_including_abstention": 8,
+            "fp": 0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 4,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6
+          },
+          "pass": {
+            "fail": 5,
+            "pass": 4,
+            "unknown": 3
+          },
+          "unknown": {}
+        },
+        "coverage": 0.8333333333333334,
+        "known": 18,
+        "macro_f1": 0.6029411764705883
+      },
+      "right": {
+        "classes": {
+          "fail": {
+            "f1": 0.5,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2,
+            "unknown": 4
+          },
+          "pass": {
+            "f1": 0.15384615384615385,
+            "fn_including_abstention": 11,
+            "fp": 0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.08333333333333333,
+            "tp": 1,
+            "unknown": 11
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "unknown": 4
+          },
+          "pass": {
+            "pass": 1,
+            "unknown": 11
+          },
+          "unknown": {}
+        },
+        "coverage": 0.16666666666666666,
+        "known": 18,
+        "macro_f1": 0.3269230769230769
+      }
+    }
+  },
+  "pairing": {
+    "paired": 25,
+    "study_byte_cap": 20
+  },
+  "plan_sha256": "b27af3482c6214f4b385937db4d1c53d56e2a22bb8c47e434e1f11b07a1ba729",
+  "rows": [
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s01_m01_20210522141331_e1_i0105_r0104.jpg",
+      "left": "pass",
+      "offset_prediction": "pass",
+      "person": "s01",
+      "primary": "pass",
+      "primary_height": -0.8970213541514966,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "unknown",
+      "source_frame_indices": [
+        105,
+        104
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s02_m01_20210522152056_e1_i0115_r0114.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s02",
+      "primary": "fail",
+      "primary_height": 0.11223315830407982,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        115,
+        114
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s03_m01_20210522162053_e1_i0085_r0084.jpg",
+      "left": "unknown",
+      "offset_prediction": "pass",
+      "person": "s03",
+      "primary": "unknown",
+      "primary_height": 0.056341105909842856,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        85,
+        84
+      ]
+    },
+    {
+      "bilateral": "fail",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s05_m01_20210523083706_e1_i0160_r0159.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s05",
+      "primary": "fail",
+      "primary_height": 0.14506308091885156,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "fail",
+      "source_frame_indices": [
+        160,
+        159
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s08_m01_20210523135253_e1_i0120_r0119.jpg",
+      "left": "fail",
+      "offset_prediction": "fail",
+      "person": "s08",
+      "primary": "fail",
+      "primary_height": 0.15867510968861226,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "unknown",
+      "source_frame_indices": [
+        120,
+        119
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s09_m01_20210523144931_e1_i0085_r0084.jpg",
+      "left": "unknown",
+      "offset_prediction": "pass",
+      "person": "s09",
+      "primary": "unknown",
+      "primary_height": 0.06431304476425573,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        85,
+        84
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s10_m01_20210523160146_e1_i0200_r0199.jpg",
+      "left": "unknown",
+      "offset_prediction": "unknown",
+      "person": "s10",
+      "primary": "unknown",
+      "primary_height": null,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        200,
+        199
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s11_m01_20210523173108_e1_i0075_r0138.jpg",
+      "left": "pass",
+      "offset_prediction": "pass",
+      "person": "s11",
+      "primary": "pass",
+      "primary_height": -0.12542660250043483,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        75,
+        138
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "image": "side_s12_m01_20210523182748_e1_i0065_r0064.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s12",
+      "primary": "fail",
+      "primary_height": 0.1487983977376812,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        65,
+        64
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "image": "side_s13_m01_20210523191035_e1_i0125_r0124.jpg",
+      "left": "unknown",
+      "offset_prediction": "pass",
+      "person": "s13",
+      "primary": "unknown",
+      "primary_height": 0.03046291215498384,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        125,
+        124
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s14_m01_20210523200528_e1_i0100_r0099.jpg",
+      "left": "unknown",
+      "offset_prediction": "pass",
+      "person": "s14",
+      "primary": "unknown",
+      "primary_height": 0.03255200250225135,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        100,
+        99
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s15_m01_20210524080259_e1_i0165_r0164.jpg",
+      "left": "fail",
+      "offset_prediction": "fail",
+      "person": "s15",
+      "primary": "fail",
+      "primary_height": 0.2602627204728288,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "unknown",
+      "source_frame_indices": [
+        165,
+        164
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "image": "side_s16_m01_20210524090146_e1_i0115_r0114.jpg",
+      "left": "pass",
+      "offset_prediction": "pass",
+      "person": "s16",
+      "primary": "pass",
+      "primary_height": -0.07779339193027826,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        115,
+        114
+      ]
+    },
+    {
+      "bilateral": "fail",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s20_m01_20210524161038_e1_i0075_r0074.jpg",
+      "left": "fail",
+      "offset_prediction": "fail",
+      "person": "s20",
+      "primary": "fail",
+      "primary_height": 0.6286946277293812,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "fail",
+      "source_frame_indices": [
+        75,
+        74
+      ]
+    },
+    {
+      "bilateral": "pass",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s21_m01_20210524165748_e1_i0120_r0119.jpg",
+      "left": "pass",
+      "offset_prediction": "pass",
+      "person": "s21",
+      "primary": "pass",
+      "primary_height": -0.5879212679324061,
+      "primary_side": 1,
+      "reference": "pass",
+      "right": "pass",
+      "source_frame_indices": [
+        120,
+        119
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s22_m01_20210524190647_e1_i0105_r0104.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s22",
+      "primary": "fail",
+      "primary_height": 0.08348373852310377,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        105,
+        104
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "image": "side_s23_m01_20210525080828_e1_i0105_r0104.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s23",
+      "primary": "fail",
+      "primary_height": 0.13970310055759722,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        105,
+        104
+      ]
+    },
+    {
+      "bilateral": "fail",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s24_m01_20210525091115_e1_i0095_r0094.jpg",
+      "left": "fail",
+      "offset_prediction": "fail",
+      "person": "s24",
+      "primary": "fail",
+      "primary_height": 0.2881231556496653,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "fail",
+      "source_frame_indices": [
+        95,
+        94
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "image": "side_s25_m01_20210525100908_e1_i0110_r0109.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s25",
+      "primary": "fail",
+      "primary_height": 0.13546527914173329,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        110,
+        109
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s26_m01_20210525140302_e1_i0120_r0119.jpg",
+      "left": "pass",
+      "offset_prediction": "pass",
+      "person": "s26",
+      "primary": "pass",
+      "primary_height": -0.11562553967683167,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        120,
+        119
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s27_m01_20210525150123_e1_i0120_r0119.jpg",
+      "left": "fail",
+      "offset_prediction": "fail",
+      "person": "s27",
+      "primary": "fail",
+      "primary_height": 0.1651275887473149,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "unknown",
+      "source_frame_indices": [
+        120,
+        119
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Lower",
+      "image": "side_s29_m01_20210525170720_e1_i0150_r0149.jpg",
+      "left": "unknown",
+      "offset_prediction": "pass",
+      "person": "s29",
+      "primary": "unknown",
+      "primary_height": 0.016706895405794214,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        150,
+        149
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Equal",
+      "image": "side_s30_m01_20210525193737_e1_i0105_r0104.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s30",
+      "primary": "fail",
+      "primary_height": 0.14024241384657432,
+      "primary_side": 0,
+      "reference": "pass",
+      "right": "unknown",
+      "source_frame_indices": [
+        105,
+        104
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s33_m01_20210526095452_e1_i0085_r0084.jpg",
+      "left": "fail",
+      "offset_prediction": "fail",
+      "person": "s33",
+      "primary": "fail",
+      "primary_height": 0.3544029569774264,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "unknown",
+      "source_frame_indices": [
+        85,
+        84
+      ]
+    },
+    {
+      "bilateral": "unknown",
+      "episode": 1,
+      "expert_hip_height": "Higher",
+      "image": "side_s34_m01_20210526140932_e1_i0115_r0114.jpg",
+      "left": "fail",
+      "offset_prediction": "unknown",
+      "person": "s34",
+      "primary": "fail",
+      "primary_height": 0.12783094517736854,
+      "primary_side": 0,
+      "reference": "fail",
+      "right": "unknown",
+      "source_frame_indices": [
+        115,
+        114
+      ]
+    }
+  ],
+  "source": "Xing et al. (2025) doi:10.1371/journal.pone.0313707, one certified FMS expert, floor squat m01/r02 on an actual side keyframe.",
+  "source_people": 45,
+  "unit": "One original side RGB image per paired person. Time, sustained depth and corrections per minute are undefined."
+}
