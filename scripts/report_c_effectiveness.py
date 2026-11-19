@@ -435,6 +435,20 @@ def build(base=BASE):
     floor_donors = read(e / "floor_evidence_frame_transfer.json")
     leg_pairs = read(e / "paired_leg_training.json")
     floor_cycle = read(e / "floor_cycle_direction.json")
+    external_floor = read(e / "floor_external_four_panels.json")
+    support_chain = read(e / "floor_support_chain.json")
+    phone_pairs = {}
+    for label in ("geometry", "bypass", "alignment", "metric_fixed", "metric_focal", "metric_fixed_refit", "metric_focal_refit"):
+        source = f"capital_phone_pair_{label}.json"
+        study = read(e / source)
+        halves = [h for camera in study["cameras"].values() for h in camera["halves"]]
+        evaluations = [v for h in halves for v in h["canvas_pairs"].values()]
+        phone_pairs[label] = {
+            "source": source,
+            "canvas_half_pairs": len(evaluations),
+            "qualified_pairs": sum(v["qualified"] for v in evaluations),
+            "scores": study["tables"],
+        }
     remaining = read(e / "floor_remaining/results.json")
     previous_range = read(e / "floor_forearm_bound.json")["rows"]
     pooled = pooled_floor(
@@ -461,6 +475,21 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "squat_symmetry_phone_pair_geometry": {
+                "scope": "Two real phone views in four Capital participants. Every pose fit excluded both knees and used only the opposite half. Only the pre-existing gross-motion clock alignment used optical data. The final scoring reference is the frozen optical agreement on 38 episodes.",
+                "methods": phone_pairs,
+            },
+            "floor_trunk_external_four_panels": {
+                "source": "floor_external_four_panels.json",
+                "scope": "Unchanged external weights over all 260 visual reviews, including 128 beyond the original study. Other-person controls alone were available for threshold selection.",
+                "scores": external_floor["panels"]["all"],
+            },
+            "floor_trunk_support_chain": {
+                "source": "floor_support_chain.json, floor_support_chain_poses.jsonl.gz",
+                "scope": "Native-clock wrist-to-toe and wrist-to-ankle trajectories from 40 real movies. All recordings of each test person were excluded from all training panels. Includes standalone and baseline fallback scoring.",
+                "capture": support_chain["capture"],
+                "scores": support_chain["panels"]["all"],
+            },
             "all_reviewed_floor_repetitions": {
                 "source": "floor_forearm_bound.json, floor_remaining/results.json, floor_evidence_frame_transfer.json",
                 "scope": "All 260 distinct reviewed repetitions, 20 participant groups. Baseline person-held predictions only. Both items use the same native episode durations. Per-person resampling preserves the repeated participants across the four panels. The people and the visual review method were reused in development.",
