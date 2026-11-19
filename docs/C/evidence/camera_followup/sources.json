@@ -1,0 +1,66 @@
+{
+  "camera": {
+    "archive_bytes": 2651613914,
+    "file": "videos.zip",
+    "members": {
+      "Ex6/PM_038-Camera17-30fps.mp4": {
+        "bytes": 16319871,
+        "crc32": "42b7fdf1",
+        "end": 2402484383,
+        "method": 8,
+        "packed": 16303368,
+        "start": 2386180957
+      },
+      "Ex6/PM_113-Camera17-30fps.mp4": {
+        "bytes": 26662456,
+        "crc32": "5699bff4",
+        "end": 2543648397,
+        "method": 8,
+        "packed": 26636834,
+        "start": 2517011505
+      },
+      "Ex6/PM_118-Camera17-30fps.mp4": {
+        "bytes": 17377849,
+        "crc32": "f4c594c5",
+        "end": 2587625762,
+        "method": 8,
+        "packed": 17361952,
+        "start": 2570263752
+      }
+    },
+    "record": 13305826
+  },
+  "coach": {
+    "attribution": "Panchal et al., What to Say and When to Say It, NeurIPS 2024. Public FiftyOne conversion by Voxel51. Original recordings remain in local research cache.",
+    "recordings": {
+      "0015": {
+        "bytes": 9962434,
+        "path": "data/0015.mp4",
+        "sha256": "1e08a47873f062f83fb4dbd9e8bacd84c639945ec55fd2916d9714fa0e605dec"
+      },
+      "0165": {
+        "bytes": 8886038,
+        "path": "data/0165.mp4",
+        "sha256": "88de874061ab1360a31a9d89fab47e788511bae63aa7774ae44524fd68cf9fab"
+      }
+    },
+    "repo": "Voxel51/qualcomm-exercise-video-dataset-benchmark",
+    "revision": "0120718af698ba7e2558aa4417bdd916b20080bb",
+    "sampling": {
+      "0015": {
+        "frames": [
+          2615,
+          2876
+        ],
+        "reason": "First push-up interval around the two explicit lower-depth prompts. Review ordinary floor support and stop before the next transition."
+      },
+      "0165": {
+        "frames": [
+          2560,
+          2950
+        ],
+        "reason": "Explicit diamond push-up transition and later regular push-up instruction. Keep variants and any valid ordinary cycles separate."
+      }
+    }
+  }
+}
