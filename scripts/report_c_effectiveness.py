@@ -437,6 +437,7 @@ def build(base=BASE):
     floor_cycle = read(e / "floor_cycle_direction.json")
     external_floor = read(e / "floor_external_four_panels.json")
     support_chain = read(e / "floor_support_chain.json")
+    posture_agreement = read(e / "floor_posture_agreement.json")["panels"]["all"]
     phone_pairs = {}
     for label in ("geometry", "bypass", "alignment", "metric_fixed", "metric_focal", "metric_fixed_refit", "metric_focal_refit"):
         source = f"capital_phone_pair_{label}.json"
@@ -489,6 +490,12 @@ def build(base=BASE):
                 "scope": "Native-clock wrist-to-toe and wrist-to-ankle trajectories from 40 real movies. All recordings of each test person were excluded from all training panels. Includes standalone and baseline fallback scoring.",
                 "capture": support_chain["capture"],
                 "scores": support_chain["panels"]["all"],
+            },
+            "floor_trunk_agreeing_posture": {
+                "source": "floor_posture_agreement.json",
+                "scope": "Twelve fixed ways to combine an observed external hip decision with a direct support-model decision on the same held-person cases. The two oracle union ceilings have access to the reference and bound only this family of permitted changes.",
+                "actual": {name: result["frozen"] for name, result in posture_agreement.items() if "frozen" in result},
+                "oracle_union_ceilings": {mode: posture_agreement["union_ceiling/" + mode] for mode in ("errors_only", "both_decisions")},
             },
             "all_reviewed_floor_repetitions": {
                 "source": "floor_forearm_bound.json, floor_remaining/results.json, floor_evidence_frame_transfer.json",

@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from capture_c_floor_support_chain import read_tracks
 from study_c_external_floor_panels import EVIDENCE, floor, other_control_threshold
+from study_c_floor_posture_agreement import agreed, ceiling, decision
 from study_c_floor_support_chain import posture, trajectory
 from study_c_phone_pair_geometry import (
     ALIGNMENT,
@@ -32,6 +33,28 @@ from study_c_projection_knee_ambiguity import angle, project
 
 
 class PhoneGeometryAndFloorSupport(unittest.TestCase):
+    def test_agreement_keeps_unobserved_and_conflicting_inputs_separate_from_oracle(
+        self,
+    ):
+        self.assertEqual(agreed("fail", True, ["sag", "pike"]), "unknown")
+        self.assertEqual(agreed("fail", False, ["sag"]), "unknown")
+        self.assertEqual(agreed("fail", True, ["unknown"]), "unknown")
+        self.assertEqual(agreed("fail", True, ["pike", "pike"]), "pike")
+        self.assertEqual(agreed("pass", True, ["straight"]), "straight")
+        self.assertEqual(decision("fail", "straight", True), "fail")
+        self.assertEqual(decision("fail", "straight", False), "pass")
+        self.assertEqual(ceiling("pass", ["pike"], "pass", False), "pass")
+        self.assertEqual(ceiling("pass", ["pike"], "unknown", False), "pass")
+        self.assertEqual(ceiling("unknown", ["pike", "unknown"], "fail", True), "fail")
+        pooled = floor.read(EVIDENCE / "floor_posture_agreement.json")["panels"]["all"]
+        for name, result in pooled.items():
+            if "frozen" in result:
+                actual = result["frozen"]["macro_f1"]
+                upper = result["oracle_ceiling"]["macro_f1"]
+                overall = pooled["union_ceiling/" + name.rsplit("/", 1)[1]]["macro_f1"]
+                self.assertLessEqual(actual, upper)
+                self.assertLessEqual(upper, overall)
+
     def test_each_phone_comparison_preserves_native_optical_references_and_qualifications(
         self,
     ):
