@@ -2,8 +2,6 @@
 
 import argparse
 import csv
-import gzip
-import json
 from pathlib import Path
 
 import numpy as np
@@ -40,6 +38,9 @@ def source_files(person, fetch):
     lock = read(EVIDENCE / "side_sources.json")
     if fetch:
         fetch_prefix((lock["archive"], side, lock["size"], lock["members"][side]), seconds=seconds, cache=cache)
+        archive = "02_markerbased_data.zip"
+        marker_lock = read(OLD / ("dual_sources.json" if seconds == 30 else "dual_scout_inventory.json"))[archive]
+        fetch_prefix((archive, optical, marker_lock["bytes"], marker_lock["members"][optical]), seconds=seconds, cache=cache)
     if sha256(cache / side) != side_hash:
         raise ValueError("Changed camera source")
     if seconds == 30:
@@ -141,16 +142,16 @@ def facing(points, rules):
     return "right_side" if sum(signs) > 0 else "left_side"
 
 
-def camera_checks(raw, person, first, turn, side, size, cfg):
+def camera_checks(raw, person, first, turn, side, size, cfg, *, hz=30):
     ctx = SetContext(person, "side", 1, "squat", "manual", "squat_side_v1", CHECKS, cfg.digest(), "offline")
     ctx_frame = AnalysisContext(ctx)
     w, h = size
     pairs = []
     prev = None
-    start = round(first * 1000 / 30)
+    start = round(first * 1000 / hz)
     rep_id = f"{person}-{first}"
     for i, coords in enumerate(raw, first):
-        t = round(i * 1000 / 30)
+        t = round(i * 1000 / hz)
         m = FrameMeta("1.0.1", person, i, t, w, h, t * 1_000_000)
         joints = [None] * 33
         for coco, mp in COCO_TO_MP.items():
@@ -164,21 +165,31 @@ def camera_checks(raw, person, first, turn, side, size, cfg):
         motion = MotionFrame(m, "side", "squat", phase, onset, rep_id, 0, True, (), None, None, ctx_frame)
         pairs.append((pose, motion))
     stop = first + len(raw)
-    end = round(stop * 1000 / 30)
+    end = round(stop * 1000 / hz)
     event = EventMeta("1.0.1", rep_id + "-close", person, "side", 1, end, end * 1_000_000, "motion")
     rep = RepEvent(event, "rep.closed", rep_id, "squat", 1, "completed", start, end, first, stop, 1, None)
     return {r.check_id: {"verdict": r.verdict, "reason": r.reason_code, "evidence_ms": [r.start_ms, r.end_ms]}
             for r in evaluate_checks(pairs, rep, ctx, cfg.rules)}
 
 
-def study(out, fetch=False, export=None):
-    if out.exists() or (export is not None and export.exists()):
+def supported_sizes(cam, rules):
+    points = cam[cam[:, :, 2] >= rules.min_visibility, :2]
+    if not len(points) or (points < 0).any():
+        return [], None
+    high = points.max(axis=0)
+    return [(w, h) for w, h in DIMS if high[0] < w and high[1] < h], high.tolist()
+
+
+def study(out, fetch=False):
+    if out.exists():
         raise FileExistsError("Use a new output name")
     cfg = load_config(ROOT / "configs/experimental_shoulder_travel.json")
-    probes, rows, portable = [], [], []
+    probes, rows = [], []
     for person, seconds in WINDOWS.items():
         cam_path, opt_path = source_files(person, fetch)
         cam, markers = camera(cam_path, person, seconds), optical(opt_path, seconds)
+        sizes, largest = supported_sizes(cam, cfg.rules)
+        possible = [f"{w}x{h}" for w, h in sizes]
         signals = {k: marker_series(markers, k) for k in ("midpoint", "anterior", "posterior")}
         # Independently check the side phone clock. An occluded far leg cannot stand in for a measured signal.
         leg = cam[:, [11, 12, 15, 16]]
@@ -189,7 +200,8 @@ def study(out, fetch=False, export=None):
             clock, lag, matches, _ = align(smooth(ch), smooth(signals["midpoint"][2][::4]))
         except ValueError as exc:
             clock, lag, matches = {"accepted": False, "reason": str(exc)}, 0, []
-        probes.append({"person": person, "seconds": seconds, "clock": clock, "valid_clock_frames": int(valid.sum())})
+        probes.append({"person": person, "seconds": seconds, "clock": clock, "valid_clock_frames": int(valid.sum()),
+                       "largest_confident_xy": largest, "compatible_candidate_canvases": possible})
         if not clock["accepted"]:
             continue
         for first, turn, last, opt_turn in matches:
@@ -201,28 +213,27 @@ def study(out, fetch=False, export=None):
             refs = {k: optical_labels(a[optical_window], b[optical_window], cfg.rules) for k, (a, b, _) in signals.items()}
             preds = {f"{w}x{h}": camera_checks(cam[window], person, first, turn, side, (w, h), cfg) for w, h in DIMS}
             other = {"left_side": "right_side", "right_side": "left_side"}.get(side)
-            opposite = camera_checks(cam[window], person, first, turn, other, (1080, 1920), cfg) if other else None
+            opposite = camera_checks(cam[window], person, first, turn, other, sizes[0], cfg) if other and sizes else None
+            agreed = {}
+            for c in CHECKS:
+                votes = {preds[dim][c]["verdict"] for dim in possible}
+                agreed[c] = votes.pop() if len(votes) == 1 else "unknown"
             rows.append({"group": person, "first": first, "last": last, "turn": turn, "side": side,
                          "optical_frames": [optical_window.start, optical_window.stop - 1], "optical_turn": int(opt_turn * 4),
-                         "reference": refs, "camera": preds, "opposite_side_sensitivity": opposite})
-            if export is not None:
-                portable.append({"person": person, "first": first, "last": last, "turn": turn,
-                                 "source_pixels": cam[window].tolist(), "optical_angles_deg": {
-                                     k: [a[optical_window].tolist(), b[optical_window].tolist()] for k, (a, b, _) in signals.items()}})
+                         "reference": refs, "camera": preds, "compatible_canvas_consensus": agreed,
+                         "opposite_side_sensitivity": opposite})
     tables = {c: score([r["reference"]["midpoint"][c] for r in rows],
                        [r["camera"]["1080x1920"][c]["verdict"] for r in rows], ("pass", "fail")) for c in CHECKS}
-    write_json(out, {"configuration": cfg.digest(), "people": probes, "repetitions": rows, "tables": tables})
-    if export is not None:
-        with gzip.open(export, "xt", encoding="utf8") as f:
-            for r in portable:
-                f.write(json.dumps(r, allow_nan=False, separators=(",", ":")) + "\n")
-    print([(p["person"], p["clock"]["accepted"], p["clock"].get("reason")) for p in probes], len(rows), tables)
+    consensus = {c: score([r["reference"]["midpoint"][c] for r in rows],
+                          [r["compatible_canvas_consensus"][c] for r in rows], ("pass", "fail")) for c in CHECKS}
+    write_json(out, {"configuration": cfg.digest(), "people": probes, "repetitions": rows,
+                     "tables_1080x1920": tables, "compatible_canvases": consensus})
+    print(len(rows), {c: v["confusion"] for c, v in consensus.items()})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--export", type=Path)
     args = parser.parse_args()
-    study(args.out, args.fetch, args.export)
+    study(args.out, args.fetch)

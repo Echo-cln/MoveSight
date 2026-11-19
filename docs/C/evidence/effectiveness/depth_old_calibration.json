@@ -1,0 +1,1066 @@
+{
+  "calibration": {
+    "classes": {
+      "fail": {
+        "f1": 0.75,
+        "fn_including_abstention": 4,
+        "fp": 0,
+        "n": 10,
+        "precision": 1.0,
+        "recall": 0.6,
+        "tp": 6,
+        "unknown": 0
+      },
+      "pass": {
+        "f1": 0.9615384615384616,
+        "fn_including_abstention": 0,
+        "fp": 4,
+        "n": 50,
+        "precision": 0.9259259259259259,
+        "recall": 1.0,
+        "tp": 50,
+        "unknown": 0
+      }
+    },
+    "confusion": {
+      "fail": {
+        "fail": 6,
+        "pass": 4
+      },
+      "pass": {
+        "pass": 50
+      },
+      "unknown": {}
+    },
+    "coverage": 1.0,
+    "known": 60,
+    "macro_f1": 0.8557692307692308
+  },
+  "limits": {
+    "grid_points": 903,
+    "high": 0.75,
+    "low": 0.7
+  },
+  "rows": [
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam1-squat_depth-14239",
+      "feature": {
+        "bottom_frames": [
+          14279,
+          14286
+        ],
+        "hip_height_fraction": 0.8408943661413488,
+        "reason": null,
+        "thigh_fraction": 0.6467520974868265,
+        "valid": 96,
+        "value": 0.664270414884762
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam1-squat_depth-14362",
+      "feature": {
+        "bottom_frames": [
+          14404,
+          14411
+        ],
+        "hip_height_fraction": 0.8252231616411584,
+        "reason": null,
+        "thigh_fraction": 0.6019017312305803,
+        "valid": 97,
+        "value": 0.6261740272564484
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam1-squat_depth-14485",
+      "feature": {
+        "bottom_frames": [
+          14530,
+          14537
+        ],
+        "hip_height_fraction": 0.7798389713082637,
+        "reason": null,
+        "thigh_fraction": 0.5535629114659604,
+        "valid": 96,
+        "value": 0.5566204270412438
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "fail",
+      "clip": "rehab-Petra-cam1-squat_depth-14824",
+      "feature": {
+        "bottom_frames": [
+          14847,
+          14851
+        ],
+        "hip_height_fraction": 0.8948065848593636,
+        "reason": null,
+        "thigh_fraction": 0.809046736859565,
+        "valid": 61,
+        "value": 0.799329953289146
+      },
+      "group": "Petra",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam1-squat_depth-15177",
+      "feature": {
+        "bottom_frames": [
+          15216,
+          15223
+        ],
+        "hip_height_fraction": 0.8178209895349151,
+        "reason": null,
+        "thigh_fraction": 0.5788159342012865,
+        "valid": 92,
+        "value": 0.6072289566355584
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam1-squat_depth-15298",
+      "feature": {
+        "bottom_frames": [
+          15337,
+          15344
+        ],
+        "hip_height_fraction": 0.7559421096472013,
+        "reason": null,
+        "thigh_fraction": 0.5036475772274309,
+        "valid": 89,
+        "value": 0.5077658982609168
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam3-squat_depth-94",
+      "feature": {
+        "bottom_frames": [
+          135,
+          143
+        ],
+        "hip_height_fraction": 0.7273055179488127,
+        "reason": null,
+        "thigh_fraction": 0.47400269521337773,
+        "valid": 105,
+        "value": 0.4643068655555016
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam3-squat_depth-220",
+      "feature": {
+        "bottom_frames": [
+          254,
+          260
+        ],
+        "hip_height_fraction": 0.7282460597808671,
+        "reason": null,
+        "thigh_fraction": 0.49142156862745096,
+        "valid": 84,
+        "value": 0.4739568440945926
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam3-squat_depth-337",
+      "feature": {
+        "bottom_frames": [
+          366,
+          373
+        ],
+        "hip_height_fraction": 0.7359995767456833,
+        "reason": null,
+        "thigh_fraction": 0.5061626788650536,
+        "valid": 92,
+        "value": 0.48908091617821015
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "fail",
+      "clip": "rehab-Petra-cam3-squat_depth-688",
+      "feature": {
+        "bottom_frames": [
+          707,
+          713
+        ],
+        "hip_height_fraction": 0.9133988900008148,
+        "reason": null,
+        "thigh_fraction": 0.848763502266642,
+        "valid": 81,
+        "value": 0.8377806411341358
+      },
+      "group": "Petra",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam3-squat_depth-1006",
+      "feature": {
+        "bottom_frames": [
+          1041,
+          1048
+        ],
+        "hip_height_fraction": 0.7946930161416063,
+        "reason": null,
+        "thigh_fraction": 0.579356578622953,
+        "valid": 91,
+        "value": 0.5843713054530828
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Petra-cam3-squat_depth-1117",
+      "feature": {
+        "bottom_frames": [
+          1152,
+          1159
+        ],
+        "hip_height_fraction": 0.7546034839608705,
+        "reason": null,
+        "thigh_fraction": 0.5343521559860386,
+        "valid": 94,
+        "value": 0.5217795619538899
+      },
+      "group": "Petra",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam1-squat_depth-11080",
+      "feature": {
+        "bottom_frames": [
+          11100,
+          11104
+        ],
+        "hip_height_fraction": 0.7749599033684245,
+        "reason": null,
+        "thigh_fraction": 0.5663375803973639,
+        "valid": 53,
+        "value": 0.5581286935671064
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam1-squat_depth-11149",
+      "feature": {
+        "bottom_frames": [
+          11165,
+          11168
+        ],
+        "hip_height_fraction": 0.7656921469598955,
+        "reason": null,
+        "thigh_fraction": 0.5661983706364154,
+        "valid": 50,
+        "value": 0.5487913322781033
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam1-squat_depth-11210",
+      "feature": {
+        "bottom_frames": [
+          11226,
+          11230
+        ],
+        "hip_height_fraction": 0.7689297757733172,
+        "reason": null,
+        "thigh_fraction": 0.5734997281240757,
+        "valid": 53,
+        "value": 0.555679639835355
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "fail",
+      "clip": "rehab-Terka-cam1-squat_depth-11546",
+      "feature": {
+        "bottom_frames": [
+          11565,
+          11568
+        ],
+        "hip_height_fraction": 0.8763980431728282,
+        "reason": null,
+        "thigh_fraction": 0.8533547849250439,
+        "valid": 45,
+        "value": 0.8030754356353502
+      },
+      "group": "Terka",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam1-squat_depth-11775",
+      "feature": {
+        "bottom_frames": [
+          11797,
+          11801
+        ],
+        "hip_height_fraction": 0.7307149502200967,
+        "reason": null,
+        "thigh_fraction": 0.4919156212176519,
+        "valid": 56,
+        "value": 0.4766727608289226
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam1-squat_depth-11846",
+      "feature": {
+        "bottom_frames": [
+          11864,
+          11867
+        ],
+        "hip_height_fraction": 0.7599972747103658,
+        "reason": null,
+        "thigh_fraction": 0.5518568328072078,
+        "valid": 48,
+        "value": 0.5359256911139698
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam3-squat_depth-33",
+      "feature": {
+        "bottom_frames": [
+          57,
+          61
+        ],
+        "hip_height_fraction": 0.8187660382841423,
+        "reason": null,
+        "thigh_fraction": 0.7007776868147799,
+        "valid": 61,
+        "value": 0.6691548816915323
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam3-squat_depth-104",
+      "feature": {
+        "bottom_frames": [
+          130,
+          134
+        ],
+        "hip_height_fraction": 0.8328671414886678,
+        "reason": null,
+        "thigh_fraction": 0.6988220918888639,
+        "valid": 57,
+        "value": 0.6822781874330999
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam3-squat_depth-171",
+      "feature": {
+        "bottom_frames": [
+          201,
+          206
+        ],
+        "hip_height_fraction": 0.7968404054071205,
+        "reason": null,
+        "thigh_fraction": 0.6156542017782066,
+        "valid": 68,
+        "value": 0.6046675062962239
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "fail",
+      "clip": "rehab-Terka-cam3-squat_depth-550",
+      "feature": {
+        "bottom_frames": [
+          573,
+          577
+        ],
+        "hip_height_fraction": 0.9009265023663445,
+        "reason": null,
+        "thigh_fraction": 0.85692934786726,
+        "valid": 61,
+        "value": 0.8293911762999746
+      },
+      "group": "Terka",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam3-squat_depth-855",
+      "feature": {
+        "bottom_frames": [
+          888,
+          894
+        ],
+        "hip_height_fraction": 0.8292606640151046,
+        "reason": null,
+        "thigh_fraction": 0.69853660134801,
+        "valid": 76,
+        "value": 0.6785289646891095
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Terka-cam3-squat_depth-945",
+      "feature": {
+        "bottom_frames": [
+          965,
+          969
+        ],
+        "hip_height_fraction": 0.8200123060255364,
+        "reason": null,
+        "thigh_fraction": 0.6982365482090164,
+        "valid": 61,
+        "value": 0.6691305801300447
+      },
+      "group": "Terka",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam1-squat_depth-15830",
+      "feature": {
+        "bottom_frames": [
+          15885,
+          15893
+        ],
+        "hip_height_fraction": 0.5761615422364812,
+        "reason": null,
+        "thigh_fraction": 0.2636846459428746,
+        "valid": 108,
+        "value": 0.20800386520791847
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam1-squat_depth-15967",
+      "feature": {
+        "bottom_frames": [
+          16017,
+          16024
+        ],
+        "hip_height_fraction": 0.5775203203233884,
+        "reason": null,
+        "thigh_fraction": 0.2781549285696149,
+        "valid": 100,
+        "value": 0.2165977846081959
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam1-squat_depth-16102",
+      "feature": {
+        "bottom_frames": [
+          16144,
+          16152
+        ],
+        "hip_height_fraction": 0.5787152254613336,
+        "reason": null,
+        "thigh_fraction": 0.32852092407579603,
+        "valid": 105,
+        "value": 0.2429756874992316
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "fail",
+      "clip": "rehab-Honza-cam1-squat_depth-16522",
+      "feature": {
+        "bottom_frames": [
+          16553,
+          16559
+        ],
+        "hip_height_fraction": 0.87001753759501,
+        "reason": null,
+        "thigh_fraction": 0.8417976298358874,
+        "valid": 78,
+        "value": 0.7909163525129537
+      },
+      "group": "Honza",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam1-squat_depth-16957",
+      "feature": {
+        "bottom_frames": [
+          17002,
+          17009
+        ],
+        "hip_height_fraction": 0.6574655430008013,
+        "reason": null,
+        "thigh_fraction": 0.4303773596454895,
+        "valid": 98,
+        "value": 0.3726542228235461
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam1-squat_depth-17084",
+      "feature": {
+        "bottom_frames": [
+          17136,
+          17144
+        ],
+        "hip_height_fraction": 0.5952760148055418,
+        "reason": null,
+        "thigh_fraction": 0.34137642743300073,
+        "valid": 104,
+        "value": 0.26596422852204216
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam3-squat_depth-57",
+      "feature": {
+        "bottom_frames": [
+          114,
+          122
+        ],
+        "hip_height_fraction": 0.48308162489497086,
+        "reason": null,
+        "thigh_fraction": 0.11226221781020117,
+        "valid": 112,
+        "value": 0.0392127338000714
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam3-squat_depth-177",
+      "feature": {
+        "bottom_frames": [
+          226,
+          233
+        ],
+        "hip_height_fraction": 0.5400892836205566,
+        "reason": null,
+        "thigh_fraction": 0.25139121919643487,
+        "valid": 100,
+        "value": 0.1657848932187741
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam3-squat_depth-295",
+      "feature": {
+        "bottom_frames": [
+          343,
+          351
+        ],
+        "hip_height_fraction": 0.5579022213627259,
+        "reason": null,
+        "thigh_fraction": 0.2710329544970284,
+        "valid": 104,
+        "value": 0.19341869861124017
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam3-squat_depth-777",
+      "feature": {
+        "bottom_frames": [
+          815,
+          822
+        ],
+        "hip_height_fraction": 0.7807421395347297,
+        "reason": null,
+        "thigh_fraction": 0.7211456507880585,
+        "valid": 97,
+        "value": 0.6413149649287591
+      },
+      "group": "Honza",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam3-squat_depth-1268",
+      "feature": {
+        "bottom_frames": [
+          1326,
+          1335
+        ],
+        "hip_height_fraction": 0.6143455213718679,
+        "reason": null,
+        "thigh_fraction": 0.4185568258581786,
+        "valid": 113,
+        "value": 0.32362393430095726
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Honza-cam3-squat_depth-1402",
+      "feature": {
+        "bottom_frames": [
+          1449,
+          1458
+        ],
+        "hip_height_fraction": 0.5877179689264113,
+        "reason": null,
+        "thigh_fraction": 0.3465612716446177,
+        "valid": 117,
+        "value": 0.26099860474872005
+      },
+      "group": "Honza",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam1-squat_depth-14383",
+      "feature": {
+        "bottom_frames": [
+          14412,
+          14417
+        ],
+        "hip_height_fraction": 0.5935631845950115,
+        "reason": null,
+        "thigh_fraction": 0.23209454439823773,
+        "valid": 66,
+        "value": 0.20961045679413037
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam1-squat_depth-14463",
+      "feature": {
+        "bottom_frames": [
+          14494,
+          14499
+        ],
+        "hip_height_fraction": 0.5692363901489814,
+        "reason": null,
+        "thigh_fraction": 0.21192761870178928,
+        "valid": 71,
+        "value": 0.17520019949987609
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam1-squat_depth-14547",
+      "feature": {
+        "bottom_frames": [
+          14583,
+          14589
+        ],
+        "hip_height_fraction": 0.5842949745445265,
+        "reason": null,
+        "thigh_fraction": 0.20392856896451048,
+        "valid": 76,
+        "value": 0.18625925902678175
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam1-squat_depth-14792",
+      "feature": {
+        "bottom_frames": [
+          14811,
+          14815
+        ],
+        "hip_height_fraction": 0.8165490126584957,
+        "reason": null,
+        "thigh_fraction": 0.6808403179084069,
+        "valid": 60,
+        "value": 0.6569691716126991
+      },
+      "group": "Mima",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam1-squat_depth-15040",
+      "feature": {
+        "bottom_frames": [
+          15076,
+          15082
+        ],
+        "hip_height_fraction": 0.6411060888238401,
+        "reason": null,
+        "thigh_fraction": 0.3284585865762278,
+        "valid": 78,
+        "value": 0.305335382111954
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam1-squat_depth-15128",
+      "feature": {
+        "bottom_frames": [
+          15157,
+          15162
+        ],
+        "hip_height_fraction": 0.6560161668048697,
+        "reason": null,
+        "thigh_fraction": 0.3151731311035516,
+        "valid": 72,
+        "value": 0.3136027323566455
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam3-squat_depth-76",
+      "feature": {
+        "bottom_frames": [
+          112,
+          119
+        ],
+        "hip_height_fraction": 0.6252363250931205,
+        "reason": null,
+        "thigh_fraction": 0.2833392140060823,
+        "valid": 93,
+        "value": 0.26690593209616176
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam3-squat_depth-180",
+      "feature": {
+        "bottom_frames": [
+          205,
+          210
+        ],
+        "hip_height_fraction": 0.6981157372166358,
+        "reason": null,
+        "thigh_fraction": 0.3985489331971839,
+        "valid": 70,
+        "value": 0.3973902038152277
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam3-squat_depth-265",
+      "feature": {
+        "bottom_frames": [
+          293,
+          298
+        ],
+        "hip_height_fraction": 0.6679650109275186,
+        "reason": null,
+        "thigh_fraction": 0.36197423748939495,
+        "valid": 73,
+        "value": 0.348952129672216
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "fail",
+      "clip": "rehab-Mima-cam3-squat_depth-552",
+      "feature": {
+        "bottom_frames": [
+          571,
+          575
+        ],
+        "hip_height_fraction": 0.8802853106558641,
+        "reason": null,
+        "thigh_fraction": 0.7612873818690278,
+        "valid": 56,
+        "value": 0.760929001590378
+      },
+      "group": "Mima",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam3-squat_depth-842",
+      "feature": {
+        "bottom_frames": [
+          868,
+          873
+        ],
+        "hip_height_fraction": 0.7117381227623655,
+        "reason": null,
+        "thigh_fraction": 0.38954901036099526,
+        "valid": 71,
+        "value": 0.40651262794286314
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Mima-cam3-squat_depth-924",
+      "feature": {
+        "bottom_frames": [
+          951,
+          956
+        ],
+        "hip_height_fraction": 0.6962349977126069,
+        "reason": null,
+        "thigh_fraction": 0.4013732153289399,
+        "valid": 69,
+        "value": 0.39692160537707677
+      },
+      "group": "Mima",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam1-squat_depth-10491",
+      "feature": {
+        "bottom_frames": [
+          10506,
+          10509
+        ],
+        "hip_height_fraction": 0.46803454285228524,
+        "reason": null,
+        "thigh_fraction": 0.16044693575068147,
+        "valid": 41,
+        "value": 0.04825801072762603
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam1-squat_depth-10537",
+      "feature": {
+        "bottom_frames": [
+          10552,
+          10555
+        ],
+        "hip_height_fraction": 0.4426510157997918,
+        "reason": null,
+        "thigh_fraction": 0.1361803533105699,
+        "valid": 43,
+        "value": 0.010741192455076765
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam1-squat_depth-10586",
+      "feature": {
+        "bottom_frames": [
+          10599,
+          10602
+        ],
+        "hip_height_fraction": 0.4499691970950503,
+        "reason": null,
+        "thigh_fraction": 0.13765252660477598,
+        "valid": 42,
+        "value": 0.01879546039743829
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam1-squat_depth-10779",
+      "feature": {
+        "bottom_frames": [
+          10789,
+          10791
+        ],
+        "hip_height_fraction": 0.7702049618161922,
+        "reason": null,
+        "thigh_fraction": 0.6772233050414437,
+        "valid": 34,
+        "value": 0.608816614336914
+      },
+      "group": "Vasil",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam1-squat_depth-10946",
+      "feature": {
+        "bottom_frames": [
+          10959,
+          10962
+        ],
+        "hip_height_fraction": 0.48265498546094515,
+        "reason": null,
+        "thigh_fraction": 0.22877487996696413,
+        "valid": 39,
+        "value": 0.0970424254444272
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam1-squat_depth-10990",
+      "feature": {
+        "bottom_frames": [
+          11005,
+          11008
+        ],
+        "hip_height_fraction": 0.42198737223762134,
+        "reason": null,
+        "thigh_fraction": 0.10660917124352451,
+        "valid": 43,
+        "value": -0.024708042140616393
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam3-squat_depth-91",
+      "feature": {
+        "bottom_frames": [
+          119,
+          124
+        ],
+        "hip_height_fraction": 0.42799222621954525,
+        "reason": null,
+        "thigh_fraction": 0.14215235150941474,
+        "valid": 64,
+        "value": -0.0009315980257473822
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam3-squat_depth-166",
+      "feature": {
+        "bottom_frames": [
+          188,
+          192
+        ],
+        "hip_height_fraction": 0.4409320939850708,
+        "reason": null,
+        "thigh_fraction": 0.1472719498658973,
+        "valid": 58,
+        "value": 0.014568068918019428
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam3-squat_depth-230",
+      "feature": {
+        "bottom_frames": [
+          256,
+          261
+        ],
+        "hip_height_fraction": 0.41819443063930156,
+        "reason": null,
+        "thigh_fraction": 0.10913280526105493,
+        "valid": 65,
+        "value": -0.02723916673017096
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam3-squat_depth-801",
+      "feature": {
+        "bottom_frames": [
+          821,
+          825
+        ],
+        "hip_height_fraction": 0.7314150277795723,
+        "reason": null,
+        "thigh_fraction": 0.5979379482697662,
+        "valid": 55,
+        "value": 0.5303840019144554
+      },
+      "group": "Vasil",
+      "truth": "fail"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam3-squat_depth-1174",
+      "feature": {
+        "bottom_frames": [
+          1192,
+          1195
+        ],
+        "hip_height_fraction": 0.4757247057132574,
+        "reason": null,
+        "thigh_fraction": 0.2651151928906905,
+        "valid": 47,
+        "value": 0.10828230215860268
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    },
+    {
+      "candidate": "pass",
+      "clip": "rehab-Vasil-cam3-squat_depth-1227",
+      "feature": {
+        "bottom_frames": [
+          1242,
+          1245
+        ],
+        "hip_height_fraction": 0.4630571282280465,
+        "reason": null,
+        "thigh_fraction": 0.20930779681826617,
+        "valid": 46,
+        "value": 0.06771102663717965
+      },
+      "group": "Vasil",
+      "truth": "pass"
+    }
+  ]
+}
