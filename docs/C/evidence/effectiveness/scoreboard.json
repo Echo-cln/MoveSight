@@ -715,6 +715,121 @@
         "macro_f1": 0.8571428571428571
       }
     },
+    "floor_previously_untracked_tails": {
+      "range": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9090909090909091,
+            "people": 10,
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "support": 16
+          }
+        },
+        "confusion": {
+          "fail": {
+            "pass": 2
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 15
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+        "false_positive": 1,
+        "false_positive_rate": 0.0625,
+        "known_control_seconds": 25.469,
+        "known_reference": 18,
+        "macro_f1": 0.45454545454545453,
+        "person_resampled_metric": {
+          "percentile_95": [
+            0.34615384615384615,
+            0.475
+          ],
+          "resamples": 3000,
+          "seed": 851119,
+          "with_both_classes": 1920
+        },
+        "rejected_known": 0,
+        "subjects": 13,
+        "unknown_reference": 3,
+        "wrong_pass": 2
+      },
+      "reviewed_windows": 25,
+      "scope": "Original RGB, one reviewer before tracking, native timing. Same cached study population. Each tested person was excluded from fitting. Includes reference-unknowns.",
+      "source": "floor_tail_index.json, floor_tail_review.json, floor_tail_confirmation.json",
+      "trunk": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.7692307692307693,
+            "people": 5,
+            "precision": 1.0,
+            "recall": 0.625,
+            "support": 8
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.8,
+            "people": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 6
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5,
+            "pass": 3
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {
+            "pass": 7
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 8.802,
+        "known_reference": 14,
+        "macro_f1": 0.7846153846153847,
+        "person_resampled_metric": {
+          "percentile_95": [
+            0.40522875816993464,
+            1.0
+          ],
+          "resamples": 3000,
+          "seed": 851119,
+          "with_both_classes": 2974
+        },
+        "rejected_known": 0,
+        "subjects": 13,
+        "unknown_reference": 7,
+        "wrong_pass": 3
+      }
+    },
     "previous_grouped_floor_trunk_1_7": {
       "all_repetitions": 132,
       "classes": {
@@ -2653,6 +2768,56 @@
       "primary_method": "fitted_band",
       "scope": "Prospective confirmation on one actual side image from each of 20 further people, rated by a certified FMS expert. No per-minute quantity or duration can be estimated from a still.",
       "source": "fms_confirmed_depth.json"
+    },
+    "squat_symmetry_capital10_prospective": {
+      "all_repetitions": 6,
+      "classes": {
+        "fail": {
+          "abstention_rate": 1.0,
+          "abstentions": 2,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 1.0,
+          "abstentions": 1,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 2
+        },
+        "pass": {
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 1,
+          "unknown": 2
+        }
+      },
+      "coverage": 0.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 2.0,
+      "known_reference": 3,
+      "macro_f1": 0.0,
+      "reference_active_camera_frames": 33,
+      "rejected_known": 3,
+      "same_side_frames": 0,
+      "scope": "One new phone subject selected for known optical positives. Frozen REHAB24 temporal model. Signed overlap uses the 30-Hz sampling points of the 120-Hz two-hip-definition reference.",
+      "source": "capital10_phone_confirmation.json",
+      "subjects": 1,
+      "unknown_reference": 3,
+      "wrong_pass": 0
     },
     "squat_symmetry_external_phones": {
       "models": {

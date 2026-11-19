@@ -1,0 +1,1691 @@
+{
+  "hashes": {
+    "c_floor_tail_range_confirmation.json": "b08ff6fab13d4afec71c84a9a074ed9fdfc55a123d7c61b33b332d9492e1074c",
+    "floor_predictions.json": "e3eab9c472c765ebab95e9c675adb61799b0905f7eb02eafb08bbd7ea0b7a4f7",
+    "floor_supplement.json": "1189b741329cc2da7ac36e5b219434d22ae81a7f5668714f2ec9dd0edecb3834",
+    "floor_tail_index.json": "c9576600b461fa4c14452715696584ca8ee464286172e85cf12ef73ced496b3c",
+    "floor_tail_poses.jsonl.gz": "721ac465be999a1cb32b42e8bd685885dc5dfbe35629465da1552abd10fa3d8b",
+    "floor_tail_review.json": "b755fc3416351073ec91e3ee03b4a174adb94508a7c32bc00624ed539909f106"
+  },
+  "prior_prefix_frames_reproduced": {
+    "0d7d490b": 46,
+    "1eee1667": 94,
+    "27e73071": 43,
+    "2d141409": 189,
+    "401ae46a": 68,
+    "40a87958": 54,
+    "5b0ab909": 49,
+    "78a7039b": 72,
+    "853a68fb": 102,
+    "9ead346e": 47,
+    "c27059c7": 195,
+    "ccb1a329": 45,
+    "e221cf56": 205
+  },
+  "range": {
+    "previously_rejected_only": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.0,
+          "people": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9090909090909091,
+          "people": 10,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 15
+        },
+        "unknown": {
+          "pass": 3
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+      "false_positive": 1,
+      "false_positive_rate": 0.0625,
+      "known_control_seconds": 25.469,
+      "known_reference": 18,
+      "macro_f1": 0.45454545454545453,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 3,
+      "wrong_pass": 2
+    },
+    "prior": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.0,
+          "people": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9090909090909091,
+          "people": 10,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 15
+        },
+        "unknown": {
+          "pass": 3
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+      "false_positive": 1,
+      "false_positive_rate": 0.0625,
+      "known_control_seconds": 25.469,
+      "known_reference": 18,
+      "macro_f1": 0.45454545454545453,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 3,
+      "wrong_pass": 2
+    },
+    "public_full_fit": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.0,
+          "people": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9090909090909091,
+          "people": 10,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 15
+        },
+        "unknown": {
+          "pass": 3
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+      "false_positive": 1,
+      "false_positive_rate": 0.0625,
+      "known_control_seconds": 25.469,
+      "known_reference": 18,
+      "macro_f1": 0.45454545454545453,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 3,
+      "wrong_pass": 2
+    },
+    "public_strict": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.0,
+          "people": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9090909090909091,
+          "people": 10,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 2
+        },
+        "pass": {
+          "fail": 1,
+          "pass": 15
+        },
+        "unknown": {
+          "pass": 3
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+      "false_positive": 1,
+      "false_positive_rate": 0.0625,
+      "known_control_seconds": 25.469,
+      "known_reference": 18,
+      "macro_f1": 0.45454545454545453,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 3,
+      "wrong_pass": 2
+    }
+  },
+  "rows": [
+    {
+      "alias": "175f1df4",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "frames": [
+        101,
+        119
+      ],
+      "panel": "tail",
+      "person": "mendeley/6",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.6010472249501159,
+        0.5397001069205594,
+        0.8546433057907116,
+        0.6883580105351328
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.4128852879891799,
+        0.3454504442051891,
+        0.7197000445056189,
+        0.7121096364565521
+      ]
+    },
+    {
+      "alias": "da22219b",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "frames": [
+        251,
+        271
+      ],
+      "panel": "tail",
+      "person": "mendeley/6",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.44814776562585007,
+        0.4299791084746907,
+        0.8830543262912989,
+        0.834673219680927
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.268434258757129,
+        0.25200713035813127,
+        0.9068116066083878,
+        0.8656507965412735
+      ]
+    },
+    {
+      "alias": "e193bb86",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.134,
+      "frames": [
+        164,
+        196
+      ],
+      "panel": "tail",
+      "person": "mendeley/15",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        -0.1845413483522928,
+        -0.1831278040579868,
+        1.7373959866334263,
+        1.6958060633627656
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.26476899283085586,
+        -0.263762009656995,
+        1.7976713580231756,
+        1.7660464391126027
+      ]
+    },
+    {
+      "alias": "7d24a39d",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.133,
+      "frames": [
+        348,
+        380
+      ],
+      "panel": "tail",
+      "person": "mendeley/15",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        -0.20296660105009823,
+        -0.19884478089861785,
+        1.5337031160575438,
+        1.4368657521410624
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.29033766153419405,
+        -0.2863814169373254,
+        1.6329566634419082,
+        1.4377386829912124
+      ]
+    },
+    {
+      "alias": "10f88795",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "frames": [
+        115,
+        135
+      ],
+      "panel": "tail",
+      "person": "mendeley/12",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.2579881432558778,
+        0.24727823942193464,
+        1.0925424887904667,
+        0.8589951437981748
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.1412164665891215,
+        0.13231218705933825,
+        1.315283153419305,
+        1.1351365579175057
+      ]
+    },
+    {
+      "alias": "e6552649",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "frames": [
+        266,
+        284
+      ],
+      "panel": "tail",
+      "person": "mendeley/12",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.25462426516472964,
+        0.2354834969272241,
+        1.297129752139461,
+        0.9507186639665115
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.10284487722840353,
+        0.08365167677053409,
+        1.3892611700464834,
+        1.2737589746543967
+      ]
+    },
+    {
+      "alias": "e1290b50",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "frames": [
+        230,
+        244
+      ],
+      "panel": "tail",
+      "person": "mendeley/22",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": null
+    },
+    {
+      "alias": "b58afe08",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "401ae46a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "frames": [
+        138,
+        166
+      ],
+      "panel": "tail",
+      "person": "mendeley/1",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.6607887854225797,
+        0.6180114422554552,
+        1.3734938908626058,
+        1.4030727969746946
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.481366449662862,
+        0.43197189989449397,
+        1.417824599735801,
+        1.5609476419435844
+      ]
+    },
+    {
+      "alias": "e1835aa2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "401ae46a",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.734,
+      "frames": [
+        314,
+        340
+      ],
+      "panel": "tail",
+      "person": "mendeley/1",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.906857813898742,
+        0.80524635149259,
+        1.1177479542667232,
+        1.193442007439473
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.7949525272802176,
+        0.6573429190006707,
+        1.0734562402137817,
+        1.2075135698526789
+      ]
+    },
+    {
+      "alias": "60f0b20b",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "40a87958",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "frames": [
+        110,
+        132
+      ],
+      "panel": "tail",
+      "person": "mendeley/11",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.1625390137629317,
+        0.1520647892202985,
+        1.607817109060993,
+        1.3893991633280152
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.07288986745251365,
+        0.0593874541136654,
+        1.61156615033206,
+        1.4869426707394973
+      ]
+    },
+    {
+      "alias": "ecca3ad8",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "5b0ab909",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.334,
+      "frames": [
+        86,
+        106
+      ],
+      "panel": "tail",
+      "person": "mendeley/17",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.8555316635929116,
+        0.7964373247035382,
+        0.9292409345611309,
+        0.9818780070142313
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.8023106286375646,
+        0.7604097458566158,
+        0.8333843273254998,
+        0.8823340412146771
+      ]
+    },
+    {
+      "alias": "90bd8e74",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "78a7039b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "frames": [
+        104,
+        132
+      ],
+      "panel": "tail",
+      "person": "mendeley/8",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.7501370768693237,
+        0.6110505651647794,
+        1.1414353483332662,
+        1.00557482120443
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.6262886934088212,
+        0.465540312835463,
+        1.2554058101302115,
+        0.9773316894014267
+      ]
+    },
+    {
+      "alias": "5a1a1ab8",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "78a7039b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.866,
+      "frames": [
+        238,
+        266
+      ],
+      "panel": "tail",
+      "person": "mendeley/8",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.5773876550590341,
+        0.5030206907415427,
+        1.2376211417224534,
+        1.2643437613978228
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.40824746471435747,
+        0.32415821758138785,
+        1.2165056052329015,
+        1.3190704092369143
+      ]
+    },
+    {
+      "alias": "74a58f2e",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "853a68fb",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.533,
+      "frames": [
+        150,
+        188
+      ],
+      "panel": "tail",
+      "person": "mendeley/4",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.6683805750193745,
+        0.6688560807983758,
+        0.7797565175412172,
+        0.8183812543870744
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.5483995236434402,
+        0.5488459638274916,
+        0.7096414929256443,
+        0.8093874098430601
+      ]
+    },
+    {
+      "alias": "e23c784e",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "853a68fb",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.4,
+      "frames": [
+        242,
+        278
+      ],
+      "panel": "tail",
+      "person": "mendeley/4",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.6708704055928987,
+        0.6945322030893787,
+        0.8869530906717435,
+        0.6864799704815852
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.5913534796533158,
+        0.6004300557813067,
+        0.6704054041573524,
+        0.6213745650131115
+      ]
+    },
+    {
+      "alias": "6494b1de",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "9ead346e",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "frames": [
+        102,
+        122
+      ],
+      "panel": "tail",
+      "person": "mendeley/14",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.6092693467065716,
+        0.5867789400847448,
+        1.0489669249918057,
+        0.9842681588719033
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.45128769486215614,
+        0.43430839568304136,
+        1.1052489243737973,
+        0.9888565981216247
+      ]
+    },
+    {
+      "alias": "3bdc5e4e",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "9ead346e",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "frames": [
+        246,
+        264
+      ],
+      "panel": "tail",
+      "person": "mendeley/14",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.6857935176151333,
+        0.30624862689248267,
+        0.9733780784579232,
+        0.7915417039601067
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.5402360293293483,
+        0.1175772074224686,
+        0.9713253254895221,
+        0.65241376709284
+      ]
+    },
+    {
+      "alias": "5ed92487",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "frames": [
+        222,
+        250
+      ],
+      "panel": "tail",
+      "person": "mendeley/24",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.30647909393958567,
+        -0.07597141043169414,
+        1.0095298981880372,
+        0.5597475457736314
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.13446200469491487,
+        -0.1628275901860328,
+        0.9582748315616877,
+        0.5161424581765119
+      ]
+    },
+    {
+      "alias": "9049a5a2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "frames": [
+        116,
+        136
+      ],
+      "panel": "tail",
+      "person": "mendeley/7",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.7542780352856393,
+        0.3369541535796691,
+        1.5261858340880194,
+        1.661603619738488
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.7093152101386072,
+        0.29816399734715454,
+        1.4101234089415702,
+        1.0546391807546383
+      ]
+    },
+    {
+      "alias": "e497bffc",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "frames": [
+        280,
+        298
+      ],
+      "panel": "tail",
+      "person": "mendeley/7",
+      "previously_rejected_only": "pass",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "public_strict": "pass",
+      "support_normal": [
+        0.38028850038564427,
+        0.3487421446590378,
+        1.9732155012564474,
+        1.7714781273150695
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.3140162797599097,
+        0.2924096823609264,
+        1.452825753537579,
+        1.309922753777501
+      ]
+    },
+    {
+      "alias": "b50a2f4d",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "frames": [
+        232,
+        256
+      ],
+      "panel": "tail",
+      "person": "mendeley/23",
+      "previously_rejected_only": "fail",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "public_strict": "fail",
+      "support_normal": [
+        0.9906405654306273,
+        0.9753403065652825,
+        0.9817333844432383,
+        0.9625542079002397
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9695287565458186,
+        0.9449193861186048,
+        1.0657525951308366,
+        0.9847554533180848
+      ]
+    }
+  ],
+  "training": {
+    "mendeley/1": {
+      "grouped_eligible_pool": [
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/11": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/12": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/14": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/15": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/17": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/22": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/23": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/24": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/4": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/6": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/7": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/8": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/9"
+      ]
+    }
+  },
+  "trunk": {
+    "held_17": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.7692307692307693,
+          "people": 5,
+          "precision": 1.0,
+          "recall": 0.625,
+          "support": 8
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.8,
+          "people": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 6
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 5,
+          "pass": 3
+        },
+        "pass": {
+          "pass": 6
+        },
+        "unknown": {
+          "pass": 7
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 8.802,
+      "known_reference": 14,
+      "macro_f1": 0.7846153846153847,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 7,
+      "wrong_pass": 3
+    },
+    "held_18": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.7692307692307693,
+          "people": 5,
+          "precision": 1.0,
+          "recall": 0.625,
+          "support": 8
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.8,
+          "people": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 6
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 5,
+          "pass": 3
+        },
+        "pass": {
+          "pass": 6
+        },
+        "unknown": {
+          "pass": 7
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 8.802,
+      "known_reference": 14,
+      "macro_f1": 0.7846153846153847,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 7,
+      "wrong_pass": 3
+    },
+    "public_18": {
+      "all_repetitions": 21,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.7692307692307693,
+          "people": 5,
+          "precision": 1.0,
+          "recall": 0.625,
+          "support": 8
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.8,
+          "people": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 6
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 5,
+          "pass": 3
+        },
+        "pass": {
+          "pass": 6
+        },
+        "unknown": {
+          "pass": 7
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 8.802,
+      "known_reference": 14,
+      "macro_f1": 0.7846153846153847,
+      "rejected_known": 0,
+      "subjects": 13,
+      "unknown_reference": 7,
+      "wrong_pass": 3
+    }
+  }
+}

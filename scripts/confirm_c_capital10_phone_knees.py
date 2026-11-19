@@ -46,7 +46,10 @@ def phone(path, person, view, seconds):
             if r["action_type"].lower() not in {"蹲起", "squat"}:
                 raise ValueError("Unexpected action")
             frame, joint = int(r["frame"]), int(r["keypoint"])
-            if not (0 <= frame < expected and 0 <= joint < 17) or (frame, joint) in seen:
+            if (
+                not (0 <= frame < expected and 0 <= joint < 17)
+                or (frame, joint) in seen
+            ):
                 raise ValueError("Invalid or repeated native phone keypoint")
             seen.add((frame, joint))
     if len(seen) != 17 * expected:

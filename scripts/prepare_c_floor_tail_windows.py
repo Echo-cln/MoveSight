@@ -1,6 +1,7 @@
 """Select native, previously untracked floor-video tails and render prediction-blind sheets."""
 
 import argparse
+import itertools
 from hashlib import sha256
 from pathlib import Path
 
@@ -24,7 +25,8 @@ def windows(times, prior_end):
     for fraction in centers:
         center = left + duration * fraction
         inside = [
-            i for i in range(prior_end + 1, len(times) - 1)
+            i
+            for i in range(prior_end + 1, len(times) - 1)
             if max(left, center - 3000) <= times[i] <= min(right, center + 3000)
         ]
         result.append(sorted({*inside[::2], inside[-1]}))
@@ -41,26 +43,55 @@ def manifest():
         path = files[code][0]
         digest = clip["source_sha256"]
         if digest in seen or floor.sha256(path) != digest:
-            raise ValueError("Floor inventory contains an unverified or duplicate original")
+            raise ValueError(
+                "Floor inventory contains an unverified or duplicate original"
+            )
         seen.add(digest)
         with av.open(str(path)) as container:
-            times = [round(float(f.pts * f.time_base) * 1000) for f in container.decode(video=0)]
-        if list(enumerate(times[:len(frames)])) != [(i, t) for i, t, *_ in frames]:
+            times = [
+                round(float(f.pts * f.time_base) * 1000)
+                for f in container.decode(video=0)
+            ]
+        if list(enumerate(times[: len(frames)])) != [(i, t) for i, t, *_ in frames]:
             raise ValueError("Cached frame and native presentation time disagree")
-        if any(b <= a for a, b in zip(times, times[1:])):
+        if any(b <= a for a, b in itertools.pairwise(times)):
             raise ValueError("Non-increasing native presentation time")
         end = len(frames) - 1
         selected = windows(times, end)
-        counts.append({"clip": code, "sha256": digest, "group": f"mendeley/{person}", "prior_last": end,
-                       "source_frames": len(times), "windows": len(selected)})
+        counts.append(
+            {
+                "clip": code,
+                "sha256": digest,
+                "group": f"mendeley/{person}",
+                "prior_last": end,
+                "source_frames": len(times),
+                "windows": len(selected),
+            }
+        )
         for j, shown in enumerate(selected):
-            alias = sha256(f"C-floor-tail-20261119/{digest}/{j}".encode()).hexdigest()[:8]
-            rows.append({"alias": alias, "clip": code, "group": f"mendeley/{person}", "sha256": digest,
-                         "roi": clip["roi"], "head_side": clip["head_side"], "prior_last": end,
-                         "shown": shown, "shown_ms": [times[i] for i in shown]})
+            alias = sha256(f"C-floor-tail-20261119/{digest}/{j}".encode()).hexdigest()[
+                :8
+            ]
+            rows.append(
+                {
+                    "alias": alias,
+                    "clip": code,
+                    "group": f"mendeley/{person}",
+                    "sha256": digest,
+                    "roi": clip["roi"],
+                    "head_side": clip["head_side"],
+                    "prior_last": end,
+                    "shown": shown,
+                    "shown_ms": [times[i] for i in shown],
+                }
+            )
     if len({r["alias"] for r in rows}) != len(rows):
         raise ValueError("Duplicate blinded ID")
-    return {"plan_sha256": floor.sha256(PLAN), "inventory": counts, "rows": sorted(rows, key=lambda r: r["alias"])}
+    return {
+        "plan_sha256": floor.sha256(PLAN),
+        "inventory": counts,
+        "rows": sorted(rows, key=lambda r: r["alias"]),
+    }
 
 
 if __name__ == "__main__":
@@ -74,4 +105,6 @@ if __name__ == "__main__":
     if args.sheets:
         render(locked["rows"], args.sheets)
     floor.write_json(args.out, locked)
-    print(len(locked["rows"]), "blind windows;", len(locked["inventory"]), "unique movies")
+    print(
+        len(locked["rows"]), "blind windows;", len(locked["inventory"]), "unique movies"
+    )

@@ -381,6 +381,26 @@ def build(base=BASE):
     blind_trunk = summarize(blind_series)
     if blind_trunk["confusion"] != release["unused"]["metrics"]["held_18"]["confusion"]:
         raise ValueError("Blind trunk repetitions do not rebuild")
+    tail = read(e / "floor_tail_confirmation.json")
+    tail_metrics = {}
+    for item, method in (("range", "prior"), ("trunk", "held_18")):
+        series = []
+        for r in tail["rows"]:
+            result = r if item == "range" else r["trunk"]
+            series.append((result["truth"], result[method], r["duration_seconds"], r["person"]))
+        measured = summarize(series)
+        if measured != tail[item][method]:
+            raise ValueError("Untracked tail repetitions do not rebuild")
+        tail_metrics[item] = {**measured, "person_resampled_metric": subject_interval(series)}
+    external_phone = read(e / "capital10_phone_confirmation.json")["views"]["front"]
+    phone_method = "REHAB24_only_temporal"
+    matches = external_phone["matched"]
+    external_score = summarize([
+        (r["reference"]["anatomical"]["agreement"]["verdict"], r["methods"][phone_method]["decision"],
+         (r["phone_frames"][1] - r["phone_frames"][0]) / 30, "Capital/10") for r in matches
+    ])
+    if external_score != external_phone["tables"]["anatomical"][phone_method]:
+        raise ValueError("Prospective external phone score does not rebuild")
     return {
         "target": TARGET,
         "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
@@ -389,6 +409,19 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "floor_previously_untracked_tails": {
+                "source": "floor_tail_index.json, floor_tail_review.json, floor_tail_confirmation.json",
+                "scope": "Original RGB, one reviewer before tracking, native timing. Same cached study population. Each tested person was excluded from fitting. Includes reference-unknowns.",
+                "reviewed_windows": len(read(e / "floor_tail_review.json")["rows"]),
+                **tail_metrics,
+            },
+            "squat_symmetry_capital10_prospective": {
+                "source": "capital10_phone_confirmation.json",
+                "scope": "One new phone subject selected for known optical positives. Frozen REHAB24 temporal model. Signed overlap uses the 30-Hz sampling points of the 120-Hz two-hip-definition reference.",
+                "same_side_frames": sum(r["methods"][phone_method]["same_side_frames"] for r in matches),
+                "reference_active_camera_frames": sum(r["methods"][phone_method]["native_reference_active_camera_frames"] for r in matches),
+                **external_score,
+            },
             "previous_grouped_floor_trunk_1_7": previous_floor_trunk,
             "floor_blind_unused_repetitions": {
                 "source": "floor_unused_review.json, floor_sustained_trunk.json, floor_phase_public.json",

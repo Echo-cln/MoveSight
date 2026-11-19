@@ -1,0 +1,5855 @@
+{
+  "hashes": {
+    "c_floor_arm_reach_fraction.json": "1040fe4bbb75ddb60ca4ff16a6c3c42bc11a6b8d2d0505a510c2d25b2c1e2ba7",
+    "floor_predictions.json": "e3eab9c472c765ebab95e9c675adb61799b0905f7eb02eafb08bbd7ea0b7a4f7",
+    "floor_supplement.json": "1189b741329cc2da7ac36e5b219434d22ae81a7f5668714f2ec9dd0edecb3834",
+    "floor_support_line_range.json": "42944f765babfe3df48afba1f6456e85fa222656e1867362361cf2009e90306b",
+    "floor_tail_confirmation.json": "22c598f892853083e80db1dedf8f63d9b3fd9d032bb16a006d9c108eaa59e4a4",
+    "floor_tail_poses.jsonl.gz": "721ac465be999a1cb32b42e8bd685885dc5dfbe35629465da1552abd10fa3d8b"
+  },
+  "panels": {
+    "mmfit": {
+      "fitted": {
+        "all_repetitions": 6,
+        "classes": {
+          "fail": {
+            "abstention_rate": null,
+            "abstentions": 0,
+            "f1": null,
+            "people": 0,
+            "precision": null,
+            "recall": null,
+            "support": 0
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 1.0,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 11.333,
+        "known_reference": 6,
+        "macro_f1": null,
+        "rejected_known": 0,
+        "subjects": 2,
+        "unknown_reference": 0,
+        "wrong_pass": 0
+      },
+      "fixed": {
+        "all_repetitions": 6,
+        "classes": {
+          "fail": {
+            "abstention_rate": null,
+            "abstentions": 0,
+            "f1": null,
+            "people": 0,
+            "precision": null,
+            "recall": null,
+            "support": 0
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 1.0,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 11.333,
+        "known_reference": 6,
+        "macro_f1": null,
+        "rejected_known": 0,
+        "subjects": 2,
+        "unknown_reference": 0,
+        "wrong_pass": 0
+      },
+      "fixed_confirmed": {
+        "all_repetitions": 6,
+        "classes": {
+          "fail": {
+            "abstention_rate": null,
+            "abstentions": 0,
+            "f1": null,
+            "people": 0,
+            "precision": null,
+            "recall": null,
+            "support": 0
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 1.0,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 11.333,
+        "known_reference": 6,
+        "macro_f1": null,
+        "rejected_known": 0,
+        "subjects": 2,
+        "unknown_reference": 0,
+        "wrong_pass": 0
+      },
+      "geometry": {
+        "all_repetitions": 6,
+        "classes": {
+          "fail": {
+            "abstention_rate": null,
+            "abstentions": 0,
+            "f1": null,
+            "people": 0,
+            "precision": null,
+            "recall": null,
+            "support": 0
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 1.0,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 11.333,
+        "known_reference": 6,
+        "macro_f1": null,
+        "rejected_known": 0,
+        "subjects": 2,
+        "unknown_reference": 0,
+        "wrong_pass": 0
+      },
+      "prior": {
+        "all_repetitions": 6,
+        "classes": {
+          "fail": {
+            "abstention_rate": null,
+            "abstentions": 0,
+            "f1": null,
+            "people": 0,
+            "precision": null,
+            "recall": null,
+            "support": 0
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 1.0,
+            "people": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 6
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 11.333,
+        "known_reference": 6,
+        "macro_f1": null,
+        "rejected_known": 0,
+        "subjects": 2,
+        "unknown_reference": 0,
+        "wrong_pass": 0
+      }
+    },
+    "original": {
+      "fitted": {
+        "all_repetitions": 132,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9166666666666666,
+            "people": 4,
+            "precision": 0.8461538461538461,
+            "recall": 1.0,
+            "support": 11
+          },
+          "pass": {
+            "abstention_rate": 0.06666666666666667,
+            "abstentions": 6,
+            "f1": 0.9534883720930233,
+            "people": 19,
+            "precision": 1.0,
+            "recall": 0.9111111111111111,
+            "support": 90
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 11
+          },
+          "pass": {
+            "fail": 2,
+            "pass": 82,
+            "unknown": 6
+          },
+          "unknown": {
+            "fail": 8,
+            "pass": 18,
+            "unknown": 5
+          }
+        },
+        "coverage": 0.9405940594059405,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.7836376459525115,
+        "false_positive": 2,
+        "false_positive_rate": 0.022222222222222223,
+        "known_control_seconds": 153.132,
+        "known_reference": 101,
+        "macro_f1": 0.935077519379845,
+        "rejected_known": 6,
+        "subjects": 20,
+        "unknown_reference": 31,
+        "wrong_pass": 0
+      },
+      "fixed": {
+        "all_repetitions": 132,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9166666666666666,
+            "people": 4,
+            "precision": 0.8461538461538461,
+            "recall": 1.0,
+            "support": 11
+          },
+          "pass": {
+            "abstention_rate": 0.06666666666666667,
+            "abstentions": 6,
+            "f1": 0.9534883720930233,
+            "people": 19,
+            "precision": 1.0,
+            "recall": 0.9111111111111111,
+            "support": 90
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 11
+          },
+          "pass": {
+            "fail": 2,
+            "pass": 82,
+            "unknown": 6
+          },
+          "unknown": {
+            "fail": 8,
+            "pass": 18,
+            "unknown": 5
+          }
+        },
+        "coverage": 0.9405940594059405,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.7836376459525115,
+        "false_positive": 2,
+        "false_positive_rate": 0.022222222222222223,
+        "known_control_seconds": 153.132,
+        "known_reference": 101,
+        "macro_f1": 0.935077519379845,
+        "rejected_known": 6,
+        "subjects": 20,
+        "unknown_reference": 31,
+        "wrong_pass": 0
+      },
+      "fixed_confirmed": {
+        "all_repetitions": 132,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9166666666666666,
+            "people": 4,
+            "precision": 0.8461538461538461,
+            "recall": 1.0,
+            "support": 11
+          },
+          "pass": {
+            "abstention_rate": 0.06666666666666667,
+            "abstentions": 6,
+            "f1": 0.9534883720930233,
+            "people": 19,
+            "precision": 1.0,
+            "recall": 0.9111111111111111,
+            "support": 90
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 11
+          },
+          "pass": {
+            "fail": 2,
+            "pass": 82,
+            "unknown": 6
+          },
+          "unknown": {
+            "fail": 7,
+            "pass": 19,
+            "unknown": 5
+          }
+        },
+        "coverage": 0.9405940594059405,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.7836376459525115,
+        "false_positive": 2,
+        "false_positive_rate": 0.022222222222222223,
+        "known_control_seconds": 153.132,
+        "known_reference": 101,
+        "macro_f1": 0.935077519379845,
+        "rejected_known": 6,
+        "subjects": 20,
+        "unknown_reference": 31,
+        "wrong_pass": 0
+      },
+      "geometry": {
+        "all_repetitions": 132,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.7272727272727273,
+            "abstentions": 8,
+            "f1": 0.42857142857142855,
+            "people": 4,
+            "precision": 1.0,
+            "recall": 0.2727272727272727,
+            "support": 11
+          },
+          "pass": {
+            "abstention_rate": 0.5555555555555556,
+            "abstentions": 50,
+            "f1": 0.6153846153846154,
+            "people": 19,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "support": 90
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 3,
+            "unknown": 8
+          },
+          "pass": {
+            "pass": 40,
+            "unknown": 50
+          },
+          "unknown": {
+            "fail": 5,
+            "pass": 6,
+            "unknown": 20
+          }
+        },
+        "coverage": 0.4257425742574258,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 153.132,
+        "known_reference": 101,
+        "macro_f1": 0.521978021978022,
+        "rejected_known": 58,
+        "subjects": 20,
+        "unknown_reference": 31,
+        "wrong_pass": 0
+      },
+      "prior": {
+        "all_repetitions": 132,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.8695652173913043,
+            "people": 4,
+            "precision": 0.8333333333333334,
+            "recall": 0.9090909090909091,
+            "support": 11
+          },
+          "pass": {
+            "abstention_rate": 0.06666666666666667,
+            "abstentions": 6,
+            "f1": 0.9479768786127167,
+            "people": 19,
+            "precision": 0.9879518072289156,
+            "recall": 0.9111111111111111,
+            "support": 90
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 10,
+            "pass": 1
+          },
+          "pass": {
+            "fail": 2,
+            "pass": 82,
+            "unknown": 6
+          },
+          "unknown": {
+            "fail": 3,
+            "pass": 20,
+            "unknown": 8
+          }
+        },
+        "coverage": 0.9405940594059405,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.7836376459525115,
+        "false_positive": 2,
+        "false_positive_rate": 0.022222222222222223,
+        "known_control_seconds": 153.132,
+        "known_reference": 101,
+        "macro_f1": 0.9087710480020106,
+        "rejected_known": 6,
+        "subjects": 20,
+        "unknown_reference": 31,
+        "wrong_pass": 1
+      }
+    },
+    "tail": {
+      "fitted": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9090909090909091,
+            "people": 10,
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "support": 16
+          }
+        },
+        "confusion": {
+          "fail": {
+            "pass": 2
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 15
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+        "false_positive": 1,
+        "false_positive_rate": 0.0625,
+        "known_control_seconds": 25.469,
+        "known_reference": 18,
+        "macro_f1": 0.45454545454545453,
+        "rejected_known": 0,
+        "subjects": 13,
+        "unknown_reference": 3,
+        "wrong_pass": 2
+      },
+      "fixed": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9090909090909091,
+            "people": 10,
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "support": 16
+          }
+        },
+        "confusion": {
+          "fail": {
+            "pass": 2
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 15
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+        "false_positive": 1,
+        "false_positive_rate": 0.0625,
+        "known_control_seconds": 25.469,
+        "known_reference": 18,
+        "macro_f1": 0.45454545454545453,
+        "rejected_known": 0,
+        "subjects": 13,
+        "unknown_reference": 3,
+        "wrong_pass": 2
+      },
+      "fixed_confirmed": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9090909090909091,
+            "people": 10,
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "support": 16
+          }
+        },
+        "confusion": {
+          "fail": {
+            "pass": 2
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 15
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+        "false_positive": 1,
+        "false_positive_rate": 0.0625,
+        "known_control_seconds": 25.469,
+        "known_reference": 18,
+        "macro_f1": 0.45454545454545453,
+        "rejected_known": 0,
+        "subjects": 13,
+        "unknown_reference": 3,
+        "wrong_pass": 2
+      },
+      "geometry": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 1.0,
+            "abstentions": 2,
+            "f1": 0.0,
+            "people": 1,
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          },
+          "pass": {
+            "abstention_rate": 0.625,
+            "abstentions": 10,
+            "f1": 0.5454545454545454,
+            "people": 10,
+            "precision": 1.0,
+            "recall": 0.375,
+            "support": 16
+          }
+        },
+        "confusion": {
+          "fail": {
+            "unknown": 2
+          },
+          "pass": {
+            "pass": 6,
+            "unknown": 10
+          },
+          "unknown": {
+            "unknown": 3
+          }
+        },
+        "coverage": 0.33333333333333337,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 25.469,
+        "known_reference": 18,
+        "macro_f1": 0.2727272727272727,
+        "rejected_known": 12,
+        "subjects": 13,
+        "unknown_reference": 3,
+        "wrong_pass": 0
+      },
+      "prior": {
+        "all_repetitions": 21,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.0,
+            "people": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9090909090909091,
+            "people": 10,
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "support": 16
+          }
+        },
+        "confusion": {
+          "fail": {
+            "pass": 2
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 15
+          },
+          "unknown": {
+            "pass": 3
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 2.3558050963916917,
+        "false_positive": 1,
+        "false_positive_rate": 0.0625,
+        "known_control_seconds": 25.469,
+        "known_reference": 18,
+        "macro_f1": 0.45454545454545453,
+        "rejected_known": 0,
+        "subjects": 13,
+        "unknown_reference": 3,
+        "wrong_pass": 2
+      }
+    },
+    "unused": {
+      "fitted": {
+        "all_repetitions": 28,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.25,
+            "abstentions": 1,
+            "f1": 0.6666666666666666,
+            "people": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 4
+          },
+          "pass": {
+            "abstention_rate": 0.05,
+            "abstentions": 1,
+            "f1": 0.95,
+            "people": 15,
+            "precision": 0.95,
+            "recall": 0.95,
+            "support": 20
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "pass": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 19,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 3,
+            "unknown": 1
+          }
+        },
+        "coverage": 0.9166666666666666,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 34.2,
+        "known_reference": 24,
+        "macro_f1": 0.8083333333333333,
+        "rejected_known": 2,
+        "subjects": 19,
+        "unknown_reference": 4,
+        "wrong_pass": 1
+      },
+      "fixed": {
+        "all_repetitions": 28,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.25,
+            "abstentions": 1,
+            "f1": 0.6666666666666666,
+            "people": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 4
+          },
+          "pass": {
+            "abstention_rate": 0.05,
+            "abstentions": 1,
+            "f1": 0.95,
+            "people": 15,
+            "precision": 0.95,
+            "recall": 0.95,
+            "support": 20
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "pass": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 19,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 3,
+            "unknown": 1
+          }
+        },
+        "coverage": 0.9166666666666666,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 34.2,
+        "known_reference": 24,
+        "macro_f1": 0.8083333333333333,
+        "rejected_known": 2,
+        "subjects": 19,
+        "unknown_reference": 4,
+        "wrong_pass": 1
+      },
+      "fixed_confirmed": {
+        "all_repetitions": 28,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.25,
+            "abstentions": 1,
+            "f1": 0.6666666666666666,
+            "people": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 4
+          },
+          "pass": {
+            "abstention_rate": 0.05,
+            "abstentions": 1,
+            "f1": 0.95,
+            "people": 15,
+            "precision": 0.95,
+            "recall": 0.95,
+            "support": 20
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "pass": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 19,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 3,
+            "unknown": 1
+          }
+        },
+        "coverage": 0.9166666666666666,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 34.2,
+        "known_reference": 24,
+        "macro_f1": 0.8083333333333333,
+        "rejected_known": 2,
+        "subjects": 19,
+        "unknown_reference": 4,
+        "wrong_pass": 1
+      },
+      "geometry": {
+        "all_repetitions": 28,
+        "classes": {
+          "fail": {
+            "abstention_rate": 1.0,
+            "abstentions": 4,
+            "f1": 0.0,
+            "people": 4,
+            "precision": null,
+            "recall": 0.0,
+            "support": 4
+          },
+          "pass": {
+            "abstention_rate": 0.4,
+            "abstentions": 8,
+            "f1": 0.75,
+            "people": 15,
+            "precision": 1.0,
+            "recall": 0.6,
+            "support": 20
+          }
+        },
+        "confusion": {
+          "fail": {
+            "unknown": 4
+          },
+          "pass": {
+            "pass": 12,
+            "unknown": 8
+          },
+          "unknown": {
+            "pass": 1,
+            "unknown": 3
+          }
+        },
+        "coverage": 0.5,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 34.2,
+        "known_reference": 24,
+        "macro_f1": 0.375,
+        "rejected_known": 12,
+        "subjects": 19,
+        "unknown_reference": 4,
+        "wrong_pass": 0
+      },
+      "prior": {
+        "all_repetitions": 28,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.25,
+            "abstentions": 1,
+            "f1": 0.6666666666666666,
+            "people": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "support": 4
+          },
+          "pass": {
+            "abstention_rate": 0.05,
+            "abstentions": 1,
+            "f1": 0.95,
+            "people": 15,
+            "precision": 0.95,
+            "recall": 0.95,
+            "support": 20
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2,
+            "pass": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 19,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 3,
+            "unknown": 1
+          }
+        },
+        "coverage": 0.9166666666666666,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 34.2,
+        "known_reference": 24,
+        "macro_f1": 0.8083333333333333,
+        "rejected_known": 2,
+        "subjects": 19,
+        "unknown_reference": 4,
+        "wrong_pass": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "base": "pass",
+      "bottom_over_top": 0.519056891721048,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.534,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        26,
+        64
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        255.38317666469004,
+        121.15430028505531,
+        211.44156727943303
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.8279385120071909,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.48879049725900714,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        67,
+        100
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        227.7879090848872,
+        109.10540981012062,
+        218.64225034722762
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.9598501133163685,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4247879973587199,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        6,
+        48
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        236.4449402299339,
+        99.12846357061022,
+        230.2747608302606
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.9739043711670334,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5978046021786387,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        53,
+        86
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        212.25793077789763,
+        125.10813128423347,
+        206.30067793233803
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.9719338974815828,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.49241456060252053,
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.333,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        57,
+        77
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        275.67299568359545,
+        135.43893662730164,
+        274.42827045921723
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "relative_top_agreement": 0.9954847763695838,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5107308659190524,
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        79,
+        97
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        265.80832016118933,
+        137.9117959263516,
+        274.24831290789854
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "relative_top_agreement": 0.9692249966564292,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "401ae46a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.466,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        13,
+        35
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "401ae46a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.533,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        43,
+        66
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6068769846934787,
+      "clip": "853a68fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        31,
+        64
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        332.63428869407454,
+        200.7814463739891,
+        329.0531749536027
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/4",
+      "prior": "pass",
+      "relative_top_agreement": 0.9892340812051237,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6749780309071511,
+      "clip": "853a68fb",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.134,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        68,
+        100
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        333.9432313069227,
+        211.78998300489778,
+        293.6030688897166
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/4",
+      "prior": "pass",
+      "relative_top_agreement": 0.879200538788193,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.15676529712496043,
+      "clip": "9d38a6e2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        22,
+        52
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        431.33744026193773,
+        65.14844990594091,
+        399.8216376813128
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.9269346927976241,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "9d38a6e2",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        55,
+        82
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/5",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "b0cb41b2",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.533,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        4,
+        27
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/5",
+      "prior": "fail",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "b0cb41b2",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.4,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        30,
+        51
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/5",
+      "prior": "fail",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6590229015517665,
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.266,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "pass",
+      "frames": [
+        7,
+        26
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        458.4014957217911,
+        290.2350945652311,
+        422.4027794614531
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "relative_top_agreement": 0.921469025305742,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.066,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        28,
+        44
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5102273409348458,
+      "clip": "9b0fc853",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        19,
+        47
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        361.7886166550354,
+        191.88517542347986,
+        390.36698156087016
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "relative_top_agreement": 0.9267910293243423,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.537598305885803,
+      "clip": "9b0fc853",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        49,
+        77
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        376.506911377355,
+        197.8025412246404,
+        359.3679567501415
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "relative_top_agreement": 0.9544790437856374,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.21538645754094507,
+      "clip": "a4d4c4e3",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        14,
+        42
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        303.74548965348816,
+        65.29259044010907,
+        302.53766468732647
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "relative_top_agreement": 0.9960235624649453,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.29461275906810813,
+      "clip": "a4d4c4e3",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.734,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        44,
+        70
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        289.3488162296025,
+        89.46872940974649,
+        318.01611726985436
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "relative_top_agreement": 0.9098558233892088,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.266,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        7,
+        26
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "original",
+      "person": "mendeley/7",
+      "prior": "unknown",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        28,
+        43
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "original",
+      "person": "mendeley/7",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "fail",
+      "clip": "b833002d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.266,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        1,
+        20
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/9",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "fail",
+      "clip": "b833002d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.466,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        25,
+        47
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        324.79469760837827,
+        327.8230571466394,
+        389.11979669112475
+      ],
+      "observation": "unsupported_excursion",
+      "panel": "original",
+      "person": "mendeley/9",
+      "prior": "fail",
+      "relative_top_agreement": 0.834690756857569,
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5643669619078784,
+      "clip": "9df45723",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        5,
+        32
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        392.0740102060991,
+        218.52452983285104,
+        382.3318093483092
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/9",
+      "prior": "pass",
+      "relative_top_agreement": 0.9751521381060969,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5429763550392629,
+      "clip": "9df45723",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.934,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        35,
+        64
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        382.7608380744547,
+        209.2749301673262,
+        388.0827842125357
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/9",
+      "prior": "pass",
+      "relative_top_agreement": 0.9862865698902881,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4747392423815548,
+      "clip": "0bbf9421",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.934,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        17,
+        46
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        501.53148178520405,
+        232.4370634097473,
+        477.6884463745763
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.9524595438640097,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.509168684947676,
+      "clip": "0bbf9421",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        49,
+        73
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        490.4843852317023,
+        249.64841528858213,
+        490.1274342647655
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.9992722480517536,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "78a7039b",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.067,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        9,
+        40
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        314.25078140249155,
+        126.1721423704892,
+        250.38823086409582
+      ],
+      "observation": "unequal_top_heights",
+      "panel": "original",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.7967783874605525,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5027313089482566,
+      "clip": "78a7039b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        42,
+        70
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        258.4711145488242,
+        125.78459065594276,
+        241.93372762856683
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.936018433049572,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.340005129998761,
+      "clip": "06612c4b",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        17,
+        50
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        351.0190441994522,
+        116.19439658889527,
+        332.46709372628266
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9471483078205063,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.32370496977082114,
+      "clip": "06612c4b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        54,
+        83
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        331.21169423430365,
+        105.19976603095833,
+        318.76143472592446
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9624099640045568,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5004972526573999,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        1,
+        25
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        322.0879677173906,
+        161.26831357982206,
+        322.3443951919554
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9992044922189135,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4958681562148635,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        28,
+        49
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        315.04245610818356,
+        157.4101191945742,
+        319.8445283521261
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9849862298139558,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "40a87958",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        14,
+        34
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "original",
+      "person": "mendeley/11",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "40a87958",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.134,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        35,
+        52
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "original",
+      "person": "mendeley/11",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.25573565370142487,
+      "clip": "71a66f52",
+      "corroborated_shallow": false,
+      "duration_seconds": 3.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        16,
+        73
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        229.8752688928899,
+        53.818459212470636,
+        191.01605723643013
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/11",
+      "prior": "pass",
+      "relative_top_agreement": 0.8309552313147432,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "71a66f52",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.534,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        77,
+        115
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/11",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "235bcdc2",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.666,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        1,
+        26
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        119.50511635539006,
+        80.35128859726251,
+        204.90917541606908
+      ],
+      "observation": "unequal_top_heights",
+      "panel": "original",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "relative_top_agreement": 0.5832101764732318,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "235bcdc2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.267,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        29,
+        63
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.47402055584690267,
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        1,
+        21
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        227.45265697468085,
+        109.36407306284008,
+        233.97911729699047
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "relative_top_agreement": 0.9721066546548872,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.266,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        22,
+        41
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4238756976401371,
+      "clip": "49b26c46",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.267,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        18,
+        52
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        402.1061736783973,
+        170.7426749752286,
+        403.5199847723572
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9964963046507908,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.492073278673307,
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.067,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        60,
+        91
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        393.71895519937516,
+        194.85483003968832,
+        398.2558927949807
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.988607983767007,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.27042820886970026,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        26,
+        56
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        359.2311561625802,
+        94.56332832805323,
+        340.12878652458556
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9468242959712846,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.2845193455029283,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        62,
+        92
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        357.49038462187866,
+        104.05125389474553,
+        373.9273944456232
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9560422422430064,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.25622540661856397,
+      "clip": "986dfac8",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.733,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        12,
+        53
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        388.1642876122959,
+        100.64360947900148,
+        397.4222067733056
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9767050783694868,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.2319571531189541,
+      "clip": "986dfac8",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.267,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        57,
+        91
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        390.2249908492653,
+        90.10006826378009,
+        386.6432113361121
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9908212451863783,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.066,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        1,
+        17
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 0.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        18,
+        32
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4545797007606013,
+      "clip": "9ead346e",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        8,
+        28
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        341.97195073373587,
+        151.86537999419133,
+        326.18538114927907
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "relative_top_agreement": 0.9538366537062906,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "9ead346e",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.067,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        29,
+        45
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.3996255224284022,
+      "clip": "5b0ab909",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.267,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        8,
+        27
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        112.4007930207346,
+        44.31039535115433,
+        109.35879371383427
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "relative_top_agreement": 0.9729361401717231,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "5b0ab909",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        29,
+        47
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "dae62fcb",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        0,
+        15
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "dae62fcb",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.134,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        17,
+        34
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "ca7fc91b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        1,
+        16
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        18,
+        36
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "fail",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        1,
+        21
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "original",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "fail",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        26,
+        44
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "original",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6132785588038002,
+      "clip": "0f9ccd56",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        15,
+        33
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        366.05121839882355,
+        217.88199727081113,
+        344.49701174243535
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "pass",
+      "relative_top_agreement": 0.9411169651321738,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6538793816842702,
+      "clip": "0f9ccd56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        34,
+        52
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        351.0982054343512,
+        230.58777669141764,
+        354.19326926383224
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "relative_top_agreement": 0.991261652611542,
+      "truth": "unknown"
+    },
+    {
+      "base": "fail",
+      "clip": "15aaf44a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        8,
+        23
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "fail",
+      "clip": "15aaf44a",
+      "corroborated_shallow": true,
+      "duration_seconds": 0.933,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        24,
+        38
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "clip": "21c5f083",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        4,
+        18
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "21c5f083",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        19,
+        32
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        2,
+        16
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        17,
+        32
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4108319664195914,
+      "clip": "804fdf56",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        8,
+        32
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        265.39782663239606,
+        110.72439342411033,
+        273.62738306136544
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9699242219952681,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3613484569495698,
+      "clip": "804fdf56",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        34,
+        60
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        284.1592182462045,
+        102.20459530998643,
+        281.5251971393037
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9907304745446668,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        7,
+        22
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        23,
+        35
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.6490034078078595,
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.534,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        5,
+        28
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        179.0575898451977,
+        114.31086216787178,
+        173.20824048065492
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "relative_top_agreement": 0.9673325807099282,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.21585852727880891,
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.267,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        29,
+        48
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        171.88181090168848,
+        36.38665000411402,
+        165.25242662709815
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "relative_top_agreement": 0.961430565341308,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        8,
+        36
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3571187681745059,
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        38,
+        62
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        269.9208365328153,
+        92.59820278472853,
+        248.6640771532695
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9212481716765814,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4098447349343496,
+      "clip": "d79cdc9a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        1,
+        21
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        208.81233780012886,
+        82.05317356117132,
+        191.59867918812105
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9175639773331574,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4068536431603019,
+      "clip": "d79cdc9a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        23,
+        44
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        195.24086979494953,
+        81.86431690905417,
+        207.18549794338384
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9423481456617281,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.4089940585600282,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        14,
+        38
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        182.8503470617992,
+        74.44790105200289,
+        181.20335735687343
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9909926902989736,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.46546210326141574,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        39,
+        60
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        178.00490158110273,
+        80.5364801786067,
+        168.04466771487623
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9440451707916121,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6722970552914295,
+      "clip": "0f9ccd56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        177,
+        195
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        350.97067463736505,
+        230.58321787090208,
+        334.98567771032793
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "relative_top_agreement": 0.9544548930090716,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "15aaf44a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        172,
+        196
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "21c5f083",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        175,
+        188
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        173,
+        187
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3957585667560096,
+      "clip": "804fdf56",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        172,
+        198
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        276.05191064402186,
+        107.08076339544027,
+        265.0899490163755
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9602902164231634,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        173,
+        187
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        169,
+        193
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.39710133926369845,
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        169,
+        198
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        294.3006843994678,
+        109.01019534878186,
+        254.72891872857778
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.865539675004026,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.4858556527833639,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.533,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        180,
+        203
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        180.04099626327948,
+        86.30946294683876,
+        175.24750332457208
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9733755475797428,
+      "truth": "pass"
+    },
+    {
+      "base": "fail",
+      "clip": "0f9ccd56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.066,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        70,
+        86
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "fail",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6626323142605564,
+      "clip": "0f9ccd56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.267,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        87,
+        106
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        355.3720799770102,
+        230.55910671093744,
+        340.5164293789593
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "relative_top_agreement": 0.9581969112514075,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.8128011811972635,
+      "clip": "15aaf44a",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.466,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        76,
+        98
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        180.061827767926,
+        143.91280961592489,
+        174.05382300890977
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "fail",
+      "relative_top_agreement": 0.9666336567084075,
+      "truth": "fail"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.8192455142572554,
+      "clip": "15aaf44a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        99,
+        121
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        172.7263494199229,
+        142.8867796382804,
+        176.09894690855174
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "fail",
+      "relative_top_agreement": 0.9808482813336742,
+      "truth": "fail"
+    },
+    {
+      "base": "unknown",
+      "clip": "21c5f083",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.866,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        73,
+        86
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "21c5f083",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        87,
+        100
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.866,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        76,
+        89
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        90,
+        104
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.42579389092579273,
+      "clip": "804fdf56",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        87,
+        113
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        290.1346842802966,
+        121.71440457517556,
+        281.5710502032821
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9704839354237935,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3872784558387185,
+      "clip": "804fdf56",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        114,
+        143
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        284.3045576613067,
+        106.56108583153903,
+        266.00276888884997
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9356261154481395,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        75,
+        90
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        91,
+        105
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.466,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        70,
+        92
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4685468882354061,
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.533,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        93,
+        116
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        191.36971370119034,
+        87.55448117588331,
+        182.35801077745106
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "relative_top_agreement": 0.9529094612232614,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.47351403729854735,
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        65,
+        86
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        212.0617905536874,
+        104.74437557222687,
+        230.35117853084375
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9206021514897201,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3598250799541069,
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        87,
+        113
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        273.80019331042524,
+        99.42794122125007,
+        278.8457825283427
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9819054490544263,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.4151168100627333,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.533,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        84,
+        107
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        181.59885928248107,
+        74.25620317020295,
+        176.16166194999417
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9700592979825429,
+      "truth": "pass"
+    },
+    {
+      "base": "fail",
+      "bottom_over_top": 0.5405059465290231,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.533,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        108,
+        131
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        180.82262087551425,
+        96.5463641856396,
+        176.42178986828296
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "fail",
+      "relative_top_agreement": 0.9756621655746213,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.39670907214145795,
+      "clip": "06612c4b",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.734,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        260,
+        301
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        343.70697186598676,
+        137.31646850357419,
+        348.5709625020485
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9860459098453069,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6078002865860335,
+      "clip": "0bbf9421",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        199,
+        232
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        500.7713834651903,
+        287.3039113426793,
+        444.61780993727706
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.887865849802864,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "0f9ccd56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.067,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        216,
+        232
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "15aaf44a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.534,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        275,
+        298
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/24",
+      "prior": "unknown",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "clip": "235bcdc2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        300,
+        339
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.538215921734668,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.467,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        428,
+        465
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        236.27958823225674,
+        120.59326042891482,
+        211.84264509091642
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.896576156560255,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 0.8,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        232,
+        244
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.40906840485184864,
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        398,
+        441
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        416.77615958967334,
+        165.40751105122686,
+        391.92727039598935
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9403783334964544,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "71a66f52",
+      "corroborated_shallow": false,
+      "duration_seconds": 3.466,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        235,
+        287
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        230.02012805266165,
+        62.03299764054409,
+        183.9576952022195
+      ],
+      "observation": "unequal_top_heights",
+      "panel": "original",
+      "person": "mendeley/11",
+      "prior": "pass",
+      "relative_top_agreement": 0.7997460777002243,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5604176280614491,
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        358,
+        376
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        278.1258734361586,
+        154.92034122787882,
+        274.74874531474194
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "relative_top_agreement": 0.9878575549994926,
+      "truth": "pass"
+    },
+    {
+      "base": "fail",
+      "clip": "954fc414",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.134,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        383,
+        400
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.2774676919340347,
+      "clip": "986dfac8",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.467,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        135,
+        172
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        388.82349205554414,
+        103.75461594368825,
+        359.04459464303204
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9234128132148504,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.49971673581401094,
+      "clip": "9b0fc853",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        228,
+        254
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        337.7147865090611,
+        160.40009145856612,
+        304.2492701771063
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "relative_top_agreement": 0.9009059784503782,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3237887378642311,
+      "clip": "9d38a6e2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        182,
+        218
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        434.14105307812474,
+        130.68178074624993,
+        373.06293806900726
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.8593127404651909,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5232246990434125,
+      "clip": "9df45723",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        166,
+        209
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        401.8360781575188,
+        204.54067504044306,
+        380.01032708441767
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/9",
+      "prior": "pass",
+      "relative_top_agreement": 0.9456849390597888,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        200,
+        221
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "original",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3604936030553766,
+      "clip": "a4d4c4e3",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        188,
+        212
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        306.20121124424605,
+        106.92450690537186,
+        287.01046296649906
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "relative_top_agreement": 0.9373263476007637,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "b0cb41b2",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.734,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        224,
+        250
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/5",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.7211924109110429,
+      "clip": "b833002d",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.667,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        188,
+        213
+      ],
+      "geometry": "fail",
+      "heights_px": [
+        353.6756415280644,
+        269.20305262182364,
+        392.87423489604873
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/9",
+      "prior": "pass",
+      "relative_top_agreement": 0.9002261031997785,
+      "truth": "fail"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.46440402169124584,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.933,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        343,
+        372
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        376.82496765882416,
+        167.01452560375287,
+        342.4389396412325
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "relative_top_agreement": 0.9087480104324598,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.667,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        201,
+        226
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "original",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.37587610744264144,
+      "clip": "d79cdc9a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.734,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        143,
+        169
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        199.9205981592399,
+        73.88902884814175,
+        193.2356966149215
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9665622171708702,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.42589650725996514,
+      "clip": "dae62fcb",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.666,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        190,
+        215
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        101.21250266134267,
+        42.128296854737314,
+        96.62099038969289
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "relative_top_agreement": 0.9546349299649967,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.6353427534170978,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.067,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        414,
+        445
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        232.35634960809804,
+        142.09717192614085,
+        214.95235474680976
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.9250978297316058,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.610209108429851,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.067,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        434,
+        465
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        318.2752530935942,
+        191.6849114642291,
+        309.98449857566493
+      ],
+      "observation": "observed",
+      "panel": "original",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9739509923019645,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.410824268027247,
+      "clip": "w16_15543",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        15576,
+        15632
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        174.71037282983696,
+        71.7373537299425,
+        174.52583015505917
+      ],
+      "observation": "observed",
+      "panel": "mmfit",
+      "person": "mmfit/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.998943722277111,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4274481360385651,
+      "clip": "w16_15543",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        15635,
+        15691
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        176.86135707782026,
+        70.44503239231534,
+        152.7460336347675
+      ],
+      "observation": "observed",
+      "panel": "mmfit",
+      "person": "mmfit/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.8636484315087448,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4725944682529646,
+      "clip": "w16_16040",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.734,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        16042,
+        16094
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        171.1141759692169,
+        81.74426983319717,
+        174.82415096626508
+      ],
+      "observation": "observed",
+      "panel": "mmfit",
+      "person": "mmfit/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.97877881873561,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.42804111077654466,
+      "clip": "w16_16040",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.166,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        16097,
+        16162
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        173.20274112690242,
+        72.17723724965666,
+        164.04167504010536
+      ],
+      "observation": "observed",
+      "panel": "mmfit",
+      "person": "mmfit/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.947107845827423,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.433011634806758,
+      "clip": "w18_17861",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.7,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        17861,
+        17912
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        131.96109142395935,
+        56.48114954936281,
+        128.91480663161553
+      ],
+      "observation": "observed",
+      "panel": "mmfit",
+      "person": "mmfit/7",
+      "prior": "pass",
+      "relative_top_agreement": 0.9769152804097624,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.362688302384825,
+      "clip": "w18_17861",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        17920,
+        17980
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        135.84689390708928,
+        48.213853398918495,
+        130.0224659917139
+      ],
+      "observation": "observed",
+      "panel": "mmfit",
+      "person": "mmfit/7",
+      "prior": "pass",
+      "relative_top_agreement": 0.957125056393568,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.4465757955452376,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        135,
+        156
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        177.02241911527864,
+        78.7420058084506,
+        175.62546997289803
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.9921086314978506,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5587434343832536,
+      "clip": "0bbf9421",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        108,
+        135
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        490.2852473089132,
+        267.91528887609195,
+        468.7069211514444
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.9559882205799414,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.6099195841706226,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        249,
+        276
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        242.32597212954025,
+        148.76856546456725,
+        245.5041265444181
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.9870545784316873,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4592712782962489,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        186,
+        207
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        379.40388614142825,
+        170.54003670624562,
+        363.25103161826786
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "relative_top_agreement": 0.9574257009135136,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.35810778495423545,
+      "clip": "d0761757",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        117,
+        141
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        282.4672694844195,
+        96.93105987571882,
+        258.88404399292455
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/18",
+      "prior": "pass",
+      "relative_top_agreement": 0.9165098825979349,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.2152705834502587,
+      "clip": "71a66f52",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        177,
+        213
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        214.44040050447063,
+        44.34694218600812,
+        197.57076679238494
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/11",
+      "prior": "pass",
+      "relative_top_agreement": 0.9213318307912133,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "a450c190",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        133,
+        148
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "unused",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.2379479993472953,
+      "clip": "a4d4c4e3",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        125,
+        152
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        318.1922242228173,
+        72.9968024274048,
+        295.36033875429644
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "relative_top_agreement": 0.9282449923963805,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6304718505922311,
+      "clip": "0f9ccd56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        125,
+        143
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        352.98465958377835,
+        226.74552166375466,
+        366.3036685176656
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "relative_top_agreement": 0.9636394334029311,
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.44625708609513126,
+      "clip": "d79cdc9a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        93,
+        117
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        203.8174093956395,
+        85.5117985641179,
+        179.42266108646302
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/23",
+      "prior": "pass",
+      "relative_top_agreement": 0.8803107723647754,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        223,
+        238
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "unused",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5445944853131827,
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        216,
+        243
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        371.7119920862443,
+        204.1534426523002,
+        378.0328112783975
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9832797074656615,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.42770341734290573,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        245,
+        278
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        261.32832220494987,
+        111.30306369017909,
+        259.14011071824694
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "relative_top_agreement": 0.9916265811977824,
+      "truth": "pass"
+    },
+    {
+      "base": "fail",
+      "clip": "b0cb41b2",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        142,
+        166
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "unused",
+      "person": "mendeley/5",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.18915208823226184,
+      "clip": "986dfac8",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        98,
+        131
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        393.0608420656212,
+        71.43751725132869,
+        362.28389580065925
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9216992817111409,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.42272070599717165,
+      "clip": "06612c4b",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        156,
+        189
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        332.0399032830876,
+        136.95683319536377,
+        315.9379755023444
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9515060460458719,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.34325527312453535,
+      "clip": "9d38a6e2",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        119,
+        146
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        376.8218518880274,
+        131.48820546599455,
+        389.30304559192905
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/5",
+      "prior": "pass",
+      "relative_top_agreement": 0.9679396453605336,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        128,
+        143
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "unused",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "fail",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        204,
+        225
+      ],
+      "geometry": "unknown",
+      "observation": "missing_phase",
+      "panel": "unused",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.482256238648624,
+      "clip": "9df45723",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        99,
+        129
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        374.95592471031034,
+        190.65521844621193,
+        415.72422897920967
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/9",
+      "prior": "pass",
+      "relative_top_agreement": 0.9019342597158605,
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5605966753768991,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        225,
+        246
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        322.11823111278454,
+        176.32940379065232,
+        306.95936258540485
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "relative_top_agreement": 0.9529400478979035,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        141,
+        165
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "unused",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.39063310343368557,
+      "clip": "dae62fcb",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        93,
+        114
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        102.82444705071616,
+        39.73773326475321,
+        100.62852667555762
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "relative_top_agreement": 0.9786439855681845,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.0,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        132,
+        147
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "unused",
+      "person": "mendeley/22",
+      "prior": "unknown",
+      "truth": "unknown"
+    },
+    {
+      "base": "pass",
+      "clip": "21c5f083",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        137,
+        149
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "unused",
+      "person": "mendeley/21",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "235bcdc2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.6,
+      "fitted": "unknown",
+      "fixed": "unknown",
+      "fixed_confirmed": "unknown",
+      "frames": [
+        153,
+        192
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "unused",
+      "person": "mendeley/12",
+      "prior": "unknown",
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5471283855227114,
+      "clip": "b833002d",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.8,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        111,
+        153
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        379.49950272684356,
+        210.0462460100244,
+        388.3138718592768
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/9",
+      "prior": "pass",
+      "relative_top_agreement": 0.9773009161629242,
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.44966830105694755,
+      "clip": "9b0fc853",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        136,
+        166
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        368.8065740066299,
+        161.25193601115487,
+        348.3973544541106
+      ],
+      "observation": "observed",
+      "panel": "unused",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "relative_top_agreement": 0.9446614540223668,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        101,
+        119
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.571283014363426,
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        251,
+        271
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        384.59926383178333,
+        217.09359105791407,
+        375.4219011588086
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "relative_top_agreement": 0.9761378568915079,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.2350181395123778,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.134,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        164,
+        196
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        408.9256796586493,
+        95.22252382055025,
+        401.4162285712482
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9816361469554331,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.3102581058963464,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.133,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        348,
+        380
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        419.66525109040236,
+        127.34129633592407,
+        401.20804063572774
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "relative_top_agreement": 0.9560192071973606,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        115,
+        135
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        266,
+        284
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "2d141409",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        230,
+        244
+      ],
+      "geometry": "unknown",
+      "observation": "phase_support",
+      "panel": "tail",
+      "person": "mendeley/22",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.4626697455489293,
+      "clip": "401ae46a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        138,
+        166
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        308.7392620454965,
+        143.66669363648506,
+        312.2941857587611
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "relative_top_agreement": 0.9886167470437291,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "401ae46a",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.734,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        314,
+        340
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.459404299660316,
+      "clip": "40a87958",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        110,
+        132
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        219.766737003554,
+        97.13513029947461,
+        203.1075389720798
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/11",
+      "prior": "pass",
+      "relative_top_agreement": 0.9241959986364779,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.5077050723415478,
+      "clip": "5b0ab909",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.334,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        86,
+        106
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        109.96445589131906,
+        56.59691259321679,
+        112.98747299995827
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/17",
+      "prior": "pass",
+      "relative_top_agreement": 0.9732446701534752,
+      "truth": "unknown"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.5066890714747015,
+      "clip": "78a7039b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        104,
+        132
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        264.8233232480419,
+        130.12119547299122,
+        248.79026267074585
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.9394575206569741,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4938545317204952,
+      "clip": "78a7039b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.866,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        238,
+        266
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        271.71224487493805,
+        134.91567276066777,
+        274.66594584712436
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/8",
+      "prior": "pass",
+      "relative_top_agreement": 0.9892462061029207,
+      "truth": "pass"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6374452975189517,
+      "clip": "853a68fb",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.533,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        150,
+        188
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        331.6726026787722,
+        213.2920992665684,
+        337.5365046649904
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/4",
+      "prior": "pass",
+      "relative_top_agreement": 0.982627354655941,
+      "truth": "fail"
+    },
+    {
+      "base": "unknown",
+      "bottom_over_top": 0.6408247582480043,
+      "clip": "853a68fb",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.4,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        242,
+        278
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        334.6966075795161,
+        205.09606603118593,
+        305.4037112406007
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/4",
+      "prior": "pass",
+      "relative_top_agreement": 0.9124792553149613,
+      "truth": "fail"
+    },
+    {
+      "base": "pass",
+      "bottom_over_top": 0.4904839780868198,
+      "clip": "9ead346e",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        102,
+        122
+      ],
+      "geometry": "pass",
+      "heights_px": [
+        333.8481267225638,
+        161.1346637300048,
+        323.19540957611866
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "relative_top_agreement": 0.9680911279897706,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "9ead346e",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        246,
+        264
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "c27059c7",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        222,
+        250
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        186.1373816806665,
+        103.83036697503613,
+        147.7844643750808
+      ],
+      "observation": "unequal_top_heights",
+      "panel": "tail",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "relative_top_agreement": 0.7939537079586562,
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        116,
+        136
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "truth": "pass"
+    },
+    {
+      "base": "pass",
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "fitted": "pass",
+      "fixed": "pass",
+      "fixed_confirmed": "pass",
+      "frames": [
+        280,
+        298
+      ],
+      "geometry": "unknown",
+      "observation": "top_support",
+      "panel": "tail",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "truth": "unknown"
+    },
+    {
+      "base": "fail",
+      "bottom_over_top": 0.5576791298001246,
+      "clip": "e221cf56",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "fitted": "fail",
+      "fixed": "fail",
+      "fixed_confirmed": "fail",
+      "frames": [
+        232,
+        256
+      ],
+      "geometry": "unknown",
+      "heights_px": [
+        177.8130160895812,
+        98.73181965581041,
+        176.26808316617345
+      ],
+      "observation": "observed",
+      "panel": "tail",
+      "person": "mendeley/23",
+      "prior": "fail",
+      "relative_top_agreement": 0.9913114745062903,
+      "truth": "pass"
+    }
+  ],
+  "thresholds": {
+    "external": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 132
+    },
+    "mendeley/1": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/10": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 123
+    },
+    "mendeley/11": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/12": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/14": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/15": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/16": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 126
+    },
+    "mendeley/17": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/18": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 121
+    },
+    "mendeley/2": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 126
+    },
+    "mendeley/21": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 121
+    },
+    "mendeley/22": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 121
+    },
+    "mendeley/23": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 124
+    },
+    "mendeley/24": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 121
+    },
+    "mendeley/4": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 130
+    },
+    "mendeley/5": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 126
+    },
+    "mendeley/6": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/7": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/8": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/9"
+      ],
+      "training_repetitions": 127
+    },
+    "mendeley/9": {
+      "adequate": 0.5,
+      "shallow": 0.65,
+      "training_people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8"
+      ],
+      "training_repetitions": 126
+    }
+  }
+}
