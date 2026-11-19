@@ -1,0 +1,16 @@
+{
+  "people": [
+    "s37",
+    "s45",
+    "s51",
+    "s60"
+  ],
+  "action": "m01",
+  "episode": 2,
+  "prior_distinct_bytes": 236333844,
+  "total_source_byte_limit": 270000000,
+  "scope": "Only the four authorised people's front RGB observations and clock/skeleton material for their paired squat episodes. Archive directories may be inspected to locate the four source records. Do not transfer other participants' media or fetch entire archives. Reuse cached ranges before requesting data.",
+  "window_source": "Use every native side-sensor same-direction 15 degree, 100 ms run from the original screening of the four selected people. Retrieve front skeleton and clock metadata first, then source RGB within these registered windows plus a deepest-frame and adjacent low-difference control from each person where possible. Choose timestamps before reading front-side difference predictions. No changes to research class labels or the 8/15 degree threshold.",
+  "clock": "Prefer author shared hardware timestamps or a recorded per-take clock mapping. If no such mapping is available, estimate a time shift from gross standing-to-squat motion (mean hip height or mean knee flexion only). Report coverage, landings, residuals and timing ambiguity. Never align on signed bilateral differences. Verify source frame identifiers independently for each camera. Keep uncertain alignments out of strict clock claims.",
+  "outputs": "Use the frozen frontal RGB models with independent side Kinect reference on matched original timestamps where possible; compare the separate front depth device's native left and right estimates at the same times. Report class denominators, side-specific matches, false prompts, and unknowns. These four sensor-positive samples were preselected for verification, not a representative accuracy test. Log request ranges, distinct source bytes, extraction and source provenance. If hardware synchronization or a second independent reference is unavailable, expose that explicitly."
+}
