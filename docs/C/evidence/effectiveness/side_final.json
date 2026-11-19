@@ -1,0 +1,4878 @@
+{
+  "compatible_canvases": {
+    "squat_depth": {
+      "classes": {
+        "fail": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 0.9841269841269841,
+          "fn_including_abstention": 1,
+          "fp": 0,
+          "n": 32,
+          "precision": 1.0,
+          "recall": 0.96875,
+          "tp": 31,
+          "unknown": 1
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "pass": 31,
+          "unknown": 1
+        },
+        "unknown": {}
+      },
+      "coverage": 0.96875,
+      "known": 32,
+      "macro_f1": null
+    },
+    "squat_torso_control": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 1,
+          "fp": 0,
+          "n": 1,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.7142857142857143,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 9,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "tp": 5,
+          "unknown": 4
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 1
+        },
+        "pass": {
+          "pass": 5,
+          "unknown": 4
+        },
+        "unknown": {
+          "unknown": 22
+        }
+      },
+      "coverage": 0.5,
+      "known": 10,
+      "macro_f1": 0.35714285714285715
+    }
+  },
+  "configuration": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+  "people": [
+    {
+      "clock": {
+        "accepted": true,
+        "alternative": 0.89588,
+        "camera_complete_cycles": 15,
+        "camera_valleys": [
+          55,
+          105,
+          162,
+          225,
+          281,
+          336,
+          391,
+          449,
+          506,
+          565,
+          625,
+          684,
+          745,
+          806,
+          868
+        ],
+        "correlation": 0.99769,
+        "lag_frames": -2,
+        "lag_ms": -67,
+        "margin": 0.10181,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          53,
+          103,
+          160,
+          223,
+          279,
+          334,
+          389,
+          447,
+          504,
+          563,
+          623,
+          682,
+          743,
+          804,
+          866
+        ],
+        "rejected": [],
+        "timed_matches": 15
+      },
+      "compatible_candidate_canvases": [
+        "2160x3840"
+      ],
+      "largest_confident_xy": [
+        1740.395607688215,
+        2667.557856206301
+      ],
+      "person": "02",
+      "seconds": 30,
+      "valid_clock_frames": 900
+    },
+    {
+      "clock": {
+        "accepted": true,
+        "alternative": 0.82648,
+        "camera_complete_cycles": 13,
+        "camera_valleys": [
+          41,
+          99,
+          160,
+          224,
+          291,
+          363,
+          432,
+          499,
+          565,
+          631,
+          705,
+          779,
+          852
+        ],
+        "correlation": 0.99011,
+        "lag_frames": 4,
+        "lag_ms": 133,
+        "margin": 0.16363,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          45,
+          103,
+          164,
+          229,
+          295,
+          367,
+          436,
+          503,
+          569,
+          636,
+          709,
+          783,
+          856
+        ],
+        "rejected": [],
+        "timed_matches": 13
+      },
+      "compatible_candidate_canvases": [
+        "1080x1920",
+        "1440x2560",
+        "2160x3840"
+      ],
+      "largest_confident_xy": [
+        733.7923715,
+        1634.2807409468833
+      ],
+      "person": "04",
+      "seconds": 30,
+      "valid_clock_frames": 900
+    },
+    {
+      "clock": {
+        "accepted": true,
+        "alternative": 0.38502,
+        "camera_complete_cycles": 5,
+        "camera_valleys": [
+          21,
+          77,
+          139,
+          198,
+          298
+        ],
+        "correlation": 0.98832,
+        "lag_frames": -26,
+        "lag_ms": -867,
+        "margin": 0.6033,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          51,
+          113,
+          172,
+          272
+        ],
+        "rejected": [
+          [
+            4,
+            21,
+            50,
+            "outside paired observation"
+          ]
+        ],
+        "timed_matches": 4
+      },
+      "compatible_candidate_canvases": [
+        "1080x1920",
+        "1440x2560",
+        "2160x3840"
+      ],
+      "largest_confident_xy": [
+        689.5877914606572,
+        1722.575045925759
+      ],
+      "person": "08",
+      "seconds": 12,
+      "valid_clock_frames": 360
+    }
+  ],
+  "repetitions": [
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1133,
+              2667
+            ],
+            "reason": "UNSUPPORTED_VIEW",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "unknown",
+        "squat_torso_control": "unknown"
+      },
+      "first": 34,
+      "group": "02",
+      "last": 79,
+      "opposite_side_sensitivity": null,
+      "optical_frames": [
+        128,
+        311
+      ],
+      "optical_turn": 212,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 583.333,
+          "maximum_pitch_change_deg": 25.92,
+          "minimum_internal_deg": [
+            67.153,
+            65.428
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 675.0,
+          "maximum_pitch_change_deg": 25.414,
+          "minimum_internal_deg": [
+            68.171,
+            65.954
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 750.0,
+          "maximum_pitch_change_deg": 23.535,
+          "minimum_internal_deg": [
+            68.878,
+            66.36
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": null,
+      "turn": 55
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              3400,
+              3501
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2667,
+              4400
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 80,
+      "group": "02",
+      "last": 131,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            3400,
+            3501
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            2667,
+            2768
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        312,
+        519
+      ],
+      "optical_turn": 412,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 658.333,
+          "maximum_pitch_change_deg": 25.502,
+          "minimum_internal_deg": [
+            65.824,
+            64.479
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 758.333,
+          "maximum_pitch_change_deg": 25.361,
+          "minimum_internal_deg": [
+            66.516,
+            64.575
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 850.0,
+          "maximum_pitch_change_deg": 23.681,
+          "minimum_internal_deg": [
+            66.952,
+            64.759
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 105
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              5300,
+              5401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4400,
+              6467
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 132,
+      "group": "02",
+      "last": 193,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            5300,
+            5401
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            4400,
+            4501
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        520,
+        767
+      ],
+      "optical_turn": 640,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 725.0,
+          "maximum_pitch_change_deg": 28.15,
+          "minimum_internal_deg": [
+            65.959,
+            65.407
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 816.667,
+          "maximum_pitch_change_deg": 28.191,
+          "minimum_internal_deg": [
+            66.949,
+            65.908
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 900.0,
+          "maximum_pitch_change_deg": 26.655,
+          "minimum_internal_deg": [
+            67.62,
+            66.329
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "right_side",
+      "turn": 162
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              7400,
+              7501
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6467,
+              8200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 194,
+      "group": "02",
+      "last": 245,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            7400,
+            7501
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            6467,
+            6568
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        768,
+        975
+      ],
+      "optical_turn": 892,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 625.0,
+          "maximum_pitch_change_deg": 25.97,
+          "minimum_internal_deg": [
+            65.369,
+            64.479
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 708.333,
+          "maximum_pitch_change_deg": 25.754,
+          "minimum_internal_deg": [
+            66.546,
+            64.998
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 783.333,
+          "maximum_pitch_change_deg": 23.953,
+          "minimum_internal_deg": [
+            67.327,
+            65.405
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 225
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              9267,
+              9368
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8200,
+              10267
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 246,
+      "group": "02",
+      "last": 307,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            9267,
+            9368
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            8200,
+            8301
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        976,
+        1223
+      ],
+      "optical_turn": 1116,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 666.667,
+          "maximum_pitch_change_deg": 25.02,
+          "minimum_internal_deg": [
+            67.124,
+            66.112
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 758.333,
+          "maximum_pitch_change_deg": 24.846,
+          "minimum_internal_deg": [
+            68.342,
+            66.879
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 850.0,
+          "maximum_pitch_change_deg": 23.104,
+          "minimum_internal_deg": [
+            69.113,
+            67.406
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 281
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              11100,
+              11201
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              10267,
+              11900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 308,
+      "group": "02",
+      "last": 356,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            11100,
+            11201
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            10267,
+            10368
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        1224,
+        1419
+      ],
+      "optical_turn": 1336,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 650.0,
+          "maximum_pitch_change_deg": 26.036,
+          "minimum_internal_deg": [
+            67.186,
+            66.435
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 750.0,
+          "maximum_pitch_change_deg": 25.98,
+          "minimum_internal_deg": [
+            67.71,
+            66.522
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 833.333,
+          "maximum_pitch_change_deg": 24.347,
+          "minimum_internal_deg": [
+            68.14,
+            66.681
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 336
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              11900,
+              14200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11900,
+              14200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              11900,
+              14200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11900,
+              12001
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              12933,
+              13034
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11900,
+              12001
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              11900,
+              14200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11900,
+              14200
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "pass"
+      },
+      "first": 357,
+      "group": "02",
+      "last": 425,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            12933,
+            13034
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            11900,
+            12001
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        1420,
+        1695
+      ],
+      "optical_turn": 1556,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 708.333,
+          "maximum_pitch_change_deg": 22.055,
+          "minimum_internal_deg": [
+            67.687,
+            67.099
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 816.667,
+          "maximum_pitch_change_deg": 22.048,
+          "minimum_internal_deg": [
+            68.903,
+            67.683
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 908.333,
+          "maximum_pitch_change_deg": 20.517,
+          "minimum_internal_deg": [
+            69.649,
+            68.113
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 391
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              14867,
+              14968
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              14200,
+              15900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 426,
+      "group": "02",
+      "last": 476,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            14867,
+            14968
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            14200,
+            14301
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        1696,
+        1899
+      ],
+      "optical_turn": 1788,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 633.333,
+          "maximum_pitch_change_deg": 22.855,
+          "minimum_internal_deg": [
+            68.042,
+            68.086
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 733.333,
+          "maximum_pitch_change_deg": 22.51,
+          "minimum_internal_deg": [
+            69.061,
+            68.29
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 808.333,
+          "maximum_pitch_change_deg": 20.835,
+          "minimum_internal_deg": [
+            69.695,
+            68.546
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 449
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              16767,
+              16868
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15900,
+              17833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 477,
+      "group": "02",
+      "last": 534,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            16767,
+            16868
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            15900,
+            16001
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        1900,
+        2131
+      ],
+      "optical_turn": 2016,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 641.667,
+          "maximum_pitch_change_deg": 26.325,
+          "minimum_internal_deg": [
+            67.879,
+            67.624
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 750.0,
+          "maximum_pitch_change_deg": 26.199,
+          "minimum_internal_deg": [
+            68.707,
+            67.86
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 825.0,
+          "maximum_pitch_change_deg": 24.365,
+          "minimum_internal_deg": [
+            69.16,
+            68.084
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 506
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              18733,
+              18834
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17833,
+              19833
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 535,
+      "group": "02",
+      "last": 594,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            18733,
+            18834
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            17833,
+            17934
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        2132,
+        2371
+      ],
+      "optical_turn": 2252,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 641.667,
+          "maximum_pitch_change_deg": 27.015,
+          "minimum_internal_deg": [
+            67.812,
+            67.307
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 741.667,
+          "maximum_pitch_change_deg": 26.999,
+          "minimum_internal_deg": [
+            68.38,
+            67.169
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 825.0,
+          "maximum_pitch_change_deg": 25.385,
+          "minimum_internal_deg": [
+            68.77,
+            67.126
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "right_side",
+      "turn": 565
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              20733,
+              20834
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19833,
+              21800
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 595,
+      "group": "02",
+      "last": 653,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            20733,
+            20834
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            19833,
+            19934
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        2372,
+        2607
+      ],
+      "optical_turn": 2492,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 666.667,
+          "maximum_pitch_change_deg": 25.293,
+          "minimum_internal_deg": [
+            65.073,
+            64.826
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 758.333,
+          "maximum_pitch_change_deg": 25.174,
+          "minimum_internal_deg": [
+            66.733,
+            66.047
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 850.0,
+          "maximum_pitch_change_deg": 23.412,
+          "minimum_internal_deg": [
+            67.757,
+            66.787
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 625
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              22700,
+              22801
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              21800,
+              24000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 654,
+      "group": "02",
+      "last": 719,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            22700,
+            22801
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            21800,
+            21901
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        2608,
+        2871
+      ],
+      "optical_turn": 2728,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 708.333,
+          "maximum_pitch_change_deg": 26.717,
+          "minimum_internal_deg": [
+            65.726,
+            64.803
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 800.0,
+          "maximum_pitch_change_deg": 26.583,
+          "minimum_internal_deg": [
+            67.078,
+            65.662
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 891.667,
+          "maximum_pitch_change_deg": 24.818,
+          "minimum_internal_deg": [
+            67.931,
+            66.244
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 684
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              24733,
+              24834
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24000,
+              25867
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 720,
+      "group": "02",
+      "last": 775,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            24733,
+            24834
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            24000,
+            24101
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        2872,
+        3095
+      ],
+      "optical_turn": 2972,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 700.0,
+          "maximum_pitch_change_deg": 22.837,
+          "minimum_internal_deg": [
+            64.747,
+            64.316
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 808.333,
+          "maximum_pitch_change_deg": 22.565,
+          "minimum_internal_deg": [
+            65.788,
+            65.083
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 891.667,
+          "maximum_pitch_change_deg": 21.087,
+          "minimum_internal_deg": [
+            66.496,
+            65.616
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 745
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              26767,
+              26868
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              25867,
+              27900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 776,
+      "group": "02",
+      "last": 836,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            26767,
+            26868
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            25867,
+            25968
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        3096,
+        3339
+      ],
+      "optical_turn": 3216,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 700.0,
+          "maximum_pitch_change_deg": 28.61,
+          "minimum_internal_deg": [
+            66.382,
+            66.177
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 800.0,
+          "maximum_pitch_change_deg": 28.484,
+          "minimum_internal_deg": [
+            67.878,
+            67.288
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 883.333,
+          "maximum_pitch_change_deg": 26.723,
+          "minimum_internal_deg": [
+            68.815,
+            67.989
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "right_side",
+      "turn": 806
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              28833,
+              28934
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27900,
+              29733
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 837,
+      "group": "02",
+      "last": 891,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            28833,
+            28934
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            27900,
+            28001
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        3340,
+        3559
+      ],
+      "optical_turn": 3464,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 666.667,
+          "maximum_pitch_change_deg": 24.799,
+          "minimum_internal_deg": [
+            65.97,
+            65.212
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 758.333,
+          "maximum_pitch_change_deg": 24.379,
+          "minimum_internal_deg": [
+            67.504,
+            66.322
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 841.667,
+          "maximum_pitch_change_deg": 22.638,
+          "minimum_internal_deg": [
+            68.47,
+            67.052
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "right_side",
+      "turn": 868
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              1267,
+              1368
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              233,
+              2000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              1267,
+              1368
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              233,
+              2000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              1267,
+              1368
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              233,
+              2000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              233,
+              2000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              233,
+              2000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 7,
+      "group": "04",
+      "last": 59,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            1267,
+            1368
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            233,
+            334
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        44,
+        255
+      ],
+      "optical_turn": 180,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 408.333,
+          "maximum_pitch_change_deg": 33.287,
+          "minimum_internal_deg": [
+            96.335,
+            99.779
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 583.333,
+          "maximum_pitch_change_deg": 32.083,
+          "minimum_internal_deg": [
+            83.435,
+            85.949
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 691.667,
+          "maximum_pitch_change_deg": 27.207,
+          "minimum_internal_deg": [
+            76.321,
+            77.779
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 41
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              3200,
+              3301
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2000,
+              4567
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              3200,
+              3301
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2000,
+              4567
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              3200,
+              3301
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2000,
+              4567
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              2000,
+              4567
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              2000,
+              4567
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 60,
+      "group": "04",
+      "last": 136,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            3200,
+            3301
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            2000,
+            4567
+          ],
+          "reason": "UNSTABLE_BASELINE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        256,
+        563
+      ],
+      "optical_turn": 412,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 250.0,
+          "maximum_pitch_change_deg": 34.332,
+          "minimum_internal_deg": [
+            105.806,
+            108.937
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 491.667,
+          "maximum_pitch_change_deg": 33.569,
+          "minimum_internal_deg": [
+            92.769,
+            95.272
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 608.333,
+          "maximum_pitch_change_deg": 29.086,
+          "minimum_internal_deg": [
+            85.311,
+            87.051
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 99
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              5233,
+              5334
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4567,
+              6867
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              5233,
+              5334
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4567,
+              6867
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              5233,
+              5334
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4567,
+              6867
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              4567,
+              6867
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              4567,
+              6867
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 137,
+      "group": "04",
+      "last": 205,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            5233,
+            5334
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            4567,
+            6867
+          ],
+          "reason": "UNSTABLE_BASELINE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        564,
+        839
+      ],
+      "optical_turn": 656,
+      "reference": {
+        "anterior": {
+          "baseline_stable": false,
+          "deep_span_ms": 175.0,
+          "maximum_pitch_change_deg": 32.845,
+          "minimum_internal_deg": [
+            109.832,
+            111.865
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": false,
+          "deep_span_ms": 441.667,
+          "maximum_pitch_change_deg": 32.554,
+          "minimum_internal_deg": [
+            96.704,
+            98.186
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": false,
+          "deep_span_ms": 575.0,
+          "maximum_pitch_change_deg": 28.965,
+          "minimum_internal_deg": [
+            89.004,
+            89.851
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 160
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              7367,
+              7468
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6867,
+              8367
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              7367,
+              7468
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6867,
+              8367
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              7367,
+              7468
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6867,
+              8367
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              6867,
+              8367
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              6867,
+              8367
+            ],
+            "reason": "UNSTABLE_BASELINE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 206,
+      "group": "04",
+      "last": 250,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            7367,
+            7468
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            6867,
+            8367
+          ],
+          "reason": "UNSTABLE_BASELINE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        840,
+        1019
+      ],
+      "optical_turn": 916,
+      "reference": {
+        "anterior": {
+          "baseline_stable": false,
+          "deep_span_ms": 283.333,
+          "maximum_pitch_change_deg": 24.868,
+          "minimum_internal_deg": [
+            106.314,
+            108.63
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": false,
+          "deep_span_ms": 516.667,
+          "maximum_pitch_change_deg": 23.32,
+          "minimum_internal_deg": [
+            93.678,
+            95.038
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": false,
+          "deep_span_ms": 641.667,
+          "maximum_pitch_change_deg": 18.856,
+          "minimum_internal_deg": [
+            86.32,
+            86.787
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 224
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              9600,
+              9701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8367,
+              11000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              9600,
+              9701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8367,
+              11000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              9600,
+              9701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8367,
+              11000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              8367,
+              11000
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              8367,
+              11000
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 251,
+      "group": "04",
+      "last": 329,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            9600,
+            9701
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            8367,
+            11000
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        1020,
+        1335
+      ],
+      "optical_turn": 1180,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 283.333,
+          "maximum_pitch_change_deg": 39.254,
+          "minimum_internal_deg": [
+            106.462,
+            108.221
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 525.0,
+          "maximum_pitch_change_deg": 38.617,
+          "minimum_internal_deg": [
+            93.588,
+            94.758
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 650.0,
+          "maximum_pitch_change_deg": 34.325,
+          "minimum_internal_deg": [
+            86.283,
+            86.698
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 291
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              12000,
+              12101
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11000,
+              13467
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              12000,
+              12101
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11000,
+              13467
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              12000,
+              12101
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11000,
+              13467
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              11000,
+              13467
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              11000,
+              13467
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 330,
+      "group": "04",
+      "last": 403,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            12000,
+            12101
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            11000,
+            13467
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        1336,
+        1631
+      ],
+      "optical_turn": 1468,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 258.333,
+          "maximum_pitch_change_deg": 41.898,
+          "minimum_internal_deg": [
+            107.765,
+            108.386
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "fail"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 475.0,
+          "maximum_pitch_change_deg": 41.952,
+          "minimum_internal_deg": [
+            94.696,
+            94.507
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "fail"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 591.667,
+          "maximum_pitch_change_deg": 38.217,
+          "minimum_internal_deg": [
+            87.291,
+            86.143
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 363
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              14300,
+              14401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              13467,
+              15400
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              14300,
+              14401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              13467,
+              15400
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              14300,
+              14401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              13467,
+              15400
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              13467,
+              15400
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              13467,
+              15400
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 404,
+      "group": "04",
+      "last": 461,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            14300,
+            14401
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            13467,
+            15400
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        1632,
+        1863
+      ],
+      "optical_turn": 1744,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 75.0,
+          "maximum_pitch_change_deg": 35.689,
+          "minimum_internal_deg": [
+            111.25,
+            114.449
+          ],
+          "squat_depth": "unknown",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 408.333,
+          "maximum_pitch_change_deg": 35.989,
+          "minimum_internal_deg": [
+            98.289,
+            100.816
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 541.667,
+          "maximum_pitch_change_deg": 32.579,
+          "minimum_internal_deg": [
+            90.626,
+            92.425
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 432
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              16533,
+              16634
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15400,
+              17900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              16533,
+              16634
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15400,
+              17900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              16533,
+              16634
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15400,
+              17900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              15400,
+              17900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              15400,
+              17900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 462,
+      "group": "04",
+      "last": 536,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            16533,
+            16634
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            15400,
+            17900
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        1864,
+        2163
+      ],
+      "optical_turn": 2012,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 266.667,
+          "maximum_pitch_change_deg": 40.371,
+          "minimum_internal_deg": [
+            104.272,
+            109.355
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "fail"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 533.333,
+          "maximum_pitch_change_deg": 40.035,
+          "minimum_internal_deg": [
+            91.309,
+            95.274
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 683.333,
+          "maximum_pitch_change_deg": 35.92,
+          "minimum_internal_deg": [
+            84.119,
+            86.958
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 499
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              18733,
+              18834
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17900,
+              19900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              18733,
+              18834
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17900,
+              19900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              18733,
+              18834
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17900,
+              19900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              17900,
+              19900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              17900,
+              19900
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 537,
+      "group": "04",
+      "last": 596,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            18733,
+            18834
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            17900,
+            18001
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        2164,
+        2403
+      ],
+      "optical_turn": 2276,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 241.667,
+          "maximum_pitch_change_deg": 35.852,
+          "minimum_internal_deg": [
+            104.823,
+            109.467
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 483.333,
+          "maximum_pitch_change_deg": 35.726,
+          "minimum_internal_deg": [
+            91.578,
+            95.848
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 608.333,
+          "maximum_pitch_change_deg": 31.953,
+          "minimum_internal_deg": [
+            83.891,
+            87.606
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 565
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              20933,
+              21034
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19900,
+              22233
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              20933,
+              21034
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19900,
+              22233
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              20933,
+              21034
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19900,
+              22233
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              19900,
+              22233
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              19900,
+              22233
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 597,
+      "group": "04",
+      "last": 666,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            20933,
+            21034
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            19900,
+            22233
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        2404,
+        2683
+      ],
+      "optical_turn": 2544,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 216.667,
+          "maximum_pitch_change_deg": 39.86,
+          "minimum_internal_deg": [
+            107.253,
+            111.163
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 491.667,
+          "maximum_pitch_change_deg": 39.621,
+          "minimum_internal_deg": [
+            94.281,
+            97.56
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 625.0,
+          "maximum_pitch_change_deg": 35.464,
+          "minimum_internal_deg": [
+            86.775,
+            89.296
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 631
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              23400,
+              23501
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              22233,
+              24667
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              23400,
+              23501
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              22233,
+              24667
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              23400,
+              23501
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              22233,
+              24667
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              22233,
+              24667
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              22233,
+              24667
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 667,
+      "group": "04",
+      "last": 739,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            23400,
+            23501
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            22233,
+            24667
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        2684,
+        2975
+      ],
+      "optical_turn": 2836,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 358.333,
+          "maximum_pitch_change_deg": 40.775,
+          "minimum_internal_deg": [
+            101.381,
+            104.713
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "fail"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 575.0,
+          "maximum_pitch_change_deg": 40.145,
+          "minimum_internal_deg": [
+            88.743,
+            91.062
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 716.667,
+          "maximum_pitch_change_deg": 35.663,
+          "minimum_internal_deg": [
+            81.559,
+            82.747
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 705
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              25867,
+              25968
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24667,
+              27133
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              25867,
+              25968
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24667,
+              27133
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              25867,
+              25968
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24667,
+              27133
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              24667,
+              27133
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              24667,
+              27133
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 740,
+      "group": "04",
+      "last": 813,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            25867,
+            25968
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            24667,
+            27133
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        2976,
+        3271
+      ],
+      "optical_turn": 3132,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 275.0,
+          "maximum_pitch_change_deg": 39.204,
+          "minimum_internal_deg": [
+            105.504,
+            109.021
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 533.333,
+          "maximum_pitch_change_deg": 39.246,
+          "minimum_internal_deg": [
+            92.601,
+            95.362
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 666.667,
+          "maximum_pitch_change_deg": 35.465,
+          "minimum_internal_deg": [
+            85.24,
+            87.036
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 779
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              28300,
+              28401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27133,
+              29433
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              28300,
+              28401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27133,
+              29433
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              28300,
+              28401
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27133,
+              29433
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              27133,
+              29433
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              27133,
+              29433
+            ],
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "unknown"
+      },
+      "first": 814,
+      "group": "04",
+      "last": 882,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            28300,
+            28401
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            27133,
+            29433
+          ],
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "optical_frames": [
+        3272,
+        3547
+      ],
+      "optical_turn": 3424,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 191.667,
+          "maximum_pitch_change_deg": 40.286,
+          "minimum_internal_deg": [
+            107.916,
+            111.783
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "fail"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 475.0,
+          "maximum_pitch_change_deg": 40.142,
+          "minimum_internal_deg": [
+            94.726,
+            98.338
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 608.333,
+          "maximum_pitch_change_deg": 36.149,
+          "minimum_internal_deg": [
+            87.03,
+            90.136
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "unknown"
+        }
+      },
+      "side": "left_side",
+      "turn": 852
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              2467,
+              2568
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1700,
+              1801
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              2467,
+              2568
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1700,
+              1801
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              2467,
+              2568
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1700,
+              1801
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              1700,
+              3600
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              1700,
+              1801
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "pass"
+      },
+      "first": 51,
+      "group": "08",
+      "last": 107,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            2467,
+            2568
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            1700,
+            1801
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        100,
+        327
+      ],
+      "optical_turn": 204,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 708.333,
+          "maximum_pitch_change_deg": 9.923,
+          "minimum_internal_deg": [
+            88.267,
+            84.706
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 841.667,
+          "maximum_pitch_change_deg": 10.055,
+          "minimum_internal_deg": [
+            87.42,
+            85.372
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 950.0,
+          "maximum_pitch_change_deg": 9.925,
+          "minimum_internal_deg": [
+            86.381,
+            85.725
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "left_side",
+      "turn": 77
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              4533,
+              4634
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              3600,
+              3701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              4533,
+              4634
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              3600,
+              3701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              4533,
+              4634
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              3600,
+              3701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              3600,
+              5567
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              3600,
+              3701
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "pass"
+      },
+      "first": 108,
+      "group": "08",
+      "last": 166,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            4533,
+            4634
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            3600,
+            3701
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        328,
+        563
+      ],
+      "optical_turn": 452,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 0.0,
+          "maximum_pitch_change_deg": 23.696,
+          "minimum_internal_deg": [
+            122.56,
+            82.897
+          ],
+          "squat_depth": "unknown",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 758.333,
+          "maximum_pitch_change_deg": 21.371,
+          "minimum_internal_deg": [
+            103.568,
+            84.496
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 975.0,
+          "maximum_pitch_change_deg": 15.408,
+          "minimum_internal_deg": [
+            86.83,
+            85.341
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "left_side",
+      "turn": 139
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              6500,
+              6601
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              5567,
+              5668
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              6500,
+              6601
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              5567,
+              5668
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              6500,
+              6601
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              5567,
+              5668
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              5567,
+              7900
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              5567,
+              5668
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "pass"
+      },
+      "first": 167,
+      "group": "08",
+      "last": 236,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            6500,
+            6601
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            5567,
+            5668
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        564,
+        843
+      ],
+      "optical_turn": 688,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 0.0,
+          "maximum_pitch_change_deg": 26.34,
+          "minimum_internal_deg": [
+            124.322,
+            82.481
+          ],
+          "squat_depth": "unknown",
+          "squat_torso_control": "unknown"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 733.333,
+          "maximum_pitch_change_deg": 23.448,
+          "minimum_internal_deg": [
+            104.283,
+            84.618
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 1050.0,
+          "maximum_pitch_change_deg": 16.893,
+          "minimum_internal_deg": [
+            86.659,
+            85.763
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "left_side",
+      "turn": 198
+    },
+    {
+      "camera": {
+        "1080x1920": {
+          "squat_depth": {
+            "evidence_ms": [
+              9833,
+              9934
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              7900,
+              8001
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "1440x2560": {
+          "squat_depth": {
+            "evidence_ms": [
+              9833,
+              9934
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              7900,
+              8001
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "2160x3840": {
+          "squat_depth": {
+            "evidence_ms": [
+              9833,
+              9934
+            ],
+            "reason": null,
+            "verdict": "pass"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              7900,
+              8001
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        },
+        "900x1600": {
+          "squat_depth": {
+            "evidence_ms": [
+              7900,
+              11167
+            ],
+            "reason": "JOINT_OUT_OF_FRAME",
+            "verdict": "unknown"
+          },
+          "squat_torso_control": {
+            "evidence_ms": [
+              7900,
+              8001
+            ],
+            "reason": null,
+            "verdict": "pass"
+          }
+        }
+      },
+      "compatible_canvas_consensus": {
+        "squat_depth": "pass",
+        "squat_torso_control": "pass"
+      },
+      "first": 237,
+      "group": "08",
+      "last": 334,
+      "opposite_side_sensitivity": {
+        "squat_depth": {
+          "evidence_ms": [
+            9833,
+            9934
+          ],
+          "reason": null,
+          "verdict": "pass"
+        },
+        "squat_torso_control": {
+          "evidence_ms": [
+            7900,
+            8001
+          ],
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "optical_frames": [
+        844,
+        1235
+      ],
+      "optical_turn": 1088,
+      "reference": {
+        "anterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 758.333,
+          "maximum_pitch_change_deg": 15.732,
+          "minimum_internal_deg": [
+            99.729,
+            85.642
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "midpoint": {
+          "baseline_stable": true,
+          "deep_span_ms": 933.333,
+          "maximum_pitch_change_deg": 16.365,
+          "minimum_internal_deg": [
+            90.669,
+            83.862
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        },
+        "posterior": {
+          "baseline_stable": true,
+          "deep_span_ms": 1075.0,
+          "maximum_pitch_change_deg": 14.447,
+          "minimum_internal_deg": [
+            84.766,
+            82.898
+          ],
+          "squat_depth": "pass",
+          "squat_torso_control": "pass"
+        }
+      },
+      "side": "left_side",
+      "turn": 298
+    }
+  ],
+  "tables_1080x1920": {
+    "squat_depth": {
+      "classes": {
+        "fail": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 0.6938775510204082,
+          "fn_including_abstention": 15,
+          "fp": 0,
+          "n": 32,
+          "precision": 1.0,
+          "recall": 0.53125,
+          "tp": 17,
+          "unknown": 15
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "pass": 17,
+          "unknown": 15
+        },
+        "unknown": {}
+      },
+      "coverage": 0.53125,
+      "known": 32,
+      "macro_f1": null
+    },
+    "squat_torso_control": {
+      "classes": {
+        "fail": {
+          "f1": 0.0,
+          "fn_including_abstention": 1,
+          "fp": 0,
+          "n": 1,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.6153846153846154,
+          "fn_including_abstention": 5,
+          "fp": 0,
+          "n": 9,
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "tp": 4,
+          "unknown": 5
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 1
+        },
+        "pass": {
+          "pass": 4,
+          "unknown": 5
+        },
+        "unknown": {
+          "unknown": 22
+        }
+      },
+      "coverage": 0.4,
+      "known": 10,
+      "macro_f1": 0.3076923076923077
+    }
+  }
+}

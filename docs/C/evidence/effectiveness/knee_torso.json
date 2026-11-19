@@ -1,0 +1,6156 @@
+{
+  "knee": {
+    "ec3d_to_rehab26": {
+      "limits": {
+        "grid_points": 903,
+        "high": -0.125,
+        "low": -0.15
+      },
+      "metrics": {
+        "classes": {
+          "fail": {
+            "f1": 0.5925925925925926,
+            "fn_including_abstention": 3,
+            "fp": 8,
+            "n": 11,
+            "precision": 0.5,
+            "recall": 0.7272727272727273,
+            "tp": 8,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.7160493827160493,
+            "fn_including_abstention": 21,
+            "fp": 2,
+            "n": 50,
+            "precision": 0.9354838709677419,
+            "recall": 0.58,
+            "tp": 29,
+            "unknown": 13
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 8,
+            "pass": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "fail": 8,
+            "pass": 29,
+            "unknown": 13
+          },
+          "unknown": {}
+        },
+        "coverage": 0.7704918032786885,
+        "known": 61,
+        "macro_f1": 0.654320987654321
+      },
+      "people": {
+        "Honza": {
+          "classes": {
+            "fail": {
+              "f1": 0.4444444444444444,
+              "fn_including_abstention": 0,
+              "fp": 5,
+              "n": 2,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "tp": 2,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.46153846153846156,
+              "fn_including_abstention": 7,
+              "fp": 0,
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.3,
+              "tp": 3,
+              "unknown": 2
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2
+            },
+            "pass": {
+              "fail": 5,
+              "pass": 3,
+              "unknown": 2
+            },
+            "unknown": {}
+          },
+          "coverage": 0.8333333333333334,
+          "known": 12,
+          "macro_f1": 0.452991452991453
+        },
+        "Mima": {
+          "classes": {
+            "fail": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 2,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 10,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 10,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2
+            },
+            "pass": {
+              "pass": 10
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "known": 12,
+          "macro_f1": 1.0
+        },
+        "Petra": {
+          "classes": {
+            "fail": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 2,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.9473684210526315,
+              "fn_including_abstention": 1,
+              "fp": 0,
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.9,
+              "tp": 9,
+              "unknown": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2
+            },
+            "pass": {
+              "pass": 9,
+              "unknown": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 0.9166666666666666,
+          "known": 12,
+          "macro_f1": 0.9736842105263157
+        },
+        "Terka": {
+          "classes": {
+            "fail": {
+              "f1": 0.3333333333333333,
+              "fn_including_abstention": 1,
+              "fp": 3,
+              "n": 2,
+              "precision": 0.25,
+              "recall": 0.5,
+              "tp": 1,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 0.75,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 10,
+              "precision": 1.0,
+              "recall": 0.6,
+              "tp": 6,
+              "unknown": 1
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1,
+              "unknown": 1
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 6,
+              "unknown": 1
+            },
+            "unknown": {}
+          },
+          "coverage": 0.8333333333333334,
+          "known": 12,
+          "macro_f1": 0.5416666666666666
+        },
+        "Vasil": {
+          "classes": {
+            "fail": {
+              "f1": 0.5,
+              "fn_including_abstention": 2,
+              "fp": 0,
+              "n": 3,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "tp": 1,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.15384615384615385,
+              "fn_including_abstention": 9,
+              "fp": 2,
+              "n": 10,
+              "precision": 0.3333333333333333,
+              "recall": 0.1,
+              "tp": 1,
+              "unknown": 9
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1,
+              "pass": 2
+            },
+            "pass": {
+              "pass": 1,
+              "unknown": 9
+            },
+            "unknown": {}
+          },
+          "coverage": 0.3076923076923077,
+          "known": 13,
+          "macro_f1": 0.3269230769230769
+        }
+      },
+      "rows": [
+        {
+          "feature": {
+            "bottom": 0.9838963543822397,
+            "bottom_frames": [
+              141,
+              145
+            ],
+            "reason": null,
+            "standing": [
+              0.7817539161453753,
+              0.8200875377877133
+            ],
+            "value": -0.22845660157742254
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam1-squat_knee_alignment-94",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9897071558004198,
+            "bottom_frames": [
+              254,
+              258
+            ],
+            "reason": null,
+            "standing": [
+              0.8456375238719318,
+              0.8028726327920949
+            ],
+            "value": -0.20072921819689626
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam1-squat_knee_alignment-220",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.043595547183908,
+            "bottom_frames": [
+              370,
+              374
+            ],
+            "reason": null,
+            "standing": [
+              0.9049023542356555,
+              0.810502611380354
+            ],
+            "value": -0.21673373704983812
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam1-squat_knee_alignment-337",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.6797789039678015,
+            "bottom_frames": [
+              496,
+              500
+            ],
+            "reason": null,
+            "standing": [
+              0.765931230612477,
+              0.815986461098797
+            ],
+            "value": 0.14056349767169518
+          },
+          "group": "Petra",
+          "prediction": "fail",
+          "trial": "rehab-Petra-cam1-squat_knee_alignment-458",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9535774730091888,
+            "bottom_frames": [
+              1047,
+              1051
+            ],
+            "reason": null,
+            "standing": [
+              0.8566009120437454,
+              0.8336045970566697
+            ],
+            "value": -0.12835683930141162
+          },
+          "group": "Petra",
+          "prediction": "unknown",
+          "trial": "rehab-Petra-cam1-squat_knee_alignment-1006",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.004061626647271,
+            "bottom_frames": [
+              1160,
+              1164
+            ],
+            "reason": null,
+            "standing": [
+              0.8523845335440757,
+              0.8179430401711876
+            ],
+            "value": -0.202233193593236
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam1-squat_knee_alignment-1117",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.8466001394181475,
+            "bottom_frames": [
+              14289,
+              14293
+            ],
+            "reason": null,
+            "standing": [
+              0.7172939175336612,
+              0.696914046617755
+            ],
+            "value": -0.19727813854611242
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam3-squat_knee_alignment-14239",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9005893394800649,
+            "bottom_frames": [
+              14405,
+              14409
+            ],
+            "reason": null,
+            "standing": [
+              0.7449759712374378,
+              0.6949057179453098
+            ],
+            "value": -0.2509213031123747
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam3-squat_knee_alignment-14362",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.8593171203092286,
+            "bottom_frames": [
+              14531,
+              14535
+            ],
+            "reason": null,
+            "standing": [
+              0.7252822284685206,
+              0.7099995320014018
+            ],
+            "value": -0.1974194112630283
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam3-squat_knee_alignment-14485",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.5169813627627993,
+            "bottom_frames": [
+              14641,
+              14645
+            ],
+            "reason": null,
+            "standing": [
+              0.6680744090117576,
+              0.717933351394596
+            ],
+            "value": 0.25399932448974283
+          },
+          "group": "Petra",
+          "prediction": "fail",
+          "trial": "rehab-Petra-cam3-squat_knee_alignment-14604",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9499779761430149,
+            "bottom_frames": [
+              15219,
+              15223
+            ],
+            "reason": null,
+            "standing": [
+              0.7918316884539663,
+              0.7085856023626649
+            ],
+            "value": -0.26628502878152105
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam3-squat_knee_alignment-15177",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9297133405752059,
+            "bottom_frames": [
+              15338,
+              15342
+            ],
+            "reason": null,
+            "standing": [
+              0.8179932416969078,
+              0.7116327188098
+            ],
+            "value": -0.2156087364877448
+          },
+          "group": "Petra",
+          "prediction": "pass",
+          "trial": "rehab-Petra-cam3-squat_knee_alignment-15298",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9338263469943531,
+            "bottom_frames": [
+              57,
+              61
+            ],
+            "reason": null,
+            "standing": [
+              0.8779171284582283,
+              0.8363974223927362
+            ],
+            "value": -0.08944574556730345
+          },
+          "group": "Terka",
+          "prediction": "fail",
+          "trial": "rehab-Terka-cam1-squat_knee_alignment-33",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9276043259879182,
+            "bottom_frames": [
+              126,
+              130
+            ],
+            "reason": null,
+            "standing": [
+              0.8504856941952667,
+              0.8626259697477682
+            ],
+            "value": -0.08294671679821497
+          },
+          "group": "Terka",
+          "prediction": "fail",
+          "trial": "rehab-Terka-cam1-squat_knee_alignment-104",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.926522048497113,
+            "bottom_frames": [
+              202,
+              206
+            ],
+            "reason": null,
+            "standing": [
+              0.8877573364063533,
+              0.8424885109758786
+            ],
+            "value": -0.0709715615256532
+          },
+          "group": "Terka",
+          "prediction": "fail",
+          "trial": "rehab-Terka-cam1-squat_knee_alignment-171",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.6057939104120477,
+            "bottom_frames": [
+              294,
+              298
+            ],
+            "reason": null,
+            "standing": [
+              0.7819396553390683,
+              0.8853620850900408
+            ],
+            "value": 0.2733242031449735
+          },
+          "group": "Terka",
+          "prediction": "fail",
+          "trial": "rehab-Terka-cam1-squat_knee_alignment-259",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9657288329602692,
+            "bottom_frames": [
+              892,
+              896
+            ],
+            "reason": null,
+            "standing": [
+              0.8354281384262725,
+              0.8239622428691711
+            ],
+            "value": -0.16395616588587125
+          },
+          "group": "Terka",
+          "prediction": "pass",
+          "trial": "rehab-Terka-cam1-squat_knee_alignment-855",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0098430891858239,
+            "bottom_frames": [
+              970,
+              974
+            ],
+            "reason": null,
+            "standing": [
+              0.8758276819052413,
+              0.8205148254588639
+            ],
+            "value": -0.19061225525143288
+          },
+          "group": "Terka",
+          "prediction": "pass",
+          "trial": "rehab-Terka-cam1-squat_knee_alignment-945",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.899262413232603,
+            "bottom_frames": [
+              11103,
+              11107
+            ],
+            "reason": null,
+            "standing": [
+              0.7969721516291317,
+              0.7557538614588052
+            ],
+            "value": -0.1583014719309328
+          },
+          "group": "Terka",
+          "prediction": "pass",
+          "trial": "rehab-Terka-cam3-squat_knee_alignment-11080",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9326193750323057,
+            "bottom_frames": [
+              11166,
+              11170
+            ],
+            "reason": null,
+            "standing": [
+              0.8344275095819416,
+              0.7643691070252798
+            ],
+            "value": -0.16665167457184293
+          },
+          "group": "Terka",
+          "prediction": "pass",
+          "trial": "rehab-Terka-cam3-squat_knee_alignment-11149",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.962341774398512,
+            "bottom_frames": [
+              11229,
+              11233
+            ],
+            "reason": null,
+            "standing": [
+              0.8594163997124231,
+              0.7728039564191276
+            ],
+            "value": -0.1791811942344761
+          },
+          "group": "Terka",
+          "prediction": "pass",
+          "trial": "rehab-Terka-cam3-squat_knee_alignment-11210",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "UNRESOLVED_FRONTAL_SPACING",
+            "value": null
+          },
+          "group": "Terka",
+          "prediction": "unknown",
+          "trial": "rehab-Terka-cam3-squat_knee_alignment-11302",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9679500260878294,
+            "bottom_frames": [
+              11800,
+              11804
+            ],
+            "reason": null,
+            "standing": [
+              0.8402680149844263,
+              0.8130036942433582
+            ],
+            "value": -0.17095093406024908
+          },
+          "group": "Terka",
+          "prediction": "pass",
+          "trial": "rehab-Terka-cam3-squat_knee_alignment-11775",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "UNRESOLVED_FRONTAL_SPACING",
+            "value": null
+          },
+          "group": "Terka",
+          "prediction": "unknown",
+          "trial": "rehab-Terka-cam3-squat_knee_alignment-11846",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.7781317749439012,
+            "bottom_frames": [
+              120,
+              124
+            ],
+            "reason": null,
+            "standing": [
+              0.8489693737001744,
+              0.803869017018518
+            ],
+            "value": 0.05842969365498418
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam1-squat_knee_alignment-57",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9018533312250988,
+            "bottom_frames": [
+              229,
+              233
+            ],
+            "reason": null,
+            "standing": [
+              0.8291212909148291,
+              0.8421627646346372
+            ],
+            "value": -0.0792340514833636
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam1-squat_knee_alignment-177",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9647806069786443,
+            "bottom_frames": [
+              348,
+              352
+            ],
+            "reason": null,
+            "standing": [
+              0.8414609796035292,
+              0.8659735750951096
+            ],
+            "value": -0.13009380573175489
+          },
+          "group": "Honza",
+          "prediction": "unknown",
+          "trial": "rehab-Honza-cam1-squat_knee_alignment-295",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.4272123838928616,
+            "bottom_frames": [
+              556,
+              560
+            ],
+            "reason": null,
+            "standing": [
+              0.8362434959810333,
+              0.8593719994204223
+            ],
+            "value": 0.4960975704085384
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam1-squat_knee_alignment-502",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9245369637144781,
+            "bottom_frames": [
+              1333,
+              1337
+            ],
+            "reason": null,
+            "standing": [
+              0.8827575820692907,
+              0.8748591577300866
+            ],
+            "value": -0.05203477274574553
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam1-squat_knee_alignment-1268",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.8331371189145591,
+            "bottom_frames": [
+              1457,
+              1461
+            ],
+            "reason": null,
+            "standing": [
+              0.8739808706566276,
+              0.8566024193025543
+            ],
+            "value": 0.037160333457039396
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam1-squat_knee_alignment-1402",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9383081234845224,
+            "bottom_frames": [
+              15888,
+              15892
+            ],
+            "reason": null,
+            "standing": [
+              0.7468819994431513,
+              0.767397346223989
+            ],
+            "value": -0.23928009210366064
+          },
+          "group": "Honza",
+          "prediction": "pass",
+          "trial": "rehab-Honza-cam3-squat_knee_alignment-15830",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9395963252835559,
+            "bottom_frames": [
+              16016,
+              16020
+            ],
+            "reason": null,
+            "standing": [
+              0.7795943024418392,
+              0.7772852104003438
+            ],
+            "value": -0.20702510057218593
+          },
+          "group": "Honza",
+          "prediction": "pass",
+          "trial": "rehab-Honza-cam3-squat_knee_alignment-15967",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9649327827234166,
+            "bottom_frames": [
+              16150,
+              16154
+            ],
+            "reason": null,
+            "standing": [
+              0.7857227222259603,
+              0.7659711307121334
+            ],
+            "value": -0.2437154157649597
+          },
+          "group": "Honza",
+          "prediction": "pass",
+          "trial": "rehab-Honza-cam3-squat_knee_alignment-16102",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.36560643866988146,
+            "bottom_frames": [
+              16281,
+              16285
+            ],
+            "reason": null,
+            "standing": [
+              0.6302309252835149,
+              0.7720664968470963
+            ],
+            "value": 0.47856077762107085
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam3-squat_knee_alignment-16231",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.8418325146495979,
+            "bottom_frames": [
+              17003,
+              17007
+            ],
+            "reason": null,
+            "standing": [
+              0.7427636993763599,
+              0.7927263184191689
+            ],
+            "value": -0.09650014639391702
+          },
+          "group": "Honza",
+          "prediction": "fail",
+          "trial": "rehab-Honza-cam3-squat_knee_alignment-16957",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.8906692766188417,
+            "bottom_frames": [
+              17139,
+              17143
+            ],
+            "reason": null,
+            "standing": [
+              0.7698151451495769,
+              0.7938895051068688
+            ],
+            "value": -0.1391783946831302
+          },
+          "group": "Honza",
+          "prediction": "unknown",
+          "trial": "rehab-Honza-cam3-squat_knee_alignment-17084",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1023284062912437,
+            "bottom_frames": [
+              117,
+              121
+            ],
+            "reason": null,
+            "standing": [
+              0.7521936498944976,
+              0.7204512606498019
+            ],
+            "value": -0.49707291744051973
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam1-squat_knee_alignment-76",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9795610479604111,
+            "bottom_frames": [
+              209,
+              213
+            ],
+            "reason": null,
+            "standing": [
+              0.802072515459899,
+              0.7400967635752687
+            ],
+            "value": -0.27036773624910615
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam1-squat_knee_alignment-180",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9974881499160382,
+            "bottom_frames": [
+              296,
+              300
+            ],
+            "reason": null,
+            "standing": [
+              0.7978775986191327,
+              0.7404724662958663
+            ],
+            "value": -0.296828560242111
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam1-squat_knee_alignment-265",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.6118428856015982,
+            "bottom_frames": [
+              396,
+              400
+            ],
+            "reason": null,
+            "standing": [
+              0.7488076919437023,
+              0.7556505799504097
+            ],
+            "value": 0.1866269779203802
+          },
+          "group": "Mima",
+          "prediction": "fail",
+          "trial": "rehab-Mima-cam1-squat_knee_alignment-356",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 1.0104397640921245,
+            "bottom_frames": [
+              871,
+              875
+            ],
+            "reason": null,
+            "standing": [
+              0.7907583078633541,
+              0.7631767552773708
+            ],
+            "value": -0.30049162035108634
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam1-squat_knee_alignment-842",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9497606919276058,
+            "bottom_frames": [
+              953,
+              957
+            ],
+            "reason": null,
+            "standing": [
+              0.7730051758297432,
+              0.7591998666840722
+            ],
+            "value": -0.2397305394183784
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam1-squat_knee_alignment-924",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.064163159390383,
+            "bottom_frames": [
+              14409,
+              14413
+            ],
+            "reason": null,
+            "standing": [
+              0.761245713728564,
+              0.6936398781253743
+            ],
+            "value": -0.4628822573386493
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam3-squat_knee_alignment-14383",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.988054529073563,
+            "bottom_frames": [
+              14495,
+              14499
+            ],
+            "reason": null,
+            "standing": [
+              0.7400328549599479,
+              0.6993135088285994
+            ],
+            "value": -0.3729211452243846
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam3-squat_knee_alignment-14463",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.9091660556294886,
+            "bottom_frames": [
+              14583,
+              14587
+            ],
+            "reason": null,
+            "standing": [
+              0.7628224281333571,
+              0.6890552501519873
+            ],
+            "value": -0.2524003491853477
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam3-squat_knee_alignment-14547",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.6982937739443101,
+            "bottom_frames": [
+              14664,
+              14668
+            ],
+            "reason": null,
+            "standing": [
+              0.6882957284545778,
+              0.71395333294683
+            ],
+            "value": 0.004037452167826361
+          },
+          "group": "Mima",
+          "prediction": "fail",
+          "trial": "rehab-Mima-cam3-squat_knee_alignment-14636",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9046891878016223,
+            "bottom_frames": [
+              15078,
+              15082
+            ],
+            "reason": null,
+            "standing": [
+              0.7762703112117355,
+              0.7187976199812769
+            ],
+            "value": -0.21023154724442739
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam3-squat_knee_alignment-15040",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.888600733627719,
+            "bottom_frames": [
+              15157,
+              15161
+            ],
+            "reason": null,
+            "standing": [
+              0.8007090924734457,
+              0.7241119459281008
+            ],
+            "value": -0.16551478665224817
+          },
+          "group": "Mima",
+          "prediction": "pass",
+          "trial": "rehab-Mima-cam3-squat_knee_alignment-15128",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-91",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-166",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.6259708592882953,
+            "bottom_frames": [
+              258,
+              262
+            ],
+            "reason": null,
+            "standing": [
+              1.1678892913474161,
+              0.9241296751210029
+            ],
+            "value": -0.5544513556998298
+          },
+          "group": "Vasil",
+          "prediction": "pass",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-230",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0283864869567256,
+            "bottom_frames": [
+              471,
+              475
+            ],
+            "reason": null,
+            "standing": [
+              0.9302939013952455,
+              0.8464069033021897
+            ],
+            "value": -0.15763609071123885
+          },
+          "group": "Vasil",
+          "prediction": "pass",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-440",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9614774165522261,
+            "bottom_frames": [
+              563,
+              567
+            ],
+            "reason": null,
+            "standing": [
+              1.0665817174277823,
+              0.8319541971060445
+            ],
+            "value": -0.012861973473186294
+          },
+          "group": "Vasil",
+          "prediction": "fail",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-531",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-1174",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam1-squat_knee_alignment-1227",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam3-squat_knee_alignment-10491",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam3-squat_knee_alignment-10537",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam3-squat_knee_alignment-10586",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0310395689293383,
+            "bottom_frames": [
+              10672,
+              10676
+            ],
+            "reason": null,
+            "standing": [
+              0.8705787684594426,
+              0.703243276874825
+            ],
+            "value": -0.3102365314883533
+          },
+          "group": "Vasil",
+          "prediction": "pass",
+          "trial": "rehab-Vasil-cam3-squat_knee_alignment-10656",
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam3-squat_knee_alignment-10946",
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Vasil",
+          "prediction": "unknown",
+          "trial": "rehab-Vasil-cam3-squat_knee_alignment-10990",
+          "truth": "pass"
+        }
+      ],
+      "train_people": [
+        "Hugues",
+        "Isinsu",
+        "Sena",
+        "Vidit"
+      ]
+    },
+    "rehab26_to_ec3d": {
+      "limits": {
+        "grid_points": 903,
+        "high": -0.025,
+        "low": -0.05
+      },
+      "metrics": {
+        "classes": {
+          "fail": {
+            "f1": 0.85,
+            "fn_including_abstention": 6,
+            "fp": 0,
+            "n": 23,
+            "precision": 1.0,
+            "recall": 0.7391304347826086,
+            "tp": 17,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.9295774647887324,
+            "fn_including_abstention": 0,
+            "fp": 5,
+            "n": 33,
+            "precision": 0.868421052631579,
+            "recall": 1.0,
+            "tp": 33,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 17,
+            "pass": 5,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 33
+          },
+          "unknown": {}
+        },
+        "coverage": 0.9821428571428571,
+        "known": 56,
+        "macro_f1": 0.8897887323943662
+      },
+      "people": {
+        "Hugues": {
+          "classes": {
+            "fail": {
+              "f1": 0.5,
+              "fn_including_abstention": 4,
+              "fp": 0,
+              "n": 6,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "tp": 2,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.8,
+              "fn_including_abstention": 0,
+              "fp": 4,
+              "n": 8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "tp": 8,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 2,
+              "pass": 4
+            },
+            "pass": {
+              "pass": 8
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "known": 14,
+          "macro_f1": 0.65
+        },
+        "Isinsu": {
+          "classes": {
+            "fail": {
+              "f1": 0.9230769230769231,
+              "fn_including_abstention": 1,
+              "fp": 0,
+              "n": 7,
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "tp": 6,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.9411764705882353,
+              "fn_including_abstention": 0,
+              "fp": 1,
+              "n": 8,
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "tp": 8,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 6,
+              "pass": 1
+            },
+            "pass": {
+              "pass": 8
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "known": 15,
+          "macro_f1": 0.9321266968325792
+        },
+        "Sena": {
+          "classes": {
+            "fail": {
+              "f1": 0.8888888888888888,
+              "fn_including_abstention": 1,
+              "fp": 0,
+              "n": 5,
+              "precision": 1.0,
+              "recall": 0.8,
+              "tp": 4,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 9,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 9,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 4,
+              "unknown": 1
+            },
+            "pass": {
+              "pass": 9
+            },
+            "unknown": {}
+          },
+          "coverage": 0.9285714285714286,
+          "known": 14,
+          "macro_f1": 0.9444444444444444
+        },
+        "Vidit": {
+          "classes": {
+            "fail": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 5,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 5,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 8,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 5
+            },
+            "pass": {
+              "pass": 8
+            },
+            "unknown": {}
+          },
+          "coverage": 1.0,
+          "known": 13,
+          "macro_f1": 1.0
+        }
+      },
+      "rows": [
+        {
+          "feature": {
+            "bottom": 1.2590372670853367,
+            "bottom_frames": [
+              275,
+              279
+            ],
+            "reason": null,
+            "standing": [
+              0.7260631357060018,
+              0.7988341395864325
+            ],
+            "value": -0.6513076486990079
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            3
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2994711006694026,
+            "bottom_frames": [
+              338,
+              342
+            ],
+            "reason": null,
+            "standing": [
+              0.7657367030060465,
+              0.8083496299950665
+            ],
+            "value": -0.6510798339654778
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            4
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2503468590590172,
+            "bottom_frames": [
+              399,
+              403
+            ],
+            "reason": null,
+            "standing": [
+              0.7719285406396061,
+              0.7883044978503158
+            ],
+            "value": -0.6027693661315756
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            5
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2232847676172829,
+            "bottom_frames": [
+              460,
+              464
+            ],
+            "reason": null,
+            "standing": [
+              0.7319322536727526,
+              0.8006843578592068
+            ],
+            "value": -0.5963349978237842
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            6
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2154392346871956,
+            "bottom_frames": [
+              521,
+              525
+            ],
+            "reason": null,
+            "standing": [
+              0.761398480117061,
+              0.8133421873725283
+            ],
+            "value": -0.5436690748894133
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            7
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.269400617762736,
+            "bottom_frames": [
+              581,
+              585
+            ],
+            "reason": null,
+            "standing": [
+              0.8139071130613775,
+              0.7952071399297923
+            ],
+            "value": -0.5777631891620587
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            8
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.229016453543109,
+            "bottom_frames": [
+              638,
+              642
+            ],
+            "reason": null,
+            "standing": [
+              0.744895310309658,
+              0.7548503142233569
+            ],
+            "value": -0.6389665466445957
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            9
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2169740626277339,
+            "bottom_frames": [
+              700,
+              704
+            ],
+            "reason": null,
+            "standing": [
+              0.7590458881277309,
+              0.7525711741140366
+            ],
+            "value": -0.6101618498840302
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            1,
+            10
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.6074547374312992,
+            "bottom_frames": [
+              1736,
+              1740
+            ],
+            "reason": null,
+            "standing": [
+              0.7843072903792372,
+              0.7691637738717108
+            ],
+            "value": 0.21793878056659977
+          },
+          "group": "Hugues",
+          "prediction": "fail",
+          "trial": [
+            "Hugues",
+            3,
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.6316911252060768,
+            "bottom_frames": [
+              1800,
+              1804
+            ],
+            "reason": null,
+            "standing": [
+              0.7542987285637538,
+              0.7026988445979433
+            ],
+            "value": 0.13288651011915997
+          },
+          "group": "Hugues",
+          "prediction": "fail",
+          "trial": [
+            "Hugues",
+            3,
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.8996316358051407,
+            "bottom_frames": [
+              1862,
+              1866
+            ],
+            "reason": null,
+            "standing": [
+              0.6869802198963706,
+              0.6736361215358673
+            ],
+            "value": -0.3223884035644513
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            3,
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.7532956120434965,
+            "bottom_frames": [
+              1926,
+              1930
+            ],
+            "reason": null,
+            "standing": [
+              0.6812463416392011,
+              0.689785846107322
+            ],
+            "value": -0.09887370810985807
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            3,
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.7472413652845373,
+            "bottom_frames": [
+              1990,
+              1994
+            ],
+            "reason": null,
+            "standing": [
+              0.6651476413982037,
+              0.6833574225165937
+            ],
+            "value": -0.10825147829292892
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            3,
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.7858676111835368,
+            "bottom_frames": [
+              2054,
+              2058
+            ],
+            "reason": null,
+            "standing": [
+              0.6664815173330065,
+              0.7142214864029048
+            ],
+            "value": -0.1383586608519476
+          },
+          "group": "Hugues",
+          "prediction": "pass",
+          "trial": [
+            "Hugues",
+            3,
+            6
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 1.264344710509844,
+            "bottom_frames": [
+              15562,
+              15566
+            ],
+            "reason": null,
+            "standing": [
+              0.7179749454611875,
+              0.6680401093173698
+            ],
+            "value": -0.824431424681527
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            3
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1832285405234417,
+            "bottom_frames": [
+              15651,
+              15655
+            ],
+            "reason": null,
+            "standing": [
+              0.6968062892708762,
+              0.6779786621632558
+            ],
+            "value": -0.7213289093528923
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            4
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1531170149925307,
+            "bottom_frames": [
+              15749,
+              15753
+            ],
+            "reason": null,
+            "standing": [
+              0.6679678986109789,
+              0.6707287875459251
+            ],
+            "value": -0.7227457525167547
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            5
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2711212138739658,
+            "bottom_frames": [
+              15845,
+              15849
+            ],
+            "reason": null,
+            "standing": [
+              0.6958377699225321,
+              0.6641033693701617
+            ],
+            "value": -0.8693768092567251
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            6
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1537957684707099,
+            "bottom_frames": [
+              15938,
+              15942
+            ],
+            "reason": null,
+            "standing": [
+              0.7311783971395682,
+              0.7268712764237085
+            ],
+            "value": -0.5826563242540135
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            7
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1525583305157387,
+            "bottom_frames": [
+              16071,
+              16075
+            ],
+            "reason": null,
+            "standing": [
+              0.6911289659689388,
+              0.7174253864596074
+            ],
+            "value": -0.6365123980179619
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            8
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2513528746443519,
+            "bottom_frames": [
+              16217,
+              16221
+            ],
+            "reason": null,
+            "standing": [
+              0.6996439878798492,
+              0.6953731544407589
+            ],
+            "value": -0.7940322547760654
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            9
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2370226023019961,
+            "bottom_frames": [
+              16308,
+              16312
+            ],
+            "reason": null,
+            "standing": [
+              0.7305648340478845,
+              0.6882102664427292
+            ],
+            "value": -0.7437895574488622
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            1,
+            10
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.8455019118356981,
+            "bottom_frames": [
+              17225,
+              17229
+            ],
+            "reason": null,
+            "standing": [
+              0.7560098256760481,
+              0.7044031181812747
+            ],
+            "value": -0.15789430022786854
+          },
+          "group": "Isinsu",
+          "prediction": "pass",
+          "trial": [
+            "Isinsu",
+            3,
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.7198820821736545,
+            "bottom_frames": [
+              17323,
+              17327
+            ],
+            "reason": null,
+            "standing": [
+              0.6935614178168775,
+              0.7151062541436979
+            ],
+            "value": -0.022075108988235392
+          },
+          "group": "Isinsu",
+          "prediction": "fail",
+          "trial": [
+            "Isinsu",
+            3,
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.6822026975110338,
+            "bottom_frames": [
+              17434,
+              17438
+            ],
+            "reason": null,
+            "standing": [
+              0.6958695217012711,
+              0.7581999015277499
+            ],
+            "value": 0.06166420032947151
+          },
+          "group": "Isinsu",
+          "prediction": "fail",
+          "trial": [
+            "Isinsu",
+            3,
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.574380472985816,
+            "bottom_frames": [
+              17530,
+              17534
+            ],
+            "reason": null,
+            "standing": [
+              0.656104050805299,
+              0.6588922575984177
+            ],
+            "value": 0.12641507916769668
+          },
+          "group": "Isinsu",
+          "prediction": "fail",
+          "trial": [
+            "Isinsu",
+            3,
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.609423218941422,
+            "bottom_frames": [
+              17626,
+              17630
+            ],
+            "reason": null,
+            "standing": [
+              0.647958527102016,
+              0.6430358386432649
+            ],
+            "value": 0.055885548207475044
+          },
+          "group": "Isinsu",
+          "prediction": "fail",
+          "trial": [
+            "Isinsu",
+            3,
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.582199334241493,
+            "bottom_frames": [
+              17730,
+              17734
+            ],
+            "reason": null,
+            "standing": [
+              0.646360077989266,
+              0.6486397726438152
+            ],
+            "value": 0.10085034533884207
+          },
+          "group": "Isinsu",
+          "prediction": "fail",
+          "trial": [
+            "Isinsu",
+            3,
+            6
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.5861996884372196,
+            "bottom_frames": [
+              17834,
+              17838
+            ],
+            "reason": null,
+            "standing": [
+              0.6447879771438187,
+              0.6779526091940236
+            ],
+            "value": 0.11365887689258847
+          },
+          "group": "Isinsu",
+          "prediction": "fail",
+          "trial": [
+            "Isinsu",
+            3,
+            7
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.9992919389657279,
+            "bottom_frames": [
+              8021,
+              8025
+            ],
+            "reason": null,
+            "standing": [
+              0.7787217833292197,
+              0.7663846770318051
+            ],
+            "value": -0.293492668113285
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            3
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0925448064049217,
+            "bottom_frames": [
+              8113,
+              8117
+            ],
+            "reason": null,
+            "standing": [
+              0.7674065701674992,
+              0.7901598917835448
+            ],
+            "value": -0.4028869176296652
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            4
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0848573677011002,
+            "bottom_frames": [
+              8200,
+              8204
+            ],
+            "reason": null,
+            "standing": [
+              0.7843989899724765,
+              0.7902465526382146
+            ],
+            "value": -0.3779067584981135
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            5
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1048508809443223,
+            "bottom_frames": [
+              8292,
+              8296
+            ],
+            "reason": null,
+            "standing": [
+              0.7749191142742966,
+              0.7601924419163157
+            ],
+            "value": -0.43944051035094245
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            6
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1544126746825472,
+            "bottom_frames": [
+              8384,
+              8388
+            ],
+            "reason": null,
+            "standing": [
+              0.7656866366582024,
+              0.769960150803323
+            ],
+            "value": -0.5034872395244343
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            7
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2105099977801828,
+            "bottom_frames": [
+              8475,
+              8479
+            ],
+            "reason": null,
+            "standing": [
+              0.7602578753178733,
+              0.7807688526180498
+            ],
+            "value": -0.5710434813827792
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            8
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0691433417021485,
+            "bottom_frames": [
+              8564,
+              8568
+            ],
+            "reason": null,
+            "standing": [
+              0.7725028737787951,
+              0.765716861957653
+            ],
+            "value": -0.3901048294511429
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            9
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.0700780994504655,
+            "bottom_frames": [
+              8655,
+              8659
+            ],
+            "reason": null,
+            "standing": [
+              0.7781029198766936,
+              0.7641264252682016
+            ],
+            "value": -0.3877029416139528
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            10
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1197476353721119,
+            "bottom_frames": [
+              8750,
+              8754
+            ],
+            "reason": null,
+            "standing": [
+              0.75707237742575,
+              0.7365425916772885
+            ],
+            "value": -0.49937923566011744
+          },
+          "group": "Sena",
+          "prediction": "pass",
+          "trial": [
+            "Sena",
+            1,
+            11
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "reason": "unstable_endpoints",
+            "value": null
+          },
+          "group": "Sena",
+          "prediction": "unknown",
+          "trial": [
+            "Sena",
+            3,
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.32207120863702005,
+            "bottom_frames": [
+              9701,
+              9705
+            ],
+            "reason": null,
+            "standing": [
+              0.6519292292138781,
+              0.6999818439968222
+            ],
+            "value": 0.5235319615037666
+          },
+          "group": "Sena",
+          "prediction": "fail",
+          "trial": [
+            "Sena",
+            3,
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.4807245148570164,
+            "bottom_frames": [
+              9785,
+              9789
+            ],
+            "reason": null,
+            "standing": [
+              0.6752215168213397,
+              0.7195578962636149
+            ],
+            "value": 0.3106802260670648
+          },
+          "group": "Sena",
+          "prediction": "fail",
+          "trial": [
+            "Sena",
+            3,
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.3893884148723939,
+            "bottom_frames": [
+              9872,
+              9876
+            ],
+            "reason": null,
+            "standing": [
+              0.7016689617199829,
+              0.7181571880027499
+            ],
+            "value": 0.45149845993689497
+          },
+          "group": "Sena",
+          "prediction": "fail",
+          "trial": [
+            "Sena",
+            3,
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.40906312348046114,
+            "bottom_frames": [
+              9961,
+              9965
+            ],
+            "reason": null,
+            "standing": [
+              0.6682536840912758,
+              0.670943313967783
+            ],
+            "value": 0.3890919348335914
+          },
+          "group": "Sena",
+          "prediction": "fail",
+          "trial": [
+            "Sena",
+            3,
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 1.1659832007551563,
+            "bottom_frames": [
+              12198,
+              12202
+            ],
+            "reason": null,
+            "standing": [
+              0.85641433312326,
+              0.8519309032269473
+            ],
+            "value": -0.36504399221578887
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            3
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1502232932865684,
+            "bottom_frames": [
+              12254,
+              12258
+            ],
+            "reason": null,
+            "standing": [
+              0.857559192613161,
+              0.8682928479016414
+            ],
+            "value": -0.3329338393845971
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            4
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1784349701858277,
+            "bottom_frames": [
+              12309,
+              12313
+            ],
+            "reason": null,
+            "standing": [
+              0.8719860446266945,
+              0.8726024627438485
+            ],
+            "value": -0.3509603728411277
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            5
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.113775724179568,
+            "bottom_frames": [
+              12362,
+              12366
+            ],
+            "reason": null,
+            "standing": [
+              0.8636191520219744,
+              0.8570372426439732
+            ],
+            "value": -0.29459400218693776
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            6
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1288593415818955,
+            "bottom_frames": [
+              12420,
+              12424
+            ],
+            "reason": null,
+            "standing": [
+              0.8521611025689807,
+              0.8575816712037737
+            ],
+            "value": -0.3205019595911853
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            7
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.2279522050829543,
+            "bottom_frames": [
+              12479,
+              12483
+            ],
+            "reason": null,
+            "standing": [
+              0.8575972656897096,
+              0.8534651333966075
+            ],
+            "value": -0.43530967162701173
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            8
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.153379184387027,
+            "bottom_frames": [
+              12538,
+              12542
+            ],
+            "reason": null,
+            "standing": [
+              0.8432416561497971,
+              0.8462836386509028
+            ],
+            "value": -0.36532928857165414
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            9
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 1.1822379157241756,
+            "bottom_frames": [
+              12595,
+              12599
+            ],
+            "reason": null,
+            "standing": [
+              0.8501461937524644,
+              0.8377531909521341
+            ],
+            "value": -0.40083932305133296
+          },
+          "group": "Vidit",
+          "prediction": "pass",
+          "trial": [
+            "Vidit",
+            1,
+            10
+          ],
+          "truth": "pass"
+        },
+        {
+          "feature": {
+            "bottom": 0.6625232950766178,
+            "bottom_frames": [
+              13415,
+              13419
+            ],
+            "reason": null,
+            "standing": [
+              0.6830346149761681,
+              0.7220215885475325
+            ],
+            "value": 0.05694406613045888
+          },
+          "group": "Vidit",
+          "prediction": "fail",
+          "trial": [
+            "Vidit",
+            3,
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.6014979022243035,
+            "bottom_frames": [
+              13471,
+              13475
+            ],
+            "reason": null,
+            "standing": [
+              0.706399688331875,
+              0.7348085691259811
+            ],
+            "value": 0.1652866279224846
+          },
+          "group": "Vidit",
+          "prediction": "fail",
+          "trial": [
+            "Vidit",
+            3,
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.4916147624268038,
+            "bottom_frames": [
+              13526,
+              13530
+            ],
+            "reason": null,
+            "standing": [
+              0.7090334438590931,
+              0.7238350077971977
+            ],
+            "value": 0.3138033545807597
+          },
+          "group": "Vidit",
+          "prediction": "fail",
+          "trial": [
+            "Vidit",
+            3,
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.6368264663594234,
+            "bottom_frames": [
+              13581,
+              13585
+            ],
+            "reason": null,
+            "standing": [
+              0.722945944650447,
+              0.766642157588834
+            ],
+            "value": 0.14496300634774217
+          },
+          "group": "Vidit",
+          "prediction": "fail",
+          "trial": [
+            "Vidit",
+            3,
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "feature": {
+            "bottom": 0.6213426129171404,
+            "bottom_frames": [
+              13636,
+              13640
+            ],
+            "reason": null,
+            "standing": [
+              0.7257496394714974,
+              0.7490988656561473
+            ],
+            "value": 0.1574150012602621
+          },
+          "group": "Vidit",
+          "prediction": "fail",
+          "trial": [
+            "Vidit",
+            3,
+            5
+          ],
+          "truth": "fail"
+        }
+      ],
+      "train_people": [
+        "Honza",
+        "Mima",
+        "Petra",
+        "Terka",
+        "Vasil"
+      ]
+    }
+  },
+  "torso": {
+    "capital_side_phone": {
+      "metrics": {
+        "classes": {
+          "fail": {
+            "f1": null,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.7272727272727273,
+            "fn_including_abstention": 3,
+            "fp": 0,
+            "n": 7,
+            "precision": 1.0,
+            "recall": 0.5714285714285714,
+            "tp": 4,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 4,
+            "unknown": 3
+          },
+          "unknown": {
+            "pass": 1,
+            "unknown": 24
+          }
+        },
+        "coverage": 0.5714285714285714,
+        "known": 7,
+        "macro_f1": null
+      },
+      "people": {
+        "02": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 0.4,
+              "fn_including_abstention": 3,
+              "fp": 0,
+              "n": 4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "tp": 1,
+              "unknown": 3
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 1,
+              "unknown": 3
+            },
+            "unknown": {
+              "unknown": 11
+            }
+          },
+          "coverage": 0.25,
+          "known": 4,
+          "macro_f1": null
+        },
+        "04": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "unknown": 13
+            }
+          },
+          "coverage": null,
+          "known": 0,
+          "macro_f1": null
+        },
+        "08": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 3,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 3,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 3
+            },
+            "unknown": {
+              "pass": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 3,
+          "macro_f1": null
+        }
+      },
+      "rows": [
+        {
+          "frames": [
+            34,
+            79
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            80,
+            131
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            132,
+            193
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            194,
+            245
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            246,
+            307
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            308,
+            356
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            357,
+            425
+          ],
+          "group": "02",
+          "prediction": "pass",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        },
+        {
+          "frames": [
+            426,
+            476
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        },
+        {
+          "frames": [
+            477,
+            534
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            535,
+            594
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            595,
+            653
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            654,
+            719
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            720,
+            775
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        },
+        {
+          "frames": [
+            776,
+            836
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            837,
+            891
+          ],
+          "group": "02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        },
+        {
+          "frames": [
+            7,
+            59
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            60,
+            136
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            137,
+            205
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            206,
+            250
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            251,
+            329
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            330,
+            403
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "fail",
+            "midpoint": "fail",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            404,
+            461
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            462,
+            536
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "fail",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            537,
+            596
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            597,
+            666
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            667,
+            739
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "fail",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            740,
+            813
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            814,
+            882
+          ],
+          "group": "04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": "fail",
+            "midpoint": "unknown",
+            "posterior": "unknown"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            51,
+            107
+          ],
+          "group": "08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        },
+        {
+          "frames": [
+            108,
+            166
+          ],
+          "group": "08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        },
+        {
+          "frames": [
+            167,
+            236
+          ],
+          "group": "08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": "unknown",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "unknown"
+        },
+        {
+          "frames": [
+            237,
+            334
+          ],
+          "group": "08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": "pass",
+            "midpoint": "pass",
+            "posterior": "pass"
+          },
+          "truth": "pass"
+        }
+      ]
+    },
+    "ui_native_pitch": {
+      "metrics": {
+        "classes": {
+          "fail": {
+            "f1": 0.9130434782608695,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 25,
+            "precision": 1.0,
+            "recall": 0.84,
+            "tp": 21,
+            "unknown": 4
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 3,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 21,
+            "unknown": 4
+          },
+          "pass": {
+            "pass": 3
+          },
+          "unknown": {
+            "fail": 6,
+            "pass": 14,
+            "unknown": 28
+          }
+        },
+        "coverage": 0.8571428571428571,
+        "known": 28,
+        "macro_f1": 0.9565217391304348
+      },
+      "people": {
+        "s01": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "fail": 4,
+              "unknown": 2
+            }
+          },
+          "coverage": null,
+          "known": 0,
+          "macro_f1": null
+        },
+        "s02": {
+          "classes": {
+            "fail": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 4,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 4
+            },
+            "pass": {},
+            "unknown": {
+              "pass": 1,
+              "unknown": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 4,
+          "macro_f1": null
+        },
+        "s03": {
+          "classes": {
+            "fail": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 5,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 5,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 5
+            },
+            "pass": {},
+            "unknown": {
+              "unknown": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 5,
+          "macro_f1": null
+        },
+        "s04": {
+          "classes": {
+            "fail": {
+              "f1": 0.6666666666666666,
+              "fn_including_abstention": 1,
+              "fp": 0,
+              "n": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "tp": 1,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1,
+              "unknown": 1
+            },
+            "pass": {},
+            "unknown": {
+              "unknown": 4
+            }
+          },
+          "coverage": 0.5,
+          "known": 2,
+          "macro_f1": null
+        },
+        "s05": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 1,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 1
+            },
+            "unknown": {
+              "pass": 7,
+              "unknown": 1
+            }
+          },
+          "coverage": 1.0,
+          "known": 1,
+          "macro_f1": null
+        },
+        "s06": {
+          "classes": {
+            "fail": {
+              "f1": 0.8571428571428571,
+              "fn_including_abstention": 2,
+              "fp": 0,
+              "n": 8,
+              "precision": 1.0,
+              "recall": 0.75,
+              "tp": 6,
+              "unknown": 2
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 6,
+              "unknown": 2
+            },
+            "pass": {},
+            "unknown": {
+              "unknown": 1
+            }
+          },
+          "coverage": 0.75,
+          "known": 8,
+          "macro_f1": null
+        },
+        "s07": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {},
+            "unknown": {
+              "fail": 2,
+              "unknown": 5
+            }
+          },
+          "coverage": null,
+          "known": 0,
+          "macro_f1": null
+        },
+        "s08": {
+          "classes": {
+            "fail": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 1,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 1
+            },
+            "pass": {},
+            "unknown": {
+              "pass": 4,
+              "unknown": 4
+            }
+          },
+          "coverage": 1.0,
+          "known": 1,
+          "macro_f1": null
+        },
+        "s09": {
+          "classes": {
+            "fail": {
+              "f1": 0.8888888888888888,
+              "fn_including_abstention": 1,
+              "fp": 0,
+              "n": 5,
+              "precision": 1.0,
+              "recall": 0.8,
+              "tp": 4,
+              "unknown": 1
+            },
+            "pass": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 4,
+              "unknown": 1
+            },
+            "pass": {},
+            "unknown": {
+              "pass": 1,
+              "unknown": 3
+            }
+          },
+          "coverage": 0.8,
+          "known": 5,
+          "macro_f1": null
+        },
+        "s10": {
+          "classes": {
+            "fail": {
+              "f1": null,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0,
+              "unknown": 0
+            },
+            "pass": {
+              "f1": 1.0,
+              "fn_including_abstention": 0,
+              "fp": 0,
+              "n": 2,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 2,
+              "unknown": 0
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "pass": 2
+            },
+            "unknown": {
+              "pass": 1,
+              "unknown": 6
+            }
+          },
+          "coverage": 1.0,
+          "known": 2,
+          "macro_f1": null
+        }
+      },
+      "rows": [
+        {
+          "camera": {
+            "max_change_deg": 34.0149,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s01",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 37.0321,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 37.4333,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 36.4923,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 14.4905,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s02",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 25.2953,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 25.7662,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 23.9776,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 28.402,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s03",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 34.0344,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 34.993,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 34.2042,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 31.338,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 38.2528,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 38.9732,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 37.2455,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 20.2596,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 32.2558,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 31.9881,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 28.1283,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 19.7973,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 30.7994,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 31.276,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 28.1479,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 17.7601,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 29.2527,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 29.2153,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 25.7586,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 48.176,
+            "sustained_ms": 366.667,
+            "verdict": "fail"
+          },
+          "group": "s06",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 54.0779,
+              "sustained_ms": 1070.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 54.9882,
+              "sustained_ms": 1110.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 53.7723,
+              "sustained_ms": 1120.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 53.5617,
+            "sustained_ms": 966.667,
+            "verdict": "fail"
+          },
+          "group": "s06",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 52.3484,
+              "sustained_ms": 1080.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 53.4802,
+              "sustained_ms": 1120.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 52.5232,
+              "sustained_ms": 1140.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "correct",
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 57.0847,
+            "sustained_ms": 1433.333,
+            "verdict": "fail"
+          },
+          "group": "s06",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 56.8299,
+              "sustained_ms": 1440.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 57.5758,
+              "sustained_ms": 1460.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 56.2459,
+              "sustained_ms": 1480.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "correct",
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 31.3523,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s07",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 30.4146,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 30.6581,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 30.6843,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 32.0548,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s07",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 30.4849,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 30.5728,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 30.91,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 32.9016,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s07",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 32.4092,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 32.4085,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 32.4,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 22.1185,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 30.0143,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 29.9548,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 28.1506,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 21.7647,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 27.7469,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 27.7767,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 26.129,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 22.9746,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 29.716,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 29.672,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 28.0067,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 31.2183,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s09",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 39.447,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 39.5812,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 37.0208,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 37.1364,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s09",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 44.2493,
+              "sustained_ms": 850.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 44.6291,
+              "sustained_ms": 950.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 42.2079,
+              "sustained_ms": 420.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "correct",
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 33.9254,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s09",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 40.1076,
+              "sustained_ms": 170.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 40.6551,
+              "sustained_ms": 600.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 38.585,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 35.1315,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s10",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 35.1241,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 35.9773,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 34.8834,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 27.5311,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s10",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 31.9639,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 32.6904,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 31.6158,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 32.6986,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s10",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 36.6222,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 37.0447,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 35.2966,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "correct",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 47.5064,
+            "sustained_ms": 566.667,
+            "verdict": "fail"
+          },
+          "group": "s01",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 25.55,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 26.0497,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 26.0695,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 57.1843,
+            "sustained_ms": 1333.333,
+            "verdict": "fail"
+          },
+          "group": "s01",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 26.6051,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 26.9403,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 27.4587,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 49.0752,
+            "sustained_ms": 533.333,
+            "verdict": "fail"
+          },
+          "group": "s01",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 34.4177,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 35.4305,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 34.5768,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 65.9026,
+            "sustained_ms": 1033.333,
+            "verdict": "fail"
+          },
+          "group": "s01",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 34.2274,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 34.9266,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 33.7799,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 45.9359,
+            "sustained_ms": 700.0,
+            "verdict": "fail"
+          },
+          "group": "s02",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 50.0314,
+              "sustained_ms": 970.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 50.3472,
+              "sustained_ms": 1030.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 47.8573,
+              "sustained_ms": 960.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 53.5822,
+            "sustained_ms": 733.333,
+            "verdict": "fail"
+          },
+          "group": "s02",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 48.6773,
+              "sustained_ms": 930.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 46.803,
+              "sustained_ms": 880.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 42.5361,
+              "sustained_ms": 570.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 45.2069,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s02",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 42.8037,
+              "sustained_ms": 730.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 42.1786,
+              "sustained_ms": 700.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 39.3059,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 42.8122,
+            "sustained_ms": 133.333,
+            "verdict": "fail"
+          },
+          "group": "s02",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 44.9843,
+              "sustained_ms": 730.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 43.8653,
+              "sustained_ms": 690.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 40.4352,
+              "sustained_ms": 170.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 60.8076,
+            "sustained_ms": 1366.667,
+            "verdict": "fail"
+          },
+          "group": "s03",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 66.7598,
+              "sustained_ms": 1470.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 66.0023,
+              "sustained_ms": 1480.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 62.9684,
+              "sustained_ms": 1480.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 54.7897,
+            "sustained_ms": 1100.0,
+            "verdict": "fail"
+          },
+          "group": "s03",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 62.6171,
+              "sustained_ms": 1370.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 61.5307,
+              "sustained_ms": 1400.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 58.4185,
+              "sustained_ms": 1380.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 55.691,
+            "sustained_ms": 1833.333,
+            "verdict": "fail"
+          },
+          "group": "s03",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 61.4651,
+              "sustained_ms": 2010.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 61.1837,
+              "sustained_ms": 2050.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 58.7989,
+              "sustained_ms": 2020.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 64.5889,
+            "sustained_ms": 2033.333,
+            "verdict": "fail"
+          },
+          "group": "s03",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 73.4787,
+              "sustained_ms": 2190.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 72.7755,
+              "sustained_ms": 2210.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 69.743,
+              "sustained_ms": 2200.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 31.4833,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 28.6001,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 29.2912,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 29.1816,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 35.8244,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 35.4666,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 37.6454,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 38.4071,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 26.0617,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 26.941,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 28.1794,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 29.0677,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 36.4487,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s04",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 42.709,
+              "sustained_ms": 660.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 43.8628,
+              "sustained_ms": 840.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 42.2823,
+              "sustained_ms": 810.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 23.7839,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 32.1523,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 31.8626,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 28.2132,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 21.7071,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 31.5462,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 29.7533,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 24.8859,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 29.3975,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s05",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 44.2652,
+              "sustained_ms": 490.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 40.6404,
+              "sustained_ms": 250.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 34.0776,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 14.7965,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 22.287,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            },
+            "midpoint": {
+              "max_change_deg": 23.5565,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            },
+            "posterior": {
+              "max_change_deg": 21.6275,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "pass"
+        },
+        {
+          "camera": {
+            "max_change_deg": 23.8897,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 34.8286,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 34.3031,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 29.8369,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 43.8183,
+            "sustained_ms": 333.333,
+            "verdict": "fail"
+          },
+          "group": "s06",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 49.3692,
+              "sustained_ms": 630.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 50.3298,
+              "sustained_ms": 660.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 49.8511,
+              "sustained_ms": 670.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "reason": "unstable_start",
+            "verdict": "unknown"
+          },
+          "group": "s06",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 70.2809,
+              "sustained_ms": 1560.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 71.3949,
+              "sustained_ms": 1590.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 70.1782,
+              "sustained_ms": 1610.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 41.2752,
+            "sustained_ms": 333.333,
+            "verdict": "fail"
+          },
+          "group": "s06",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 42.9075,
+              "sustained_ms": 510.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 44.2638,
+              "sustained_ms": 600.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 44.2881,
+              "sustained_ms": 620.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 38.0443,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s06",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 35.235,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 36.2961,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 36.5403,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 75.4243,
+            "sustained_ms": 1166.667,
+            "verdict": "fail"
+          },
+          "group": "s06",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 69.2443,
+              "sustained_ms": 1550.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 70.061,
+              "sustained_ms": 1580.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 69.2828,
+              "sustained_ms": 1580.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 52.488,
+            "sustained_ms": 766.667,
+            "verdict": "fail"
+          },
+          "group": "s07",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "reason": "unstable_start",
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "reason": "unstable_start",
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "reason": "unstable_start",
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 30.0663,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s07",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 30.2683,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 31.7016,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 32.4007,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 29.2792,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s07",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 29.4385,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 29.6096,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 29.2021,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 26.2315,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s08",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 28.0767,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 27.866,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 26.2198,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 21.0311,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s08",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 27.4377,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 27.6345,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 26.0961,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 44.9928,
+            "sustained_ms": 133.333,
+            "verdict": "fail"
+          },
+          "group": "s08",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 48.7965,
+              "sustained_ms": 800.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 48.1265,
+              "sustained_ms": 800.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 45.2695,
+              "sustained_ms": 700.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 25.0522,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s08",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 34.1355,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 33.8159,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 31.8243,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 30.7086,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s08",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 39.2226,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 39.0446,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 37.2612,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 42.3562,
+            "sustained_ms": 466.667,
+            "verdict": "fail"
+          },
+          "group": "s09",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 47.4381,
+              "sustained_ms": 690.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 48.4014,
+              "sustained_ms": 740.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 47.2262,
+              "sustained_ms": 700.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 40.1863,
+            "sustained_ms": 100.0,
+            "verdict": "fail"
+          },
+          "group": "s09",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 44.0114,
+              "sustained_ms": 580.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 44.7631,
+              "sustained_ms": 630.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 42.6123,
+              "sustained_ms": 500.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 41.1981,
+            "sustained_ms": 266.667,
+            "verdict": "fail"
+          },
+          "group": "s09",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 44.026,
+              "sustained_ms": 570.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 45.1243,
+              "sustained_ms": 670.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 43.8248,
+              "sustained_ms": 610.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            3
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 61.5109,
+            "sustained_ms": 1200.0,
+            "verdict": "fail"
+          },
+          "group": "s09",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 73.068,
+              "sustained_ms": 1250.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 73.702,
+              "sustained_ms": 1270.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 72.3965,
+              "sustained_ms": 1260.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 24.9589,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s09",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 29.0648,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 30.3357,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 29.9316,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 21.0329,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s10",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 19.0308,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            },
+            "midpoint": {
+              "max_change_deg": 19.7121,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            },
+            "posterior": {
+              "max_change_deg": 19.6949,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            }
+          },
+          "trial": [
+            "incorrect",
+            1
+          ],
+          "truth": "pass"
+        },
+        {
+          "camera": {
+            "max_change_deg": 23.8436,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s10",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 23.6057,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            },
+            "midpoint": {
+              "max_change_deg": 24.6886,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            },
+            "posterior": {
+              "max_change_deg": 24.58,
+              "sustained_ms": 0.0,
+              "verdict": "pass"
+            }
+          },
+          "trial": [
+            "incorrect",
+            2
+          ],
+          "truth": "pass"
+        },
+        {
+          "camera": {
+            "max_change_deg": 25.9697,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s10",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 26.1967,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 27.3594,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 27.1938,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            3
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 21.1797,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s10",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 25.1785,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 26.2445,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 25.5533,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            4
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 28.1096,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s10",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 32.699,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 33.2014,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 31.5341,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            5
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 36.6411,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s01",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 36.2206,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 36.8999,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 35.7161,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 47.6925,
+            "sustained_ms": 566.667,
+            "verdict": "fail"
+          },
+          "group": "s02",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 47.4296,
+              "sustained_ms": 870.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 46.5389,
+              "sustained_ms": 870.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 43.0708,
+              "sustained_ms": 700.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 62.1265,
+            "sustained_ms": 1300.0,
+            "verdict": "fail"
+          },
+          "group": "s03",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 65.5266,
+              "sustained_ms": 1480.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 64.5837,
+              "sustained_ms": 1510.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 61.2565,
+              "sustained_ms": 1500.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 43.5656,
+            "sustained_ms": 366.667,
+            "verdict": "fail"
+          },
+          "group": "s04",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 48.8575,
+              "sustained_ms": 830.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 49.8829,
+              "sustained_ms": 920.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 48.2715,
+              "sustained_ms": 910.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 21.3649,
+            "sustained_ms": 0.0,
+            "verdict": "pass"
+          },
+          "group": "s05",
+          "prediction": "pass",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 33.1483,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 31.6764,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 27.1153,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "reason": "unstable_start",
+            "verdict": "unknown"
+          },
+          "group": "s06",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 64.4017,
+              "sustained_ms": 1330.0,
+              "verdict": "fail"
+            },
+            "midpoint": {
+              "max_change_deg": 65.1745,
+              "sustained_ms": 1350.0,
+              "verdict": "fail"
+            },
+            "posterior": {
+              "max_change_deg": 64.3981,
+              "sustained_ms": 1360.0,
+              "verdict": "fail"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "fail"
+        },
+        {
+          "camera": {
+            "max_change_deg": 43.6155,
+            "sustained_ms": 133.333,
+            "verdict": "fail"
+          },
+          "group": "s07",
+          "prediction": "fail",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 33.8636,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 35.6737,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 36.402,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 25.3838,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s08",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 30.0642,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 30.1517,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 29.2294,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 34.319,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s09",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 34.9653,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 35.0103,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 32.9815,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "unknown"
+        },
+        {
+          "camera": {
+            "max_change_deg": 33.6263,
+            "sustained_ms": 0.0,
+            "verdict": "unknown"
+          },
+          "group": "s10",
+          "prediction": "unknown",
+          "reference": {
+            "anterior": {
+              "max_change_deg": 33.57,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "midpoint": {
+              "max_change_deg": 33.6787,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            },
+            "posterior": {
+              "max_change_deg": 31.4313,
+              "sustained_ms": 0.0,
+              "verdict": "unknown"
+            }
+          },
+          "trial": [
+            "incorrect",
+            6
+          ],
+          "truth": "unknown"
+        }
+      ]
+    }
+  }
+}

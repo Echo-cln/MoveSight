@@ -93,7 +93,7 @@ def extract_reference(out):
                 )
 
 
-def load_capture(path):
+def load_capture(path, *, mirror=False):
     clips = defaultdict(dict)
     with gzip.open(path, "rt", encoding="utf8") as stream:
         header = json.loads(next(stream))
@@ -107,7 +107,7 @@ def load_capture(path):
             "roi": list(ROI),
             "joints": list(JOINTS),
         }
-        if any(header.get(k) != v for k, v in expected.items()):
+        if any(header.get(k) != v for k, v in expected.items()) or header.get("horizontal_flip_corrected", False) != mirror:
             raise ValueError("Detector fixture does not match the acquisition protocol")
         for line in stream:
             key, i, t, pts = json.loads(line)

@@ -1,24 +1,15 @@
 """Within-repetition depth from vertical leg motion. Source-frame evidence and abstentions are explicit."""
 
+from itertools import pairwise
 from math import ceil, isfinite
 from statistics import median
-import itertools
 
 
-def vertical_depth(frame_ids, leg):
-    """A leg row contains normalized (x, y, visibility) for hip, knee, ankle; None marks a missing joint."""
-    n = len(frame_ids)
-    if (
-        n != len(leg)
-        or n < 9
-        or any(b <= a for a, b in itertools.pairwise(frame_ids))
-    ):
-        return {"value": None, "reason": "invalid_timeline"}
-    if any(b - a != 1 for a, b in itertools.pairwise(frame_ids)):
-        return {"value": None, "reason": "missing_source_frames"}
+def vertical_depth(frame_ids, leg, *, thigh_only=False):
+    """Use hip/knee or hip/knee/ankle rows of normalized (x, y, visibility), in source order."""
     projected = []
     for joints in leg:
-        if len(joints) != 3 or not all(
+        if len(joints) != (2 if thigh_only else 3) or not all(
             p is not None
             and len(p) == 3
             and all(isfinite(v) for v in p)
@@ -29,8 +20,21 @@ def vertical_depth(frame_ids, leg):
         ):
             projected.append(None)
             continue
-        hip, knee, ankle = (p[1] for p in joints)
-        projected.append((knee - hip, ankle - hip))
+        hip, knee = joints[0][1], joints[1][1]
+        elevation = -hip if thigh_only else joints[2][1] - hip
+        projected.append((knee - hip, elevation))
+    return vertical_excursion(frame_ids, projected, thigh_only=thigh_only)
+
+
+def vertical_excursion(
+    frame_ids, projected, *, thigh_only, min_thigh=0.02, min_span=0.05
+):
+    """Measure observations of (upright-positive thigh span, hip elevation) in a common vertical unit."""
+    n = len(frame_ids)
+    if n != len(projected) or n < 9 or any(b <= a for a, b in pairwise(frame_ids)):
+        return {"value": None, "reason": "invalid_timeline"}
+    if any(b - a != 1 for a, b in pairwise(frame_ids)):
+        return {"value": None, "reason": "missing_source_frames"}
     valid = sum(p is not None for p in projected)
     if valid < 0.75 * n:
         return {"value": None, "reason": "insufficient_leg_visibility", "valid": valid}
@@ -51,7 +55,13 @@ def vertical_depth(frame_ids, leg):
         top = rows[: max(3, ceil(len(rows) / 3))]
         upright.append((median(p[0] for p in top), median(p[1] for p in top)))
     thigh, span = (median(pair) for pair in zip(*upright, strict=True))
-    if thigh < 0.02 or span < 0.05 or abs(upright[0][1] - upright[1][1]) > 0.25 * span:
+    scale = thigh if thigh_only else span
+    if (
+        thigh < min_thigh
+        or (not thigh_only and span < min_span)
+        or abs(upright[0][1] - upright[1][1]) > 0.25 * scale
+        or (thigh_only and abs(upright[0][0] - upright[1][0]) > 0.25 * scale)
+    ):
         return {"value": None, "reason": "inconsistent_upright", "valid": valid}
     width = max(3, ceil(0.08 * n))
     windows = []
@@ -65,21 +75,26 @@ def vertical_depth(frame_ids, leg):
         return {"value": None, "reason": "missing_bottom", "valid": valid}
     bottom, left, thigh_bottom = min(windows)
     if (
-        min(end[1] - bottom for end in upright) < 0.05 * span
+        min(end[1] - bottom for end in upright) < 0.05 * scale
         or left + width / 2 < edge
         or left + width / 2 > n - edge
     ):
         return {"value": None, "reason": "incomplete_excursion", "valid": valid}
     relative_thigh = thigh_bottom / thigh
-    relative_stature = bottom / span
-    return {
-        "value": 0.5 * (relative_thigh + 2 * relative_stature - 1),
+    result = {
+        "value": relative_thigh,
         "reason": None,
         "valid": valid,
         "thigh_fraction": relative_thigh,
-        "hip_height_fraction": relative_stature,
         "bottom_frames": [int(frame_ids[left]), int(frame_ids[left + width - 1])],
     }
+    if not thigh_only:
+        relative_stature = bottom / span
+        result.update(
+            value=0.5 * (relative_thigh + 2 * relative_stature - 1),
+            hip_height_fraction=relative_stature,
+        )
+    return result
 
 
 def classify_depth(feature, low, high):

@@ -27,9 +27,10 @@ def segments():
         ]
 
 
-def capture(model_path, out):
+def capture(model_path, out, *, mirror=False):
     import mediapipe as mp
     import numpy as np
+    from PIL import Image
 
     if sha256(model_path) != MODEL_SHA:
         raise ValueError("Unexpected pose detector")
@@ -56,6 +57,7 @@ def capture(model_path, out):
                 "fields": FIELDS,
                 "segments": SEG_SHA,
                 "media": {name: row["sha256"] for name, row in clips.items()},
+                **({"horizontal_flip_corrected": True} if mirror else {}),
             }
         )
         for name, row in sorted(clips.items()):
@@ -71,7 +73,10 @@ def capture(model_path, out):
                     if img.size != IMAGE_SIZE or pts != round(i * 1000 / 30):
                         raise ValueError(f"Unexpected camera timeline at {key}/{i}")
                     # The fixed square contains the participant and stays clear of the assistant.
-                    rgb = np.ascontiguousarray(img.crop(ROI).resize((540, 540)))
+                    cropped = img.crop(ROI).resize((540, 540))
+                    if mirror:
+                        cropped = cropped.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                    rgb = np.ascontiguousarray(cropped)
                     result = model.detect_for_video(
                         mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), pts
                     )
@@ -79,15 +84,16 @@ def capture(model_path, out):
                         continue
                     points = []
                     if result.pose_landmarks and result.pose_world_landmarks:
-                        for j in JOINTS:
+                        # The flipped detector's left hip/knee/ankle corresponds to the original right.
+                        for j in ((24, 23, 26, 25, 28, 27) if mirror else JOINTS):
                             p, w = result.pose_landmarks[0][j], result.pose_world_landmarks[0][j]
                             coords = (
-                                (ROI[0] + 1080 * p.x) / 1920,
+                                (ROI[0] + 1080 * (1.0 - p.x if mirror else p.x)) / 1920,
                                 p.y,
                                 p.z * 1080 / 1920,
                                 p.visibility,
                                 p.presence,
-                                w.x,
+                                -w.x if mirror else w.x,
                                 w.y,
                                 w.z,
                             )
@@ -102,5 +108,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--mirror", action="store_true", help="Flip RGB before inference and restore original coordinates")
     args = parser.parse_args()
-    capture(args.model, args.out)
+    capture(args.model, args.out, mirror=args.mirror)
