@@ -1,0 +1,4 @@
+{
+  "scope": "Offline replay after both complete-camera research scores were known. Reuse all registered 001 side trials (reference-indeterminate) and all registered single-side trials from the two later panels. Use the public C engine's existing torso rule and unmodified experimental_shoulder_travel.json.",
+  "input": "Use already verified image-row/matrix assignments, original 30-Hz frame identity, each source square's own inferred width and measured keypoints. Missing calibration or image yields no pose and no interpolated landmark. Supply the previously registered detector-derived cycle boundaries/turn; they do not use anatomical torso reference labels. View side is resolved from calibration, not from error labels. Report the conservative research baseline and actual runtime side by side, false cues, and refused cases, separately by registered batch."
+}
