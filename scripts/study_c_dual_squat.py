@@ -51,8 +51,8 @@ def optical(path, seconds=30):
     return heights, signals
 
 
-def camera(path, person, seconds=30):
-    samples = np.full((seconds * 30, 6, 3), np.nan)
+def camera(path, person, seconds=30, *, joints=COCO):
+    samples = np.full((seconds * 30, len(joints), 3), np.nan)
     with path.open(encoding="utf8", newline="") as stream:
         for r in csv.DictReader(stream):
             if not r["frame"]:
@@ -65,8 +65,8 @@ def camera(path, person, seconds=30):
                 or not 0 <= n < len(samples)
             ):
                 raise ValueError("Front source participant or frame changed")
-            if key in COCO:
-                joint = COCO.index(key)
+            if key in joints:
+                joint = joints.index(key)
                 if np.isfinite(samples[n, joint]).any():
                     raise ValueError("Repeated keypoint")
                 samples[n, joint] = [float(r[k]) for k in ("x", "y", "confidence")]

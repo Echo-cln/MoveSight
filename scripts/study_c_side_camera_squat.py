@@ -89,7 +89,7 @@ def camera(path, person, seconds):
     return array
 
 
-def optical(path, seconds):
+def optical(path, seconds, *, extra_markers=()):
     lines = [s for s in path.read_text(encoding="utf8").splitlines() if s.strip()]
     if lines[2].split()[:2] != ["120", "120"] or lines[2].split()[4] != "m":
         raise ValueError("Unexpected optical rate or units")
@@ -117,6 +117,7 @@ def optical(path, seconds):
             "RANK",
             "LSHO",
             "RSHO",
+            *extra_markers,
         )
     }
 

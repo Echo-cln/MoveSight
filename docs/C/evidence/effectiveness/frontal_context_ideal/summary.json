@@ -1,0 +1,728 @@
+{
+  "context_capture_sha256": null,
+  "plan_sha256": "0d47043879e0e0b8b6818687fcdff0283aa534f27be2045f89084e9dfb85509d",
+  "rows_sha256": "3231a9cea5ade9d6aaccf779b43e64a6bb0d40c7999107cc3e9b15d7651a30a4",
+  "tables": {
+    "REHAB24_optical_projection": {
+      "original": {
+        "person_legs": {
+          "active_frames": 80,
+          "metrics": {
+            "all_repetitions": 98,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.5714285714285714,
+                "abstentions": 4,
+                "f1": 0.0,
+                "people": 1,
+                "precision": null,
+                "recall": 0.0,
+                "support": 7
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.9724770642201835,
+                "people": 6,
+                "precision": 0.9464285714285714,
+                "recall": 1.0,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "pass": 3,
+                "unknown": 4
+              },
+              "pass": {
+                "pass": 53
+              },
+              "unknown": {
+                "pass": 32,
+                "unknown": 6
+              }
+            },
+            "coverage": 0.9333333333333333,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 184.63333333333333,
+            "known_reference": 60,
+            "macro_f1": 0.48623853211009177,
+            "rejected_known": 4,
+            "subjects": 9,
+            "unknown_reference": 38,
+            "wrong_pass": 3
+          },
+          "same_side_frames": 0,
+          "sustained_same_side_reps": 0
+        },
+        "person_shoulders": {
+          "active_frames": 80,
+          "metrics": {
+            "all_repetitions": 98,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.0,
+                "people": 1,
+                "precision": null,
+                "recall": 0.0,
+                "support": 7
+              },
+              "pass": {
+                "abstention_rate": 0.0,
+                "abstentions": 0,
+                "f1": 0.9380530973451328,
+                "people": 6,
+                "precision": 0.8833333333333333,
+                "recall": 1.0,
+                "support": 53
+              }
+            },
+            "confusion": {
+              "fail": {
+                "pass": 7
+              },
+              "pass": {
+                "pass": 53
+              },
+              "unknown": {
+                "pass": 36,
+                "unknown": 2
+              }
+            },
+            "coverage": 1.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 184.63333333333333,
+            "known_reference": 60,
+            "macro_f1": 0.4690265486725664,
+            "rejected_known": 0,
+            "subjects": 9,
+            "unknown_reference": 38,
+            "wrong_pass": 7
+          },
+          "same_side_frames": 0,
+          "sustained_same_side_reps": 0
+        }
+      }
+    }
+  },
+  "training_counts": {
+    "person / REHAB24/1 / legs": {
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/1 / shoulders": {
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/2 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/2 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/3 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/3 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/4 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/4 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/5 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/5 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/6 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/6 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/7 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/7 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/8 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/8 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/9": {
+        "above_threshold": 2,
+        "frames": 857
+      }
+    },
+    "person / REHAB24/9 / legs": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      }
+    },
+    "person / REHAB24/9 / shoulders": {
+      "REHAB24/1": {
+        "above_threshold": 0,
+        "frames": 1942
+      },
+      "REHAB24/2": {
+        "above_threshold": 0,
+        "frames": 812
+      },
+      "REHAB24/3": {
+        "above_threshold": 0,
+        "frames": 1130
+      },
+      "REHAB24/4": {
+        "above_threshold": 0,
+        "frames": 892
+      },
+      "REHAB24/5": {
+        "above_threshold": 0,
+        "frames": 934
+      },
+      "REHAB24/6": {
+        "above_threshold": 0,
+        "frames": 932
+      },
+      "REHAB24/7": {
+        "above_threshold": 0,
+        "frames": 1104
+      },
+      "REHAB24/8": {
+        "above_threshold": 84,
+        "frames": 1222
+      }
+    }
+  }
+}

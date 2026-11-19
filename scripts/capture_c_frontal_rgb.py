@@ -11,6 +11,7 @@ from study_c_side_pushups import MODEL_SHA, ROOT, decoded_frames, pose_output, s
 ROI = (300, 0, 1380, 1080)
 IMAGE_SIZE = (1920, 1080)
 JOINTS = (23, 24, 25, 26, 27, 28)
+CONTEXT_JOINTS = (11, 12, 29, 30, 31, 32)
 SEGMENTS = ROOT / "data/public/rehab24/Segmentation.csv"
 SEG_SHA = "72c70bc7e56eafb132452a850f7a56d21c3cb4a602bab1e98370f9b606567100"
 FIELDS = ("x", "y", "z", "visibility", "presence", "world_x", "world_y", "world_z")
@@ -27,7 +28,7 @@ def segments():
         ]
 
 
-def capture(model_path, out, *, mirror=False):
+def capture(model_path, out, *, mirror=False, with_context=False):
     import mediapipe as mp
     import numpy as np
     from PIL import Image
@@ -41,6 +42,9 @@ def capture(model_path, out, *, mirror=False):
         running_mode=mp.tasks.vision.RunningMode.VIDEO,
         num_poses=1,
     )
+    joints = JOINTS + CONTEXT_JOINTS if with_context else JOINTS
+    # These MediaPipe pairs have an odd left index immediately before the right index.
+    source_joints = tuple(j + (1 if j % 2 else -1) for j in joints) if mirror else joints
     with pose_output(out) as stream:
 
         def emit(row):
@@ -53,7 +57,7 @@ def capture(model_path, out, *, mirror=False):
                 "mediapipe": mp.__version__,
                 "roi": ROI,
                 "size": IMAGE_SIZE,
-                "joints": JOINTS,
+                "joints": joints,
                 "fields": FIELDS,
                 "segments": SEG_SHA,
                 "media": {name: row["sha256"] for name, row in clips.items()},
@@ -84,8 +88,7 @@ def capture(model_path, out, *, mirror=False):
                         continue
                     points = []
                     if result.pose_landmarks and result.pose_world_landmarks:
-                        # The flipped detector's left hip/knee/ankle corresponds to the original right.
-                        for j in ((24, 23, 26, 25, 28, 27) if mirror else JOINTS):
+                        for j in source_joints:
                             p, w = result.pose_landmarks[0][j], result.pose_world_landmarks[0][j]
                             coords = (
                                 (ROI[0] + 1080 * (1.0 - p.x if mirror else p.x)) / 1920,

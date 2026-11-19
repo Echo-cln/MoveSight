@@ -18,8 +18,8 @@ def unit(vector):
     )
 
 
-def pelvis_gaps(pelvis, knees, ankles, up):
-    """Input in mm, ordered LASI, RASI, LPSI, RPSI. Return internal left minus right."""
+def pelvis_centres(pelvis, up):
+    """Estimate hip positions in mm from LASI, RASI, LPSI, RPSI markers."""
     front, rear = np.split(pelvis, 2, axis=1)
     center = front.mean(axis=1)
     across = front[:, 0] - front[:, 1]
@@ -41,10 +41,16 @@ def pelvis_gaps(pelvis, knees, ankles, up):
     for name, (ml, ap, si) in definitions.items():
         base = center + ap * anterior + si * superior
         hips[name] = np.stack((base + ml * lateral, base - ml * lateral), axis=1)
+    return hips, {"width_mm": round(width, 2), "depth_mm": round(depth, 2)}
+
+
+def pelvis_gaps(pelvis, knees, ankles, up):
+    """Return internal left minus right from each optical hip definition."""
+    hips, dimensions = pelvis_centres(pelvis, up)
     signals = {
         k: knee_gap(np.concatenate((h, knees, ankles), axis=1)) for k, h in hips.items()
     }
-    return signals, {"width_mm": round(width, 2), "depth_mm": round(depth, 2)}
+    return signals, dimensions
 
 
 def signed_evidence(signal, first, hz, rules):
