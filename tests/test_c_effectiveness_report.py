@@ -187,6 +187,34 @@ class EffectivenessReportTests(unittest.TestCase):
             },
         )
 
+    def test_trunk_frame_candidate_separates_people_and_discloses_concentrated_gain(
+        self,
+    ):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        nested = json.loads((base / "fms_trunk_nested.json").read_bytes())["methods"]
+        for block in nested.values():
+            self.assertEqual(len(block["floor"]["rows"]), 132)
+            for person, fitted in block["floor"]["folds"].items():
+                self.assertNotIn(person, fitted["trained_people"])
+            self.assertEqual(len({r["person"] for r in block["fms"]["rows"]}), 8)
+        original = nested["three_classes"]["floor"]
+        gained = [
+            r["person"]
+            for r in original["rows"]
+            if r["reference"] == r["supplement"] == "fail" and r["original"] != "fail"
+        ]
+        self.assertEqual(gained, ["mendeley/21"] * 4)
+        self.assertLess(
+            original["without_021"]["supplement"]["macro_f1"],
+            original["without_021"]["original"]["macro_f1"],
+        )
+        self.assertEqual(
+            nested["three_classes"]["fms"]["metrics"]["frame_model"]["confusion"][
+                "pass"
+            ],
+            {"pass": 1, "fail": 3},
+        )
+
     def test_continuous_calibration_excludes_the_person_and_retains_every_reference(
         self,
     ):

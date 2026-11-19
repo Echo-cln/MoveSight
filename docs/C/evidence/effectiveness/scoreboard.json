@@ -706,6 +706,700 @@
       "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",
       "source": "external_floor_hips.json"
     },
+    "pushup_trunk_nested_frame_supplement": {
+      "methods": {
+        "binary": {
+          "floor": {
+            "frame_model": {
+              "classes": {
+                "fail": {
+                  "f1": 0.6206896551724138,
+                  "fn_including_abstention": 18,
+                  "fp": 4,
+                  "n": 36,
+                  "precision": 0.8181818181818182,
+                  "recall": 0.5,
+                  "tp": 18,
+                  "unknown": 3
+                },
+                "pass": {
+                  "f1": 0.8173913043478261,
+                  "fn_including_abstention": 6,
+                  "fp": 15,
+                  "n": 53,
+                  "precision": 0.7580645161290323,
+                  "recall": 0.8867924528301887,
+                  "tp": 47,
+                  "unknown": 2
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 18,
+                  "pass": 15,
+                  "unknown": 3
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 47,
+                  "unknown": 2
+                },
+                "unknown": {
+                  "fail": 11,
+                  "pass": 30,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9438202247191011,
+              "known": 89,
+              "macro_f1": 0.71904047976012
+            },
+            "original": {
+              "classes": {
+                "fail": {
+                  "f1": 0.75,
+                  "fn_including_abstention": 12,
+                  "fp": 4,
+                  "n": 36,
+                  "precision": 0.8571428571428571,
+                  "recall": 0.6666666666666666,
+                  "tp": 24,
+                  "unknown": 7
+                },
+                "pass": {
+                  "f1": 0.9056603773584906,
+                  "fn_including_abstention": 5,
+                  "fp": 5,
+                  "n": 53,
+                  "precision": 0.9056603773584906,
+                  "recall": 0.9056603773584906,
+                  "tp": 48,
+                  "unknown": 1
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 24,
+                  "pass": 5,
+                  "unknown": 7
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 48,
+                  "unknown": 1
+                },
+                "unknown": {
+                  "fail": 8,
+                  "pass": 29,
+                  "unknown": 6
+                }
+              },
+              "coverage": 0.9101123595505618,
+              "known": 89,
+              "macro_f1": 0.8278301886792453
+            },
+            "supplement": {
+              "classes": {
+                "fail": {
+                  "f1": 0.75,
+                  "fn_including_abstention": 12,
+                  "fp": 4,
+                  "n": 36,
+                  "precision": 0.8571428571428571,
+                  "recall": 0.6666666666666666,
+                  "tp": 24,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.875,
+                  "fn_including_abstention": 4,
+                  "fp": 10,
+                  "n": 53,
+                  "precision": 0.8305084745762712,
+                  "recall": 0.9245283018867925,
+                  "tp": 49,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 24,
+                  "pass": 10,
+                  "unknown": 2
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 49
+                },
+                "unknown": {
+                  "fail": 8,
+                  "pass": 33,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9775280898876404,
+              "known": 89,
+              "macro_f1": 0.8125
+            }
+          },
+          "floor_without_021": {
+            "frame_model": {
+              "classes": {
+                "fail": {
+                  "f1": 0.6818181818181818,
+                  "fn_including_abstention": 10,
+                  "fp": 4,
+                  "n": 25,
+                  "precision": 0.7894736842105263,
+                  "recall": 0.6,
+                  "tp": 15,
+                  "unknown": 3
+                },
+                "pass": {
+                  "f1": 0.8785046728971962,
+                  "fn_including_abstention": 6,
+                  "fp": 7,
+                  "n": 53,
+                  "precision": 0.8703703703703703,
+                  "recall": 0.8867924528301887,
+                  "tp": 47,
+                  "unknown": 2
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 15,
+                  "pass": 7,
+                  "unknown": 3
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 47,
+                  "unknown": 2
+                },
+                "unknown": {
+                  "fail": 11,
+                  "pass": 30,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9358974358974359,
+              "known": 78,
+              "macro_f1": 0.780161427357689
+            },
+            "original": {
+              "classes": {
+                "fail": {
+                  "f1": 0.7916666666666666,
+                  "fn_including_abstention": 6,
+                  "fp": 4,
+                  "n": 25,
+                  "precision": 0.8260869565217391,
+                  "recall": 0.76,
+                  "tp": 19,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.9142857142857143,
+                  "fn_including_abstention": 5,
+                  "fp": 4,
+                  "n": 53,
+                  "precision": 0.9230769230769231,
+                  "recall": 0.9056603773584906,
+                  "tp": 48,
+                  "unknown": 1
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 19,
+                  "pass": 4,
+                  "unknown": 2
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 48,
+                  "unknown": 1
+                },
+                "unknown": {
+                  "fail": 8,
+                  "pass": 29,
+                  "unknown": 6
+                }
+              },
+              "coverage": 0.9615384615384616,
+              "known": 78,
+              "macro_f1": 0.8529761904761904
+            },
+            "supplement": {
+              "classes": {
+                "fail": {
+                  "f1": 0.7916666666666666,
+                  "fn_including_abstention": 6,
+                  "fp": 4,
+                  "n": 25,
+                  "precision": 0.8260869565217391,
+                  "recall": 0.76,
+                  "tp": 19,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.9245283018867925,
+                  "fn_including_abstention": 4,
+                  "fp": 4,
+                  "n": 53,
+                  "precision": 0.9245283018867925,
+                  "recall": 0.9245283018867925,
+                  "tp": 49,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 19,
+                  "pass": 4,
+                  "unknown": 2
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 49
+                },
+                "unknown": {
+                  "fail": 8,
+                  "pass": 33,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9743589743589743,
+              "known": 78,
+              "macro_f1": 0.8580974842767295
+            }
+          },
+          "fms": {
+            "frame_model": {
+              "classes": {
+                "fail": {
+                  "f1": 0.6666666666666666,
+                  "fn_including_abstention": 2,
+                  "fp": 0,
+                  "n": 4,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "tp": 2,
+                  "unknown": 0
+                },
+                "pass": {
+                  "f1": 0.8,
+                  "fn_including_abstention": 0,
+                  "fp": 2,
+                  "n": 4,
+                  "precision": 0.6666666666666666,
+                  "recall": 1.0,
+                  "tp": 4,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 2,
+                  "pass": 2
+                },
+                "pass": {
+                  "pass": 4
+                },
+                "unknown": {}
+              },
+              "coverage": 1.0,
+              "known": 8,
+              "macro_f1": 0.7333333333333334
+            },
+            "geometry": {
+              "classes": {
+                "fail": {
+                  "f1": 0.0,
+                  "fn_including_abstention": 4,
+                  "fp": 0,
+                  "n": 4,
+                  "precision": null,
+                  "recall": 0.0,
+                  "tp": 0,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.8,
+                  "fn_including_abstention": 0,
+                  "fp": 2,
+                  "n": 4,
+                  "precision": 0.6666666666666666,
+                  "recall": 1.0,
+                  "tp": 4,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "pass": 2,
+                  "unknown": 2
+                },
+                "pass": {
+                  "pass": 4
+                },
+                "unknown": {}
+              },
+              "coverage": 0.75,
+              "known": 8,
+              "macro_f1": 0.4
+            }
+          }
+        },
+        "three_classes": {
+          "floor": {
+            "frame_model": {
+              "classes": {
+                "fail": {
+                  "f1": 0.627906976744186,
+                  "fn_including_abstention": 9,
+                  "fp": 23,
+                  "n": 36,
+                  "precision": 0.54,
+                  "recall": 0.75,
+                  "tp": 27,
+                  "unknown": 3
+                },
+                "pass": {
+                  "f1": 0.6436781609195402,
+                  "fn_including_abstention": 25,
+                  "fp": 6,
+                  "n": 53,
+                  "precision": 0.8235294117647058,
+                  "recall": 0.5283018867924528,
+                  "tp": 28,
+                  "unknown": 2
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 27,
+                  "pass": 6,
+                  "unknown": 3
+                },
+                "pass": {
+                  "fail": 23,
+                  "pass": 28,
+                  "unknown": 2
+                },
+                "unknown": {
+                  "fail": 24,
+                  "pass": 17,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9438202247191011,
+              "known": 89,
+              "macro_f1": 0.6357925688318631
+            },
+            "original": {
+              "classes": {
+                "fail": {
+                  "f1": 0.75,
+                  "fn_including_abstention": 12,
+                  "fp": 4,
+                  "n": 36,
+                  "precision": 0.8571428571428571,
+                  "recall": 0.6666666666666666,
+                  "tp": 24,
+                  "unknown": 7
+                },
+                "pass": {
+                  "f1": 0.9056603773584906,
+                  "fn_including_abstention": 5,
+                  "fp": 5,
+                  "n": 53,
+                  "precision": 0.9056603773584906,
+                  "recall": 0.9056603773584906,
+                  "tp": 48,
+                  "unknown": 1
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 24,
+                  "pass": 5,
+                  "unknown": 7
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 48,
+                  "unknown": 1
+                },
+                "unknown": {
+                  "fail": 8,
+                  "pass": 29,
+                  "unknown": 6
+                }
+              },
+              "coverage": 0.9101123595505618,
+              "known": 89,
+              "macro_f1": 0.8278301886792453
+            },
+            "supplement": {
+              "classes": {
+                "fail": {
+                  "f1": 0.8115942028985508,
+                  "fn_including_abstention": 8,
+                  "fp": 5,
+                  "n": 36,
+                  "precision": 0.8484848484848485,
+                  "recall": 0.7777777777777778,
+                  "tp": 28,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.897196261682243,
+                  "fn_including_abstention": 5,
+                  "fp": 6,
+                  "n": 53,
+                  "precision": 0.8888888888888888,
+                  "recall": 0.9056603773584906,
+                  "tp": 48,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 28,
+                  "pass": 6,
+                  "unknown": 2
+                },
+                "pass": {
+                  "fail": 5,
+                  "pass": 48
+                },
+                "unknown": {
+                  "fail": 9,
+                  "pass": 32,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9775280898876404,
+              "known": 89,
+              "macro_f1": 0.8543952322903969
+            }
+          },
+          "floor_without_021": {
+            "frame_model": {
+              "classes": {
+                "fail": {
+                  "f1": 0.5454545454545454,
+                  "fn_including_abstention": 7,
+                  "fp": 23,
+                  "n": 25,
+                  "precision": 0.43902439024390244,
+                  "recall": 0.72,
+                  "tp": 18,
+                  "unknown": 3
+                },
+                "pass": {
+                  "f1": 0.6588235294117647,
+                  "fn_including_abstention": 25,
+                  "fp": 4,
+                  "n": 53,
+                  "precision": 0.875,
+                  "recall": 0.5283018867924528,
+                  "tp": 28,
+                  "unknown": 2
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 18,
+                  "pass": 4,
+                  "unknown": 3
+                },
+                "pass": {
+                  "fail": 23,
+                  "pass": 28,
+                  "unknown": 2
+                },
+                "unknown": {
+                  "fail": 24,
+                  "pass": 17,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9358974358974359,
+              "known": 78,
+              "macro_f1": 0.602139037433155
+            },
+            "original": {
+              "classes": {
+                "fail": {
+                  "f1": 0.7916666666666666,
+                  "fn_including_abstention": 6,
+                  "fp": 4,
+                  "n": 25,
+                  "precision": 0.8260869565217391,
+                  "recall": 0.76,
+                  "tp": 19,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.9142857142857143,
+                  "fn_including_abstention": 5,
+                  "fp": 4,
+                  "n": 53,
+                  "precision": 0.9230769230769231,
+                  "recall": 0.9056603773584906,
+                  "tp": 48,
+                  "unknown": 1
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 19,
+                  "pass": 4,
+                  "unknown": 2
+                },
+                "pass": {
+                  "fail": 4,
+                  "pass": 48,
+                  "unknown": 1
+                },
+                "unknown": {
+                  "fail": 8,
+                  "pass": 29,
+                  "unknown": 6
+                }
+              },
+              "coverage": 0.9615384615384616,
+              "known": 78,
+              "macro_f1": 0.8529761904761904
+            },
+            "supplement": {
+              "classes": {
+                "fail": {
+                  "f1": 0.7755102040816326,
+                  "fn_including_abstention": 6,
+                  "fp": 5,
+                  "n": 25,
+                  "precision": 0.7916666666666666,
+                  "recall": 0.76,
+                  "tp": 19,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.9142857142857143,
+                  "fn_including_abstention": 5,
+                  "fp": 4,
+                  "n": 53,
+                  "precision": 0.9230769230769231,
+                  "recall": 0.9056603773584906,
+                  "tp": 48,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 19,
+                  "pass": 4,
+                  "unknown": 2
+                },
+                "pass": {
+                  "fail": 5,
+                  "pass": 48
+                },
+                "unknown": {
+                  "fail": 9,
+                  "pass": 32,
+                  "unknown": 2
+                }
+              },
+              "coverage": 0.9743589743589743,
+              "known": 78,
+              "macro_f1": 0.8448979591836734
+            }
+          },
+          "fms": {
+            "frame_model": {
+              "classes": {
+                "fail": {
+                  "f1": 0.7272727272727273,
+                  "fn_including_abstention": 0,
+                  "fp": 3,
+                  "n": 4,
+                  "precision": 0.5714285714285714,
+                  "recall": 1.0,
+                  "tp": 4,
+                  "unknown": 0
+                },
+                "pass": {
+                  "f1": 0.4,
+                  "fn_including_abstention": 3,
+                  "fp": 0,
+                  "n": 4,
+                  "precision": 1.0,
+                  "recall": 0.25,
+                  "tp": 1,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "fail": 4
+                },
+                "pass": {
+                  "fail": 3,
+                  "pass": 1
+                },
+                "unknown": {}
+              },
+              "coverage": 1.0,
+              "known": 8,
+              "macro_f1": 0.5636363636363637
+            },
+            "geometry": {
+              "classes": {
+                "fail": {
+                  "f1": 0.0,
+                  "fn_including_abstention": 4,
+                  "fp": 0,
+                  "n": 4,
+                  "precision": null,
+                  "recall": 0.0,
+                  "tp": 0,
+                  "unknown": 2
+                },
+                "pass": {
+                  "f1": 0.8,
+                  "fn_including_abstention": 0,
+                  "fp": 2,
+                  "n": 4,
+                  "precision": 0.6666666666666666,
+                  "recall": 1.0,
+                  "tp": 4,
+                  "unknown": 0
+                }
+              },
+              "confusion": {
+                "fail": {
+                  "pass": 2,
+                  "unknown": 2
+                },
+                "pass": {
+                  "pass": 4
+                },
+                "unknown": {}
+              },
+              "coverage": 0.75,
+              "known": 8,
+              "macro_f1": 0.4
+            }
+          }
+        }
+      },
+      "scope": "Mendeley only for all training and threshold selection. Extra held-person error detections all occur in participant 021. FMS still images separately test the frame model and are outside the complete-rep protocol.",
+      "source": "fms_trunk_nested.json"
+    },
     "squat_depth_expert_kinect_episodes": {
       "methods": {
         "cycle": {

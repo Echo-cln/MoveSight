@@ -120,6 +120,7 @@ def build(base=BASE):
     external_hips = read(e / "external_floor_hips.json")
     timed_fms = read(e / "fms_timed_depth.json")
     trunk_fms = read(e / "fms_trunk_frames.json")
+    frame_transfer = read(e / "fms_trunk_nested.json")
     posture = read(e / "fms_posture_features.json")
     optical_transfer = read(e / "vicon_angle_transfer.json")
     sym = read(e / "symmetry_fit.json")
@@ -347,6 +348,18 @@ def build(base=BASE):
                 "source": "fms_trunk_frames.json",
                 "scope": "Eight expert FMS images. All show anatomically side-on palm/toe support. A one-frame geometric trunk angle confronts a generic alignment grade. Direction, severity and whole-repetition motion are not labeled.",
                 "methods": trunk_fms["metrics"],
+            },
+            "pushup_trunk_nested_frame_supplement": {
+                "source": "fms_trunk_nested.json",
+                "scope": "Mendeley only for all training and threshold selection. Extra held-person error detections all occur in participant 021. FMS still images separately test the frame model and are outside the complete-rep protocol.",
+                "methods": {
+                    name: {
+                        "floor": result["floor"]["metrics"],
+                        "floor_without_021": result["floor"]["without_021"],
+                        "fms": result["fms"]["metrics"],
+                    }
+                    for name, result in frame_transfer["methods"].items()
+                },
             },
             "squat_depth_previous_unadjusted_height": previous_depth,
             "squat_depth_unseen_expert_keyframes": {
