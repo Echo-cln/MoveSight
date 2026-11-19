@@ -1,0 +1,19 @@
+{
+  "scope": "Prospective external frontal phone check on Capital 10, if the matching keypoints become available. The existing optical prefix was reviewed; the phone keypoints for this participant have not been seen. Original authorization covers new data only for four named FMS people. This plan itself performs no retrieval.",
+  "person": "10",
+  "action": "Squat",
+  "duration_seconds": 12,
+  "existing_source_bytes": 269079255,
+  "total_cap_bytes": 270000000,
+  "optional_phone_budget_bytes": 750000,
+  "source_record": "https://zenodo.org/records/19720803",
+  "existing_optical_sha256": "3e6435ce131abfff67ae1a1c5a0cdd7c7392068e884adbb25c326738fcf34efb",
+  "prior_model_code_commit": "2b7bf61dbca0c0ef7fc3d0c7ffbf810c7e66b6b6",
+  "source_members": [
+    "03_markerless_data/10/front/Squat.csv",
+    "03_markerless_data/10/side/Squat.csv"
+  ],
+  "matching": "Validate subject, source view and original frame/keypoint IDs at 30 Hz. Match each phone independently to the existing 120 Hz optical squat using only the vertical pelvis-to-ankles cycle, the previously registered gross-motion alignment and its acceptance diagnostics. Score every match in its native intervals. Account for all six pre-existing optical cycles (including cut boundaries, mismatches, 2 abnormal, 1 normal and 3 reference-unknown); an unavailable clock cannot produce a paired score. Check sagittal cross-camera observations on aligned windows separately, under separated and unseparated leg visibility. No tuning to right knee, signal phase, or class.",
+  "primary": "Apply the temporal final-rep image estimator of c_pelvis_temporal_symmetry.json trained only on all previously used REHAB24 camera trials, excluding all Capital. Compare with the training on all earlier REHAB24 and Capital phone trials (02,04,08), still excluding 10. Report the static sensitivities too. Reuse frozen 8/15 degree and 100 ms gates, original preprocessing and training code. Report macro-F1 incl abstention, both error types, wrong passes and per-rep signed same-side timing, plus original three-anchor truth and Bell/Harrington combined truth. Do not promote based on the older 0.922. The earliest subject-10 optically confirmed normal comes after both known positive cycles; no retroactive personal calibration.",
+  "limits": "This is a deliberately enriched, independent-camera examination of a previously identified optical-positive subject. If transfer is separately approved, restrict it to these two keypoint prefixes, use local optical and archive directory bytes, enforce both budgets before every range, and log source byte ranges and hashes. No photographs, raw videos or other participants."
+}

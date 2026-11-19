@@ -5,6 +5,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -22,6 +23,20 @@ EVIDENCE = ROOT / "docs/C/evidence/effectiveness"
 
 
 class ContralateralSquatEvidence(unittest.TestCase):
+    def test_unpaired_phone_retains_every_optical_cycle(self):
+        from confirm_c_capital10_phone_knees import evaluate_view
+
+        with patch(
+            "confirm_c_capital10_phone_knees.view_clock",
+            return_value=({"accepted": False}, []),
+        ):
+            result = evaluate_view(
+                "10", "side", None, {}, None, [{}] * 6, {}, load_config(RULES).rules
+            )
+        self.assertEqual(result["matched"], [])
+        self.assertEqual(result["unmatched_frozen_optical_cycles"], list(range(6)))
+        self.assertIsNone(result["tables"]["anatomical"]["all_legs"]["macro_f1"])
+
     def test_both_profile_legs_require_distinct_valid_segments(self):
         left = np.array([[10, 0], [10, 20], [30, 20]], float)
         right = left + [0.5, 0]
