@@ -403,6 +403,8 @@ def build(base=BASE):
         raise ValueError("Prospective external phone score does not rebuild")
     camera_donors = read(e / "capital_camera_donor_transfer.json")
     floor_donors = read(e / "floor_evidence_frame_transfer.json")
+    leg_pairs = read(e / "paired_leg_training.json")
+    floor_cycle = read(e / "floor_cycle_direction.json")
     remaining = read(e / "floor_remaining/results.json")
     remaining_scores = {}
     for item, label in (("range", "prior"), ("range", "forearm_held"), ("trunk", "held_18")):
@@ -423,6 +425,19 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "squat_symmetry_leg_pair_training": {
+                "source": "paired_leg_training.json",
+                "scope": "Train on genuine pairs alone or add within-repetition leg time offsets from other people. Both evaluations use only simultaneous real frontal camera frames.",
+                "panels": leg_pairs["tables"]["source"],
+            },
+            "floor_trunk_whole_cycle_direction": {
+                "source": "floor_cycle_direction.json",
+                "scope": "Same four floor panels. The nested new-cue cutoff used only other people's validation controls. Direct and supplementary scoring, sparse-frame timing, and a retrospective displacement-overlap diagnostic are provided in the source.",
+                "panels": {
+                    name: {method: scores[method] for method in ("fixed", "nested")}
+                    for name, scores in floor_cycle["panels"].items()
+                },
+            },
             "squat_symmetry_camera_donor_transfer": {
                 "source": "capital_camera_donor_transfer.json",
                 "scope": "Four Capital participants. Joint pixel corrections were fitted on other people only. Per-repetition alarms and anatomically signed frame hits are reported separately.",

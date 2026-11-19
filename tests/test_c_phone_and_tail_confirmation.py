@@ -21,14 +21,50 @@ from prepare_c_floor_tail_windows import EVIDENCE, INDEX, REVIEW, floor, windows
 from prepare_c_remaining_floor import remaining
 from study_c_capital_cross_ankle import project, triangulate
 from study_c_floor_arm_reach import CONFIG, decision, fallback, height
+from study_c_floor_cycle_direction import control_cutoff, cycle, proposal
 from study_c_floor_evidence_frame_transfer import supported_cue
 from study_c_floor_forearm_bound import segments, supplement, verdict
 from study_c_floor_tail_confirmation import locked_panel
+from study_c_paired_leg_training import paired
 from study_c_remaining_floor import panel as remaining_panel
 from study_c_two_positive_phone_transfer import fit_neighbors
 
 
 class PhoneAndTailEvidence(unittest.TestCase):
+    def test_cycle_extremes_require_contiguous_observations_and_both_edge_quartiles(
+        self,
+    ):
+        times = np.arange(10) * 50
+        centers = np.array([0, 1, 2, 4, 6, 7, 8, 9])
+        values = np.zeros((len(centers), 7))
+        values[:, 0] = [0.2, 0.2, 0.2, -1, 0, -0.3, -0.3, -0.3]
+        result = cycle(times, (centers, values))
+        self.assertEqual(result["extremes"]["sag"]["interval_ms"], [0, 100])
+        self.assertEqual(result["extremes"]["pike"]["offset"], -0.3)
+        self.assertEqual(result["extremes"]["pike"]["interval_ms"], [300, 400])
+        self.assertIsNone(cycle(times, (centers[3:], values[3:])))
+
+    def test_false_proposal_budget_counts_unobserved_controls_and_checks_sign(self):
+        t = {"extremes": {"sag": {"offset": 0.02}, "pike": {"offset": 0.01}}}
+        self.assertIsNone(proposal(("pike", 0.95), t, 0.5))
+        pool = [(("sag", 0.94), t)] + [(None, None)] * 19
+        self.assertEqual(control_cutoff(pool), (0.5, 1))
+        self.assertEqual(control_cutoff(pool[:-1]), (None, 0))
+
+    def test_training_leg_offsets_truncate_both_ends_and_preserve_missing_targets(self):
+        legs = np.arange(14.0).reshape(7, 2, 1)
+        angles = legs[:, :, 0].copy()
+        angles[3, 1] = np.nan
+        forward, targets = paired(legs, angles, 2)
+        np.testing.assert_array_equal(forward[:, 0, :], legs[:-2, 0, :])
+        np.testing.assert_array_equal(forward[:, 1, :], legs[2:, 1, :])
+        np.testing.assert_equal(targets, angles[:-2, 0] - angles[2:, 1])
+        backward, targets = paired(legs, angles, -2)
+        np.testing.assert_array_equal(backward[:, 0, :], legs[2:, 0, :])
+        np.testing.assert_array_equal(backward[:, 1, :], legs[:-2, 1, :])
+        np.testing.assert_equal(targets, angles[2:, 0] - angles[:-2, 1])
+        self.assertFalse(paired(legs, angles, 7)[1].size)
+
     def test_trunk_cue_needs_the_same_subtype_on_consecutive_native_frames(self):
         classes = ("pike", "sag", "straight")
         times = np.array([0, 50, 100, 150, 200, 250, 390])
