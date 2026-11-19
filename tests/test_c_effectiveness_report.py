@@ -22,6 +22,75 @@ from score_c_reread_predictions import evaluate
 
 
 class EffectivenessReportTests(unittest.TestCase):
+    def test_squat_screens_keep_the_same_cumulative_byte_budget_and_control_people(
+        self,
+    ):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        early = json.loads((base / "cached_parallel_depth.json").read_bytes())
+        with_control = [p["person"] for p in early["people"] if p["counts"].get("pass")]
+        self.assertEqual(with_control, ["02"])
+        first = json.loads((base / "capital_four.json").read_bytes())
+        later = json.loads((base / "capital_remaining.json").read_bytes())
+        self.assertEqual(
+            first["selected"] + later["selected"], ["09", "10", "11", "12", "13", "14"]
+        )
+        for key, record in first["range_ledger"].items():
+            self.assertEqual(later["range_ledger"][key], record)
+        self.assertLessEqual(later["used_bytes"], 4 * 1024 * 1024)
+        self.assertEqual(
+            later["used_bytes"], sum(r["bytes"] for r in later["range_ledger"].values())
+        )
+        trials = [
+            r
+            for cohort in (first, later)
+            for p in cohort["screening"].values()
+            for r in p["rows"]
+        ]
+        self.assertEqual(len(trials), 27)
+        self.assertTrue(all(r["depth"] == "fail" for r in trials))
+        self.assertTrue(all(r["symmetry"] != "fail" for r in trials))
+
+    def test_external_hip_supplement_preserves_frozen_queries_and_exposes_the_source_of_its_gain(
+        self,
+    ):
+        base = ROOT / "docs/C/evidence/effectiveness"
+        published = json.loads((base / "external_floor_hips.json").read_bytes())
+        flat = json.loads((base / "external_floor_flat.json").read_bytes())
+        grouped = json.loads((base / "floor_supplement.json").read_bytes())
+        prior = {
+            (r["clip"], r["first"], r["last"]): r
+            for r in grouped["rows"]
+            if r["cohort"] == "mendeley"
+        }
+        gained = []
+        for r, z in zip(published["rows"], flat["rows"], strict=True):
+            identity = (r["clip"], r["first"], r["last"])
+            old = prior.pop(identity)
+            self.assertEqual(
+                (old["group"], old["trunk"], old["trunk_final"]),
+                (r["group"], r["subtype"], r["original"]),
+            )
+            self.assertEqual(identity, (z["clip"], z["first"], z["last"]))
+            self.assertEqual(
+                (z["external"], z["p_error"]), (r["external"], r["p_error"])
+            )
+            expected = (
+                r["external"]
+                if r["guard_passed"] and r["original"] == "unknown"
+                else r["original"]
+            )
+            self.assertEqual(r["supplement"], expected)
+            if (
+                r["reference"] == "fail"
+                and r["supplement"] == "fail"
+                and r["original"] != "fail"
+            ):
+                gained.append(r["group"])
+        self.assertFalse(prior)
+        self.assertEqual(gained, ["mendeley/21"] * 5)
+        self.assertEqual(published["metrics"]["external"]["false_positive"], 29)
+        self.assertEqual(published["metrics"]["supplement"]["rejected_known"], 2)
+
     def test_rereading_the_same_ten_intervals_never_adds_participants_or_moves_predictions(
         self,
     ):

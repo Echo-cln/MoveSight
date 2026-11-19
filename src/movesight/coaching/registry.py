@@ -97,6 +97,11 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                 unknown_conditions=item.unknown_conditions+("incomplete phase or unsupported same-side arm travel",))
             thresholds.update(floor_supplement_log_odds_boundary=0., floor_evidence_gap_ms=100.,
                               minimum_shoulder_excursion_in_upper_arms=.05)
+        if key == "pushup_trunk_control" and config.rules.pushup_trunk_grouped_supplement:
+            item = replace(item, check_version="1.7.0",
+                metric_definition=item.metric_definition+" When the completed cycle is unresolved, compare same-side hip offset and hip rise relative to the shoulder in three observed phases.",
+                unknown_conditions=item.unknown_conditions+("insufficient phase observations or low trunk class probability",))
+            thresholds.update(trunk_class_min_probability=.5, floor_evidence_gap_ms=100.)
         if key == "squat_knee_alignment" and config.rules.squat_knee_reference is not None:
             ref = config.rules.squat_knee_reference
             version = "1.4.0" if ref.fail_fraction == DEFAULT_KNEE_FAIL_FRACTION else "1.5.0"

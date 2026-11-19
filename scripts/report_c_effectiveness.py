@@ -117,6 +117,7 @@ def build(base=BASE):
     depth = read(e / "thigh_transfer.json")["capital_phone"]
     torso = read(e / "knee_torso.json")["torso"]["ui_native_pitch"]
     scan_replay = read(e / "move4d_public_torso.json")
+    external_hips = read(e / "external_floor_hips.json")
     sym = read(e / "symmetry_fit.json")
     durations = {}
     for panel in ("reviewed", "confirmation"):
@@ -246,6 +247,34 @@ def build(base=BASE):
                 "Public torso scan metrics differ from the archived trials"
             )
         scan_blocks[block] = panel
+    external_rows = external_hips["rows"]
+    external_blocks = {}
+    for field in ("original", "external", "supplement"):
+        series = [
+            (
+                r["reference"],
+                r[field],
+                (r["time_ms"][1] - r["time_ms"][0]) / 1000,
+                r["group"],
+            )
+            for r in external_rows
+        ]
+        metric = summarize(series)
+        if metric != external_hips["metrics"][field]:
+            raise ValueError(
+                "External hip transfer differs from the published repetitions"
+            )
+        external_blocks[field] = {
+            **metric,
+            "person_resampled_metric": subject_interval(series),
+        }
+    if (
+        external_blocks["original"]["confusion"]
+        != items["pushup_trunk_control"]["confusion"]
+    ):
+        raise ValueError(
+            "The hip transfer and native study have different baseline rows"
+        )
     return {
         "target": TARGET,
         "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
@@ -254,11 +283,20 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "pushup_trunk_external_fallback": {
+                "source": "external_floor_hips.json",
+                "scope": "External fixed hip-only classifier on Lite landmarks, alone and on unresolved guarded queries only. Error detections gained are clustered in participant 021. Offline transfer, original labels and same 20 groups.",
+                "meets_numeric_target_in_this_panel": external_blocks["supplement"][
+                    "macro_f1"
+                ]
+                >= TARGET,
+                "blocks": external_blocks,
+            },
             "squat_torso_control_public_single_view": {
                 "source": "move4d_public_torso.json",
                 "scope": "Same-person anatomical scan versus a rendered single view. The first exploratory panel, the prospectively selected following panel and the two indeterminate first-person trials stay separate. No phone population estimate.",
                 "blocks": scan_blocks,
-            }
+            },
         },
     }
 

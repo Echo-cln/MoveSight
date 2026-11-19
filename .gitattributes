@@ -10,5 +10,10 @@ configs/c_rule_research_v2_plan.json -text
 configs/c_move4d_*.json -text
 configs/c_depth_cross_instrument.json -text
 configs/c_floor_knee_axis_plan.json -text
+configs/c_floor_external_hips.json -text
+configs/c_native_floor_and_cached_depth.json -text
+configs/c_capital_small_extension.json -text
+configs/c_capital_remaining_ranges.json -text
+configs/c_floor_landmark_depth.json -text
 # Preserve reviewer responses verbatim, including their terminal blank line.
 docs/C/evidence/v050/EXPERIMENT_AUDIT*.md -text whitespace=cr-at-eol,-blank-at-eof

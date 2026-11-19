@@ -23,6 +23,7 @@ from movesight.coaching._core.geometry import (
 from movesight.coaching._core.contracts.checks import CHECKS
 from .floor_motion import shoulder_travel
 from .floor_range import supplement as supplement_floor_range
+from .floor_trunk import supplement as supplement_floor_trunk
 from .personal_knee import evaluate as evaluate_personal_knee
 
 Sample = tuple[PoseFrame, MotionFrame]
@@ -582,6 +583,10 @@ def evaluate_checks(
                 and settings.experimental_rules_enabled and settings.pushup_range_grouped_supplement
                 and result.verdict == "unknown"):
             result = supplement_floor_range(result, samples, rep, settings, _observe)
+        if (check_id == "pushup_trunk_control" and final and context.exercise_id == "pushup"
+                and settings.experimental_rules_enabled and settings.pushup_trunk_grouped_supplement
+                and result.verdict == "unknown"):
+            result = supplement_floor_trunk(result, samples, rep, settings, _observe)
         if (check_id == "squat_symmetry" and settings.squat_symmetry_mode == "bilateral_shortening"
                 and result.verdict != "unknown"):
             angle_settings = replace(settings, squat_symmetry_mode="projected_knee_angles")

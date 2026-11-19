@@ -215,9 +215,7 @@ class ReferenceProfileTests(unittest.TestCase):
 
 
 class FloorSupplementTests(unittest.TestCase):
-    def test_wrist_limited_shallow_still_requires_three_phases_and_supported_movement(
-        self,
-    ):
+    def floor_case(self, profile):
         import sys
 
         sys.path.insert(0, str(ROOT / "scripts"))
@@ -232,7 +230,7 @@ class FloorSupplementTests(unittest.TestCase):
             rep_inputs,
         )
 
-        cfg = load_config(ROOT / "configs/experimental_grouped_floor_range.json")
+        cfg = load_config(ROOT / "configs" / profile)
         labels, sources = locked_inputs(LABELS, SOURCES)
         key = "b0cb41b2"
         clip = labels[key]
@@ -250,6 +248,50 @@ class FloorSupplementTests(unittest.TestCase):
             "offline",
         )
         _, pairs, closed = rep_inputs(frame, clip, r["first"], r["last"], ctx, cfg, 1)
+        return cfg, ctx, pairs, closed, evaluate_checks
+
+    def test_trunk_supplement_requires_a_complete_observed_motion_from_the_same_rep(
+        self,
+    ):
+        cfg, ctx, pairs, closed, assess = self.floor_case(
+            "experimental_grouped_floor_trunk.json"
+        )
+
+        def trunk(frames, event=closed, rules=cfg.rules, final=True):
+            return assess(frames, event, ctx, rules, final=final)[1]
+
+        check = trunk(pairs)
+        self.assertEqual(check.reason_code, "EXPERIMENTAL_GROUPED_FLOOR_TRUNK")
+        self.assertEqual(
+            definitions(cfg)["pushup_trunk_control"].check_version, "1.7.0"
+        )
+        self.assertEqual(
+            (check.start_ms, check.end_ms), (closed.start_ms, closed.end_ms)
+        )
+        self.assertEqual(
+            trunk(
+                pairs, rules=replace(cfg.rules, pushup_trunk_grouped_supplement=False)
+            ).verdict,
+            "unknown",
+        )
+        self.assertEqual(trunk(pairs, final=False).verdict, "unknown")
+        self.assertEqual(
+            trunk(pairs, event=replace(closed, status="aborted")).verdict, "unknown"
+        )
+        self.assertEqual(trunk(pairs[:4] + pairs[12:]).verdict, "unknown")
+        self.assertEqual(
+            trunk(
+                [(p, replace(m, active_rep_id="different")) for p, m in pairs]
+            ).verdict,
+            "unknown",
+        )
+
+    def test_wrist_limited_shallow_still_requires_three_phases_and_supported_movement(
+        self,
+    ):
+        cfg, ctx, pairs, closed, evaluate_checks = self.floor_case(
+            "experimental_grouped_floor_range.json"
+        )
 
         def arm(samples, event=closed, final=True):
             return evaluate_checks(samples, event, ctx, cfg.rules, final=final)[0]

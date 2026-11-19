@@ -1,0 +1,2295 @@
+{
+  "cohorts": {
+    "mendeley": {
+      "classes": {
+        "fail": {
+          "f1": 0.7692307692307693,
+          "fn_including_abstention": 11,
+          "fp": 4,
+          "n": 36,
+          "precision": 0.8620689655172413,
+          "recall": 0.6944444444444444,
+          "tp": 25,
+          "unknown": 8
+        },
+        "pass": {
+          "f1": 0.9333333333333333,
+          "fn_including_abstention": 4,
+          "fp": 3,
+          "n": 53,
+          "precision": 0.9423076923076923,
+          "recall": 0.9245283018867925,
+          "tp": 49,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 25,
+          "pass": 3,
+          "unknown": 8
+        },
+        "pass": {
+          "fail": 4,
+          "pass": 49
+        },
+        "unknown": {
+          "fail": 8,
+          "pass": 29,
+          "unknown": 6
+        }
+      },
+      "coverage": 0.9101123595505618,
+      "known": 89,
+      "macro_f1": 0.8512820512820514
+    },
+    "mmfit": {
+      "classes": {
+        "fail": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": null,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0,
+          "unknown": 0
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {},
+        "unknown": {
+          "fail": 4,
+          "pass": 1,
+          "unknown": 1
+        }
+      },
+      "coverage": null,
+      "known": 0,
+      "macro_f1": null
+    }
+  },
+  "config": "1e23e9be2144e6c9d1b18605a800f9c6e47c63d79bcc7bba9495c1c34afcbff0",
+  "repetitions": [
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2b6840fb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1733,
+        1868
+      ],
+      "first": 26,
+      "group": "mendeley/2",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2b6840fb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4467,
+        4601
+      ],
+      "first": 67,
+      "group": "mendeley/2",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "e6293755",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2467,
+        2668
+      ],
+      "first": 6,
+      "group": "mendeley/2",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "e6293755",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        3733,
+        3934
+      ],
+      "first": 53,
+      "group": "mendeley/2",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "720e33ad",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4067,
+        4201
+      ],
+      "first": 57,
+      "group": "mendeley/1",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "720e33ad",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5267,
+        5401
+      ],
+      "first": 79,
+      "group": "mendeley/1",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "401ae46a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        867,
+        1001
+      ],
+      "first": 13,
+      "group": "mendeley/1",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "401ae46a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2867,
+        3001
+      ],
+      "first": 43,
+      "group": "mendeley/1",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "853a68fb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2800,
+        3001
+      ],
+      "first": 31,
+      "group": "mendeley/4",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "853a68fb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5133,
+        5334
+      ],
+      "first": 68,
+      "group": "mendeley/4",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "9d38a6e2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1467,
+        3533
+      ],
+      "first": 22,
+      "group": "mendeley/5",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "9d38a6e2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        3867,
+        4001
+      ],
+      "first": 55,
+      "group": "mendeley/5",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "b0cb41b2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        267,
+        1867
+      ],
+      "first": 4,
+      "group": "mendeley/5",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "b0cb41b2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2000,
+        3467
+      ],
+      "first": 30,
+      "group": "mendeley/5",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0d7d490b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        467,
+        601
+      ],
+      "first": 7,
+      "group": "mendeley/6",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0d7d490b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1867,
+        2001
+      ],
+      "first": 28,
+      "group": "mendeley/6",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "9b0fc853",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1267,
+        1401
+      ],
+      "first": 19,
+      "group": "mendeley/6",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "9b0fc853",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        3267,
+        3401
+      ],
+      "first": 49,
+      "group": "mendeley/6",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a4d4c4e3",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        933,
+        2867
+      ],
+      "first": 14,
+      "group": "mendeley/7",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a4d4c4e3",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2933,
+        4733
+      ],
+      "first": 44,
+      "group": "mendeley/7",
+      "panel": "development",
+      "public_final": "unknown",
+      "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "ccb1a329",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        467,
+        1800
+      ],
+      "first": 7,
+      "group": "mendeley/7",
+      "panel": "development",
+      "public_final": "unknown",
+      "reason": "NO_PERSON",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "ccb1a329",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1867,
+        2933
+      ],
+      "first": 28,
+      "group": "mendeley/7",
+      "panel": "development",
+      "public_final": "unknown",
+      "reason": "LOW_VISIBILITY",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "b833002d",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        67,
+        201
+      ],
+      "first": 1,
+      "group": "mendeley/9",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "b833002d",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1800,
+        1934
+      ],
+      "first": 25,
+      "group": "mendeley/9",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "9df45723",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        333,
+        468
+      ],
+      "first": 5,
+      "group": "mendeley/9",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "9df45723",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2333,
+        2468
+      ],
+      "first": 35,
+      "group": "mendeley/9",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "0bbf9421",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1133,
+        3133
+      ],
+      "first": 17,
+      "group": "mendeley/8",
+      "panel": "development",
+      "public_final": "unknown",
+      "reason": "OBSERVATION_WINDOW_UNOBSERVED",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0bbf9421",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        3267,
+        3401
+      ],
+      "first": 49,
+      "group": "mendeley/8",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "78a7039b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        600,
+        2733
+      ],
+      "first": 9,
+      "group": "mendeley/8",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "78a7039b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2800,
+        2934
+      ],
+      "first": 42,
+      "group": "mendeley/8",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "06612c4b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1200,
+        1401
+      ],
+      "first": 17,
+      "group": "mendeley/10",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "06612c4b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        3667,
+        3868
+      ],
+      "first": 54,
+      "group": "mendeley/10",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "f3afceee",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        67,
+        201
+      ],
+      "first": 1,
+      "group": "mendeley/10",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "f3afceee",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1867,
+        3333
+      ],
+      "first": 28,
+      "group": "mendeley/10",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "40a87958",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        933,
+        2333
+      ],
+      "first": 14,
+      "group": "mendeley/11",
+      "panel": "development",
+      "public_final": "unknown",
+      "reason": "NO_PERSON",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "40a87958",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2333,
+        3533
+      ],
+      "first": 35,
+      "group": "mendeley/11",
+      "panel": "development",
+      "public_final": "unknown",
+      "reason": "NO_PERSON",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "71a66f52",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1067,
+        4933
+      ],
+      "first": 16,
+      "group": "mendeley/11",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "71a66f52",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5133,
+        7733
+      ],
+      "first": 77,
+      "group": "mendeley/11",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "235bcdc2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        133,
+        268
+      ],
+      "first": 1,
+      "group": "mendeley/12",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "235bcdc2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1933,
+        2068
+      ],
+      "first": 29,
+      "group": "mendeley/12",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "27e73071",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        67,
+        201
+      ],
+      "first": 1,
+      "group": "mendeley/12",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "27e73071",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1467,
+        1601
+      ],
+      "first": 22,
+      "group": "mendeley/12",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "49b26c46",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1200,
+        1334
+      ],
+      "first": 18,
+      "group": "mendeley/10",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "49b26c46",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4000,
+        6133
+      ],
+      "first": 60,
+      "group": "mendeley/10",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "1eee1667",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1733,
+        1868
+      ],
+      "first": 26,
+      "group": "mendeley/15",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "1eee1667",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4200,
+        4334
+      ],
+      "first": 62,
+      "group": "mendeley/15",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "986dfac8",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        800,
+        3600
+      ],
+      "first": 12,
+      "group": "mendeley/15",
+      "panel": "development",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "986dfac8",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4067,
+        4201
+      ],
+      "first": 57,
+      "group": "mendeley/15",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "3aaf9c1c",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        133,
+        268
+      ],
+      "first": 1,
+      "group": "mendeley/14",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "3aaf9c1c",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1200,
+        1334
+      ],
+      "first": 18,
+      "group": "mendeley/14",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "9ead346e",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        533,
+        668
+      ],
+      "first": 8,
+      "group": "mendeley/14",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "9ead346e",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1933,
+        2068
+      ],
+      "first": 29,
+      "group": "mendeley/14",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "5b0ab909",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        600,
+        734
+      ],
+      "first": 8,
+      "group": "mendeley/17",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "5b0ab909",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1933,
+        2068
+      ],
+      "first": 29,
+      "group": "mendeley/17",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "dae62fcb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        67,
+        201
+      ],
+      "first": 0,
+      "group": "mendeley/17",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "dae62fcb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1133,
+        1268
+      ],
+      "first": 17,
+      "group": "mendeley/17",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "ca7fc91b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        67,
+        201
+      ],
+      "first": 1,
+      "group": "mendeley/16",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "ca7fc91b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1200,
+        1334
+      ],
+      "first": 18,
+      "group": "mendeley/16",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "954fc414",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        333,
+        468
+      ],
+      "first": 1,
+      "group": "mendeley/16",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "954fc414",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1733,
+        1868
+      ],
+      "first": 26,
+      "group": "mendeley/16",
+      "panel": "development",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "0f9ccd56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1000,
+        2267
+      ],
+      "first": 15,
+      "group": "mendeley/22",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0f9ccd56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2333,
+        2468
+      ],
+      "first": 34,
+      "group": "mendeley/22",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "15aaf44a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        533,
+        1600
+      ],
+      "first": 8,
+      "group": "mendeley/24",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "15aaf44a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1600,
+        2600
+      ],
+      "first": 24,
+      "group": "mendeley/24",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "21c5f083",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        267,
+        1267
+      ],
+      "first": 4,
+      "group": "mendeley/21",
+      "panel": "transfer",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "21c5f083",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1267,
+        2200
+      ],
+      "first": 19,
+      "group": "mendeley/21",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2d141409",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        133,
+        268
+      ],
+      "first": 2,
+      "group": "mendeley/22",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2d141409",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1133,
+        1268
+      ],
+      "first": 17,
+      "group": "mendeley/22",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "804fdf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        533,
+        668
+      ],
+      "first": 8,
+      "group": "mendeley/18",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "804fdf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2267,
+        2401
+      ],
+      "first": 34,
+      "group": "mendeley/18",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a450c190",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        467,
+        1533
+      ],
+      "first": 7,
+      "group": "mendeley/21",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a450c190",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1533,
+        2400
+      ],
+      "first": 23,
+      "group": "mendeley/21",
+      "panel": "transfer",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "c27059c7",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        333,
+        1933
+      ],
+      "first": 5,
+      "group": "mendeley/24",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "c27059c7",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1933,
+        2068
+      ],
+      "first": 29,
+      "group": "mendeley/24",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "d0761757",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        533,
+        668
+      ],
+      "first": 8,
+      "group": "mendeley/18",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "d0761757",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2533,
+        2668
+      ],
+      "first": 38,
+      "group": "mendeley/18",
+      "panel": "transfer",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "d79cdc9a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        67,
+        201
+      ],
+      "first": 1,
+      "group": "mendeley/23",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "d79cdc9a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        1533,
+        1668
+      ],
+      "first": 23,
+      "group": "mendeley/23",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "e221cf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        933,
+        1068
+      ],
+      "first": 14,
+      "group": "mendeley/23",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "e221cf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        2600,
+        2734
+      ],
+      "first": 39,
+      "group": "mendeley/23",
+      "panel": "transfer",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0f9ccd56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11800,
+        11934
+      ],
+      "first": 177,
+      "group": "mendeley/22",
+      "panel": "later",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "15aaf44a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11467,
+        11601
+      ],
+      "first": 172,
+      "group": "mendeley/24",
+      "panel": "later",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "21c5f083",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11667,
+        12600
+      ],
+      "first": 175,
+      "group": "mendeley/21",
+      "panel": "later",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2d141409",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11533,
+        11668
+      ],
+      "first": 173,
+      "group": "mendeley/22",
+      "panel": "later",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "804fdf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11467,
+        13267
+      ],
+      "first": 172,
+      "group": "mendeley/18",
+      "panel": "later",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a450c190",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11533,
+        12533
+      ],
+      "first": 173,
+      "group": "mendeley/21",
+      "panel": "later",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "c27059c7",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11267,
+        11401
+      ],
+      "first": 169,
+      "group": "mendeley/24",
+      "panel": "later",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "d0761757",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        12000,
+        12134
+      ],
+      "first": 169,
+      "group": "mendeley/18",
+      "panel": "later",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "e221cf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        12000,
+        12134
+      ],
+      "first": 180,
+      "group": "mendeley/23",
+      "panel": "later",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0f9ccd56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5000,
+        5134
+      ],
+      "first": 70,
+      "group": "mendeley/22",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0f9ccd56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5800,
+        5934
+      ],
+      "first": 87,
+      "group": "mendeley/22",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "15aaf44a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5067,
+        5201
+      ],
+      "first": 76,
+      "group": "mendeley/24",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "15aaf44a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        6600,
+        6734
+      ],
+      "first": 99,
+      "group": "mendeley/24",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "21c5f083",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4867,
+        5800
+      ],
+      "first": 73,
+      "group": "mendeley/21",
+      "panel": "middle",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "21c5f083",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5800,
+        6733
+      ],
+      "first": 87,
+      "group": "mendeley/21",
+      "panel": "middle",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2d141409",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5067,
+        5201
+      ],
+      "first": 76,
+      "group": "mendeley/22",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2d141409",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        6000,
+        6134
+      ],
+      "first": 90,
+      "group": "mendeley/22",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "804fdf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5800,
+        5934
+      ],
+      "first": 87,
+      "group": "mendeley/18",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "804fdf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        7600,
+        7734
+      ],
+      "first": 114,
+      "group": "mendeley/18",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a450c190",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5000,
+        6067
+      ],
+      "first": 75,
+      "group": "mendeley/21",
+      "panel": "middle",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a450c190",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        6067,
+        7067
+      ],
+      "first": 91,
+      "group": "mendeley/21",
+      "panel": "middle",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "c27059c7",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4667,
+        6200
+      ],
+      "first": 70,
+      "group": "mendeley/24",
+      "panel": "middle",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "c27059c7",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        6200,
+        6334
+      ],
+      "first": 93,
+      "group": "mendeley/24",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "d0761757",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        4333,
+        4468
+      ],
+      "first": 65,
+      "group": "mendeley/18",
+      "panel": "middle",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "d0761757",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5800,
+        5934
+      ],
+      "first": 87,
+      "group": "mendeley/18",
+      "panel": "middle",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "e221cf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        5600,
+        5734
+      ],
+      "first": 84,
+      "group": "mendeley/23",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "e221cf56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        7200,
+        7334
+      ],
+      "first": 108,
+      "group": "mendeley/23",
+      "panel": "middle",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "06612c4b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        18933,
+        19134
+      ],
+      "first": 260,
+      "group": "mendeley/10",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0bbf9421",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        13267,
+        13401
+      ],
+      "first": 199,
+      "group": "mendeley/8",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "0f9ccd56",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        14400,
+        14534
+      ],
+      "first": 216,
+      "group": "mendeley/22",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "15aaf44a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        18333,
+        19933
+      ],
+      "first": 275,
+      "group": "mendeley/24",
+      "panel": "late",
+      "public_final": "unknown",
+      "reason": "TRACKING_GAP",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "235bcdc2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        20133,
+        20268
+      ],
+      "first": 300,
+      "group": "mendeley/12",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "2b6840fb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        28533,
+        28668
+      ],
+      "first": 428,
+      "group": "mendeley/2",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "3aaf9c1c",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        15467,
+        15601
+      ],
+      "first": 232,
+      "group": "mendeley/14",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "49b26c46",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        26533,
+        26668
+      ],
+      "first": 398,
+      "group": "mendeley/10",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "71a66f52",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        15667,
+        15801
+      ],
+      "first": 235,
+      "group": "mendeley/11",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "720e33ad",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        23867,
+        24001
+      ],
+      "first": 358,
+      "group": "mendeley/1",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "954fc414",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        25533,
+        25668
+      ],
+      "first": 383,
+      "group": "mendeley/16",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "986dfac8",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        9000,
+        11533
+      ],
+      "first": 135,
+      "group": "mendeley/15",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "pike"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "9b0fc853",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        15200,
+        15334
+      ],
+      "first": 228,
+      "group": "mendeley/6",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "9d38a6e2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        12133,
+        14600
+      ],
+      "first": 182,
+      "group": "mendeley/5",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "9df45723",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        11067,
+        14000
+      ],
+      "first": 166,
+      "group": "mendeley/9",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "a450c190",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        13333,
+        14800
+      ],
+      "first": 200,
+      "group": "mendeley/21",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "a4d4c4e3",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        12600,
+        12734
+      ],
+      "first": 188,
+      "group": "mendeley/7",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "b0cb41b2",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        14933,
+        16733
+      ],
+      "first": 224,
+      "group": "mendeley/5",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "b833002d",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        13933,
+        14134
+      ],
+      "first": 188,
+      "group": "mendeley/9",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "ca7fc91b",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        22867,
+        23001
+      ],
+      "first": 343,
+      "group": "mendeley/16",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "d0761757",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        13667,
+        13801
+      ],
+      "first": 201,
+      "group": "mendeley/18",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "truth": "pike"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "d79cdc9a",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        9533,
+        9668
+      ],
+      "first": 143,
+      "group": "mendeley/23",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "pass",
+      "check_version": "1.7.0",
+      "clip": "dae62fcb",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        12667,
+        12801
+      ],
+      "first": 190,
+      "group": "mendeley/17",
+      "panel": "late",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "straight"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "e6293755",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        28800,
+        29001
+      ],
+      "first": 414,
+      "group": "mendeley/2",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "sag"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "f3afceee",
+      "cohort": "mendeley",
+      "evidence_ms": [
+        28933,
+        31067
+      ],
+      "first": 434,
+      "group": "mendeley/10",
+      "panel": "late",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "w16_15543",
+      "cohort": "mmfit",
+      "evidence_ms": [
+        519200,
+        521100
+      ],
+      "first": 15576,
+      "group": "mmfit/5",
+      "panel": "mmfit",
+      "public_final": "unknown",
+      "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "w16_15543",
+      "cohort": "mmfit",
+      "evidence_ms": [
+        521167,
+        523067
+      ],
+      "first": 15635,
+      "group": "mmfit/5",
+      "panel": "mmfit",
+      "public_final": "pass",
+      "reason": null,
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "w16_16040",
+      "cohort": "mmfit",
+      "evidence_ms": [
+        534733,
+        536500
+      ],
+      "first": 16042,
+      "group": "mmfit/5",
+      "panel": "mmfit",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "fail",
+      "check_version": "1.7.0",
+      "clip": "w16_16040",
+      "cohort": "mmfit",
+      "evidence_ms": [
+        537133,
+        537334
+      ],
+      "first": 16097,
+      "group": "mmfit/5",
+      "panel": "mmfit",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "w18_17861",
+      "cohort": "mmfit",
+      "evidence_ms": [
+        595367,
+        597100
+      ],
+      "first": 17861,
+      "group": "mmfit/7",
+      "panel": "mmfit",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    },
+    {
+      "baseline": "unknown",
+      "check_version": "1.7.0",
+      "clip": "w18_17861",
+      "cohort": "mmfit",
+      "evidence_ms": [
+        597333,
+        599367
+      ],
+      "first": 17920,
+      "group": "mmfit/7",
+      "panel": "mmfit",
+      "public_final": "fail",
+      "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+      "truth": "unknown"
+    }
+  ],
+  "scope": "all-person fit on development data and external controls; scores here are implementation checks"
+}

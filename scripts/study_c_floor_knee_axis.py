@@ -24,7 +24,7 @@ def panels():
     return [block for block in clips() if block[0] != "mmfit"]
 
 
-def extract(model_path, cache, workers):
+def extract(model_path, cache, workers, all_joints=False):
     import mediapipe as mp
 
     if workers < 1 or floor.sha256(model_path) != floor.MODEL_SHA:
@@ -60,8 +60,14 @@ def extract(model_path, cache, workers):
             "source": digest,
             "roi": roi,
         }
+        if all_joints:
+            header["format"] = "image_xy_z_visibility_presence"
         if target.exists():
             saved = floor.read(target)
+            if saved.get("format") != header.get("format"):
+                raise ValueError(
+                    "Use a separate extraction cache for the requested joint set"
+                )
             if (
                 saved["model"],
                 saved["source"],
@@ -112,6 +118,21 @@ def extract(model_path, cache, workers):
                     "anchor_max_px": xy_error,
                     "knees": [points[25], points[26]] if same else None,
                 }
+                if all_joints:
+                    measured[i]["pose"] = (
+                        [
+                            [
+                                round((x0 + lm.x * (x1 - x0)) / w, 7),
+                                round((y0 + lm.y * (y1 - y0)) / h, 7),
+                                round(lm.z * (x1 - x0) / w, 7),
+                                round(lm.visibility, 7),
+                                round(lm.presence, 7),
+                            ]
+                            for lm in result.pose_landmarks[0]
+                        ]
+                        if same
+                        else []
+                    )
         if measured.keys() != expected.keys():
             raise ValueError("Incomplete RGB extraction")
         floor.write_json(target, {**header, "frames": measured})
@@ -289,11 +310,12 @@ if __name__ == "__main__":
     capture_parser.add_argument("--cache", type=Path, required=True)
     capture_parser.add_argument("--model", type=Path, required=True)
     capture_parser.add_argument("--workers", type=int, default=2)
+    capture_parser.add_argument("--all-joints", action="store_true")
     study_parser = subs.add_parser("study")
     study_parser.add_argument("--cache", type=Path, required=True)
     study_parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "capture":
-        extract(args.model, args.cache, args.workers)
+        extract(args.model, args.cache, args.workers, args.all_joints)
     else:
         study(args.cache, args.out)

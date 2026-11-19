@@ -1,4 +1,4 @@
-"""Replay each full-fit range decision through the public C API; distinguish refit scores from replay parity."""
+"""Replay the full-fit grouped floor models through C's public API."""
 
 import argparse
 from dataclasses import replace
@@ -10,6 +10,7 @@ from study_c_upper_arm import clips, floor
 
 from movesight.coaching._boundary import to_public
 from movesight.coaching._core.rules.floor_range import range_vector
+from movesight.coaching._core.rules.floor_trunk import trunk_vector
 from movesight.coaching._core.rules.side_view import _observe
 from movesight.coaching._core.runtime import FakeClock, SequentialIds
 from movesight.coaching.engine import RuleBasedCoachingEngine
@@ -57,15 +58,20 @@ def public_final(ctx, pairs, close, cfg, check_id="pushup_range"):
     return next(c for c in final.checks if c.check_id == check_id)
 
 
-def run(features, fit_file, out):
+def run(features, fit_file, out, task="range"):
     if out.exists():
         raise FileExistsError(out)
     rows = {(r["clip"], r["first"]): r for r in read(features)}
-    cfg = floor.load_config(ROOT / "configs/experimental_grouped_floor_range.json")
-    version = definitions(cfg)["pushup_range"].check_version
-    if version != "1.6.0":
+    if task not in ("range", "trunk"):
+        raise ValueError("Unsupported floor task")
+    check = "pushup_range" if task == "range" else "pushup_trunk_control"
+    expected_version = "1.6.0" if task == "range" else "1.7.0"
+    normal = "pass" if task == "range" else "straight"
+    cfg = floor.load_config(ROOT / f"configs/experimental_grouped_floor_{task}.json")
+    version = definitions(cfg)[check].check_version
+    if version != expected_version:
         raise ValueError("Unexpected assessment definition")
-    model = read(fit_file)["full_models"]["range"]
+    model = read(fit_file)["full_models"][task]
     results = []
     for panel, key, _, clip, frames, reps, base in clips():
         for i, label in enumerate(reps, 1):
@@ -85,19 +91,25 @@ def run(features, fit_file, out):
                 frames, clip, label["first"] - base, label["last"] - base, ctx, cfg, 1
             )
             side = floor.SIDES.index(detail["side"])
-            ids = (11 + side, 13 + side, 27 + side)
-            x = range_vector(pairs, cfg.rules, _observe, ids)
-            original = vector(row, "full_arm") or vector(row, "arm")
+            if task == "range":
+                x = range_vector(
+                    pairs, cfg.rules, _observe, (11 + side, 13 + side, 27 + side)
+                )
+                original = vector(row, "full_arm") or vector(row, "arm")
+            else:
+                x = trunk_vector(pairs, cfg.rules, _observe)
+                original = vector(row, "trunk")
             if x != original:
                 raise ValueError(
                     f"Research and portable features differ: {key} {label['first']}"
                 )
-            proposed, p = predict(row, "range", model["models"])
-            expected = row["baseline_range"]
+            proposed, p = predict(row, task, model["models"])
+            expected = row["baseline_" + task]
             if expected == "unknown" and p >= model["threshold"]:
-                expected = proposed
-            expected = truth_binary([expected], "pass")[0]
-            c = public_final(ctx, pairs, close, cfg)
+                expected = truth_binary([proposed], normal)[0]
+            if expected == "shallow":
+                expected = "fail"
+            c = public_final(ctx, pairs, close, cfg, check)
             if c.verdict != expected:
                 raise ValueError(
                     f"Public replay differs: {key} {label['first']} {c.verdict} {expected}"
@@ -109,8 +121,8 @@ def run(features, fit_file, out):
                     "group": row["group"],
                     "clip": key,
                     "first": label["first"],
-                    "truth": row["range"],
-                    "baseline": row["baseline_range"],
+                    "truth": row[task],
+                    "baseline": row["baseline_" + task],
                     "public_final": c.verdict,
                     "reason": c.reason_code,
                     "evidence_ms": [c.start_ms, c.end_ms],
@@ -123,7 +135,7 @@ def run(features, fit_file, out):
     for cohort in sorted({r["cohort"] for r in results}):
         selected = [r for r in results if r["cohort"] == cohort]
         tables[cohort] = score(
-            truth_binary([r["truth"] for r in selected], "pass"),
+            truth_binary([r["truth"] for r in selected], normal),
             [r["public_final"] for r in selected],
             ("pass", "fail"),
         )
@@ -144,5 +156,6 @@ if __name__ == "__main__":
     p.add_argument("--features", type=Path, required=True)
     p.add_argument("--fit", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--task", choices=("range", "trunk"), default="range")
     args = p.parse_args()
-    run(args.features, args.fit, args.out)
+    run(args.features, args.fit, args.out, args.task)

@@ -136,19 +136,19 @@ def range_vector(samples, rules, observe, ids):
     return [round(value, 8) for value in features]
 
 
-def supplement(result, samples, rep, rules, observe):
+def supported_cycle(samples, rep, rules):
     start, end = rep.start_ms, rep.end_ms
-    if end is None or rep.status != "completed" or result.verdict != "unknown":
-        return result
+    if end is None or rep.status != "completed":
+        return None
     selected = [(p, m) for p, m in samples if start <= p.meta.t_ms < end]
     if (
         not selected
         or len({(p.view, p.meta.width, p.meta.height) for p, _ in selected}) != 1
     ):
-        return result
+        return None
     view = selected[0][0].view
     if view not in ("left_side", "right_side"):
-        return result
+        return None
     if any(
         m.active_rep_id != rep.rep_id
         or (not m.can_count and p.tracking_status != "no_person")
@@ -162,13 +162,21 @@ def supplement(result, samples, rep, rules, observe):
         )
         for p, m in selected
     ):
-        return result
+        return None
     times = [p.meta.t_ms for p, _ in selected]
     if any(b <= a for a, b in pairwise(times)) or max(
         b - a for a, b in pairwise([start, *times, end])
     ) > min(100, rules.max_gap_ms):
+        return None
+    return selected
+
+
+def supplement(result, samples, rep, rules, observe):
+    if result.verdict != "unknown" or not (
+        selected := supported_cycle(samples, rep, rules)
+    ):
         return result
-    side = int(view == "right_side")
+    side = int(selected[0][0].view == "right_side")
     ids = (11 + side, 13 + side, 27 + side)
     x = range_vector(selected, rules, observe, ids)
     if x is None or min(x[2:4]) < 0.05:
@@ -191,8 +199,8 @@ def supplement(result, samples, rep, rules, observe):
         "pushup_range",
         "fail" if fail else "pass",
         "EXPERIMENTAL_GROUPED_FLOOR_RANGE" if fail else None,
-        times[0],
-        end,
+        selected[0][0].meta.t_ms,
+        rep.end_ms,
         None,
         "medium" if fail else None,
         metrics,
