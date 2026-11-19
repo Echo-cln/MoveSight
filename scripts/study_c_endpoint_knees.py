@@ -10,11 +10,12 @@ from study_c_fms_four_joint_errors import observed
 from study_c_fms_timed_depth import SOURCES, native_data
 from study_c_frontal_knee_alignment import RULES, signed_runs
 from study_c_frontal_rgb import EVIDENCE as CAMERA
-from study_c_rotation_order import legs, sources
+from study_c_rotation_order import knee_gap, legs, sources
 from study_c_side_pushups import ROOT, load_config, read, sha256, write_json
 from study_c_signed_knee_gap import verdict
 
 PLAN = ROOT / "configs/c_four_endpoint_knees.json"
+SCALE_PLAN = ROOT / "configs/c_four_upper_body_scale.json"
 CLOCK = EVIDENCE / "fms_four_clock.json"
 PAIRED = EVIDENCE / "fms_four_native.json"
 UI = EVIDENCE / "native_knee_duration.json"
@@ -50,8 +51,36 @@ def nullable(a):
     return np.where(np.isfinite(a), a.astype(object), None).tolist()
 
 
-def endpoint_gap(skeleton, lengths):
+def upper_scale(reference, query):
+    medians = []
+    for column in reference.T:
+        valid = column[np.isfinite(column) & (column > 0)]
+        medians.append(np.median(valid) if len(valid) >= 10 else np.nan)
+    ratios = query / medians
+    scales = np.full(len(query), np.nan)
+    for i, row in enumerate(ratios):
+        valid = row[np.isfinite(row) & (row > 0)]
+        if len(valid) >= 3:
+            scales[i] = np.median(valid)
+    return scales
+
+
+def compare_direct(gap, native):
+    differences = abs(gap - np.asarray(native, dtype=float))
+    finite = differences[np.isfinite(differences)]
+    return {
+        "comparable_frames": len(finite),
+        "within_0_1_deg": int((finite <= 0.1).sum()),
+        "median_absolute_difference_deg": float(np.median(finite))
+        if len(finite)
+        else None,
+    }
+
+
+def endpoint_gap(skeleton, lengths, scale=None):
     chord = np.linalg.norm(skeleton[:, :2] - skeleton[:, 4:6], axis=2)
+    if scale is not None:
+        chord = chord / scale[:, None]
     a, b = lengths.T
     cosine = (a * a + b * b - chord * chord) / (2 * a * b)
     impossible = np.isfinite(cosine) & (abs(cosine) > 1 + 1e-9)
@@ -72,7 +101,7 @@ def continuous_runs(values, times, ids, rules):
     ]
 
 
-def four(cache, rules):
+def four(cache, rules, scaled):
     paired, clocks = read(PAIRED), read(CLOCK)
     if paired["clock_index_sha256"] != sha256(CLOCK):
         raise ValueError("Unmatched FMS clock")
@@ -96,26 +125,36 @@ def four(cache, rules):
         for w in r["tested_side_windows"]:
             start, _, end = w["ms"]
             mask &= (t < start - 200) | (t > end + 200)
-        xyz, lengths, calibration = {}, {}, {}
+        xyz, lengths, calibration, scales = {}, {}, {}, {}
         for cam, src, folder in (
             ("front", front_source, cache / "four"),
             ("side", side_meta[person], cache),
         ):
             frames, _, _, ident = native_data(src, folder)
             samples = observed(frames, ident)
-            xyz[cam] = np.stack([samples[v[cam + "_id"]][LIMBS] for v in common])
+            all_points = np.stack([samples[v[cam + "_id"]] for v in common])
+            xyz[cam] = all_points[:, LIMBS]
             lengths[cam], counts = calibrate(segment_lengths(xyz[cam][mask]))
             calibration[cam] = {
                 "counts_LR_thigh_shin": counts.tolist(),
                 "lengths_mm_LR_thigh_shin": nullable(lengths[cam]),
             }
+            if scaled:
+                upper = np.column_stack(
+                    [
+                        np.linalg.norm(all_points[:, b] - all_points[:, a], axis=1)
+                        for a, b in ((5, 6), (6, 7), (12, 13), (13, 14), (1, 2), (2, 3))
+                    ]
+                )
+                scales[cam] = upper_scale(upper[mask], upper)
+                calibration[cam]["upper_body_scale"] = nullable(scales[cam])
         results = {}
         for method, use_other in (("same_device", False), ("cross_device", True)):
             signals = {}
             channel = {}
             for cam, other in (("side", "front"), ("front", "side")):
                 gap, impossible = endpoint_gap(
-                    xyz[cam], lengths[other if use_other else cam]
+                    xyz[cam], lengths[other if use_other else cam], scales.get(cam)
                 )
                 signals[cam] = gap
                 channel[cam] = {
@@ -123,6 +162,10 @@ def four(cache, rules):
                     "impossible_frames_per_leg": impossible.sum(axis=0).tolist(),
                     "finite_bilateral": int(np.isfinite(gap).sum()),
                 }
+                if scaled:
+                    channel[cam]["direct_angle_comparison"] = compare_direct(
+                        gap, [v[cam + "_gap"] for v in common]
+                    )
             windows = []
             for w in r["tested_side_windows"]:
                 inside = np.isin(source_ids, w["side_frames"])
@@ -166,9 +209,10 @@ def four(cache, rules):
     return out
 
 
-def ui(rules):
+def ui(rules, scaled):
     baseline = {(r["form"], r["person"], r["rep"]): r for r in read(UI)["rows"]}
     skeletons = {}
+    upper = {}
     for panel in ("reviewed", "confirmation"):
         order = read(CAMERA / f"ui_{panel}.json")["selection"]["chosen"]
         for key, paths in sources(panel, False, False).items():
@@ -178,6 +222,10 @@ def ui(rules):
                 raise ValueError("Changed paired Kinect/optical trial")
             pos, ang = (np.loadtxt(p, delimiter=",") for p in paths[:2])
             skeletons[key] = legs(pos, ang, order)
+            if scaled:
+                upper[key] = np.linalg.norm(
+                    pos.reshape(-1, 22, 3)[:, [8, 9, 12, 13]], axis=2
+                )
     if skeletons.keys() != baseline.keys():
         raise ValueError("Missing native trial")
     lengths = {k: segment_lengths(v) for k, v in skeletons.items()}
@@ -185,7 +233,12 @@ def ui(rules):
     for k, xyz in skeletons.items():
         train = [z for z in lengths if z[1] == k[1] and z != k]
         ref, count = calibrate(np.concatenate([lengths[z] for z in train]))
-        gap, impossible = endpoint_gap(xyz, ref)
+        scale = (
+            upper_scale(np.concatenate([upper[z] for z in train]), upper[k])
+            if scaled
+            else None
+        )
+        gap, impossible = endpoint_gap(xyz, ref, scale)
         t = np.rint(np.arange(len(xyz)) * 1000 / 30).astype(int)
         r = baseline[k]
         out.append(
@@ -203,6 +256,14 @@ def ui(rules):
                 "verdict": verdict(gap, t, rules),
                 "native_direct": r["decisions"]["native_raw"],
                 "duration_seconds": r["duration_seconds"],
+                **(
+                    {
+                        "direct_angle_comparison": compare_direct(gap, knee_gap(xyz)),
+                        "upper_body_scale": nullable(scale),
+                    }
+                    if scaled
+                    else {}
+                ),
             }
         )
     return {
@@ -219,16 +280,19 @@ def ui(rules):
     }
 
 
-def run(cache, out):
+def run(cache, out, scaled):
     if out.exists():
         raise FileExistsError(out)
     rules = load_config(RULES).rules
-    fms = four(cache, rules)
-    other = ui(rules)
+    fms = four(cache, rules, scaled)
+    other = ui(rules, scaled)
+    inputs = [PLAN, PAIRED, CLOCK, UI]
+    if scaled:
+        inputs.append(SCALE_PLAN)
     write_json(
         out,
         {
-            "sha256": {p.name: sha256(p) for p in (PLAN, PAIRED, CLOCK, UI)},
+            "sha256": {p.name: sha256(p) for p in inputs},
             "fms": fms,
             "ui": other,
         },
@@ -252,5 +316,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--scale-from-upper-body", action="store_true")
     args = p.parse_args()
-    run(args.cache, args.out)
+    run(args.cache, args.out, args.scale_from_upper_body)

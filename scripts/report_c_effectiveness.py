@@ -125,6 +125,19 @@ def build(base=BASE):
     frontal_stance = read(e / "frontal_stance_geometry.json")
     native_knees = read(e / "native_knee_duration.json")
     crosscalibration = read(e / "front_knee_crosscalibration.json")
+    endpoints = {}
+    for name in ("four_endpoint_knees", "four_endpoint_scaled"):
+        source = read(e / (name + ".json"))
+        methods = {}
+        for method in ("same_device", "cross_device"):
+            windows = [w for r in source["fms"] for w in r["methods"][method]["windows"]]
+            methods[method] = {
+                "windows": len(windows),
+                "both_observable_frames": sum(w["both_observable_frames"] for w in windows),
+                "both_same_side_frames": sum(w["both_same_side_frames"] for w in windows),
+                "confirmed_windows": sum(bool(w["both_same_side_runs"]) for w in windows),
+            }
+        endpoints[name] = {"four_fms": methods, "kinect_against_vicon": source["ui"]["metrics"]["verdict"]}
     posture = read(e / "fms_posture_features.json")
     optical_transfer = read(e / "vicon_angle_transfer.json")
     sym = read(e / "symmetry_fit.json")
@@ -454,6 +467,11 @@ def build(base=BASE):
                 "source": "fms_four_rgb.json",
                 "scope": "Four squats selected by the side depth device. The author clock pairs both devices. All four lack an agreed reference. Keep the single-device scores separate.",
                 "models_by_reference": four_cameras["metrics"],
+            },
+            "squat_symmetry_knee_free_endpoint_check": {
+                "source": "four_endpoint_knees.json, four_endpoint_scaled.json",
+                "scope": "Four cached paired FMS recordings and a separate Kinect/Vicon check on 76 prior repetitions. Inferred angles share each depth skeleton's hip and ankle estimates. None of the seven FMS right-knee windows gained an independent reference.",
+                "methods": endpoints,
             },
             "squat_symmetry_vicon_training": {
                 "source": "vicon_angle_transfer.json",

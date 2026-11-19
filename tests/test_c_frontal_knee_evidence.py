@@ -26,6 +26,40 @@ def read(name):
 
 
 class FrontalKneeEvidence(unittest.TestCase):
+    def test_endpoint_estimate_ignores_query_knee_and_rejects_impossible_chords(self):
+        from study_c_endpoint_knees import endpoint_gap, upper_scale
+
+        # Unit segments; left leg straight (180 degrees), right leg at 90 degrees.
+        points = np.zeros((1, 6, 3))
+        points[:, 4, 0] = 2
+        points[:, 5, 0] = np.sqrt(2)
+        points[:, 2:4] = np.nan
+        lengths = np.ones((2, 2))
+        gap, invalid = endpoint_gap(points, lengths)
+        np.testing.assert_allclose(gap, [90])
+        self.assertFalse(invalid.any())
+        doubled = points * 2
+        self.assertTrue(np.isnan(endpoint_gap(doubled, lengths)[0][0]))
+        scale = upper_scale(np.ones((10, 4)), np.array([[2, 2, 2, np.nan]]))
+        np.testing.assert_allclose(endpoint_gap(doubled, lengths, scale)[0], gap)
+        self.assertTrue(np.isnan(upper_scale(np.ones((10, 4)), np.array([[2, 2, np.nan, np.nan]]))[0]))
+
+    def test_synchronised_endpoint_check_keeps_unobservable_frames_out_of_confirmation(self):
+        fixed = read("four_endpoint_knees")
+        adjusted = read("four_endpoint_scaled")
+        for source, count in ((fixed, 3), (adjusted, 65)):
+            self.assertEqual({r["person"] for r in source["fms"]}, {"s37", "s45", "s51", "s60"})
+            windows = [w for r in source["fms"] for w in r["methods"]["same_device"]["windows"]]
+            self.assertEqual(len(windows), 7)
+            self.assertEqual(sum(w["both_observable_frames"] for w in windows), count)
+            self.assertFalse(any(w["both_same_side_runs"] for w in windows))
+            self.assertEqual(len(source["ui"]["rows"]), 76)
+            for r in source["ui"]["rows"]:
+                self.assertNotIn([r["form"], r["rep"]], r["fit_other_reps"])
+        front = [r["methods"]["same_device"]["devices"]["front"]["direct_angle_comparison"]
+                 for r in adjusted["fms"]]
+        self.assertEqual(sum(r["within_0_1_deg"] for r in front), 268)
+
     def test_direction_changes_and_missing_frames_end_support(self):
         rules = load_config(RULES).rules
         t = np.rint(np.arange(8) * 1000 / 30).astype(int)

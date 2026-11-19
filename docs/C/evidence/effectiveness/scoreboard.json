@@ -3019,6 +3019,135 @@
       "scope": "Four squats selected by the side depth device. The author clock pairs both devices. All four lack an agreed reference. Keep the single-device scores separate.",
       "source": "fms_four_rgb.json"
     },
+    "squat_symmetry_knee_free_endpoint_check": {
+      "methods": {
+        "four_endpoint_knees": {
+          "four_fms": {
+            "cross_device": {
+              "both_observable_frames": 5,
+              "both_same_side_frames": 0,
+              "confirmed_windows": 0,
+              "windows": 7
+            },
+            "same_device": {
+              "both_observable_frames": 3,
+              "both_same_side_frames": 0,
+              "confirmed_windows": 0,
+              "windows": 7
+            }
+          },
+          "kinect_against_vicon": {
+            "all_repetitions": 76,
+            "classes": {
+              "fail": {
+                "abstention_rate": 1.0,
+                "abstentions": 3,
+                "f1": 0.0,
+                "people": 2,
+                "precision": null,
+                "recall": 0.0,
+                "support": 3
+              },
+              "pass": {
+                "abstention_rate": 1.0,
+                "abstentions": 49,
+                "f1": 0.0,
+                "people": 9,
+                "precision": null,
+                "recall": 0.0,
+                "support": 49
+              }
+            },
+            "confusion": {
+              "fail": {
+                "unknown": 3
+              },
+              "pass": {
+                "unknown": 49
+              },
+              "unknown": {
+                "unknown": 24
+              }
+            },
+            "coverage": 0.0,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+            "false_positive": 0,
+            "false_positive_rate": 0.0,
+            "known_control_seconds": 129.85,
+            "known_reference": 52,
+            "macro_f1": 0.0,
+            "rejected_known": 52,
+            "subjects": 10,
+            "unknown_reference": 24,
+            "wrong_pass": 0
+          }
+        },
+        "four_endpoint_scaled": {
+          "four_fms": {
+            "cross_device": {
+              "both_observable_frames": 24,
+              "both_same_side_frames": 0,
+              "confirmed_windows": 0,
+              "windows": 7
+            },
+            "same_device": {
+              "both_observable_frames": 65,
+              "both_same_side_frames": 0,
+              "confirmed_windows": 0,
+              "windows": 7
+            }
+          },
+          "kinect_against_vicon": {
+            "all_repetitions": 76,
+            "classes": {
+              "fail": {
+                "abstention_rate": 1.0,
+                "abstentions": 3,
+                "f1": 0.0,
+                "people": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 3
+              },
+              "pass": {
+                "abstention_rate": 0.9795918367346939,
+                "abstentions": 48,
+                "f1": 0.0,
+                "people": 9,
+                "precision": null,
+                "recall": 0.0,
+                "support": 49
+              }
+            },
+            "confusion": {
+              "fail": {
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 1,
+                "unknown": 48
+              },
+              "unknown": {
+                "unknown": 24
+              }
+            },
+            "coverage": 0.019230769230769273,
+            "false_corrections_per_minute_of_rated_control_intervals": 0.4620716211012707,
+            "false_positive": 1,
+            "false_positive_rate": 0.02040816326530612,
+            "known_control_seconds": 129.85,
+            "known_reference": 52,
+            "macro_f1": 0.0,
+            "rejected_known": 51,
+            "subjects": 10,
+            "unknown_reference": 24,
+            "wrong_pass": 0
+          }
+        }
+      },
+      "scope": "Four cached paired FMS recordings and a separate Kinect/Vicon check on 76 prior repetitions. Inferred angles share each depth skeleton's hip and ankle estimates. None of the seven FMS right-knee windows gained an independent reference.",
+      "source": "four_endpoint_knees.json, four_endpoint_scaled.json"
+    },
     "squat_symmetry_native_calibration": {
       "midpoint_metrics": {
         "calibrated_full": {
