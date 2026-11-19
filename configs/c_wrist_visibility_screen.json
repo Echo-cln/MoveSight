@@ -1,0 +1,6 @@
+{
+  "method_frozen": "Upper-arm candidate in scripts/study_c_upper_arm.py, parameters and release condition in c_visibility_diagnostic_plan.json.",
+  "search": "Use the 25 existing late-panel detector streams. Remove every previously labelled frame interval plus its closing frame from the same source. Choose the previously selected near side for that source; do not use the upper-arm prediction, optical reference or depth of motion for selection. Find unlabelled intervals of at least eight consecutive frames with visible in-frame shoulder, elbow and ankle, allowing some missing wrist observations. For each person outside 005 inspect up to two clips/windows with the most real wrist loss; keep source and exclusion counts. Separately inspect a held-back repeat and a matching control from 005. Freeze RGB labels before evaluating any newly selected cycle.",
+  "stress": "For every other person's existing clear shallow or adequate repetition, report the same two-joint signal with the view and motion phases provided from the intact replay. This isolates wrist availability once a valid motion phase exists. Never use these as actual occluded-wrist positives.",
+  "scope": "An experimental offline comparison. Only promote a fallback after confirmation on an additional real person with an obscured wrist and no new false correction."
+}

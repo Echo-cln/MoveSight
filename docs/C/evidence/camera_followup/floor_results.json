@@ -1,0 +1,1732 @@
+{
+  "config": "a469fe29fa0bc7c2c031271f179e2f8f28641ad87e45b396fa603c2459574293",
+  "poses": "f8e341f16248c27f9dd8f19a6d518c602b2bf6548e7c5c1a4481e12c52d690aa",
+  "results": [
+    {
+      "associated_frames": 42,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            18533,
+            18668
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 100.60244101487253,
+            "pushup_range_minimum_angle_2d": 72.87624715718377,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            18933,
+            19134
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2825016028957364,
+            "minimum_sustained_downward_hip_offset": 0.05337910889719789,
+            "pushup_trunk_control_maximum_angle_2d": 174.7582312550982,
+            "pushup_trunk_control_minimum_angle_2d": 166.49989541314736,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 42.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "clip": "06612c4b",
+      "first": 260,
+      "frames": 42,
+      "last": 301,
+      "measured_turn_frame": 280,
+      "panel": "initial",
+      "person_group": 10,
+      "reference": {
+        "bottom": 279,
+        "range": "pass",
+        "trunk": "sag"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 1800,
+          "check": "pushup_trunk_control",
+          "frame": 287,
+          "relative_to_close_ms": -1000,
+          "rep": 1,
+          "stage": "provisional",
+          "t_ms": 19133,
+          "template": "pushup_pelvis_drop_v1"
+        }
+      ],
+      "severity": "ungraded",
+      "side": "left_side",
+      "source_subject": 10,
+      "start_end_ms": [
+        17333,
+        20133
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 34,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            13267,
+            15533
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 125.99953308685501,
+            "pushup_range_minimum_angle_2d": 104.1436594318676,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            13267,
+            13401
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.23323365637902527,
+            "pushup_trunk_control_maximum_angle_2d": 179.9980959597697,
+            "pushup_trunk_control_minimum_angle_2d": 174.44051172704184,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 34.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "0bbf9421",
+      "first": 199,
+      "frames": 34,
+      "last": 232,
+      "measured_turn_frame": 216,
+      "panel": "initial",
+      "person_group": 8,
+      "reference": {
+        "bottom": 217,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 8,
+      "start_end_ms": [
+        13267,
+        15533
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 17,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            14400,
+            15533
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 142.4658122099835,
+            "pushup_range_minimum_angle_2d": 103.39789748861509,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            14400,
+            14534
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.15816727792632354,
+            "pushup_trunk_control_maximum_angle_2d": 175.40748838418713,
+            "pushup_trunk_control_minimum_angle_2d": 165.2000043557905,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 17.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "0f9ccd56",
+      "first": 216,
+      "frames": 17,
+      "last": 232,
+      "measured_turn_frame": 222,
+      "panel": "transfer",
+      "person_group": 22,
+      "reference": {
+        "bottom": 223,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 22,
+      "start_end_ms": [
+        14400,
+        15533
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 23,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            18333,
+            19933
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 136.64146843714846,
+            "pushup_range_minimum_angle_2d": 68.7634953512977,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 6.0,
+            "valid_sample_coverage": 0.25
+          },
+          "reason": "LOW_VISIBILITY",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            18333,
+            19933
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.36174761140703815,
+            "pushup_trunk_control_maximum_angle_2d": 179.06436137250137,
+            "pushup_trunk_control_minimum_angle_2d": 170.177216131654,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 18.0,
+            "valid_sample_coverage": 0.75
+          },
+          "reason": "TRACKING_GAP",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "15aaf44a",
+      "first": 275,
+      "frames": 24,
+      "last": 298,
+      "measured_turn_frame": 282,
+      "panel": "transfer",
+      "person_group": 24,
+      "reference": {
+        "bottom": 290,
+        "range": "unknown",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "right_side",
+      "source_subject": 24,
+      "start_end_ms": [
+        18333,
+        19933
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 40,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            20000,
+            22667
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 163.7795994273088,
+            "pushup_range_minimum_angle_2d": 53.24216275472094,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 6.0,
+            "valid_sample_coverage": 0.8571428571428571
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            20133,
+            20268
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.22430739076852352,
+            "pushup_trunk_control_maximum_angle_2d": 172.6599044890451,
+            "pushup_trunk_control_minimum_angle_2d": 146.03990975878432,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 40.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      },
+      "clip": "235bcdc2",
+      "first": 300,
+      "frames": 40,
+      "last": 339,
+      "measured_turn_frame": 327,
+      "panel": "initial",
+      "person_group": 12,
+      "reference": {
+        "bottom": 323,
+        "range": "pass",
+        "trunk": "straight"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 400,
+          "check": "pushup_trunk_control",
+          "frame": 306,
+          "relative_to_close_ms": -2267,
+          "rep": 1,
+          "stage": "provisional",
+          "t_ms": 20400,
+          "template": "pushup_alignment_v1"
+        }
+      ],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 12,
+      "start_end_ms": [
+        20000,
+        22667
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 38,
+      "author_sampling_stratum": "good",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            29600,
+            29734
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 81.79195802184589,
+            "pushup_range_minimum_angle_2d": 78.7759822076493,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            28533,
+            28668
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.44708135377369684,
+            "pushup_trunk_control_maximum_angle_2d": 179.94243678065277,
+            "pushup_trunk_control_minimum_angle_2d": 174.58434934896192,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 38.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "2b6840fb",
+      "first": 428,
+      "frames": 38,
+      "last": 465,
+      "measured_turn_frame": 447,
+      "panel": "initial",
+      "person_group": 2,
+      "reference": {
+        "bottom": 450,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 2,
+      "start_end_ms": [
+        28533,
+        31067
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 13,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            15467,
+            16333
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 165.52986870856063,
+            "pushup_range_minimum_angle_2d": 54.665313282394,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            15467,
+            15601
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.15669917158137942,
+            "pushup_trunk_control_maximum_angle_2d": 179.62767158823556,
+            "pushup_trunk_control_minimum_angle_2d": 172.4244679824124,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 13.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "3aaf9c1c",
+      "first": 232,
+      "frames": 13,
+      "last": 244,
+      "measured_turn_frame": 238,
+      "panel": "continuation",
+      "person_group": 14,
+      "reference": {
+        "bottom": 238,
+        "range": "pass",
+        "trunk": "straight"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 14,
+      "start_end_ms": [
+        15467,
+        16333
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 44,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            28000,
+            28134
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 93.35832545868101,
+            "pushup_range_minimum_angle_2d": 78.78757300222061,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            26533,
+            26668
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.3380331343352001,
+            "pushup_trunk_control_maximum_angle_2d": 179.72409529924371,
+            "pushup_trunk_control_minimum_angle_2d": 172.88779705244744,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 44.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "49b26c46",
+      "first": 398,
+      "frames": 44,
+      "last": 441,
+      "measured_turn_frame": 423,
+      "panel": "initial",
+      "person_group": 10,
+      "reference": {
+        "bottom": 424,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 13,
+      "start_end_ms": [
+        26533,
+        29467
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 53,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            17333,
+            17468
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 89.73449781204437,
+            "pushup_range_minimum_angle_2d": 49.59975681683918,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            15667,
+            15801
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.44404465680891747,
+            "pushup_trunk_control_maximum_angle_2d": 179.12675545193306,
+            "pushup_trunk_control_minimum_angle_2d": 166.74161264776671,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 53.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "71a66f52",
+      "first": 235,
+      "frames": 53,
+      "last": 287,
+      "measured_turn_frame": 263,
+      "panel": "initial",
+      "person_group": 11,
+      "reference": {
+        "bottom": 267,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 11,
+      "start_end_ms": [
+        15667,
+        19200
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 19,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            23867,
+            25133
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 159.73870593830844,
+            "pushup_range_minimum_angle_2d": 96.99075197065075,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            23867,
+            24001
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.22295940253507687,
+            "pushup_trunk_control_maximum_angle_2d": 179.49114087355588,
+            "pushup_trunk_control_minimum_angle_2d": 172.8267612051683,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 19.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "720e33ad",
+      "first": 358,
+      "frames": 19,
+      "last": 376,
+      "measured_turn_frame": 367,
+      "panel": "initial",
+      "person_group": 1,
+      "reference": {
+        "bottom": 368,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 1,
+      "start_end_ms": [
+        23867,
+        25133
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 18,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            26000,
+            26134
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 177.28942349396524,
+            "pushup_range_minimum_angle_2d": 140.6454881290944,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            25533,
+            25668
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2723855610715944,
+            "pushup_trunk_control_maximum_angle_2d": 179.16029746033686,
+            "pushup_trunk_control_minimum_angle_2d": 173.86436159110613,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 18.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "954fc414",
+      "first": 383,
+      "frames": 18,
+      "last": 400,
+      "measured_turn_frame": 393,
+      "panel": "continuation",
+      "person_group": 16,
+      "reference": {
+        "bottom": 394,
+        "range": "shallow",
+        "trunk": "straight"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 1200,
+          "check": "pushup_range",
+          "frame": 401,
+          "relative_to_close_ms": 0,
+          "rep": 1,
+          "stage": "final",
+          "t_ms": 26733,
+          "template": "pushup_range_next_v1"
+        }
+      ],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 16,
+      "start_end_ms": [
+        25533,
+        26733
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 38,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            10000,
+            10134
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 101.74073725367596,
+            "pushup_range_minimum_angle_2d": 50.07203738820355,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            9000,
+            11533
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.33897112470901536,
+            "pushup_trunk_control_maximum_angle_2d": 173.8764213227291,
+            "pushup_trunk_control_minimum_angle_2d": 158.05478734768462,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 38.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "986dfac8",
+      "first": 135,
+      "frames": 38,
+      "last": 172,
+      "measured_turn_frame": 152,
+      "panel": "continuation",
+      "person_group": 15,
+      "reference": {
+        "bottom": 154,
+        "range": "pass",
+        "trunk": "pike"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 15,
+      "start_end_ms": [
+        9000,
+        11533
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 27,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            15733,
+            15868
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 88.91592880770442,
+            "pushup_range_minimum_angle_2d": 83.62262551550215,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            15200,
+            15334
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2561956655272561,
+            "pushup_trunk_control_maximum_angle_2d": 148.5021810688234,
+            "pushup_trunk_control_minimum_angle_2d": 140.98008496176143,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 27.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      },
+      "clip": "9b0fc853",
+      "first": 228,
+      "frames": 27,
+      "last": 254,
+      "measured_turn_frame": 239,
+      "panel": "initial",
+      "person_group": 6,
+      "reference": {
+        "bottom": 241,
+        "range": "pass",
+        "trunk": "pike"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 200,
+          "check": "pushup_trunk_control",
+          "frame": 231,
+          "relative_to_close_ms": -1600,
+          "rep": 1,
+          "stage": "provisional",
+          "t_ms": 15400,
+          "template": "pushup_alignment_v1"
+        }
+      ],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 6,
+      "start_end_ms": [
+        15200,
+        17000
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 37,
+      "author_sampling_stratum": "good",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            13000,
+            13134
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 101.17668785071706,
+            "pushup_range_minimum_angle_2d": 61.60906708967412,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            12133,
+            14600
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.3818497946819024,
+            "pushup_trunk_control_maximum_angle_2d": 177.79669222469875,
+            "pushup_trunk_control_minimum_angle_2d": 158.47111066352883,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 37.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "9d38a6e2",
+      "first": 182,
+      "frames": 37,
+      "last": 218,
+      "measured_turn_frame": 197,
+      "panel": "initial",
+      "person_group": 5,
+      "reference": {
+        "bottom": 198,
+        "range": "pass",
+        "trunk": "straight"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 5,
+      "start_end_ms": [
+        12133,
+        14600
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 44,
+      "author_sampling_stratum": "good",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            11067,
+            14000
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 140.9909244296759,
+            "pushup_range_minimum_angle_2d": 79.40706666373902,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            11067,
+            14000
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.27020118759456785,
+            "minimum_sustained_downward_hip_offset": 0.02379274844373531,
+            "pushup_trunk_control_maximum_angle_2d": 179.9520535150257,
+            "pushup_trunk_control_minimum_angle_2d": 168.86481433092212,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 44.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "9df45723",
+      "first": 166,
+      "frames": 44,
+      "last": 209,
+      "measured_turn_frame": 186,
+      "panel": "initial",
+      "person_group": 9,
+      "reference": {
+        "bottom": 191,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 9,
+      "start_end_ms": [
+        11067,
+        14000
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 22,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            13667,
+            13801
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 102.53264468530077,
+            "pushup_range_minimum_angle_2d": 79.24564464535557,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            13333,
+            14800
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.1889470248836186,
+            "minimum_sustained_downward_hip_offset": 0.02587333898553061,
+            "pushup_trunk_control_maximum_angle_2d": 178.32572606894507,
+            "pushup_trunk_control_minimum_angle_2d": 169.6903092881506,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 22.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "a450c190",
+      "first": 200,
+      "frames": 22,
+      "last": 221,
+      "measured_turn_frame": 207,
+      "panel": "transfer",
+      "person_group": 21,
+      "reference": {
+        "bottom": 208,
+        "range": "pass",
+        "trunk": "sag"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": "possible_mild",
+      "side": "left_side",
+      "source_subject": 21,
+      "start_end_ms": [
+        13333,
+        14800
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 25,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            13133,
+            13268
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 92.46540207828049,
+            "pushup_range_minimum_angle_2d": 65.09501125057528,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            12600,
+            12734
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2223959504859784,
+            "pushup_trunk_control_maximum_angle_2d": 179.56485767413298,
+            "pushup_trunk_control_minimum_angle_2d": 162.31049336318412,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 25.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "a4d4c4e3",
+      "first": 188,
+      "frames": 25,
+      "last": 212,
+      "measured_turn_frame": 200,
+      "panel": "initial",
+      "person_group": 7,
+      "reference": {
+        "bottom": 200,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 7,
+      "start_end_ms": [
+        12533,
+        14200
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 27,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            14933,
+            16733
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 157.41249552072483,
+            "pushup_range_minimum_angle_2d": 154.90131367837463,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 4.0,
+            "valid_sample_coverage": 0.5714285714285714
+          },
+          "reason": "JOINT_OUT_OF_FRAME",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            14933,
+            16733
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.26889569561143617,
+            "pushup_trunk_control_maximum_angle_2d": 166.06174423828728,
+            "pushup_trunk_control_minimum_angle_2d": 157.66339667519554,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 27.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "b0cb41b2",
+      "first": 224,
+      "frames": 27,
+      "last": 250,
+      "measured_turn_frame": 239,
+      "panel": "initial",
+      "person_group": 5,
+      "reference": {
+        "bottom": 239,
+        "range": "shallow",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 5,
+      "start_end_ms": [
+        14933,
+        16733
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 26,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            12533,
+            14267
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 144.4926215780782,
+            "pushup_range_minimum_angle_2d": 104.10416402547682,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            13933,
+            14134
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2334162698920031,
+            "minimum_sustained_downward_hip_offset": 0.04683891699332395,
+            "pushup_trunk_control_maximum_angle_2d": 179.86139506584635,
+            "pushup_trunk_control_minimum_angle_2d": 161.78717909592564,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 26.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "clip": "b833002d",
+      "first": 188,
+      "frames": 26,
+      "last": 213,
+      "measured_turn_frame": 198,
+      "panel": "initial",
+      "person_group": 9,
+      "reference": {
+        "bottom": 198,
+        "range": "shallow",
+        "trunk": "sag"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 1600,
+          "check": "pushup_trunk_control",
+          "frame": 212,
+          "relative_to_close_ms": -134,
+          "rep": 1,
+          "stage": "provisional",
+          "t_ms": 14133,
+          "template": "pushup_pelvis_drop_v1"
+        }
+      ],
+      "severity": "ungraded",
+      "side": "left_side",
+      "source_subject": 9,
+      "start_end_ms": [
+        12533,
+        14267
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 30,
+      "author_sampling_stratum": "good",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            22867,
+            24867
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 102.34788920990648,
+            "pushup_range_minimum_angle_2d": 53.42785975718916,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            22867,
+            23001
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.3096566513705837,
+            "pushup_trunk_control_maximum_angle_2d": 179.8935891016103,
+            "pushup_trunk_control_minimum_angle_2d": 172.85416390194075,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 30.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "ca7fc91b",
+      "first": 343,
+      "frames": 30,
+      "last": 372,
+      "measured_turn_frame": 359,
+      "panel": "continuation",
+      "person_group": 16,
+      "reference": {
+        "bottom": 358,
+        "range": "pass",
+        "trunk": "straight"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 16,
+      "start_end_ms": [
+        22867,
+        24867
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 26,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            13933,
+            14068
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 98.15294710582415,
+            "pushup_range_minimum_angle_2d": 68.57188073686352,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            13667,
+            13801
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.11870901126287016,
+            "pushup_trunk_control_maximum_angle_2d": 168.50110765038283,
+            "pushup_trunk_control_minimum_angle_2d": 143.75200078450382,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 23.0,
+            "valid_sample_coverage": 0.8846153846153846
+          },
+          "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+          "verdict": "fail"
+        }
+      },
+      "clip": "d0761757",
+      "first": 201,
+      "frames": 26,
+      "last": 226,
+      "measured_turn_frame": 212,
+      "panel": "transfer",
+      "person_group": 18,
+      "reference": {
+        "bottom": 214,
+        "range": "pass",
+        "trunk": "pike"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 800,
+          "check": "pushup_trunk_control",
+          "frame": 213,
+          "relative_to_close_ms": -933,
+          "rep": 1,
+          "stage": "provisional",
+          "t_ms": 14200,
+          "template": "pushup_alignment_v1"
+        }
+      ],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 18,
+      "start_end_ms": [
+        13400,
+        15133
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 27,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            10200,
+            10334
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 114.37236877778773,
+            "pushup_range_minimum_angle_2d": 75.52860225795726,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            9533,
+            9668
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.21835200110966901,
+            "pushup_trunk_control_maximum_angle_2d": 179.87097646656565,
+            "pushup_trunk_control_minimum_angle_2d": 162.9870853645568,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 27.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "d79cdc9a",
+      "first": 143,
+      "frames": 27,
+      "last": 169,
+      "measured_turn_frame": 154,
+      "panel": "transfer",
+      "person_group": 23,
+      "reference": {
+        "bottom": 154,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 23,
+      "start_end_ms": [
+        9533,
+        11333
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 26,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            13200,
+            13334
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 124.57845628524333,
+            "pushup_range_minimum_angle_2d": 84.98890848380998,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            12667,
+            12801
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.2894460818640542,
+            "pushup_trunk_control_maximum_angle_2d": 179.72726180525396,
+            "pushup_trunk_control_minimum_angle_2d": 173.30493905152403,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 26.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        }
+      },
+      "clip": "dae62fcb",
+      "first": 190,
+      "frames": 26,
+      "last": 215,
+      "measured_turn_frame": 200,
+      "panel": "continuation",
+      "person_group": 17,
+      "reference": {
+        "bottom": 202,
+        "range": "pass",
+        "trunk": "straight"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 17,
+      "start_end_ms": [
+        12667,
+        14400
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 32,
+      "author_sampling_stratum": "bad",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            28400,
+            28534
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 91.36442053943279,
+            "pushup_range_minimum_angle_2d": 71.07014722438838,
+            "stable_evidence_duration": 133.0,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": null,
+          "verdict": "pass"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            28800,
+            29001
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.6984104891474932,
+            "minimum_sustained_downward_hip_offset": 0.04598580287260644,
+            "pushup_trunk_control_maximum_angle_2d": 179.57969971056252,
+            "pushup_trunk_control_minimum_angle_2d": 164.98757955009708,
+            "stable_evidence_duration": 200.0,
+            "valid_sample_count": 32.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "EXPERIMENTAL_PROJECTED_PELVIS_DROP",
+          "verdict": "fail"
+        }
+      },
+      "clip": "e6293755",
+      "first": 414,
+      "frames": 32,
+      "last": 445,
+      "measured_turn_frame": 429,
+      "panel": "initial",
+      "person_group": 2,
+      "reference": {
+        "bottom": 430,
+        "range": "pass",
+        "trunk": "sag"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [
+        {
+          "after_start_ms": 1400,
+          "check": "pushup_trunk_control",
+          "frame": 435,
+          "relative_to_close_ms": -733,
+          "rep": 1,
+          "stage": "provisional",
+          "t_ms": 29000,
+          "template": "pushup_pelvis_drop_v1"
+        }
+      ],
+      "severity": "ungraded",
+      "side": "left_side",
+      "source_subject": 2,
+      "start_end_ms": [
+        27600,
+        29733
+      ],
+      "variant": "palms_toes_floor"
+    },
+    {
+      "associated_frames": 32,
+      "author_sampling_stratum": "good",
+      "checks": {
+        "pushup_range": {
+          "evidence_ms": [
+            28933,
+            31067
+          ],
+          "metrics": {
+            "pushup_range_maximum_angle_2d": 123.22057137215997,
+            "pushup_range_minimum_angle_2d": 102.09856988754927,
+            "stable_evidence_duration": null,
+            "valid_sample_count": 7.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+          "verdict": "unknown"
+        },
+        "pushup_trunk_control": {
+          "evidence_ms": [
+            28933,
+            31067
+          ],
+          "metrics": {
+            "maximum_projected_shoulder_span_to_near_torso": 0.23286168461766596,
+            "minimum_sustained_downward_hip_offset": 0.03682155662194275,
+            "pushup_trunk_control_maximum_angle_2d": 175.8247295442756,
+            "pushup_trunk_control_minimum_angle_2d": 169.688115699042,
+            "stable_evidence_duration": 134.0,
+            "valid_sample_count": 32.0,
+            "valid_sample_coverage": 1.0
+          },
+          "reason": "UNRESOLVED_DOWNWARD_HIP_OFFSET",
+          "verdict": "unknown"
+        }
+      },
+      "clip": "f3afceee",
+      "first": 434,
+      "frames": 32,
+      "last": 465,
+      "measured_turn_frame": 444,
+      "panel": "initial",
+      "person_group": 10,
+      "reference": {
+        "bottom": 449,
+        "range": "pass",
+        "trunk": "unknown"
+      },
+      "rep": 1,
+      "replay_status": "public final checked; simulated text displayed",
+      "requests": [],
+      "severity": null,
+      "side": "left_side",
+      "source_subject": 10,
+      "start_end_ms": [
+        28933,
+        31067
+      ],
+      "variant": "palms_toes_floor"
+    }
+  ],
+  "summary": {
+    "person_groups": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      22,
+      23,
+      24
+    ],
+    "range": {
+      "pass": {
+        "person_groups": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          21,
+          23
+        ],
+        "predictions": {
+          "fail": 0,
+          "pass": 13,
+          "unknown": 7
+        },
+        "reps": 20
+      },
+      "shallow": {
+        "person_groups": [
+          5,
+          9,
+          16
+        ],
+        "predictions": {
+          "fail": 1,
+          "pass": 0,
+          "unknown": 2
+        },
+        "reps": 3
+      },
+      "unknown": {
+        "person_groups": [
+          22,
+          24
+        ],
+        "predictions": {
+          "fail": 0,
+          "pass": 0,
+          "unknown": 2
+        },
+        "reps": 2
+      }
+    },
+    "reps": 25,
+    "trunk": {
+      "pike": {
+        "person_groups": [
+          6,
+          15,
+          18
+        ],
+        "predictions": {
+          "fail": 2,
+          "pass": 0,
+          "unknown": 1
+        },
+        "reps": 3
+      },
+      "sag": {
+        "person_groups": [
+          2,
+          9,
+          10,
+          21
+        ],
+        "predictions": {
+          "fail": 3,
+          "pass": 0,
+          "unknown": 1
+        },
+        "reps": 4
+      },
+      "straight": {
+        "person_groups": [
+          5,
+          12,
+          14,
+          16,
+          17
+        ],
+        "predictions": {
+          "fail": 1,
+          "pass": 4,
+          "unknown": 1
+        },
+        "reps": 6
+      },
+      "unknown": {
+        "person_groups": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          22,
+          23,
+          24
+        ],
+        "predictions": {
+          "fail": 0,
+          "pass": 8,
+          "unknown": 4
+        },
+        "reps": 12
+      }
+    }
+  }
+}

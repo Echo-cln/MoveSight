@@ -178,10 +178,19 @@ def capture(args, windows, identity):
                 raise ValueError("Decoded movie window differs from locked RGB: " + key)
 
 
-def score(args, windows, identity):
-    cfg = load_config(ROOT / "configs/experimental_shoulder_travel.json")
+def pose_identity(labels):
+    return {
+        "schema": 1,
+        "joints": list(JOINTS),
+        "model": MODEL_SHA,
+        "labels": semantic_hash(labels),
+        "sources": semantic_hash(read(SOURCES)),
+    }
+
+
+def load_window_poses(path, windows, identity):
     captured = {key: [] for key in windows}
-    with gzip.open(args.poses, "rt", encoding="utf8") as stream:
+    with gzip.open(path, "rt", encoding="utf8") as stream:
         header = json.loads(next(stream))
         if header["identity"] != identity:
             raise ValueError("Pose archive does not match the reviewed inputs")
@@ -196,11 +205,18 @@ def score(args, windows, identity):
             ):
                 raise ValueError("Missing, duplicated or mistimed pose frame")
             captured[key].append((local, pts, src["width"], src["height"], dict(zip(JOINTS, points))))
+    for key, (_, _, _, window, _) in windows.items():
+        if len(captured[key]) != window["last"] - window["first"] + 1:
+            raise ValueError("Truncated pose window")
+    return header, captured
+
+
+def score(args, windows, identity):
+    cfg = load_config(ROOT / "configs/experimental_shoulder_travel.json")
+    header, captured = load_window_poses(args.poses, windows, identity)
     rows, cues = [], []
     for key, (session, src, clip, window, _) in windows.items():
         base = window["first"]
-        if len(captured[key]) != window["last"] - base + 1:
-            raise ValueError("Truncated pose window")
         if args.cues:
             cues.append(feedback_window(key, clip, window, captured[key], cfg))
         ctx = SetContext(
@@ -257,13 +273,7 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     labels, windows = locked_windows()
-    identity = {
-        "schema": 1,
-        "joints": list(JOINTS),
-        "model": MODEL_SHA,
-        "labels": semantic_hash(labels),
-        "sources": semantic_hash(read(SOURCES)),
-    }
+    identity = pose_identity(labels)
     outputs = [args.out] + ([args.cues] if args.cues else [])
     if (
         any(path.exists() for path in outputs)
