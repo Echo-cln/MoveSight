@@ -193,6 +193,55 @@ def camera_check(raw, lag, upper3d, legs, cycles, signals, rules):
     return halves, rows
 
 
+def check_capital10(extension, phones, out):
+    """Apply the earlier upper-only calibration to the newly matched person and clocks."""
+    if out.exists():
+        raise FileExistsError(out)
+    frozen_path = EVIDENCE / "capital10_phone_confirmation.json"
+    frozen = read(frozen_path)
+    optical_path = extension / "02_markerbased_data/10/Squat.trc"
+    if sha256(optical_path) != frozen["optical_sha256"]:
+        raise ValueError("External optical prefix changed")
+    seconds = 12
+    upper, legs, signals = source_optical(optical_path, seconds)
+    rules = load_config(RULES).rules
+    joints = (5, 6, 7, 8, 9, 10, *COCO)
+    views = {}
+    for view in ("front", "side"):
+        member = f"03_markerless_data/10/{view}/Squat.csv"
+        path = phones / member
+        if sha256(path) != frozen["input_files"][member]["sha256"]:
+            raise ValueError("External phone prefix changed")
+        data = (
+            camera(path, "10", seconds, joints=joints)
+            if view == "front"
+            else side_camera(path, "10", seconds)[:, joints]
+        )
+        paired = frozen["views"][view]
+        if not paired["clock"]["accepted"]:
+            raise ValueError("Unavailable phone clock")
+        cycles = [(*r["phone_frames"], *r["optical_frames"]) for r in paired["matched"]]
+        halves, rows = camera_check(
+            data, paired["clock"]["lag_frames"], upper, legs, cycles, signals, rules
+        )
+        views[view] = {"clock": paired["clock"], "halves": halves, "repetitions": rows}
+        print(
+            view,
+            [
+                [kind for kind, r in half["models"].items() if r["passed"]]
+                for half in halves
+            ],
+        )
+    write_json(
+        out,
+        {
+            "calibration_plan_sha256": sha256(PLAN),
+            "matched_phones_sha256": sha256(frozen_path),
+            "views": views,
+        },
+    )
+
+
 def run(out):
     if out.exists():
         raise FileExistsError(out)
@@ -286,4 +335,12 @@ def run(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    run(parser.parse_args().out)
+    parser.add_argument("--capital10-extension", type=Path)
+    parser.add_argument("--capital10-phones", type=Path)
+    args = parser.parse_args()
+    if bool(args.capital10_extension) != bool(args.capital10_phones):
+        parser.error("Capital 10 requires both the optical and phone cache paths")
+    if args.capital10_phones:
+        check_capital10(args.capital10_extension, args.capital10_phones, args.out)
+    else:
+        run(args.out)

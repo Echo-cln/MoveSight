@@ -1,0 +1,5229 @@
+{
+  "hashes": {
+    "c_floor_remaining_intervals.json": "8a3e5489c1b7689e2f463a46b0a69a5331909dddbe9eba2c7b784b758900b91a",
+    "extension.json": "ba7fb20f21cea45a750848bde9caf86049bf5c5e623d4406fb7a39540180587a",
+    "floor_forearm_bound.json": "1c119a7a622790c80a42906ad797e3627e75b34d2fb1423dfa60565c0487b1db",
+    "floor_tail_poses.jsonl.gz": "721ac465be999a1cb32b42e8bd685885dc5dfbe35629465da1552abd10fa3d8b",
+    "index.json": "acdca51deed119643bace04a293fe173a80de77ff89007b6389e26ce80e370eb",
+    "review.json": "162ef0247d9b427f42364de63d2bf25e6c71ac715afb735bc8cb146360274569"
+  },
+  "native_frame_counts": {
+    "06612c4b": {
+      "new_frames": 0,
+      "reused_frames": 258
+    },
+    "0d7d490b": {
+      "new_frames": 0,
+      "reused_frames": 196
+    },
+    "15aaf44a": {
+      "new_frames": 0,
+      "reused_frames": 170
+    },
+    "1eee1667": {
+      "new_frames": 71,
+      "reused_frames": 382
+    },
+    "235bcdc2": {
+      "new_frames": 0,
+      "reused_frames": 270
+    },
+    "27e73071": {
+      "new_frames": 0,
+      "reused_frames": 212
+    },
+    "2b6840fb": {
+      "new_frames": 0,
+      "reused_frames": 426
+    },
+    "3aaf9c1c": {
+      "new_frames": 0,
+      "reused_frames": 218
+    },
+    "401ae46a": {
+      "new_frames": 0,
+      "reused_frames": 273
+    },
+    "49b26c46": {
+      "new_frames": 0,
+      "reused_frames": 396
+    },
+    "720e33ad": {
+      "new_frames": 0,
+      "reused_frames": 345
+    },
+    "954fc414": {
+      "new_frames": 0,
+      "reused_frames": 381
+    },
+    "9ead346e": {
+      "new_frames": 0,
+      "reused_frames": 210
+    },
+    "b0cb41b2": {
+      "new_frames": 0,
+      "reused_frames": 222
+    },
+    "ca7fc91b": {
+      "new_frames": 0,
+      "reused_frames": 322
+    },
+    "ccb1a329": {
+      "new_frames": 0,
+      "reused_frames": 244
+    },
+    "e6293755": {
+      "new_frames": 0,
+      "reused_frames": 410
+    },
+    "f3afceee": {
+      "new_frames": 0,
+      "reused_frames": 414
+    }
+  },
+  "range": {
+    "forearm_held": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9629629629629629,
+          "people": 3,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "support": 14
+        },
+        "pass": {
+          "abstention_rate": 0.02040816326530612,
+          "abstentions": 1,
+          "f1": 0.9795918367346939,
+          "people": 8,
+          "precision": 0.9795918367346939,
+          "recall": 0.9795918367346939,
+          "support": 49
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 13,
+          "pass": 1
+        },
+        "pass": {
+          "pass": 48,
+          "unknown": 1
+        },
+        "unknown": {
+          "pass": 16
+        }
+      },
+      "coverage": 0.9841269841269842,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 85.335,
+      "known_reference": 63,
+      "macro_f1": 0.9712773998488284,
+      "rejected_known": 1,
+      "subjects": 11,
+      "unknown_reference": 16,
+      "wrong_pass": 1
+    },
+    "forearm_public_base_with_research_rule": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9629629629629629,
+          "people": 3,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "support": 14
+        },
+        "pass": {
+          "abstention_rate": 0.02040816326530612,
+          "abstentions": 1,
+          "f1": 0.9795918367346939,
+          "people": 8,
+          "precision": 0.9795918367346939,
+          "recall": 0.9795918367346939,
+          "support": 49
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 13,
+          "pass": 1
+        },
+        "pass": {
+          "pass": 48,
+          "unknown": 1
+        },
+        "unknown": {
+          "pass": 16
+        }
+      },
+      "coverage": 0.9841269841269842,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 85.335,
+      "known_reference": 63,
+      "macro_f1": 0.9712773998488284,
+      "rejected_known": 1,
+      "subjects": 11,
+      "unknown_reference": 16,
+      "wrong_pass": 1
+    },
+    "prior": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9629629629629629,
+          "people": 3,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "support": 14
+        },
+        "pass": {
+          "abstention_rate": 0.02040816326530612,
+          "abstentions": 1,
+          "f1": 0.9795918367346939,
+          "people": 8,
+          "precision": 0.9795918367346939,
+          "recall": 0.9795918367346939,
+          "support": 49
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 13,
+          "pass": 1
+        },
+        "pass": {
+          "pass": 48,
+          "unknown": 1
+        },
+        "unknown": {
+          "pass": 16
+        }
+      },
+      "coverage": 0.9841269841269842,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 85.335,
+      "known_reference": 63,
+      "macro_f1": 0.9712773998488284,
+      "rejected_known": 1,
+      "subjects": 11,
+      "unknown_reference": 16,
+      "wrong_pass": 1
+    },
+    "public_full_fit": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.9629629629629629,
+          "people": 3,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "support": 14
+        },
+        "pass": {
+          "abstention_rate": 0.02040816326530612,
+          "abstentions": 1,
+          "f1": 0.9795918367346939,
+          "people": 8,
+          "precision": 0.9795918367346939,
+          "recall": 0.9795918367346939,
+          "support": 49
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 13,
+          "pass": 1
+        },
+        "pass": {
+          "pass": 48,
+          "unknown": 1
+        },
+        "unknown": {
+          "pass": 16
+        }
+      },
+      "coverage": 0.9841269841269842,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 85.335,
+      "known_reference": 63,
+      "macro_f1": 0.9712773998488284,
+      "rejected_known": 1,
+      "subjects": 11,
+      "unknown_reference": 16,
+      "wrong_pass": 1
+    }
+  },
+  "rows": [
+    {
+      "alias": "1153e4e3-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "06612c4b",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.3569104282353708,
+        "excess": -0.32757807427462976,
+        "forearm_bound_px": 172.93767373600733,
+        "geometry": "unknown",
+        "heights_px": [
+          331.2272074469998,
+          117.6916865521743,
+          328.275442190127
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9910883973583448,
+        "top_segment_lengths_px": [
+          [
+            171.12280223732967,
+            172.93767373600733
+          ],
+          [
+            166.17686170487156,
+            170.36001937056497
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6708034949395019,
+        "turn_forearm_support_alignment": 0.9069707898083097
+      },
+      "frames": [
+        89,
+        119
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.15475795301212375,
+        0.15475795301212375,
+        1.4354145693461782,
+        1.4155724052076328
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.007541036004077724,
+        -0.007541036004077724,
+        1.4072572074823182,
+        1.41040873252554
+      ]
+    },
+    {
+      "alias": "47c19f6b-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "06612c4b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.867,
+      "forearm": {
+        "bottom_over_top": 0.30739861495011916,
+        "excess": -0.39696102282107193,
+        "forearm_bound_px": 169.51079345617677,
+        "geometry": "unknown",
+        "heights_px": [
+          338.95146164686184,
+          101.4833134471468,
+          321.3203060942795
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9479832437750292,
+        "top_segment_lengths_px": [
+          [
+            175.53484044796946,
+            166.15477026559165
+          ],
+          [
+            167.2065175099528,
+            164.70465198708513
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.5977963547756491,
+        "turn_forearm_support_alignment": 0.8959366242652744
+      },
+      "frames": [
+        228,
+        256
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.17666760329033068,
+        0.17040995518112773,
+        1.6679939118858005,
+        1.5441513656573034
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.03682798466681583,
+        0.029514119047228102,
+        1.604062117456286,
+        1.3537619453236642
+      ]
+    },
+    {
+      "alias": "68fb7ed3-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "0d7d490b",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "forearm": {
+        "bottom_over_top": 0.5806951915215376,
+        "excess": 0.16503724630477554,
+        "forearm_bound_px": 186.5152000403321,
+        "geometry": "unknown",
+        "heights_px": [
+          385.10947383831166,
+          221.73650333909967,
+          378.58379098141484
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9830549926703787,
+        "top_segment_lengths_px": [
+          [
+            213.3593041841397,
+            186.5152000403321
+          ],
+          [
+            213.46923406866316,
+            177.86108203377302
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7616452463462324,
+        "turn_forearm_support_alignment": 0.9330874063379977
+      },
+      "frames": [
+        174,
+        194
+      ],
+      "panel": "remaining",
+      "person": "mendeley/6",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5624930125343972,
+        0.5191426518239561,
+        0.8788051192942187,
+        0.843702596006505
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.37748829989822374,
+        0.3302392951685427,
+        0.8960316698962686,
+        0.9144484722582626
+      ]
+    },
+    {
+      "alias": "acc89f92-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "15aaf44a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "top_support",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        125,
+        145
+      ],
+      "panel": "remaining",
+      "person": "mendeley/24",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.5335580737111579,
+        0.064382336388444,
+        1.7970262831195394,
+        1.9590278643986454
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.6234438413437229,
+        0.06729109468457412,
+        0.5636609287818724,
+        0.7145155331842628
+      ]
+    },
+    {
+      "alias": "acc89f92-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "15aaf44a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.533,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        145,
+        168
+      ],
+      "panel": "remaining",
+      "person": "mendeley/24",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "unknown",
+        "held_18": "unknown",
+        "public_18": "unknown",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "3a6ece3c-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.29197181035436964,
+        "excess": -0.3958913658050126,
+        "forearm_bound_px": 187.23949968668796,
+        "geometry": "unknown",
+        "heights_px": [
+          349.0627275220453,
+          106.47676496527936,
+          380.30059584843525
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9178600594703262,
+        "top_segment_lengths_px": [
+          [
+            202.44472342636794,
+            171.11885024535553
+          ],
+          [
+            205.5598035588782,
+            187.23949968668796
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7900097878733484,
+        "turn_forearm_support_alignment": 0.9910189951005047
+      },
+      "frames": [
+        96,
+        126
+      ],
+      "panel": "remaining",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        -0.29482322034860187,
+        -0.29482322034860187,
+        1.4053860789710222,
+        1.586358072650852
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.39099019250328393,
+        -0.39099019250328393,
+        1.4999144009751886,
+        1.7283368609167937
+      ]
+    },
+    {
+      "alias": "53c3d719-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.2692833581763659,
+        "excess": -0.36649592977995765,
+        "forearm_bound_px": 190.5285102064314,
+        "geometry": "unknown",
+        "heights_px": [
+          403.216760331312,
+          107.22763537469496,
+          393.17582850788915
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9750979304154607,
+        "top_segment_lengths_px": [
+          [
+            225.74114809331928,
+            184.3388756876715
+          ],
+          [
+            228.83893350131063,
+            182.13641186545493
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7150604267013725,
+        "turn_forearm_support_alignment": 0.9818295330451274
+      },
+      "frames": [
+        239,
+        269
+      ],
+      "panel": "remaining",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        -0.21110486601463993,
+        -0.21110486601463993,
+        1.6060535677380847,
+        1.5515709093607308
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.31887920148402493,
+        -0.31887920148402493,
+        1.7211500694750062,
+        1.65571793841446
+      ]
+    },
+    {
+      "alias": "53c3d719-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.267,
+      "forearm": {
+        "bottom_over_top": 0.26506249893072914,
+        "excess": -0.40765110525155274,
+        "forearm_bound_px": 203.3112752688,
+        "geometry": "unknown",
+        "heights_px": [
+          432.39644450558905,
+          109.86111060617412,
+          396.5485103586974
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9170947527381246,
+        "top_segment_lengths_px": [
+          [
+            230.76439493879388,
+            203.4754884111993
+          ],
+          [
+            227.7167103924907,
+            186.7407724042316
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6172580098239446,
+        "turn_forearm_support_alignment": 0.9592905277075473
+      },
+      "frames": [
+        273,
+        307
+      ],
+      "panel": "remaining",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        -0.07472345274610671,
+        -0.08649284956253246,
+        1.709003900381471,
+        1.5190580158888232
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.16918762483005556,
+        -0.18468797935285275,
+        1.7974006697578429,
+        1.572117368507441
+      ]
+    },
+    {
+      "alias": "c111472e-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "1eee1667",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.134,
+      "forearm": {
+        "bottom_over_top": 0.2712495077951341,
+        "excess": -0.3576808642495229,
+        "forearm_bound_px": 186.98455644720207,
+        "geometry": "unknown",
+        "heights_px": [
+          396.8015155272644,
+          108.24377385004402,
+          401.310707642534
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.988763838020275,
+        "top_segment_lengths_px": [
+          [
+            220.55514322594993,
+            184.39142995243873
+          ],
+          [
+            219.7299850398297,
+            188.60366426308292
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.76569002396807,
+        "turn_forearm_support_alignment": 0.9826853299326601
+      },
+      "frames": [
+        419,
+        451
+      ],
+      "panel": "remaining",
+      "person": "mendeley/15",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        -0.2534500351314125,
+        -0.25088500097473293,
+        1.6469656339903969,
+        1.6727021968278502
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.34972856991583595,
+        -0.3473721897177048,
+        1.7458049630146588,
+        1.8437854310779498
+      ]
+    },
+    {
+      "alias": "a82057c7-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "235bcdc2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.666,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "phase_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        73,
+        113
+      ],
+      "panel": "remaining",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.21210354375136692,
+        0.10843301611748835,
+        3.078342602768727,
+        3.0951707933801442
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.10081261781516464,
+        0.10081261781516464,
+        2.9751464955469444,
+        3.3028324461928045
+      ]
+    },
+    {
+      "alias": "73c89ac0-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "235bcdc2",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.134,
+      "forearm": {
+        "bottom_over_top": 0.4742432618956169,
+        "excess": -0.34558514496274967,
+        "forearm_bound_px": 137.0639462368785,
+        "geometry": "unknown",
+        "heights_px": [
+          214.06031639913493,
+          102.07118362596623,
+          216.39886700801935
+        ],
+        "held": "unknown",
+        "observation": "observed",
+        "public_base_with_research_rule": "unknown",
+        "relative_top_agreement": 0.9891933324734193,
+        "top_segment_lengths_px": [
+          [
+            103.84170162588646,
+            122.70240513306881
+          ],
+          [
+            98.67141631894951,
+            130.64388985908002
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6870697570124619,
+        "turn_forearm_support_alignment": 0.9265331004399628
+      },
+      "frames": [
+        236,
+        268
+      ],
+      "panel": "remaining",
+      "person": "mendeley/12",
+      "prior": "unknown",
+      "public_full_fit": "unknown",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": null
+    },
+    {
+      "alias": "c7eed510-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "forearm": {
+        "bottom_over_top": 0.48026121896753027,
+        "excess": -0.10715771173598025,
+        "forearm_bound_px": 124.08818942759954,
+        "geometry": "pass",
+        "heights_px": [
+          226.64346586090363,
+          110.2816409404648,
+          232.61344094306125
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9743352101325093,
+        "top_segment_lengths_px": [
+          [
+            137.52360295236255,
+            119.18701362440221
+          ],
+          [
+            120.16290907678405,
+            121.55560104320134
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.8704922870453282,
+        "turn_forearm_support_alignment": 0.9488786961159313
+      },
+      "frames": [
+        172,
+        192
+      ],
+      "panel": "remaining",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.1554383370941259,
+        0.13560394985170035,
+        1.1664968536938547,
+        1.2263442921018473
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.017477017261590552,
+        -0.037669601325992404,
+        1.3009280850723448,
+        1.2712745179427218
+      ]
+    },
+    {
+      "alias": "c7eed510-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "27e73071",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        192,
+        210
+      ],
+      "panel": "remaining",
+      "person": "mendeley/12",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.13109682864385774,
+        0.0828996696121132,
+        1.4078023821291878,
+        1.2445644072940534
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.07242505503914996,
+        -0.11566791199778968,
+        1.5959132223634829,
+        1.28364278174865
+      ]
+    },
+    {
+      "alias": "ca8b4057-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.267,
+      "forearm": {
+        "bottom_over_top": 0.5671415809912483,
+        "excess": -0.027911166409246554,
+        "forearm_bound_px": 124.83855728600557,
+        "geometry": "pass",
+        "heights_px": [
+          205.3759186383033,
+          121.56802944221026,
+          223.32842439270505
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.919613878962251,
+        "top_segment_lengths_px": [
+          [
+            107.46267557784391,
+            102.79623261791612
+          ],
+          [
+            126.8899699434002,
+            122.39427703013286
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.8743401522638407,
+        "turn_forearm_support_alignment": 0.9356005017601574
+      },
+      "frames": [
+        134,
+        168
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.18046718260534278,
+        0.12034582879196526,
+        0.6608621464275337,
+        0.8024255672511625
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.0650242116142955,
+        -0.11284300655700427,
+        0.8179361507843683,
+        0.9285791831920358
+      ]
+    },
+    {
+      "alias": "ca8b4057-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.267,
+      "forearm": {
+        "bottom_over_top": 0.5183660692208446,
+        "excess": -0.014602528395013746,
+        "forearm_bound_px": 122.67725421882983,
+        "geometry": "pass",
+        "heights_px": [
+          237.20484897532077,
+          120.86717447169198,
+          229.1342177516634
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9659761119617878,
+        "top_segment_lengths_px": [
+          [
+            128.0985053762681,
+            110.48282157836171
+          ],
+          [
+            119.8146913213569,
+            112.92197372897076
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.8569058116624854,
+        "turn_forearm_support_alignment": 0.9331643686456431
+      },
+      "frames": [
+        170,
+        204
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.18800922122330002,
+        0.19004845504394458,
+        0.9170706960444767,
+        0.8534512415094209
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.04974570855077247,
+        -0.04594534508539601,
+        0.9446711776831661,
+        0.9674947046770462
+      ]
+    },
+    {
+      "alias": "e0da33ae-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.4,
+      "forearm": {
+        "bottom_over_top": 0.5243195842460833,
+        "excess": -0.007095202978435662,
+        "forearm_bound_px": 127.15668019347399,
+        "geometry": "pass",
+        "heights_px": [
+          225.81679501510882,
+          126.23520834945299,
+          255.70330128633304
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.8831203738048039,
+        "top_segment_lengths_px": [
+          [
+            118.91641235781738,
+            110.74470548775548
+          ],
+          [
+            140.8286144783744,
+            124.60460190195248
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.851689024085864,
+        "turn_forearm_support_alignment": 0.9001111124626314
+      },
+      "frames": [
+        316,
+        352
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.22060046534975924,
+        0.15631425365400456,
+        0.7726632427443819,
+        1.0045555596177438
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.0027721069098540336,
+        -0.07522178026887374,
+        0.8541287802631187,
+        1.0461249289832224
+      ]
+    },
+    {
+      "alias": "e0da33ae-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.4,
+      "forearm": {
+        "bottom_over_top": 0.4304126282194628,
+        "excess": -0.1500139564297173,
+        "forearm_bound_px": 132.5517429127017,
+        "geometry": "unknown",
+        "heights_px": [
+          253.39782380126837,
+          111.93949068027716,
+          266.7518341832107
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9499384496349124,
+        "top_segment_lengths_px": [
+          [
+            131.3459981251891,
+            124.8484053466675
+          ],
+          [
+            143.45846304614935,
+            132.55270450237134
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7465899884045772,
+        "turn_forearm_support_alignment": 0.9240595085113344
+      },
+      "frames": [
+        354,
+        390
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.16056353323993997,
+        0.15335580633243814,
+        1.0784610662083152,
+        1.1802704114545117
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.03744313565987384,
+        -0.04887556428786072,
+        1.0443366409651844,
+        1.1357298371836662
+      ]
+    },
+    {
+      "alias": "e0da33ae-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "2b6840fb",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.134,
+      "forearm": {
+        "bottom_over_top": 0.4221262988259126,
+        "excess": -0.14118923478741238,
+        "forearm_bound_px": 129.12796496545167,
+        "geometry": "unknown",
+        "heights_px": [
+          272.05193675180936,
+          108.85041297042932,
+          243.6724484531971
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.8956835645522251,
+        "top_segment_lengths_px": [
+          [
+            147.15808365446833,
+            129.24644349911355
+          ],
+          [
+            140.08126608142499,
+            122.47815611715308
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7510071805114614,
+        "turn_forearm_support_alignment": 0.9042464404386868
+      },
+      "frames": [
+        392,
+        424
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.18195805274026464,
+        0.15807831948395237,
+        1.2552934212397246,
+        1.0370075613165086
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        -0.03708257692927668,
+        -0.057386527365308186,
+        1.2278437580041992,
+        1.0750295365157612
+      ]
+    },
+    {
+      "alias": "856d1410-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.3903666430023019,
+        "excess": -0.3677816552930978,
+        "forearm_bound_px": 160.82092879490142,
+        "geometry": "unknown",
+        "heights_px": [
+          273.6506717563343,
+          108.67978004742821,
+          283.1580720009409
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9664237004531696,
+        "top_segment_lengths_px": [
+          [
+            137.9674117496794,
+            156.30347243513708
+          ],
+          [
+            145.57663128270158,
+            160.4582618318119
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6093264880247435,
+        "turn_forearm_support_alignment": 0.5889344554878626
+      },
+      "frames": [
+        48,
+        66
+      ],
+      "panel": "remaining",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9444696827955813,
+        0.8032893564772654,
+        1.3492171731603764,
+        1.426973603699449
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9121158931696718,
+        0.7276437673927728,
+        0.8381726791747244,
+        1.010829588063617
+      ]
+    },
+    {
+      "alias": "856d1410-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.067,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        66,
+        82
+      ],
+      "panel": "remaining",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9652230815327787,
+        0.9196658258848303,
+        1.1214316666546265,
+        1.1166014400070472
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.9292665049975054,
+        0.9055143985217268,
+        0.8581733049701946,
+        0.8731469924545305
+      ]
+    },
+    {
+      "alias": "705fd610-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 0.934,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        188,
+        202
+      ],
+      "panel": "remaining",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.8256245391688599,
+        0.7258221445694562,
+        1.3733573693705827,
+        1.30955311001493
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.7688867674242741,
+        0.6901273924115756,
+        0.8317289711031743,
+        0.7252479110118377
+      ]
+    },
+    {
+      "alias": "705fd610-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "3aaf9c1c",
+      "corroborated_shallow": true,
+      "duration_seconds": 0.933,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        202,
+        216
+      ],
+      "panel": "remaining",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.8115629357852624,
+        0.6772219969043636,
+        1.860284122881434,
+        1.8531580123089588
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.7677327204515507,
+        0.6569970784199061,
+        0.7820859304376683,
+        0.7783237848736153
+      ]
+    },
+    {
+      "alias": "2ce08480-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "401ae46a",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.734,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "phase_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        74,
+        100
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.7415352715941207,
+        0.6954434830399484,
+        1.2210299502387933,
+        1.529720439022387
+      ]
+    },
+    {
+      "alias": "204f6ae2-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "401ae46a",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.733,
+      "forearm": {
+        "bottom_over_top": 0.5523588480098237,
+        "excess": -0.04797075816740689,
+        "forearm_bound_px": 175.92049454117705,
+        "geometry": "unknown",
+        "heights_px": [
+          281.0486457351734,
+          168.3593281912088,
+          328.5526263285069
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.8554143939612397,
+        "top_segment_lengths_px": [
+          [
+            150.6663278923431,
+            149.568069963129
+          ],
+          [
+            164.57431615091065,
+            176.93395192495205
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7594654734296995,
+        "turn_forearm_support_alignment": 0.878651435797113
+      },
+      "frames": [
+        211,
+        237
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7545347487411064,
+        0.7469542173929461,
+        0.9348115050111215,
+        1.3288796257551145
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.5887790425567514,
+        0.5782181807974432,
+        1.087975971650631,
+        1.5247394911115817
+      ]
+    },
+    {
+      "alias": "204f6ae2-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "401ae46a",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.134,
+      "forearm": {
+        "bottom_over_top": 0.49494265020447975,
+        "excess": -0.07007823268715613,
+        "forearm_bound_px": 177.6312361073152,
+        "geometry": "unknown",
+        "heights_px": [
+          334.76729035450575,
+          165.42898889007128,
+          333.7101133274208
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.996842053995283,
+        "top_segment_lengths_px": [
+          [
+            167.7190847619309,
+            178.90513058547083
+          ],
+          [
+            180.52734638644876,
+            168.78113655716223
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7454733208233751,
+        "turn_forearm_support_alignment": 0.8374084402345436
+      },
+      "frames": [
+        239,
+        271
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7657840550906255,
+        0.761424335139615,
+        1.1473706393111691,
+        1.1402076178863536
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.6005947397351085,
+        0.5914942528762254,
+        1.3046471259963084,
+        1.2848540420150067
+      ]
+    },
+    {
+      "alias": "635ff1fe-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "49b26c46",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.4606689012343075,
+        "excess": -0.17372715989210202,
+        "forearm_bound_px": 211.4780683064749,
+        "geometry": "unknown",
+        "heights_px": [
+          366.22978998618316,
+          177.1099190603945,
+          402.6952170453293
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9094465851203756,
+        "top_segment_lengths_px": [
+          [
+            186.90466288906208,
+            204.86163599749705
+          ],
+          [
+            208.75194333676558,
+            211.1444273082807
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6623753530158542,
+        "turn_forearm_support_alignment": 0.878903127823008
+      },
+      "frames": [
+        99,
+        129
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5615400284162884,
+        0.5615400284162884,
+        1.2193948156763967,
+        1.4545142269242881
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.4347524283250911,
+        0.4347524283250911,
+        1.2153664582956394,
+        1.4824718446556708
+      ]
+    },
+    {
+      "alias": "635ff1fe-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.5553652658093672,
+        "excess": -0.007048283880576561,
+        "forearm_bound_px": 215.5650168349849,
+        "geometry": "unknown",
+        "heights_px": [
+          392.2885625885582,
+          214.1855119857605,
+          379.0434784011322
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9662363743158177,
+        "top_segment_lengths_px": [
+          [
+            199.11255272861132,
+            212.49733921741762
+          ],
+          [
+            192.33162647818406,
+            203.30465985584257
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6168037661065047,
+        "turn_forearm_support_alignment": 0.8181118127764995
+      },
+      "frames": [
+        135,
+        165
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7947746394143267,
+        0.7768889260604158,
+        1.1093810589959168,
+        1.0268791283854937
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.6667632538024494,
+        0.6604796329675547,
+        1.3490411404760525,
+        1.1362189339777726
+      ]
+    },
+    {
+      "alias": "635ff1fe-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.533,
+      "forearm": {
+        "bottom_over_top": 0.541320080958969,
+        "excess": 0.0068186016532385705,
+        "forearm_bound_px": 199.37743701871176,
+        "geometry": "unknown",
+        "heights_px": [
+          395.2026884780344,
+          200.676506855239,
+          346.23112827501484
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.8760849517709153,
+        "top_segment_lengths_px": [
+          [
+            204.73196771084787,
+            199.5002075234694
+          ],
+          [
+            176.3050550078043,
+            195.57677134307673
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7364607748556725,
+        "turn_forearm_support_alignment": 0.8502980737897102
+      },
+      "frames": [
+        177,
+        200
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7109297841188131,
+        0.6986891135095461,
+        1.2315378436488928,
+        0.92150076201072
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.5826299616905843,
+        0.5732192623983631,
+        1.3667659069525175,
+        0.9665662523238479
+      ]
+    },
+    {
+      "alias": "5df6a3ae-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.5306197940533599,
+        "excess": 0.020017917848560142,
+        "forearm_bound_px": 203.2780109526689,
+        "geometry": "unknown",
+        "heights_px": [
+          380.74913490725294,
+          207.5678744148063,
+          401.61095320485015
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9480546580437605,
+        "top_segment_lengths_px": [
+          [
+            207.15322077380864,
+            199.13526924320618
+          ],
+          [
+            221.44914382686153,
+            200.16361362178566
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.5342538292191363,
+        "turn_forearm_support_alignment": 0.6802642642399168
+      },
+      "frames": [
+        293,
+        323
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.8909305228741681,
+        0.819219439633053,
+        1.0127257525218263,
+        1.1347210571773736
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.815175652951868,
+        0.7178020509246764,
+        0.9437820014687794,
+        1.0448077826123876
+      ]
+    },
+    {
+      "alias": "5df6a3ae-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 2.267,
+      "forearm": {
+        "bottom_over_top": 0.4604978779322497,
+        "excess": -0.1131914009530426,
+        "forearm_bound_px": 218.1968957225905,
+        "geometry": "unknown",
+        "heights_px": [
+          424.0530692259448,
+          193.23928610573145,
+          415.2093698255619
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9791448286967338,
+        "top_segment_lengths_px": [
+          [
+            221.64638287217707,
+            212.44020929701423
+          ],
+          [
+            219.3342818553973,
+            214.22270739669284
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6206349759194312,
+        "turn_forearm_support_alignment": 0.8377999961208649
+      },
+      "frames": [
+        327,
+        361
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6756221435532175,
+        0.676367821374444,
+        1.3426043261482385,
+        1.291162038284846
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.5384366213558791,
+        0.539762713648503,
+        1.3841319974098358,
+        1.350067608002461
+      ]
+    },
+    {
+      "alias": "5df6a3ae-3",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "49b26c46",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.667,
+      "forearm": {
+        "geometry": "unknown",
+        "heights_px": [
+          411.79049321779667,
+          203.6964229092361,
+          319.669036321109
+        ],
+        "held": "pass",
+        "observation": "unequal_top_heights",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.7762904719416034
+      },
+      "frames": [
+        369,
+        394
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.84417132778643,
+        0.8081661725362123,
+        1.4108100480284693,
+        0.7862565620201657
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.7482833094405721,
+        0.697665229366093,
+        1.4647415492659108,
+        0.5917415912723453
+      ]
+    },
+    {
+      "alias": "475008a1-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.49924108499188263,
+        "excess": -0.13470708469667758,
+        "forearm_bound_px": 157.73560024665343,
+        "geometry": "unknown",
+        "heights_px": [
+          278.9345296791066,
+          139.6588653492908,
+          280.5501343347198
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9942412978719674,
+        "top_segment_lengths_px": [
+          [
+            134.7858997700549,
+            154.8333104849798
+          ],
+          [
+            133.5999084161492,
+            160.44707223671412
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7808801278248143,
+        "turn_forearm_support_alignment": 0.8258321451185343
+      },
+      "frames": [
+        115,
+        133
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7999846559664522,
+        0.7372322802369897,
+        1.3228125064480518,
+        1.3381571975267448
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.7375240772946273,
+        0.6732867598759663,
+        1.3139478829682893,
+        1.3025034509909614
+      ]
+    },
+    {
+      "alias": "475008a1-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.48802459440747015,
+        "excess": -0.16113729400347276,
+        "forearm_bound_px": 158.15142090289794,
+        "geometry": "unknown",
+        "heights_px": [
+          281.8086266104967,
+          136.52635129975275,
+          277.69740183265895
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9854112884077176,
+        "top_segment_lengths_px": [
+          [
+            135.5057358987046,
+            157.6940341977614
+          ],
+          [
+            132.89978421235222,
+            157.17283723846418
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6974549851294924,
+        "turn_forearm_support_alignment": 0.8905290749584476
+      },
+      "frames": [
+        133,
+        151
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.8678879631433898,
+        0.8536393401864033,
+        1.2594177365647186,
+        1.2237784998227388
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.8184663371531194,
+        0.8037327746965741,
+        1.173632704379754,
+        1.1492056188719177
+      ]
+    },
+    {
+      "alias": "475008a1-3",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        151,
+        169
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.8178417883473308,
+        0.7174237974533176,
+        1.2431984444076325,
+        1.1978040313151785
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.7656249853659315,
+        0.6562051475955591,
+        1.1558259195202059,
+        1.109697344467094
+      ]
+    },
+    {
+      "alias": "475008a1-4",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "720e33ad",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "phase_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        169,
+        183
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": null
+    },
+    {
+      "alias": "32738ed1-1",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.48505871316679133,
+        "excess": -0.23422188118747383,
+        "forearm_bound_px": 157.57510464955763,
+        "geometry": "unknown",
+        "heights_px": [
+          268.7288881183466,
+          128.60451041037373,
+          261.5347971611385
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9732291864578404,
+        "top_segment_lengths_px": [
+          [
+            128.8410710754905,
+            154.98581753490024
+          ],
+          [
+            118.53627977069715,
+            156.8323837159052
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6423051149436713,
+        "turn_forearm_support_alignment": 0.8122730923235357
+      },
+      "frames": [
+        273,
+        291
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9078058017717375,
+        0.8209484769566529,
+        1.2486724547684123,
+        1.1845646716524323
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.8774554006622928,
+        0.7784557882329984,
+        1.0891542193524346,
+        0.9571739895520476
+      ]
+    },
+    {
+      "alias": "32738ed1-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.5140567171880572,
+        "excess": -0.21554988451238066,
+        "forearm_bound_px": 164.3471179756082,
+        "geometry": "unknown",
+        "heights_px": [
+          269.0548157889985,
+          138.2401004616049,
+          268.7850600044445
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9989973946990581,
+        "top_segment_lengths_px": [
+          [
+            127.65825935556995,
+            157.71707233325304
+          ],
+          [
+            114.57817304208953,
+            163.52997185245215
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.674253606245787,
+        "turn_forearm_support_alignment": 0.8797713146169985
+      },
+      "frames": [
+        291,
+        309
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9126704648919468,
+        0.830556873080995,
+        1.2061698189259713,
+        1.2036825506932236
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.8762057616573135,
+        0.7873595239814726,
+        1.0133708198810782,
+        1.0516542851315915
+      ]
+    },
+    {
+      "alias": "32738ed1-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.067,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        309,
+        325
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6929175739670189,
+        0.5877669646568475,
+        1.4185466472947983,
+        1.322720440451606
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.6395497225848809,
+        0.5450828779043022,
+        1.1652478049753705,
+        1.057822909903576
+      ]
+    },
+    {
+      "alias": "32738ed1-4",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "720e33ad",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.5088180293984539,
+        "excess": -0.1767580501772314,
+        "forearm_bound_px": 162.63224827320406,
+        "geometry": "unknown",
+        "heights_px": [
+          276.37693784337137,
+          139.901292459928,
+          273.5300401987597
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9896992214081731,
+        "top_segment_lengths_px": [
+          [
+            130.14732300425823,
+            156.05426755710073
+          ],
+          [
+            127.05121240031588,
+            162.67589502867833
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.5950423021029425,
+        "turn_forearm_support_alignment": 0.7344180144207443
+      },
+      "frames": [
+        325,
+        343
+      ],
+      "panel": "remaining",
+      "person": "mendeley/1",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.8229272030097671,
+        0.7933949756432985,
+        1.2664042036789642,
+        1.2399868664723857
+      ],
+      "trunk": {
+        "held_17": "unknown",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.7776132431267271,
+        0.7369690255465293,
+        1.138839237496966,
+        1.0458430952140938
+      ]
+    },
+    {
+      "alias": "75be587b-1",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        50,
+        68
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "75be587b-2",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        68,
+        92
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "75be587b-3",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        92,
+        114
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "75be587b-4",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        114,
+        140
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "75be587b-5",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.334,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        140,
+        160
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "3e4a4858-1",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "bottom_over_top": 0.7711293138765359,
+        "excess": 0.5195865367772138,
+        "forearm_bound_px": 182.44758137731998,
+        "geometry": "fail",
+        "heights_px": [
+          367.14609653955256,
+          282.350205012257,
+          365.1570332503325
+        ],
+        "held": "fail",
+        "observation": "observed",
+        "public_base_with_research_rule": "fail",
+        "relative_top_agreement": 0.9945823656904772,
+        "top_segment_lengths_px": [
+          [
+            197.60323324219922,
+            172.41232064240424
+          ],
+          [
+            186.94338821028407,
+            182.14483286787652
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7118315641524834,
+        "turn_forearm_support_alignment": 0.9586500004409058
+      },
+      "frames": [
+        270,
+        294
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.9972599353138206,
+        0.996200972332246,
+        0.48873904816561803,
+        0.4772746613751142
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.9853920282780446,
+        0.9834277638167414,
+        0.46100479201234906,
+        0.4601600077117201
+      ]
+    },
+    {
+      "alias": "3e4a4858-2",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.333,
+      "forearm": {
+        "bottom_over_top": 0.8311429976507716,
+        "excess": 0.6189588924407564,
+        "forearm_bound_px": 187.99937616101474,
+        "geometry": "fail",
+        "heights_px": [
+          363.24500868941163,
+          300.35249846850235,
+          359.50065437326145
+        ],
+        "held": "fail",
+        "observation": "observed",
+        "public_base_with_research_rule": "fail",
+        "relative_top_agreement": 0.9896919318185271,
+        "top_segment_lengths_px": [
+          [
+            186.7085101681247,
+            180.74769153087536
+          ],
+          [
+            176.33053387708702,
+            193.3555922533048
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7617786256191991,
+        "turn_forearm_support_alignment": 0.9791301407361304
+      },
+      "frames": [
+        294,
+        314
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.9998328601402376,
+        0.9948054385754858,
+        0.3573155584368018,
+        0.3360424998681259
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.9902679734784972,
+        0.9882128366219213,
+        0.37829946067855647,
+        0.3473318351386648
+      ]
+    },
+    {
+      "alias": "3e4a4858-3",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        314,
+        336
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "3e4a4858-4",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "missing_phase",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        336,
+        358
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "fail",
+      "vertical": null
+    },
+    {
+      "alias": "3e4a4858-5",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "954fc414",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.4,
+      "forearm": {
+        "bottom_over_top": 0.833701755809161,
+        "geometry": "unknown",
+        "heights_px": [
+          373.5130486602375,
+          287.74647597409745,
+          316.77331326500786
+        ],
+        "held": "fail",
+        "observation": "unequal_top_segment_lengths",
+        "public_base_with_research_rule": "fail",
+        "relative_top_agreement": 0.8480916915787797,
+        "top_segment_lengths_px": [
+          [
+            193.07124753958118,
+            190.61920547009368
+          ],
+          [
+            148.700217212951,
+            171.683131418791
+          ]
+        ]
+      },
+      "frames": [
+        358,
+        379
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.9943809131533411,
+        0.9857188596848242,
+        0.5122716790861668,
+        0.17337321769858471
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.9803752150410181,
+        0.9488119097611163,
+        0.5239605309514715,
+        0.33310998777837353
+      ]
+    },
+    {
+      "alias": "558bff2c-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "9ead346e",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.067,
+      "forearm": {
+        "bottom_over_top": 0.5386876061116043,
+        "excess": 0.0835905856858815,
+        "forearm_bound_px": 155.23611738769125,
+        "geometry": "unknown",
+        "heights_px": [
+          329.8371729504862,
+          170.18561113367863,
+          302.0155342692894
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9156503846054572,
+        "top_segment_lengths_px": [
+          [
+            178.81737439068382,
+            156.81161801288366
+          ],
+          [
+            178.86629592513168,
+            131.8590449380425
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7463652212555254,
+        "turn_forearm_support_alignment": 0.9136471403056241
+      },
+      "frames": [
+        176,
+        192
+      ],
+      "panel": "remaining",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.4673244729294807,
+        0.3762625305919357,
+        1.1001186770076412,
+        0.9084067764797712
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3125187789117814,
+        0.21526627170406532,
+        1.0727012396216828,
+        0.8253914126229335
+      ]
+    },
+    {
+      "alias": "558bff2c-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "9ead346e",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.067,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        192,
+        208
+      ],
+      "panel": "remaining",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7716158506332843,
+        0.6556062268228173,
+        0.8571871306545941,
+        0.6562234618583441
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.6397034095696336,
+        0.5068085487750269,
+        0.862683660427294,
+        0.6706309717902676
+      ]
+    },
+    {
+      "alias": "b3a9351f-1",
+      "base": "unknown",
+      "base_reason": "JOINT_OUT_OF_FRAME",
+      "clip": "b0cb41b2",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "phase_support",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        55,
+        75
+      ],
+      "panel": "remaining",
+      "person": "mendeley/5",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.9663626340716823,
+        0.9642675942635803,
+        0.34566864491559995,
+        0.6218943509531816
+      ]
+    },
+    {
+      "alias": "bebd6114-1",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+      "clip": "b0cb41b2",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "fail",
+        "observation": "top_support",
+        "public_base_with_research_rule": "fail"
+      },
+      "frames": [
+        196,
+        220
+      ],
+      "panel": "remaining",
+      "person": "mendeley/5",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.9994735661553508,
+        0.9885358362462923,
+        0.32804328445850084,
+        0.19568198552266164
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "pike",
+        "truth": "fail"
+      },
+      "truth": "fail",
+      "vertical": [
+        0.9807417604864438,
+        0.9786980621827113,
+        0.5285407354181978,
+        0.1979191565717861
+      ]
+    },
+    {
+      "alias": "f90355e1-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.334,
+      "forearm": {
+        "bottom_over_top": 0.4993443580165163,
+        "excess": -0.0352078973796114,
+        "forearm_bound_px": 194.3785859956705,
+        "geometry": "unknown",
+        "heights_px": [
+          385.39016367815486,
+          187.34095521734835,
+          364.95757615212824
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9469820730995869,
+        "top_segment_lengths_px": [
+          [
+            203.21760189280988,
+            194.85439066722276
+          ],
+          [
+            196.5580906140416,
+            180.76048277419045
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.3412540974794436,
+        "turn_forearm_support_alignment": 0.27001181258311535
+      },
+      "frames": [
+        56,
+        76
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9796649720176436,
+        0.9738498302123597,
+        1.0558064616316125,
+        0.9468797049659751
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9300153793028424,
+        0.9268365473752732,
+        0.9277854344465517,
+        0.8237401856857758
+      ]
+    },
+    {
+      "alias": "f90355e1-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.466,
+      "forearm": {
+        "bottom_over_top": 0.495648393578705,
+        "excess": -0.03046939782395781,
+        "forearm_bound_px": 190.59635428922624,
+        "geometry": "unknown",
+        "heights_px": [
+          382.7592417812306,
+          184.49023387188316,
+          361.6807130820048
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9449300594255188,
+        "top_segment_lengths_px": [
+          [
+            208.03839386358567,
+            185.75797004390574
+          ],
+          [
+            192.76509116898632,
+            181.84657546003763
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.49346772849756626,
+        "turn_forearm_support_alignment": 0.24260944877404822
+      },
+      "frames": [
+        76,
+        98
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9861755330270229,
+        0.9859713131577366,
+        1.1046080869245483,
+        0.9871741344014098
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9503219965822505,
+        0.9403465205949392,
+        1.043793077083976,
+        0.8747240160414376
+      ]
+    },
+    {
+      "alias": "f90355e1-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.55199416047077,
+        "excess": 0.09879975308839872,
+        "forearm_bound_px": 184.05205769787958,
+        "geometry": "unknown",
+        "heights_px": [
+          362.4098675666818,
+          203.37418883061417,
+          374.46093069381374
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9678175688320719,
+        "top_segment_lengths_px": [
+          [
+            192.12199785955733,
+            183.82953736897701
+          ],
+          [
+            199.01523738123487,
+            180.20139961573568
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.5248456157283605,
+        "turn_forearm_support_alignment": 0.49998148219402494
+      },
+      "frames": [
+        98,
+        120
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9836200994761711,
+        0.973752389744179,
+        0.8611296152555943,
+        0.9263824405119341
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9337321921946773,
+        0.9169596267647101,
+        0.8996214182747829,
+        0.9440238570655589
+      ]
+    },
+    {
+      "alias": "f90355e1-4",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.4838114574950334,
+        "excess": -0.007971547995477528,
+        "forearm_bound_px": 185.13240824343828,
+        "geometry": "unknown",
+        "heights_px": [
+          372.19515278542275,
+          183.52679086795624,
+          386.475556743362
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9630496580992777,
+        "top_segment_lengths_px": [
+          [
+            198.4515700307577,
+            181.0256122588126
+          ],
+          [
+            204.38546397893535,
+            185.58723025822457
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.4167491818279055,
+        "turn_forearm_support_alignment": 0.4906608035601651
+      },
+      "frames": [
+        120,
+        142
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.959685633067619,
+        0.9561678121223659,
+        1.0137966518453208,
+        1.090531434362226
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.902185321258436,
+        0.8992508989613742,
+        0.924789288917678,
+        0.9580087226736338
+      ]
+    },
+    {
+      "alias": "fefce426-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.44920753060720287,
+        "excess": -0.12843358625071627,
+        "forearm_bound_px": 188.4954392372261,
+        "geometry": "unknown",
+        "heights_px": [
+          367.4120486054903,
+          163.62402164876767,
+          361.0887466843561
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9827896174196403,
+        "top_segment_lengths_px": [
+          [
+            196.22365638475873,
+            174.31026170104354
+          ],
+          [
+            191.0802929094193,
+            180.0802068735637
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.41060091839435975,
+        "turn_forearm_support_alignment": 0.16398388033559144
+      },
+      "frames": [
+        252,
+        274
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9772965652845463,
+        0.9678160390540475,
+        1.101728693006561,
+        1.067543352164449
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9429761581779392,
+        0.9291687173374334,
+        0.9559994185902173,
+        0.8481702914783532
+      ]
+    },
+    {
+      "alias": "fefce426-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.466,
+      "forearm": {
+        "bottom_over_top": 0.4715995143404293,
+        "excess": -0.06413068475084167,
+        "forearm_bound_px": 187.0141892464296,
+        "geometry": "unknown",
+        "heights_px": [
+          368.45164672595035,
+          174.86096073079358,
+          373.113835907555
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.987504646751401,
+        "top_segment_lengths_px": [
+          [
+            189.84238505514878,
+            183.90980765248142
+          ],
+          [
+            189.17207776723708,
+            182.64626866368366
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.4778257748854242,
+        "turn_forearm_support_alignment": 0.47022162922269134
+      },
+      "frames": [
+        274,
+        296
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9337564252526506,
+        0.932050446921019,
+        1.0724176185006176,
+        1.0982443456152728
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.8726158950657079,
+        0.8701134962229516,
+        1.062644307950735,
+        1.0763795059367927
+      ]
+    },
+    {
+      "alias": "fefce426-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ca7fc91b",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "bottom_over_top": 0.3638199211772412,
+        "excess": -0.25394849039763023,
+        "forearm_bound_px": 181.74774607850196,
+        "geometry": "unknown",
+        "heights_px": [
+          374.2903892601329,
+          132.96721529876083,
+          356.6603232160183
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9528973584414917,
+        "top_segment_lengths_px": [
+          [
+            194.73531904122294,
+            182.64626866368366
+          ],
+          [
+            189.44125710901147,
+            171.74689752350957
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.33079271178073594,
+        "turn_forearm_support_alignment": 0.2861340826571511
+      },
+      "frames": [
+        296,
+        320
+      ],
+      "panel": "remaining",
+      "person": "mendeley/16",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.9793715682438714,
+        0.9440600073499934,
+        1.3432913382145204,
+        1.245156067488304
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.9557267987362256,
+        0.8964210371486446,
+        1.0723887249530746,
+        0.9023497660505411
+      ]
+    },
+    {
+      "alias": "9111d69a-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "bottom_over_top": 0.28368131870158136,
+        "excess": -0.5523843182027532,
+        "forearm_bound_px": 168.78725938622918,
+        "geometry": "unknown",
+        "heights_px": [
+          298.2215012282645,
+          85.60696188922917,
+          305.3216737756802
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.976745271766615,
+        "top_segment_lengths_px": [
+          [
+            151.11878780086866,
+            158.32335202499073
+          ],
+          [
+            150.04941975301992,
+            169.52095666286294
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.4911626839886662,
+        "turn_forearm_support_alignment": 0.47548690066012744
+      },
+      "frames": [
+        188,
+        206
+      ],
+      "panel": "remaining",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.4720521059342822,
+        0.36318021831081193,
+        1.7283207302856782,
+        1.7860372695235516
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.40578191044544415,
+        0.28882572960244485,
+        1.5609690069547846,
+        1.2781912889403508
+      ]
+    },
+    {
+      "alias": "9111d69a-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.066,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "phase_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        208,
+        224
+      ],
+      "panel": "remaining",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": null
+    },
+    {
+      "alias": "9111d69a-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "ccb1a329",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.2,
+      "forearm": {
+        "geometry": "unknown",
+        "held": "pass",
+        "observation": "top_support",
+        "public_base_with_research_rule": "pass"
+      },
+      "frames": [
+        224,
+        242
+      ],
+      "panel": "remaining",
+      "person": "mendeley/7",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.436460332982475,
+        0.2805993177595956,
+        2.147091236668866,
+        1.9080242395894345
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.3910649244406684,
+        0.22583175960663282,
+        1.5211409740756512,
+        1.1678784846355257
+      ]
+    },
+    {
+      "alias": "3b44c0c3-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.133,
+      "forearm": {
+        "geometry": "unknown",
+        "heights_px": [
+          182.56709768831772,
+          140.78860302013936,
+          247.30729892710673
+        ],
+        "held": "pass",
+        "observation": "unequal_top_heights",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.7382196096934808
+      },
+      "frames": [
+        90,
+        122
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.3487804183442892,
+        0.3490796798583114,
+        0.3305257814832648,
+        0.8427104778872051
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.1315258206005003,
+        0.132520750915976,
+        0.4999118332220263,
+        0.8837425636288462
+      ]
+    },
+    {
+      "alias": "3b44c0c3-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.866,
+      "forearm": {
+        "bottom_over_top": 0.6215639831806237,
+        "excess": 0.19478111883909294,
+        "forearm_bound_px": 130.3255835129201,
+        "geometry": "unknown",
+        "heights_px": [
+          258.0984695245358,
+          156.37290187363797,
+          245.0609995085877
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9494864497260853,
+        "top_segment_lengths_px": [
+          [
+            131.60657958591847,
+            132.0194065635818
+          ],
+          [
+            135.84560998934876,
+            121.11435481263145
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.8500706711611549,
+        "turn_forearm_support_alignment": 0.8082808363431179
+      },
+      "frames": [
+        130,
+        158
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5690814114990694,
+        0.5664064720888319,
+        0.7779702262977928,
+        0.6782631051395624
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3810232138886241,
+        0.3768666631720677,
+        0.7655535110554026,
+        0.6991089074423452
+      ]
+    },
+    {
+      "alias": "3b44c0c3-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.733,
+      "forearm": {
+        "bottom_over_top": 0.6155178410763389,
+        "excess": 0.20797584242656975,
+        "forearm_bound_px": 124.48813730818044,
+        "geometry": "unknown",
+        "heights_px": [
+          249.4997339957345,
+          152.0263238604535,
+          244.47887625741203
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9798763002352207,
+        "top_segment_lengths_px": [
+          [
+            136.17312628617734,
+            115.39369351778116
+          ],
+          [
+            128.6478859137947,
+            122.55581757008696
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.8395502489685139,
+        "turn_forearm_support_alignment": 0.7992294826005806
+      },
+      "frames": [
+        160,
+        186
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5535518249177179,
+        0.5513549942156747,
+        0.7681869648201148,
+        0.7286176354877097
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3539752583761269,
+        0.35356981105622015,
+        0.780696632469567,
+        0.7747442429222494
+      ]
+    },
+    {
+      "alias": "0c80b7c4-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.5705753433760746,
+        "excess": 0.09485385717412818,
+        "forearm_bound_px": 130.80407634554822,
+        "geometry": "unknown",
+        "heights_px": [
+          250.00480597819012,
+          143.58069730249522,
+          253.2791125063809
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9870723389078984,
+        "top_segment_lengths_px": [
+          [
+            132.58743993518215,
+            125.13948424527854
+          ],
+          [
+            136.80847790276695,
+            117.625618491078
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.838763996594724,
+        "turn_forearm_support_alignment": 0.8138990354351961
+      },
+      "frames": [
+        318,
+        348
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.44398922125225243,
+        0.44398922125225243,
+        0.842463845967118,
+        0.8683835826220966
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.2773494534952276,
+        0.2773494534952276,
+        0.8970262182253236,
+        0.8880201864740809
+      ]
+    },
+    {
+      "alias": "0c80b7c4-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.596426405713544,
+        "excess": 0.1948085902547315,
+        "forearm_bound_px": 120.6218429825888,
+        "geometry": "unknown",
+        "heights_px": [
+          238.77055231090262,
+          146.848754083566,
+          253.65819556749224
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9413082505641794,
+        "top_segment_lengths_px": [
+          [
+            129.52312113446655,
+            117.3984252493944
+          ],
+          [
+            139.73513967100334,
+            116.86899003132395
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.8640109128480822,
+        "turn_forearm_support_alignment": 0.834329014433478
+      },
+      "frames": [
+        348,
+        378
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.47167237085999475,
+        0.47167237085999475,
+        0.7568384881042246,
+        0.8794159575515259
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.30928218789266504,
+        0.30928218789266504,
+        0.6593503497153838,
+        0.8158029964221164
+      ]
+    },
+    {
+      "alias": "0c80b7c4-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "e6293755",
+      "corroborated_shallow": false,
+      "duration_seconds": 2.0,
+      "forearm": {
+        "bottom_over_top": 0.6053274465400867,
+        "excess": 0.18461673254030436,
+        "forearm_bound_px": 125.24463004493923,
+        "geometry": "unknown",
+        "heights_px": [
+          252.65235181508325,
+          149.61723518331732,
+          241.68252772324013
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9565813497755526,
+        "top_segment_lengths_px": [
+          [
+            133.28615173635902,
+            124.14286215076838
+          ],
+          [
+            130.74847614394128,
+            121.54577847494897
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.9067715359437156,
+        "turn_forearm_support_alignment": 0.8046109781417032
+      },
+      "frames": [
+        378,
+        408
+      ],
+      "panel": "remaining",
+      "person": "mendeley/2",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.4781077049153273,
+        0.4781077049153273,
+        0.7932654537564621,
+        0.7088089813389633
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3068343627249278,
+        0.3068343627249278,
+        0.7405950459739913,
+        0.6925319098914368
+      ]
+    },
+    {
+      "alias": "ed64ce01-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.466,
+      "forearm": {
+        "bottom_over_top": 0.495740216345804,
+        "excess": -0.05293139349977825,
+        "forearm_bound_px": 168.3279993433068,
+        "geometry": "unknown",
+        "heights_px": [
+          318.1815091130479,
+          159.80083791778233,
+          326.5143725150551
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9744793365822727,
+        "top_segment_lengths_px": [
+          [
+            157.69567870343806,
+            167.39661371411827
+          ],
+          [
+            164.50106926467254,
+            167.6122293659326
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6343506163783601,
+        "turn_forearm_support_alignment": 0.9294170263559391
+      },
+      "frames": [
+        73,
+        95
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5673164875518398,
+        0.5043409222196807,
+        1.0919978286083112,
+        1.149450980387564
+      ],
+      "trunk": {
+        "held_17": "pass",
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.40746862007043433,
+        0.353989156895145,
+        1.1720872548256338,
+        1.241289148890767
+      ]
+    },
+    {
+      "alias": "ed64ce01-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.4984733801556386,
+        "excess": -0.06458533984675836,
+        "forearm_bound_px": 174.58427866538642,
+        "geometry": "unknown",
+        "heights_px": [
+          326.85392233184797,
+          164.09428398346188,
+          331.533427990557
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9858852674764298,
+        "top_segment_lengths_px": [
+          [
+            163.05628278164315,
+            169.32360454087237
+          ],
+          [
+            161.78507306828047,
+            177.3186716207262
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6109626846602269,
+        "turn_forearm_support_alignment": 0.92636998086802
+      },
+      "frames": [
+        95,
+        117
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6136067020552287,
+        0.5933618186958798,
+        1.07475710518689,
+        1.1056574684863867
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.4652860081873107,
+        0.4456588567644502,
+        1.1129170376186928,
+        1.1243223482507747
+      ]
+    },
+    {
+      "alias": "ed64ce01-3",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.5254814380875973,
+        "excess": -0.007344894848441308,
+        "forearm_bound_px": 171.7071367377104,
+        "geometry": "unknown",
+        "heights_px": [
+          323.4678148245655,
+          170.51578440808538,
+          325.52098686802844
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9936926584573936,
+        "top_segment_lengths_px": [
+          [
+            157.52574064976392,
+            174.6943576475968
+          ],
+          [
+            166.8770872213132,
+            168.70918556638028
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6423132577163808,
+        "turn_forearm_support_alignment": 0.9450190997320448
+      },
+      "frames": [
+        117,
+        139
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6115641030963656,
+        0.5103201056261959,
+        1.0402115227780022,
+        1.0541749413219752
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.45354459716990436,
+        0.34897407389537843,
+        1.1243415685121434,
+        1.1162558556264055
+      ]
+    },
+    {
+      "alias": "ed64ce01-4",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.333,
+      "forearm": {
+        "bottom_over_top": 0.5663677988837944,
+        "excess": 0.09653664208366172,
+        "forearm_bound_px": 164.9864914930671,
+        "geometry": "unknown",
+        "heights_px": [
+          324.9639815653231,
+          180.90726990207705,
+          313.8691945390093
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9658584099909437,
+        "top_segment_lengths_px": [
+          [
+            162.4174791196239,
+            169.0277039615196
+          ],
+          [
+            167.4215968078877,
+            152.49790100791992
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6891856607919109,
+        "turn_forearm_support_alignment": 0.9338064271010047
+      },
+      "frames": [
+        139,
+        159
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.688933430447692,
+        0.5525375328943222,
+        0.9841892758424837,
+        0.9083901667070483
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.5391719930621567,
+        0.38216002147564704,
+        1.0899512740790345,
+        0.9896698024032231
+      ]
+    },
+    {
+      "alias": "ed64ce01-5",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.4878363214786759,
+        "excess": -0.06072446007545889,
+        "forearm_bound_px": 167.36915019163493,
+        "geometry": "unknown",
+        "heights_px": [
+          324.94350186893666,
+          157.40219130123782,
+          320.36388657699774
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9859064259922142,
+        "top_segment_lengths_px": [
+          [
+            163.68302743503455,
+            165.47775969853518
+          ],
+          [
+            164.58531379061742,
+            166.34879372424356
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6375365427908793,
+        "turn_forearm_support_alignment": 0.9374435781096555
+      },
+      "frames": [
+        159,
+        181
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5987234830961632,
+        0.5699562061701868,
+        1.1409746880959644,
+        1.1097870060155606
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.43653903439016545,
+        0.4147930378261517,
+        1.2311658962296343,
+        1.1951953808212281
+      ]
+    },
+    {
+      "alias": "1d2c6e78-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.467,
+      "forearm": {
+        "bottom_over_top": 0.5211971724541601,
+        "excess": 0.018857638717417018,
+        "forearm_bound_px": 160.5445852131844,
+        "geometry": "unknown",
+        "heights_px": [
+          309.8821582206606,
+          163.61017603937225,
+          317.94233771427076
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9746489267470452,
+        "top_segment_lengths_px": [
+          [
+            156.30359158825553,
+            161.46070488177998
+          ],
+          [
+            168.82627987931556,
+            158.6929282689851
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.6656980941095827,
+        "turn_forearm_support_alignment": 0.9332970603239781
+      },
+      "frames": [
+        294,
+        316
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5907481689249504,
+        0.49955103218630653,
+        1.0101324714876598,
+        1.0657948677381166
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.42551033877294203,
+        0.3346212322390698,
+        1.128830249443641,
+        1.12378945147867
+      ]
+    },
+    {
+      "alias": "1d2c6e78-2",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "bottom_over_top": 0.4971630426711094,
+        "excess": -0.0046284862665638025,
+        "forearm_bound_px": 160.41807181462173,
+        "geometry": "unknown",
+        "heights_px": [
+          321.15168169069995,
+          159.6520336884518,
+          321.1005373426732
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9998407470645724,
+        "top_segment_lengths_px": [
+          [
+            166.93078618437636,
+            159.21243758207288
+          ],
+          [
+            164.07943273051112,
+            158.21489269043155
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.695717665535553,
+        "turn_forearm_support_alignment": 0.9291745756023366
+      },
+      "frames": [
+        316,
+        340
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.530675137480771,
+        0.4905649309840059,
+        1.1352755488253783,
+        1.1349160252691748
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3600778963014111,
+        0.32144613197625727,
+        1.2089589658182776,
+        1.1923240497605279
+      ]
+    },
+    {
+      "alias": "1d2c6e78-3",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "bottom_over_top": 0.5100900911812737,
+        "excess": 0.003671297925413415,
+        "forearm_bound_px": 161.84804177596908,
+        "geometry": "unknown",
+        "heights_px": [
+          312.11666182878685,
+          162.4562355724182,
+          324.8540944397766
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9607902968470939,
+        "top_segment_lengths_px": [
+          [
+            163.48936283973882,
+            155.67764437255565
+          ],
+          [
+            167.83422288131243,
+            160.31647640873038
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7124872025683541,
+        "turn_forearm_support_alignment": 0.9583771349393522
+      },
+      "frames": [
+        340,
+        364
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5663583871727296,
+        0.4499787017605707,
+        1.0382883291553493,
+        1.1266558953464196
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.41263177505910553,
+        0.2810252862167275,
+        1.088889438321146,
+        1.173495463591485
+      ]
+    },
+    {
+      "alias": "1d2c6e78-4",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "bottom_over_top": 0.6344948704165451,
+        "excess": 0.19482773177029594,
+        "forearm_bound_px": 165.16735426471305,
+        "geometry": "unknown",
+        "heights_px": [
+          324.9393738262265,
+          196.4943719440282,
+          294.4332361210529
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9061174478612498,
+        "top_segment_lengths_px": [
+          [
+            166.12955774338073,
+            166.71032166984037
+          ],
+          [
+            155.45728612800443,
+            151.95229407214467
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7050962898576714,
+        "turn_forearm_support_alignment": 0.9263268942326276
+      },
+      "frames": [
+        364,
+        388
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6935854139654658,
+        0.6343657887858565,
+        0.8723578043656858,
+        0.6651697712138036
+      ],
+      "trunk": {
+        "held_17": "fail",
+        "held_18": "fail",
+        "public_18": "fail",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.5308441603399774,
+        0.4717088078200874,
+        1.0519769434333994,
+        0.7488353105527236
+      ]
+    },
+    {
+      "alias": "1d2c6e78-5",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "f3afceee",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.6,
+      "forearm": {
+        "bottom_over_top": 0.6168377445493333,
+        "excess": 0.20085102893711956,
+        "forearm_bound_px": 159.8211876169769,
+        "geometry": "unknown",
+        "heights_px": [
+          312.5094836889016,
+          192.44094184447695,
+          311.4501995340369
+        ],
+        "held": "pass",
+        "observation": "observed",
+        "public_base_with_research_rule": "pass",
+        "relative_top_agreement": 0.9966103935715462,
+        "top_segment_lengths_px": [
+          [
+            160.52970766826058,
+            159.41353829058338
+          ],
+          [
+            164.28569805925804,
+            154.82854049426234
+          ]
+        ],
+        "turn_forearm_length_fraction": 0.7758697056879018,
+        "turn_forearm_support_alignment": 0.9420846482229946
+      },
+      "frames": [
+        388,
+        412
+      ],
+      "panel": "remaining",
+      "person": "mendeley/10",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6338137997613914,
+        0.5799741734432606,
+        0.8706812945326695,
+        0.8629998578710122
+      ],
+      "trunk": {
+        "held_17": "unknown",
+        "held_18": "fail",
+        "public_18": "pass",
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.4581111058355712,
+        0.4087060594491539,
+        1.050667971089591,
+        0.980831213579596
+      ]
+    }
+  ],
+  "training": {
+    "mendeley/1": {
+      "grouped_eligible_pool": [
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/10": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/12": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/14": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/15": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/16": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/2": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/24": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/5": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/6": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    },
+    "mendeley/7": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/14",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    }
+  },
+  "trunk": {
+    "held_17": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.05405405405405406,
+          "abstentions": 2,
+          "f1": 0.5769230769230769,
+          "people": 9,
+          "precision": 1.0,
+          "recall": 0.40540540540540543,
+          "support": 37
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.6428571428571429,
+          "people": 4,
+          "precision": 0.47368421052631576,
+          "recall": 1.0,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 15,
+          "pass": 20,
+          "unknown": 2
+        },
+        "pass": {
+          "pass": 18
+        },
+        "unknown": {
+          "fail": 9,
+          "pass": 14,
+          "unknown": 1
+        }
+      },
+      "coverage": 0.9636363636363636,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 25.869,
+      "known_reference": 55,
+      "macro_f1": 0.6098901098901099,
+      "rejected_known": 2,
+      "subjects": 11,
+      "unknown_reference": 24,
+      "wrong_pass": 20
+    },
+    "held_18": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.6296296296296297,
+          "people": 9,
+          "precision": 1.0,
+          "recall": 0.4594594594594595,
+          "support": 37
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.6428571428571429,
+          "people": 4,
+          "precision": 0.47368421052631576,
+          "recall": 1.0,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 17,
+          "pass": 20
+        },
+        "pass": {
+          "pass": 18
+        },
+        "unknown": {
+          "fail": 9,
+          "pass": 14,
+          "unknown": 1
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 25.869,
+      "known_reference": 55,
+      "macro_f1": 0.6362433862433863,
+      "rejected_known": 0,
+      "subjects": 11,
+      "unknown_reference": 24,
+      "wrong_pass": 20
+    },
+    "public_18": {
+      "all_repetitions": 79,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.5769230769230769,
+          "people": 9,
+          "precision": 1.0,
+          "recall": 0.40540540540540543,
+          "support": 37
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.6206896551724138,
+          "people": 4,
+          "precision": 0.45,
+          "recall": 1.0,
+          "support": 18
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 15,
+          "pass": 22
+        },
+        "pass": {
+          "pass": 18
+        },
+        "unknown": {
+          "fail": 9,
+          "pass": 14,
+          "unknown": 1
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 25.869,
+      "known_reference": 55,
+      "macro_f1": 0.5988063660477454,
+      "rejected_known": 0,
+      "subjects": 11,
+      "unknown_reference": 24,
+      "wrong_pass": 22
+    }
+  }
+}

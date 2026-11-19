@@ -103,6 +103,10 @@ def verdict(row):
     return "unknown"
 
 
+def supplement(base, prior, geometry):
+    return geometry if base == "unknown" and geometry != "unknown" else prior
+
+
 def run(out):
     if out.exists():
         raise FileExistsError(out)
@@ -111,9 +115,7 @@ def run(out):
         result = verdict(r)
         base = r["base"]
         r["geometry"] = result
-        r["supplement"] = (
-            result if base == "unknown" and result != "unknown" else r["prior"]
-        )
+        r["supplement"] = supplement(base, r["prior"], result)
         opposite = base != "unknown" and result != "unknown" and base != result
         r["reject_definite_conflicts"] = "unknown" if opposite else r["supplement"]
     scores = {}

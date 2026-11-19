@@ -401,6 +401,18 @@ def build(base=BASE):
     ])
     if external_score != external_phone["tables"]["anatomical"][phone_method]:
         raise ValueError("Prospective external phone score does not rebuild")
+    remaining = read(e / "floor_remaining/results.json")
+    remaining_scores = {}
+    for item, label in (("range", "prior"), ("range", "forearm_held"), ("trunk", "held_18")):
+        scored = []
+        for r in remaining["rows"]:
+            target = r["trunk"] if item == "trunk" else r
+            verdict = r["forearm"]["held"] if label == "forearm_held" else target[label]
+            scored.append((target["truth"], verdict, r["duration_seconds"], r["person"]))
+        metrics = summarize(scored)
+        if metrics != remaining[item][label]:
+            raise ValueError("Remaining RGB-reviewed interval scores changed")
+        remaining_scores[item + "_" + label] = metrics
     return {
         "target": TARGET,
         "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
@@ -409,6 +421,11 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "floor_remaining_intervals": {
+                "source": "floor_remaining/index.json, floor_remaining/review.json, floor_remaining/results.json",
+                "scope": "79 previously unscored complete cycles from the remaining eligible parts of 40 cached movies. All eleven query groups were excluded from their own training folds. People were reused across panels.",
+                **remaining_scores,
+            },
             "floor_previously_untracked_tails": {
                 "source": "floor_tail_index.json, floor_tail_review.json, floor_tail_confirmation.json",
                 "scope": "Original RGB, one reviewer before tracking, native timing. Same cached study population. Each tested person was excluded from fitting. Includes reference-unknowns.",

@@ -18,22 +18,133 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from confirm_c_capital10_phone_knees import PLAN as PHONE
 from confirm_c_capital10_phone_knees import phone
 from prepare_c_floor_tail_windows import EVIDENCE, INDEX, REVIEW, floor, windows
+from prepare_c_remaining_floor import remaining
+from study_c_capital_cross_ankle import project, triangulate
 from study_c_floor_arm_reach import CONFIG, decision, fallback, height
+from study_c_floor_forearm_bound import segments, supplement, verdict
 from study_c_floor_tail_confirmation import locked_panel
+from study_c_remaining_floor import panel as remaining_panel
 from study_c_two_positive_phone_transfer import fit_neighbors
 
 
 class PhoneAndTailEvidence(unittest.TestCase):
+    def test_forearm_geometry_uses_the_same_ground_normal_for_both_facings(self):
+        rules = floor.load_config(CONFIG).rules
+        for facing in (1, -1):
+            points = [None] * 33
+            for j, x, y in ((11, 40, 30), (13, 20, 55), (15, 20, 90), (27, 120, 90)):
+                points[j] = SimpleNamespace(
+                    x=(x if facing == 1 else 150 - x) / 150,
+                    y=y / 100,
+                    z=0,
+                    visibility=1,
+                    presence=1,
+                )
+            pose = SimpleNamespace(
+                landmarks=points,
+                tracking_status="tracked",
+                meta=SimpleNamespace(width=150, height=100),
+            )
+            _, length, alignment = segments(pose, 0, rules)
+            self.assertAlmostEqual(length, 35)
+            self.assertAlmostEqual(alignment, 1)
+        clear = {
+            "observation": "observed",
+            "excess": 0.3,
+            "corroborated_shallow": True,
+            "turn_forearm_support_alignment": 1.0,
+            "turn_forearm_length_fraction": 0.9,
+        }
+        self.assertEqual(verdict(clear), "fail")
+        self.assertEqual(verdict({**clear, "corroborated_shallow": False}), "unknown")
+        self.assertEqual(verdict({**clear, "excess": -0.1}), "pass")
+        self.assertEqual(verdict({**clear, "observation": "missing_phase"}), "unknown")
+        self.assertEqual(supplement("pass", "pass", "fail"), "pass")
+        self.assertEqual(supplement("unknown", "pass", "fail"), "fail")
+
+    def test_stereo_requires_two_visible_nondegenerate_consistent_views(self):
+        p = np.eye(3, 4)
+        q = p.copy()
+        q[0, 3] = -0.6
+        xyz = np.array([[[0.5, 0.3, 2.0], [0.1, 0.2, 1.5]]])
+        a, b = project(p, xyz), project(q, xyz)
+        np.testing.assert_allclose(triangulate(p, q, a, b, 1, 1), xyz, atol=1e-10)
+        self.assertTrue(np.isnan(triangulate(p, p, a, a, 1, 1)).all())
+        b[0, 0] = np.nan
+        b[0, 1, 1] += 1.0
+        self.assertTrue(np.isnan(triangulate(p, q, a, b, 1, 1)).all())
+
+    def test_missing_camera_evidence_stays_separate_from_projected_controls(self):
+        cal = floor.read(EVIDENCE / "capital_cross_ankle_stereo.json")
+        rows = [r for r in cal["rows"] if r["person"] == "10" and r["truth"] == "fail"]
+        upper = floor.read(EVIDENCE / "capital10_upper_calibration.json")["views"][
+            "front"
+        ]["repetitions"]
+        self.assertEqual(
+            sum(
+                r["available_camera_frames"] for r in upper if r["reference"] == "fail"
+            ),
+            0,
+        )
+        self.assertEqual(sum(r["qualified_front_active"] for r in rows), 33)
+        self.assertEqual(sum(r["qualified_stereo_active"] for r in rows), 0)
+        self.assertTrue(
+            all(r["stereo"]["left/measured"]["decision"] == "unknown" for r in rows)
+        )
+        transfer = floor.read(EVIDENCE / "capital10_joint_errors.json")
+        self.assertNotIn("Capital/10", transfer["training_leg_frames"])
+        for r in (r for r in transfer["rows"] if r["truth"] == "fail"):
+            m = r["camera_only"]["learned"]
+            self.assertEqual((m["decision"], m["same_side_frames"]), ("unknown", 0))
+            for dx in r["diagnostic"].values():
+                for side in ("left", "right"):
+                    obs = dx["with_optical_ankles_and_lengths"]
+                    self.assertEqual(obs[side + "/raw"]["same_side_frames"], 0)
+                    self.assertEqual(
+                        obs[side + "/hips_and_knees"]["same_side_frames"],
+                        m["native_reference_active_camera_frames"],
+                    )
+
+    def test_remaining_coverage_retains_unknowns_and_excludes_the_query_group(self):
+        t = list(range(0, 9000, 50))
+        windows = remaining(t, [(68, 100)])
+        self.assertEqual(len(windows), 2)
+        for w in windows:
+            self.assertGreaterEqual(t[w[-1]] - t[w[0]], 2500)
+            self.assertTrue(w[-1] < 68 or w[0] > 100)
+        clips, people = remaining_panel()
+        home = EVIDENCE / "floor_remaining"
+        with_cases = {r["alias"] for c in clips.values() for r in c["reps"]}
+        data = floor.read(home / "results.json")
+        self.assertEqual(with_cases, {r["alias"] for r in data["rows"]})
+        self.assertEqual(len(with_cases), 79)
+        self.assertEqual(
+            floor.sha256(home / "review.json"), data["hashes"]["review.json"]
+        )
+        for r in data["rows"]:
+            person = people[r["clip"]]
+            self.assertEqual(r["person"], person)
+            self.assertNotIn(person, data["training"][person]["grouped_eligible_pool"])
+            self.assertNotIn(person, data["training"][person]["midpoint"])
+        self.assertEqual(sum(r["truth"] == "unknown" for r in data["rows"]), 16)
+        self.assertEqual(
+            sum(r["trunk"]["truth"] == "unknown" for r in data["rows"]), 24
+        )
+
     def test_reading_frozen_evidence_needs_no_training_libraries(self):
         subprocess.run(
             [
                 sys.executable,
                 "-c",
-                "import sys; sys.modules.update(sklearn=None, scipy=None); "
-                "sys.path.insert(0, 'scripts'); "
-                "from study_c_floor_arm_reach import height; "
-                "from study_c_floor_tail_confirmation import locked_panel; "
-                "assert locked_panel()[0]",
+                (
+                    "import sys; sys.modules.update(sklearn=None, scipy=None); "
+                    "sys.path.insert(0, 'scripts'); "
+                    "from study_c_floor_arm_reach import height; "
+                    "from study_c_capital_cross_ankle import calibrations; "
+                    "from study_c_remaining_floor import panel; "
+                    "from study_c_floor_tail_confirmation import locked_panel; "
+                    "assert locked_panel()[0] and panel()[0]"
+                ),
             ],
             cwd=ROOT,
             check=True,

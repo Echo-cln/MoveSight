@@ -830,6 +830,152 @@
         "wrong_pass": 3
       }
     },
+    "floor_remaining_intervals": {
+      "range_forearm_held": {
+        "all_repetitions": 79,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9629629629629629,
+            "people": 3,
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "support": 14
+          },
+          "pass": {
+            "abstention_rate": 0.02040816326530612,
+            "abstentions": 1,
+            "f1": 0.9795918367346939,
+            "people": 8,
+            "precision": 0.9795918367346939,
+            "recall": 0.9795918367346939,
+            "support": 49
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 13,
+            "pass": 1
+          },
+          "pass": {
+            "pass": 48,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 16
+          }
+        },
+        "coverage": 0.9841269841269842,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 85.335,
+        "known_reference": 63,
+        "macro_f1": 0.9712773998488284,
+        "rejected_known": 1,
+        "subjects": 11,
+        "unknown_reference": 16,
+        "wrong_pass": 1
+      },
+      "range_prior": {
+        "all_repetitions": 79,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.9629629629629629,
+            "people": 3,
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "support": 14
+          },
+          "pass": {
+            "abstention_rate": 0.02040816326530612,
+            "abstentions": 1,
+            "f1": 0.9795918367346939,
+            "people": 8,
+            "precision": 0.9795918367346939,
+            "recall": 0.9795918367346939,
+            "support": 49
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 13,
+            "pass": 1
+          },
+          "pass": {
+            "pass": 48,
+            "unknown": 1
+          },
+          "unknown": {
+            "pass": 16
+          }
+        },
+        "coverage": 0.9841269841269842,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 85.335,
+        "known_reference": 63,
+        "macro_f1": 0.9712773998488284,
+        "rejected_known": 1,
+        "subjects": 11,
+        "unknown_reference": 16,
+        "wrong_pass": 1
+      },
+      "scope": "79 previously unscored complete cycles from the remaining eligible parts of 40 cached movies. All eleven query groups were excluded from their own training folds. People were reused across panels.",
+      "source": "floor_remaining/index.json, floor_remaining/review.json, floor_remaining/results.json",
+      "trunk_held_18": {
+        "all_repetitions": 79,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.6296296296296297,
+            "people": 9,
+            "precision": 1.0,
+            "recall": 0.4594594594594595,
+            "support": 37
+          },
+          "pass": {
+            "abstention_rate": 0.0,
+            "abstentions": 0,
+            "f1": 0.6428571428571429,
+            "people": 4,
+            "precision": 0.47368421052631576,
+            "recall": 1.0,
+            "support": 18
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 17,
+            "pass": 20
+          },
+          "pass": {
+            "pass": 18
+          },
+          "unknown": {
+            "fail": 9,
+            "pass": 14,
+            "unknown": 1
+          }
+        },
+        "coverage": 1.0,
+        "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "known_control_seconds": 25.869,
+        "known_reference": 55,
+        "macro_f1": 0.6362433862433863,
+        "rejected_known": 0,
+        "subjects": 11,
+        "unknown_reference": 24,
+        "wrong_pass": 20
+      }
+    },
     "previous_grouped_floor_trunk_1_7": {
       "all_repetitions": 132,
       "classes": {

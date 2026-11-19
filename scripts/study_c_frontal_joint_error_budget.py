@@ -124,12 +124,8 @@ def phone_result(r, xy, sizes, rules):
     }
 
 
-def run(extension, out):
-    if out.exists():
-        raise FileExistsError(out)
-    rules = load_config(RULES).rules
+def paired_inputs(extension, rules):
     records = real_inputs(extension, rules)
-    cameras = read(CALIBRATION)["cameras"]
     geometry = {
         n: (w[:, OPTICAL_IDS], uv[:, OPTICAL_IDS]) for n, w, uv, _ in recordings()
     }
@@ -139,6 +135,15 @@ def run(extension, out):
             a, b = r["frames"]
             xyz, uv = geometry[r["recording"]]
             r["xyz"], r["projected"] = xyz[a : b + 1], uv[a : b + 1]
+    return records
+
+
+def run(extension, out):
+    if out.exists():
+        raise FileExistsError(out)
+    rules = load_config(RULES).rules
+    records = paired_inputs(extension, rules)
+    cameras = read(CALIBRATION)["cameras"]
     rgb = [r for r in records if r["source"] == "REHAB24"]
     phone_sizes = {}
     grounded = read(EVIDENCE / "ankle_grounded_knees/summary.json")

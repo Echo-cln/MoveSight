@@ -1,0 +1,2758 @@
+{
+  "camera_only_scores": {
+    "learned": {
+      "all_repetitions": 6,
+      "classes": {
+        "fail": {
+          "abstention_rate": 1.0,
+          "abstentions": 2,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 1.0,
+          "abstentions": 1,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 2
+        },
+        "pass": {
+          "unknown": 1
+        },
+        "unknown": {
+          "fail": 1,
+          "unknown": 2
+        }
+      },
+      "coverage": 0.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 2.0,
+      "known_reference": 3,
+      "macro_f1": 0.0,
+      "rejected_known": 3,
+      "subjects": 1,
+      "unknown_reference": 3,
+      "wrong_pass": 0
+    },
+    "raw": {
+      "all_repetitions": 6,
+      "classes": {
+        "fail": {
+          "abstention_rate": 1.0,
+          "abstentions": 2,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        },
+        "pass": {
+          "abstention_rate": 1.0,
+          "abstentions": 1,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        }
+      },
+      "confusion": {
+        "fail": {
+          "unknown": 2
+        },
+        "pass": {
+          "unknown": 1
+        },
+        "unknown": {
+          "pass": 1,
+          "unknown": 2
+        }
+      },
+      "coverage": 0.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 2.0,
+      "known_reference": 3,
+      "macro_f1": 0.0,
+      "rejected_known": 3,
+      "subjects": 1,
+      "unknown_reference": 3,
+      "wrong_pass": 0
+    }
+  },
+  "compatible_sizes": [
+    [
+      900,
+      1600
+    ],
+    [
+      1080,
+      1920
+    ],
+    [
+      1440,
+      2560
+    ],
+    [
+      2160,
+      3840
+    ]
+  ],
+  "rows": [
+    {
+      "camera_only": {
+        "learned": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 17,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "raw": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 17,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "diagnostic": {
+        "bell": {
+          "active_joint_residual_px": {
+            "left/learned": {
+              "ankle": {
+                "median": 17.3522,
+                "n": 34,
+                "p95": 27.7484
+              },
+              "hip": {
+                "median": 48.395,
+                "n": 34,
+                "p95": 63.5683
+              },
+              "knee": {
+                "median": 20.0787,
+                "n": 34,
+                "p95": 23.8333
+              }
+            },
+            "left/raw": {
+              "ankle": {
+                "median": 11.6746,
+                "n": 34,
+                "p95": 24.5442
+              },
+              "hip": {
+                "median": 50.805,
+                "n": 34,
+                "p95": 78.1184
+              },
+              "knee": {
+                "median": 46.3327,
+                "n": 34,
+                "p95": 51.225
+              }
+            },
+            "right/learned": {
+              "ankle": {
+                "median": 15.4502,
+                "n": 34,
+                "p95": 26.7264
+              },
+              "hip": {
+                "median": 56.0527,
+                "n": 34,
+                "p95": 61.2605
+              },
+              "knee": {
+                "median": 24.7333,
+                "n": 34,
+                "p95": 33.5353
+              }
+            },
+            "right/raw": {
+              "ankle": {
+                "median": 13.0817,
+                "n": 34,
+                "p95": 19.6699
+              },
+              "hip": {
+                "median": 57.312,
+                "n": 34,
+                "p95": 74.6349
+              },
+              "knee": {
+                "median": 50.4017,
+                "n": 34,
+                "p95": 57.2364
+              }
+            }
+          },
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 267.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 44,
+              "observed_legs": [
+                49,
+                44
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 17,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    1067
+                  ]
+                }
+              ]
+            },
+            "left/hips_and_knees": {
+              "decision": "fail",
+              "frames": 52,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 52,
+              "observed_legs": [
+                52,
+                52
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 17,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    1067
+                  ]
+                }
+              ]
+            },
+            "left/knees": {
+              "decision": "pass",
+              "frames": 52,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 52,
+              "observed_legs": [
+                52,
+                52
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 500.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 31,
+              "observed_legs": [
+                32,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 100.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 47,
+              "observed_legs": [
+                49,
+                49
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 234.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 42,
+              "observed_legs": [
+                49,
+                45
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 14,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    667
+                  ]
+                },
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    800,
+                    900,
+                    1100
+                  ]
+                }
+              ]
+            },
+            "right/hips_and_knees": {
+              "decision": "fail",
+              "frames": 52,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 52,
+              "observed_legs": [
+                52,
+                52
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 17,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    1067
+                  ]
+                }
+              ]
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 167.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 47,
+              "observed_legs": [
+                47,
+                52
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 533.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 30,
+              "observed_legs": [
+                31,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 46,
+              "observed_legs": [
+                46,
+                51
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        },
+        "harrington": {
+          "active_joint_residual_px": {
+            "left/learned": {
+              "ankle": {
+                "median": 17.3522,
+                "n": 34,
+                "p95": 27.7484
+              },
+              "hip": {
+                "median": 50.17,
+                "n": 34,
+                "p95": 58.4365
+              },
+              "knee": {
+                "median": 20.0787,
+                "n": 34,
+                "p95": 23.8333
+              }
+            },
+            "left/raw": {
+              "ankle": {
+                "median": 11.6746,
+                "n": 34,
+                "p95": 24.5442
+              },
+              "hip": {
+                "median": 51.5571,
+                "n": 34,
+                "p95": 72.8604
+              },
+              "knee": {
+                "median": 46.3327,
+                "n": 34,
+                "p95": 51.225
+              }
+            },
+            "right/learned": {
+              "ankle": {
+                "median": 15.4502,
+                "n": 34,
+                "p95": 26.7264
+              },
+              "hip": {
+                "median": 55.7696,
+                "n": 34,
+                "p95": 64.2793
+              },
+              "knee": {
+                "median": 24.7333,
+                "n": 34,
+                "p95": 33.5353
+              }
+            },
+            "right/raw": {
+              "ankle": {
+                "median": 13.0817,
+                "n": 34,
+                "p95": 19.6699
+              },
+              "hip": {
+                "median": 57.4863,
+                "n": 34,
+                "p95": 69.4877
+              },
+              "knee": {
+                "median": 50.4017,
+                "n": 34,
+                "p95": 57.2364
+              }
+            }
+          },
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 234.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 45,
+              "observed_legs": [
+                49,
+                45
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 17,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    1067
+                  ]
+                }
+              ]
+            },
+            "left/hips_and_knees": {
+              "decision": "fail",
+              "frames": 52,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 52,
+              "observed_legs": [
+                52,
+                52
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 17,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    1100
+                  ]
+                }
+              ]
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 333.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 38,
+              "observed_legs": [
+                39,
+                39
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 500.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 31,
+              "observed_legs": [
+                31,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 400.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 37,
+              "observed_legs": [
+                38,
+                37
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 234.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 42,
+              "observed_legs": [
+                49,
+                45
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 14,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    667
+                  ]
+                },
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    800,
+                    900,
+                    1100
+                  ]
+                }
+              ]
+            },
+            "right/hips_and_knees": {
+              "decision": "fail",
+              "frames": 52,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 52,
+              "observed_legs": [
+                52,
+                52
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 17,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    533,
+                    633,
+                    1100
+                  ]
+                }
+              ]
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 500.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 34,
+              "observed_legs": [
+                34,
+                41
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 533.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 30,
+              "observed_legs": [
+                30,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": 366.0,
+              "native_reference_active_camera_frames": 17,
+              "observed": 35,
+              "observed_legs": [
+                35,
+                39
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        }
+      },
+      "frames": [
+        4,
+        55
+      ],
+      "optical_frames": [
+        28,
+        235
+      ],
+      "truth": "fail"
+    },
+    {
+      "camera_only": {
+        "learned": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 16,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "raw": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 16,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "diagnostic": {
+        "bell": {
+          "active_joint_residual_px": {
+            "left/learned": {
+              "ankle": {
+                "median": 15.5468,
+                "n": 32,
+                "p95": 25.9775
+              },
+              "hip": {
+                "median": 48.6968,
+                "n": 32,
+                "p95": 55.6434
+              },
+              "knee": {
+                "median": 21.0359,
+                "n": 32,
+                "p95": 26.5683
+              }
+            },
+            "left/raw": {
+              "ankle": {
+                "median": 12.9327,
+                "n": 32,
+                "p95": 23.6774
+              },
+              "hip": {
+                "median": 46.8959,
+                "n": 32,
+                "p95": 57.5113
+              },
+              "knee": {
+                "median": 46.1223,
+                "n": 32,
+                "p95": 59.4002
+              }
+            },
+            "right/learned": {
+              "ankle": {
+                "median": 16.4161,
+                "n": 32,
+                "p95": 25.8307
+              },
+              "hip": {
+                "median": 51.2418,
+                "n": 32,
+                "p95": 65.8767
+              },
+              "knee": {
+                "median": 27.3167,
+                "n": 32,
+                "p95": 35.2447
+              }
+            },
+            "right/raw": {
+              "ankle": {
+                "median": 12.1393,
+                "n": 32,
+                "p95": 19.1572
+              },
+              "hip": {
+                "median": 50.7295,
+                "n": 32,
+                "p95": 59.5123
+              },
+              "knee": {
+                "median": 51.7106,
+                "n": 32,
+                "p95": 65.8977
+              }
+            }
+          },
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 167.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 60,
+              "observed_legs": [
+                63,
+                64
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 12,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2800,
+                    2900,
+                    3000
+                  ]
+                },
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    3167,
+                    3267,
+                    3300
+                  ]
+                }
+              ]
+            },
+            "left/hips_and_knees": {
+              "decision": "fail",
+              "frames": 67,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 67,
+              "observed_legs": [
+                67,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 16,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2800,
+                    2900,
+                    3300
+                  ]
+                }
+              ]
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 166.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 61,
+              "observed_legs": [
+                63,
+                65
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 700.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 31,
+              "observed_legs": [
+                32,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 167.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 59,
+              "observed_legs": [
+                59,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 267.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 60,
+              "observed_legs": [
+                60,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 9,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2767,
+                    2867,
+                    2933
+                  ]
+                },
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    3200,
+                    3300,
+                    3333
+                  ]
+                }
+              ]
+            },
+            "right/hips_and_knees": {
+              "decision": "fail",
+              "frames": 67,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 67,
+              "observed_legs": [
+                67,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 16,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2800,
+                    2900,
+                    3300
+                  ]
+                }
+              ]
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 200.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 56,
+              "observed_legs": [
+                56,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 700.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 31,
+              "observed_legs": [
+                31,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 267.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 55,
+              "observed_legs": [
+                55,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        },
+        "harrington": {
+          "active_joint_residual_px": {
+            "left/learned": {
+              "ankle": {
+                "median": 15.5468,
+                "n": 32,
+                "p95": 25.9775
+              },
+              "hip": {
+                "median": 46.7209,
+                "n": 32,
+                "p95": 58.8768
+              },
+              "knee": {
+                "median": 21.0359,
+                "n": 32,
+                "p95": 26.5683
+              }
+            },
+            "left/raw": {
+              "ankle": {
+                "median": 12.9327,
+                "n": 32,
+                "p95": 23.6774
+              },
+              "hip": {
+                "median": 45.6839,
+                "n": 32,
+                "p95": 52.6004
+              },
+              "knee": {
+                "median": 46.1223,
+                "n": 32,
+                "p95": 59.4002
+              }
+            },
+            "right/learned": {
+              "ankle": {
+                "median": 16.4161,
+                "n": 32,
+                "p95": 25.8307
+              },
+              "hip": {
+                "median": 49.4239,
+                "n": 32,
+                "p95": 69.385
+              },
+              "knee": {
+                "median": 27.3167,
+                "n": 32,
+                "p95": 35.2447
+              }
+            },
+            "right/raw": {
+              "ankle": {
+                "median": 12.1393,
+                "n": 32,
+                "p95": 19.1572
+              },
+              "hip": {
+                "median": 49.4885,
+                "n": 32,
+                "p95": 62.0137
+              },
+              "knee": {
+                "median": 51.7106,
+                "n": 32,
+                "p95": 65.8977
+              }
+            }
+          },
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 167.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 60,
+              "observed_legs": [
+                63,
+                64
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 12,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2800,
+                    2900,
+                    3000
+                  ]
+                },
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    3167,
+                    3267,
+                    3300
+                  ]
+                }
+              ]
+            },
+            "left/hips_and_knees": {
+              "decision": "fail",
+              "frames": 67,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 67,
+              "observed_legs": [
+                67,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 16,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2800,
+                    2900,
+                    3300
+                  ]
+                }
+              ]
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 500.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 32,
+              "observed_legs": [
+                36,
+                37
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 733.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 30,
+              "observed_legs": [
+                31,
+                30
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 633.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 31,
+              "observed_legs": [
+                33,
+                35
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 267.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 60,
+              "observed_legs": [
+                60,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 9,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2767,
+                    2867,
+                    2933
+                  ]
+                },
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    3200,
+                    3300,
+                    3333
+                  ]
+                }
+              ]
+            },
+            "right/hips_and_knees": {
+              "decision": "fail",
+              "frames": 67,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 67,
+              "observed_legs": [
+                67,
+                67
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 16,
+              "sustained_same_side": true,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    2800,
+                    2900,
+                    3300
+                  ]
+                }
+              ]
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 700.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 30,
+              "observed_legs": [
+                30,
+                44
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 733.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 29,
+              "observed_legs": [
+                29,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": 633.0,
+              "native_reference_active_camera_frames": 16,
+              "observed": 30,
+              "observed_legs": [
+                30,
+                47
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        }
+      },
+      "frames": [
+        56,
+        122
+      ],
+      "optical_frames": [
+        236,
+        503
+      ],
+      "truth": "fail"
+    },
+    {
+      "camera_only": {
+        "learned": {
+          "decision": "fail",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "fail",
+            "1440x2560": "fail",
+            "2160x3840": "fail",
+            "900x1600": "fail"
+          },
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4400,
+                4500,
+                4567
+              ]
+            }
+          ]
+        },
+        "raw": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "diagnostic": {
+        "bell": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 200.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 48,
+              "observed_legs": [
+                51,
+                50
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 667.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 30,
+              "observed_legs": [
+                31,
+                30
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 200.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 50,
+              "observed_legs": [
+                50,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    5067,
+                    5167,
+                    5233
+                  ]
+                }
+              ]
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 200.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 45,
+              "observed_legs": [
+                45,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 667.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 30,
+              "observed_legs": [
+                30,
+                31
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 200.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 50,
+              "observed_legs": [
+                50,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    5067,
+                    5167,
+                    5233
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "harrington": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 633.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 34,
+              "observed_legs": [
+                34,
+                37
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 667.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 29,
+              "observed_legs": [
+                30,
+                29
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 567.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 36,
+              "observed_legs": [
+                36,
+                36
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    5067,
+                    5167,
+                    5233
+                  ]
+                }
+              ]
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 133.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 57,
+              "observed_legs": [
+                57,
+                57
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 633.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 30,
+              "observed_legs": [
+                30,
+                37
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 667.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 29,
+              "observed_legs": [
+                29,
+                29
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 567.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 37,
+              "observed_legs": [
+                37,
+                39
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": [
+                {
+                  "more_flexed": "right",
+                  "ms": [
+                    5067,
+                    5167,
+                    5233
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "frames": [
+        123,
+        183
+      ],
+      "optical_frames": [
+        504,
+        747
+      ],
+      "truth": "unknown"
+    },
+    {
+      "camera_only": {
+        "learned": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "raw": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "diagnostic": {
+        "bell": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        },
+        "harrington": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        }
+      },
+      "frames": [
+        184,
+        244
+      ],
+      "optical_frames": [
+        748,
+        991
+      ],
+      "truth": "unknown"
+    },
+    {
+      "camera_only": {
+        "learned": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "unknown",
+            "900x1600": "unknown"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "raw": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "diagnostic": {
+        "bell": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        },
+        "harrington": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        }
+      },
+      "frames": [
+        245,
+        305
+      ],
+      "optical_frames": [
+        992,
+        1235
+      ],
+      "truth": "pass"
+    },
+    {
+      "camera_only": {
+        "learned": {
+          "decision": "unknown",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "unknown",
+            "1440x2560": "unknown",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "raw": {
+          "decision": "pass",
+          "native_reference_active_camera_frames": 0,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "size_votes": {
+            "1080x1920": "pass",
+            "1440x2560": "pass",
+            "2160x3840": "pass",
+            "900x1600": "pass"
+          },
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "diagnostic": {
+        "bell": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        },
+        "harrington": {
+          "active_joint_residual_px": {},
+          "with_optical_ankles_and_lengths": {
+            "left/hips": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/learned": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "left/raw": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/hips_and_knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/knees": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/learned": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "right/raw": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          }
+        }
+      },
+      "frames": [
+        306,
+        355
+      ],
+      "optical_frames": [
+        1236,
+        1435
+      ],
+      "truth": "unknown"
+    }
+  ],
+  "source_plans_and_evidence": {
+    "c_frontal_landmark_error_budget.json": "1e12133d232221c0cc4348ba71c408b9c1de794670460176e43ccc4329f21c87",
+    "capital10_phone_confirmation.json": "50bffb3440747d5c3d24f77352de5f9a513a21200f50537e3a01c4d85578ffa9",
+    "capital_cross_ankle_stereo.json": "1e570ab499d2291ac5563f4d1afe9335e45f982dec254fa7df3d291fa6ce6fd3",
+    "summary.json": "49859c80dd0b2360750f285b0e2a4332e82255e3726c82acebcc921a4f5bcbea"
+  },
+  "training_leg_frames": {
+    "REHAB24/4": 1784,
+    "REHAB24/8": 2444,
+    "REHAB24/9": 1714
+  }
+}

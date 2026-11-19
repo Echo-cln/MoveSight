@@ -1,0 +1,1295 @@
+{
+  "calibration_plan_sha256": "942d96f4639b4f75f6185ef5f3d651ee28faae9cd020571607c117ec3e72427c",
+  "matched_phones_sha256": "50bffb3440747d5c3d24f77352de5f9a513a21200f50537e3a01c4d85578ffa9",
+  "views": {
+    "front": {
+      "clock": {
+        "accepted": true,
+        "alternative": 0.90589,
+        "camera_complete_cycles": 6,
+        "camera_valleys": [
+          25,
+          93,
+          158,
+          216,
+          275,
+          334
+        ],
+        "correlation": 0.99342,
+        "lag_frames": 3,
+        "lag_ms": 100,
+        "margin": 0.08753,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          28,
+          96,
+          162,
+          219,
+          279,
+          338
+        ],
+        "rejected": [],
+        "timed_matches": 6
+      },
+      "halves": [
+        {
+          "models": {
+            "perspective": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0595,
+                    "n": 360,
+                    "p95": 0.0784
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 25.8375,
+                    "n": 360,
+                    "p95": 34.0566
+                  }
+                },
+                "upper": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0189,
+                    "n": 1080,
+                    "p95": 0.051
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 8.2017,
+                    "n": 1080,
+                    "p95": 22.1418
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  129.31782056823627,
+                  48.877373677099506,
+                  -880.7867691836327,
+                  1414.9844541598625
+                ],
+                [
+                  -583.7095152186394,
+                  -751.6912464683778,
+                  -547.2704024711071,
+                  2858.3134688351265
+                ],
+                [
+                  -0.7235905986591055,
+                  0.10152840512042731,
+                  -0.6827214867615193,
+                  2.2463367469972257
+                ]
+              ],
+              "passed": false
+            },
+            "scaled_orthographic": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.079,
+                    "n": 360,
+                    "p95": 0.1057
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 34.341,
+                    "n": 360,
+                    "p95": 45.9331
+                  }
+                },
+                "upper": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0399,
+                    "n": 1080,
+                    "p95": 0.0686
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 17.3204,
+                    "n": 1080,
+                    "p95": 29.8002
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  381.8145886272102,
+                  -2.861153506452105,
+                  -364.34907231410347,
+                  677.6742001063758
+                ],
+                [
+                  74.212582871718,
+                  -516.0797890253954,
+                  81.822714982532,
+                  1371.2978582890948
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "passed": false
+            }
+          },
+          "paired_test_frames": 180,
+          "test_frames": [
+            0,
+            179
+          ],
+          "train_leg_scale_px": 434.5395672131581
+        },
+        {
+          "models": {
+            "perspective": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0333,
+                    "n": 354,
+                    "p95": 0.0457
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 14.4845,
+                    "n": 354,
+                    "p95": 19.8887
+                  }
+                },
+                "upper": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0201,
+                    "n": 1062,
+                    "p95": 0.0605
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 8.7528,
+                    "n": 1062,
+                    "p95": 26.3338
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  179.86673399711518,
+                  47.451743802154056,
+                  -942.1828019753676,
+                  1522.7502779511956
+                ],
+                [
+                  -529.2986108919155,
+                  -798.7278709377478,
+                  -540.1758571767677,
+                  3002.109775129969
+                ],
+                [
+                  -0.6969373246274503,
+                  0.11033253329250504,
+                  -0.7085937465419733,
+                  2.3855898811486336
+                ]
+              ],
+              "passed": true
+            },
+            "scaled_orthographic": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0882,
+                    "n": 354,
+                    "p95": 0.1192
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 38.4036,
+                    "n": 354,
+                    "p95": 51.9141
+                  }
+                },
+                "upper": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.0422,
+                    "n": 1062,
+                    "p95": 0.0723
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 18.3885,
+                    "n": 1062,
+                    "p95": 31.4905
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  378.10039415903304,
+                  -3.392570725607347,
+                  -360.1797586050613,
+                  676.9682275386169
+                ],
+                [
+                  86.5549352913409,
+                  -506.02810857550446,
+                  95.6277816136815,
+                  1341.1531655744448
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "passed": false
+            }
+          },
+          "paired_test_frames": 177,
+          "test_frames": [
+            180,
+            359
+          ],
+          "train_leg_scale_px": 435.44218405024924
+        }
+      ],
+      "repetitions": [
+        {
+          "available_camera_frames": 0,
+          "frames": [
+            4,
+            55
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 17,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 17,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 17,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 52,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 17,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            28,
+            235
+          ],
+          "reference": "fail",
+          "reference_active_camera_frames": 17
+        },
+        {
+          "available_camera_frames": 0,
+          "frames": [
+            56,
+            122
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            236,
+            503
+          ],
+          "reference": "fail",
+          "reference_active_camera_frames": 16
+        },
+        {
+          "available_camera_frames": 4,
+          "frames": [
+            123,
+            183
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 1900.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 4,
+              "observed_legs": [
+                4,
+                4
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 1900.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 4,
+              "observed_legs": [
+                4,
+                4
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                4
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 1900.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 4,
+              "observed_legs": [
+                4,
+                4
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            504,
+            747
+          ],
+          "reference": "unknown",
+          "reference_active_camera_frames": 0
+        },
+        {
+          "available_camera_frames": 61,
+          "frames": [
+            184,
+            244
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 61,
+              "observed_legs": [
+                61,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 61,
+              "observed_legs": [
+                61,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 67.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 59,
+              "observed_legs": [
+                59,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 61,
+              "observed_legs": [
+                61,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            748,
+            991
+          ],
+          "reference": "unknown",
+          "reference_active_camera_frames": 0
+        },
+        {
+          "available_camera_frames": 61,
+          "frames": [
+            245,
+            305
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 100.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 59,
+              "observed_legs": [
+                59,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "pass",
+              "frames": 61,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 61,
+              "observed_legs": [
+                61,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 61,
+              "max_gap_ms": 100.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 59,
+              "observed_legs": [
+                59,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "pass",
+              "frames": 61,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 61,
+              "observed_legs": [
+                61,
+                61
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            992,
+            1235
+          ],
+          "reference": "pass",
+          "reference_active_camera_frames": 0
+        },
+        {
+          "available_camera_frames": 50,
+          "frames": [
+            306,
+            355
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 50,
+              "observed_legs": [
+                50,
+                50
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 50,
+              "observed_legs": [
+                50,
+                50
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 50,
+              "observed_legs": [
+                50,
+                50
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 50,
+              "max_gap_ms": 34.0,
+              "native_reference_active_camera_frames": 0,
+              "observed": 50,
+              "observed_legs": [
+                50,
+                50
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            1236,
+            1435
+          ],
+          "reference": "unknown",
+          "reference_active_camera_frames": 0
+        }
+      ]
+    },
+    "side": {
+      "clock": {
+        "accepted": true,
+        "alternative": 0.89596,
+        "camera_complete_cycles": 5,
+        "camera_valleys": [
+          37,
+          105,
+          170,
+          227,
+          287,
+          346
+        ],
+        "correlation": 0.98679,
+        "lag_frames": -9,
+        "lag_ms": -300,
+        "margin": 0.09083,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          28,
+          96,
+          162,
+          219,
+          279,
+          338
+        ],
+        "rejected": [
+          [
+            2,
+            37,
+            80,
+            "outside paired observation"
+          ]
+        ],
+        "timed_matches": 4
+      },
+      "halves": [
+        {
+          "models": {
+            "perspective": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 0.5,
+                  "fraction_of_leg": {
+                    "median": 5.0574,
+                    "n": 171,
+                    "p95": 5.2805
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 2193.5727,
+                    "n": 171,
+                    "p95": 2290.3635
+                  }
+                },
+                "upper": {
+                  "available_fraction": 0.8255360623781677,
+                  "fraction_of_leg": {
+                    "median": 0.054,
+                    "n": 847,
+                    "p95": 0.1351
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 23.4384,
+                    "n": 847,
+                    "p95": 58.6016
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  468.70815366042774,
+                  362.45722384637344,
+                  785.3679316343939,
+                  -788.0636778496722
+                ],
+                [
+                  292.8167146124896,
+                  155.35579717478325,
+                  720.2209367222196,
+                  -149.64164385613103
+                ],
+                [
+                  0.29662638691900217,
+                  0.6269299469941073,
+                  0.7203968546192746,
+                  -0.6036387901673284
+                ]
+              ],
+              "passed": false
+            },
+            "scaled_orthographic": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.1654,
+                    "n": 342,
+                    "p95": 0.2009
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 71.7483,
+                    "n": 342,
+                    "p95": 87.1532
+                  }
+                },
+                "upper": {
+                  "available_fraction": 0.8255360623781677,
+                  "fraction_of_leg": {
+                    "median": 0.0507,
+                    "n": 847,
+                    "p95": 0.1113
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 21.9839,
+                    "n": 847,
+                    "p95": 48.2633
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  314.8988090452325,
+                  29.730992942955417,
+                  374.5209128103071,
+                  93.44173340738132
+                ],
+                [
+                  -10.392746260819127,
+                  -487.80166109126344,
+                  47.46194553015713,
+                  1428.6357927360684
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "passed": false
+            }
+          },
+          "paired_test_frames": 171,
+          "test_frames": [
+            0,
+            179
+          ],
+          "train_leg_scale_px": 433.73802915755414
+        },
+        {
+          "models": {
+            "perspective": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.3105,
+                    "n": 360,
+                    "p95": 0.3436
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 136.0038,
+                    "n": 360,
+                    "p95": 150.5429
+                  }
+                },
+                "upper": {
+                  "available_fraction": 0.8111111111111111,
+                  "fraction_of_leg": {
+                    "median": 0.0418,
+                    "n": 876,
+                    "p95": 0.0992
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 18.3041,
+                    "n": 876,
+                    "p95": 43.4665
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  161.78251536608965,
+                  252.04885382258746,
+                  138.06740945932503,
+                  360.5637399824427
+                ],
+                [
+                  -580.9044787348582,
+                  -432.67138263578283,
+                  -767.9857477931524,
+                  2708.987543878397
+                ],
+                [
+                  -0.5440870303472691,
+                  0.37095129212040195,
+                  -0.752571885125995,
+                  1.911087778740229
+                ]
+              ],
+              "passed": false
+            },
+            "scaled_orthographic": {
+              "checks": {
+                "ankles": {
+                  "available_fraction": 1.0,
+                  "fraction_of_leg": {
+                    "median": 0.1082,
+                    "n": 360,
+                    "p95": 0.1265
+                  },
+                  "passed": false,
+                  "px": {
+                    "median": 47.406,
+                    "n": 360,
+                    "p95": 55.4125
+                  }
+                },
+                "upper": {
+                  "available_fraction": 0.8111111111111111,
+                  "fraction_of_leg": {
+                    "median": 0.0405,
+                    "n": 876,
+                    "p95": 0.0858
+                  },
+                  "passed": true,
+                  "px": {
+                    "median": 17.7603,
+                    "n": 876,
+                    "p95": 37.5977
+                  }
+                }
+              },
+              "matrix": [
+                [
+                  315.3452483876017,
+                  0.7892067054311817,
+                  381.9576092320384,
+                  116.83720593043785
+                ],
+                [
+                  -7.608834738413982,
+                  -495.20057090516747,
+                  7.305065861175166,
+                  1471.7984165195357
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "passed": false
+            }
+          },
+          "paired_test_frames": 180,
+          "test_frames": [
+            180,
+            359
+          ],
+          "train_leg_scale_px": 438.0744712434369
+        }
+      ],
+      "repetitions": [
+        {
+          "available_camera_frames": 0,
+          "frames": [
+            81,
+            147
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 67,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 16,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            288,
+            555
+          ],
+          "reference": "fail",
+          "reference_active_camera_frames": 16
+        },
+        {
+          "available_camera_frames": 0,
+          "frames": [
+            148,
+            195
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 48,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 48,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 48,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 48,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            556,
+            747
+          ],
+          "reference": "unknown",
+          "reference_active_camera_frames": 0
+        },
+        {
+          "available_camera_frames": 0,
+          "frames": [
+            196,
+            255
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 60,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 60,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 60,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 60,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            748,
+            987
+          ],
+          "reference": "unknown",
+          "reference_active_camera_frames": 0
+        },
+        {
+          "available_camera_frames": 0,
+          "frames": [
+            256,
+            323
+          ],
+          "methods": {
+            "bell/camera": {
+              "decision": "unknown",
+              "frames": 68,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "bell/projected": {
+              "decision": "unknown",
+              "frames": 68,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/camera": {
+              "decision": "unknown",
+              "frames": 68,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            },
+            "harrington/projected": {
+              "decision": "unknown",
+              "frames": 68,
+              "max_gap_ms": null,
+              "native_reference_active_camera_frames": 0,
+              "observed": 0,
+              "observed_legs": [
+                0,
+                0
+              ],
+              "opposite_side_frames": 0,
+              "same_side_frames": 0,
+              "sustained_same_side": false,
+              "windows_ms": []
+            }
+          },
+          "optical_frames": [
+            988,
+            1259
+          ],
+          "reference": "pass",
+          "reference_active_camera_frames": 0
+        }
+      ]
+    }
+  }
+}

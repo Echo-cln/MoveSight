@@ -51,8 +51,8 @@ def locked_panel():
     return clips, sources, subjects
 
 
-def capture(args):
-    clips, sources, _ = locked_panel()
+def capture(args, panel=locked_panel):
+    clips, sources, _ = panel()
     with TemporaryDirectory() as folder:
         labels, source_list = (
             Path(folder) / "labels.json",
@@ -76,7 +76,7 @@ def verify_prefixes(poses):
     return compared
 
 
-def study(poses_file, out):
+def score_poses(clips, persons, poses, panel, extra_range=None):
     from statistics import median
 
     from replay_c_midpoint_trunk import PROFILE, make_context, runtime
@@ -94,11 +94,6 @@ def study(poses_file, out):
 
     from movesight.coaching._core.rules.side_view import _observe
 
-    if out.exists():
-        raise FileExistsError(out)
-    clips, sources, persons = locked_panel()
-    poses = floor.load_poses(poses_file, clips, sources)
-    prefix = verify_prefixes(poses)
     grouped = [r for r in floor.read(OLD_FEATURES) if r["cohort"] == "mendeley"]
     setup = floor.read(BASE)["folds"]
     original = actual_floors()
@@ -127,7 +122,7 @@ def study(poses_file, out):
             feats = rep_features(key, p, clip, frames, ref, cfg)
             previous = matched_baseline(feats, base, setup)
             row = evaluate(
-                "tail",
+                panel,
                 key,
                 clip,
                 frames,
@@ -152,6 +147,8 @@ def study(poses_file, out):
             )
             ctx = make_context(key, cfg)
             _, pairs, close = floor.rep_inputs(frames, clip, a, b, ctx, cfg, 1)
+            if extra_range:
+                extra_range(row, pairs, close, cfg.rules)
             geometry = floor.evaluate_checks(pairs, close, ctx, cfg.rules)[1]
             selected = runtime.midpoint_features(
                 pairs, close, trunk_cfg.rules, _observe
@@ -200,6 +197,18 @@ def study(poses_file, out):
         )
         for m in ("held_17", "held_18", "public_18")
     }
+    return {"training": train_people, "range": tables, "trunk": trunk, "rows": rows}
+
+
+def study(poses_file, out):
+    from study_c_floor_sustained_trunk import BASE, OLD_FEATURES
+
+    if out.exists():
+        raise FileExistsError(out)
+    clips, sources, persons = locked_panel()
+    poses = floor.load_poses(poses_file, clips, sources)
+    prefix = verify_prefixes(poses)
+    results = score_poses(clips, persons, poses, "tail")
     floor.write_json(
         out,
         {
@@ -208,13 +217,10 @@ def study(poses_file, out):
                 for f in (PLAN, INDEX, REVIEW, poses_file, BASE, OLD_FEATURES)
             },
             "prior_prefix_frames_reproduced": prefix,
-            "training": train_people,
-            "range": tables,
-            "trunk": trunk,
-            "rows": rows,
+            **results,
         },
     )
-    for name, metrics in {**tables, **trunk}.items():
+    for name, metrics in {**results["range"], **results["trunk"]}.items():
         print(name, metrics["macro_f1"], metrics["confusion"])
 
 
