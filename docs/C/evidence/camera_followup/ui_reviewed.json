@@ -1,0 +1,3733 @@
+{
+  "selection": {
+    "aggregate": {
+      "xyz": 1.1959713447103915,
+      "xzy": 1.053133516976471,
+      "yxz": 1.093064413667491,
+      "yzx": 0.9470046749907556,
+      "zxy": 0.09793207248030887,
+      "zyx": 0.7925350795059424
+    },
+    "chosen": "zxy",
+    "person_medians": {
+      "xyz": {
+        "s01": 1.1798370083871648,
+        "s02": 1.272455966405685,
+        "s03": 1.5220929689820233,
+        "s04": 0.9915395156345996,
+        "s05": 0.6799828376976081,
+        "s06": 1.4070262939282876,
+        "s07": 1.2121056810336182,
+        "s08": 0.7723584959761565,
+        "s09": 1.276387821771774,
+        "s10": 0.680062133774616
+      },
+      "xzy": {
+        "s01": 0.97961988840514,
+        "s02": 1.1088532315116315,
+        "s03": 1.2243300058227276,
+        "s04": 0.9816514373634271,
+        "s05": 0.9361574294527983,
+        "s06": 1.2065538634617021,
+        "s07": 1.1340311924688073,
+        "s08": 0.9974138024413107,
+        "s09": 1.1379606562161249,
+        "s10": 0.8515788711542491
+      },
+      "yxz": {
+        "s01": 1.0667199764594344,
+        "s02": 1.1433410186417312,
+        "s03": 1.285897017075993,
+        "s04": 1.0772254198305176,
+        "s05": 0.9759031389523756,
+        "s06": 1.1089034075044646,
+        "s07": 1.2155155997286988,
+        "s08": 1.0110559658960587,
+        "s09": 1.1796466848866523,
+        "s10": 1.0129888687987803
+      },
+      "yzx": {
+        "s01": 1.0602920391543866,
+        "s02": 1.0249546779820602,
+        "s03": 1.3790648473108458,
+        "s04": 0.782498243901586,
+        "s05": 0.6146364665626631,
+        "s06": 1.170503986977557,
+        "s07": 0.8822877547661898,
+        "s08": 0.472039072563036,
+        "s09": 1.0117215952153213,
+        "s10": 0.6578829619264691
+      },
+      "zxy": {
+        "s01": 0.09605098544285103,
+        "s02": 0.19950242396365997,
+        "s03": 0.059958676550937576,
+        "s04": 0.09855960449709864,
+        "s05": 0.18526100905257054,
+        "s06": 0.22447451641024702,
+        "s07": 0.06933731802865545,
+        "s08": 0.0973045404635191,
+        "s09": 0.11411409707517825,
+        "s10": 0.08743797289059126
+      },
+      "zyx": {
+        "s01": 0.7878269006755805,
+        "s02": 0.8235167801775021,
+        "s03": 1.0721706535148197,
+        "s04": 0.6380919351919176,
+        "s05": 0.6864713690741836,
+        "s06": 1.1076735756358622,
+        "s07": 0.695945672409715,
+        "s08": 0.8543071084297983,
+        "s09": 0.7972432583363043,
+        "s10": 0.4816300287039539
+      }
+    },
+    "source": "52 previously paired trials. Standing-foot signal only."
+  },
+  "tables": {
+    "development": {
+      "zxy": {
+        "front": {
+          "fail": {
+            "unknown": 3
+          },
+          "pass": {
+            "fail": 1,
+            "pass": 18,
+            "unknown": 25
+          },
+          "unknown": {
+            "pass": 1,
+            "unknown": 4
+          }
+        },
+        "reconstructed_3d": {
+          "fail": {
+            "fail": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "fail": 2,
+            "pass": 29,
+            "unknown": 13
+          },
+          "unknown": {
+            "unknown": 5
+          }
+        },
+        "thigh_only": {
+          "fail": {
+            "fail": 1,
+            "unknown": 2
+          },
+          "pass": {
+            "pass": 11,
+            "unknown": 33
+          },
+          "unknown": {
+            "pass": 1,
+            "unknown": 4
+          }
+        }
+      },
+      "zyx": {
+        "front": {
+          "fail": {
+            "fail": 2,
+            "unknown": 1
+          },
+          "pass": {
+            "fail": 7,
+            "unknown": 37
+          },
+          "unknown": {
+            "unknown": 5
+          }
+        },
+        "reconstructed_3d": {
+          "fail": {
+            "fail": 3
+          },
+          "pass": {
+            "fail": 26,
+            "pass": 1,
+            "unknown": 17
+          },
+          "unknown": {
+            "fail": 5
+          }
+        },
+        "thigh_only": {
+          "fail": {
+            "fail": 3
+          },
+          "pass": {
+            "fail": 19,
+            "unknown": 25
+          },
+          "unknown": {
+            "fail": 4,
+            "unknown": 1
+          }
+        }
+      }
+    },
+    "previously_unpaired": {
+      "zxy": {
+        "front": {
+          "fail": {},
+          "pass": {
+            "fail": 1,
+            "pass": 3,
+            "unknown": 9
+          },
+          "unknown": {
+            "unknown": 1
+          }
+        },
+        "reconstructed_3d": {
+          "fail": {},
+          "pass": {
+            "fail": 3,
+            "pass": 8,
+            "unknown": 2
+          },
+          "unknown": {
+            "unknown": 1
+          }
+        },
+        "thigh_only": {
+          "fail": {},
+          "pass": {
+            "fail": 1,
+            "pass": 6,
+            "unknown": 6
+          },
+          "unknown": {
+            "unknown": 1
+          }
+        }
+      },
+      "zyx": {
+        "front": {
+          "fail": {},
+          "pass": {
+            "unknown": 13
+          },
+          "unknown": {
+            "unknown": 1
+          }
+        },
+        "reconstructed_3d": {
+          "fail": {},
+          "pass": {
+            "fail": 11,
+            "unknown": 2
+          },
+          "unknown": {
+            "fail": 1
+          }
+        },
+        "thigh_only": {
+          "fail": {},
+          "pass": {
+            "fail": 7,
+            "unknown": 6
+          },
+          "unknown": {
+            "fail": 1
+          }
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 4.416,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09605,
+          "thigh_only": {
+            "max_gap_deg": 4.119,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 22.17,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.60022,
+          "thigh_only": {
+            "max_gap_deg": 46.065,
+            "sustained_ms": 333,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 227,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.791,
+        "peak_frame": 114,
+        "sustained_difference": false,
+        "usable_frames": 227
+      },
+      "person": "s01",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 14.978,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.22057,
+          "thigh_only": {
+            "max_gap_deg": 22.582,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 49.635,
+            "sustained_ms": 166,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.7723,
+          "thigh_only": {
+            "max_gap_deg": 64.044,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 249,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.061,
+        "peak_frame": 176,
+        "sustained_difference": false,
+        "usable_frames": 249
+      },
+      "person": "s02",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 8.583,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.09714,
+          "thigh_only": {
+            "max_gap_deg": 36.717,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 26.041,
+            "sustained_ms": 66,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.64432,
+          "thigh_only": {
+            "max_gap_deg": 38.881,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 272,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.673,
+        "peak_frame": 130,
+        "sustained_difference": false,
+        "usable_frames": 272
+      },
+      "person": "s03",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.578,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09856,
+          "thigh_only": {
+            "max_gap_deg": 8.169,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 30.682,
+            "sustained_ms": 66,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.63597,
+          "thigh_only": {
+            "max_gap_deg": 16.509,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 234,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.639,
+        "peak_frame": 122,
+        "sustained_difference": false,
+        "usable_frames": 234
+      },
+      "person": "s04",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 13.899,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.18464,
+          "thigh_only": {
+            "max_gap_deg": 7.468,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 40.244,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.58836,
+          "thigh_only": {
+            "max_gap_deg": 18.858,
+            "sustained_ms": 66,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 305,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 7.006,
+        "peak_frame": 260,
+        "sustained_difference": false,
+        "usable_frames": 305
+      },
+      "person": "s05",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 12.271,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.18588,
+          "thigh_only": {
+            "max_gap_deg": 6.637,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 73.816,
+            "sustained_ms": 567,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.64929,
+          "thigh_only": {
+            "max_gap_deg": 17.632,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 301,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.855,
+        "peak_frame": 23,
+        "sustained_difference": false,
+        "usable_frames": 301
+      },
+      "person": "s05",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 14.322,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.19742,
+          "thigh_only": {
+            "max_gap_deg": 11.18,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 56.638,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.6472,
+          "thigh_only": {
+            "max_gap_deg": 11.06,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 287,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.116,
+        "peak_frame": 217,
+        "sustained_difference": false,
+        "usable_frames": 287
+      },
+      "person": "s05",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 90.422,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.62866,
+          "thigh_only": {
+            "max_gap_deg": 16.408,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 136.316,
+            "sustained_ms": 267,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.078,
+          "thigh_only": {
+            "max_gap_deg": 63.935,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 287,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.23,
+        "peak_frame": 254,
+        "sustained_difference": false,
+        "usable_frames": 287
+      },
+      "person": "s06",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 68.733,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.0831,
+          "thigh_only": {
+            "max_gap_deg": 13.578,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 67.87,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.90789,
+          "thigh_only": {
+            "max_gap_deg": 22.673,
+            "sustained_ms": 133,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 296,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 3.975,
+        "peak_frame": 258,
+        "sustained_difference": false,
+        "usable_frames": 296
+      },
+      "person": "s06",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "OBSERVATION_WINDOW_UNOBSERVED",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 87.887,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.28907,
+          "thigh_only": {
+            "max_gap_deg": 14.843,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 152.463,
+            "sustained_ms": 166,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.26507,
+          "thigh_only": {
+            "max_gap_deg": 60.091,
+            "sustained_ms": 367,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 305,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.969,
+        "peak_frame": 268,
+        "sustained_difference": false,
+        "usable_frames": 305
+      },
+      "person": "s06",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.169,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.06498,
+          "thigh_only": {
+            "max_gap_deg": 9.983,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 19.279,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.66901,
+          "thigh_only": {
+            "max_gap_deg": 13.046,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 388,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.561,
+        "peak_frame": 60,
+        "sustained_difference": false,
+        "usable_frames": 388
+      },
+      "person": "s07",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.594,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07017,
+          "thigh_only": {
+            "max_gap_deg": 8.553,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.887,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.68064,
+          "thigh_only": {
+            "max_gap_deg": 16.338,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 375,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.236,
+        "peak_frame": 54,
+        "sustained_difference": false,
+        "usable_frames": 375
+      },
+      "person": "s07",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 4.814,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.0685,
+          "thigh_only": {
+            "max_gap_deg": 4.152,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 15.159,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.69672,
+          "thigh_only": {
+            "max_gap_deg": 14.587,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 379,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.147,
+        "peak_frame": 257,
+        "sustained_difference": false,
+        "usable_frames": 379
+      },
+      "person": "s07",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.667,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09703,
+          "thigh_only": {
+            "max_gap_deg": 10.564,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 28.094,
+            "sustained_ms": 133,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.86618,
+          "thigh_only": {
+            "max_gap_deg": 10.733,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 239,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.197,
+        "peak_frame": 111,
+        "sustained_difference": false,
+        "usable_frames": 239
+      },
+      "person": "s08",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.74,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09758,
+          "thigh_only": {
+            "max_gap_deg": 6.722,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 40.978,
+            "sustained_ms": 166,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.84243,
+          "thigh_only": {
+            "max_gap_deg": 8.902,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 236,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.339,
+        "peak_frame": 181,
+        "sustained_difference": false,
+        "usable_frames": 236
+      },
+      "person": "s08",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.471,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09173,
+          "thigh_only": {
+            "max_gap_deg": 6.071,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 25.291,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.77763,
+          "thigh_only": {
+            "max_gap_deg": 9.086,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 244,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.943,
+        "peak_frame": 118,
+        "sustained_difference": false,
+        "usable_frames": 244
+      },
+      "person": "s08",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.964,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.11226,
+          "thigh_only": {
+            "max_gap_deg": 5.095,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 39.234,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.72275,
+          "thigh_only": {
+            "max_gap_deg": 23.147,
+            "sustained_ms": 234,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 293,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.032,
+        "peak_frame": 47,
+        "sustained_difference": false,
+        "usable_frames": 293
+      },
+      "person": "s09",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.494,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.11597,
+          "thigh_only": {
+            "max_gap_deg": 9.876,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 18.854,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.61531,
+          "thigh_only": {
+            "max_gap_deg": 16.005,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 283,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 3.853,
+        "peak_frame": 50,
+        "sustained_difference": false,
+        "usable_frames": 283
+      },
+      "person": "s09",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.639,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.11674,
+          "thigh_only": {
+            "max_gap_deg": 8.588,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 13.973,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.63701,
+          "thigh_only": {
+            "max_gap_deg": 18.062,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 286,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.844,
+        "peak_frame": 124,
+        "sustained_difference": false,
+        "usable_frames": 286
+      },
+      "person": "s09",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.939,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07701,
+          "thigh_only": {
+            "max_gap_deg": 9.264,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 19.542,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.48079,
+          "thigh_only": {
+            "max_gap_deg": 9.68,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 235,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.484,
+        "peak_frame": 95,
+        "sustained_difference": false,
+        "usable_frames": 235
+      },
+      "person": "s10",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.932,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07678,
+          "thigh_only": {
+            "max_gap_deg": 8.265,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 18.672,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.47271,
+          "thigh_only": {
+            "max_gap_deg": 11.912,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 246,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.767,
+        "peak_frame": 96,
+        "sustained_difference": false,
+        "usable_frames": 246
+      },
+      "person": "s10",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "correct",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.254,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07471,
+          "thigh_only": {
+            "max_gap_deg": 7.877,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 19.726,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.48042,
+          "thigh_only": {
+            "max_gap_deg": 12.722,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 246,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.293,
+        "peak_frame": 97,
+        "sustained_difference": false,
+        "usable_frames": 246
+      },
+      "person": "s10",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.712,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09693,
+          "thigh_only": {
+            "max_gap_deg": 12.671,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 71.338,
+            "sustained_ms": 734,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.01525,
+          "thigh_only": {
+            "max_gap_deg": 37.002,
+            "sustained_ms": 300,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 217,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 3.354,
+        "peak_frame": 216,
+        "sustained_difference": false,
+        "usable_frames": 217
+      },
+      "person": "s01",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.647,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.0671,
+          "thigh_only": {
+            "max_gap_deg": 10.232,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 15.714,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.78783,
+          "thigh_only": {
+            "max_gap_deg": 18.911,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 218,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.015,
+        "peak_frame": 199,
+        "sustained_difference": false,
+        "usable_frames": 218
+      },
+      "person": "s01",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.898,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.10759,
+          "thigh_only": {
+            "max_gap_deg": 8.47,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 39.6,
+            "sustained_ms": 267,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.02861,
+          "thigh_only": {
+            "max_gap_deg": 23.828,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 253,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.184,
+        "peak_frame": 237,
+        "sustained_difference": false,
+        "usable_frames": 253
+      },
+      "person": "s01",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.921,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07293,
+          "thigh_only": {
+            "max_gap_deg": 9.111,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 13.884,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.73989,
+          "thigh_only": {
+            "max_gap_deg": 28.361,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 249,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.004,
+        "peak_frame": 234,
+        "sustained_difference": false,
+        "usable_frames": 249
+      },
+      "person": "s01",
+      "rep": 5,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 18.982,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.12364,
+          "thigh_only": {
+            "max_gap_deg": 47.798,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 33.159,
+            "sustained_ms": 333,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.82352,
+          "thigh_only": {
+            "max_gap_deg": 56.207,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "unknown",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 281,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 10.56,
+        "peak_frame": 175,
+        "sustained_difference": false,
+        "usable_frames": 281
+      },
+      "person": "s02",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.065,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.12019,
+          "thigh_only": {
+            "max_gap_deg": 44.576,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 48.096,
+            "sustained_ms": 233,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.83852,
+          "thigh_only": {
+            "max_gap_deg": 60.413,
+            "sustained_ms": 500,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 301,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 7.244,
+        "peak_frame": 143,
+        "sustained_difference": false,
+        "usable_frames": 301
+      },
+      "person": "s02",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 35.868,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.1995,
+          "thigh_only": {
+            "max_gap_deg": 13.257,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 48.954,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.82231,
+          "thigh_only": {
+            "max_gap_deg": 42.078,
+            "sustained_ms": 233,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 310,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.888,
+        "peak_frame": 309,
+        "sustained_difference": false,
+        "usable_frames": 310
+      },
+      "person": "s02",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 22.825,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.27929,
+          "thigh_only": {
+            "max_gap_deg": 10.947,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 71.133,
+            "sustained_ms": 233,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.08771,
+          "thigh_only": {
+            "max_gap_deg": 61.296,
+            "sustained_ms": 166,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "fail",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 450,
+        "flexion_at_peak_deg": {
+          "left": 114.371,
+          "right": 131.656
+        },
+        "frames": 336,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 530,
+            "max_difference_deg": 19.043
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 350,
+            "max_difference_deg": 16.049
+          }
+        },
+        "longest_above_threshold_frames": [
+          156,
+          201
+        ],
+        "lowest_pelvis_frame": 178,
+        "max_difference_deg": 17.285,
+        "peak_frame": 179,
+        "sustained_difference": true,
+        "usable_frames": 336
+      },
+      "person": "s02",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.15,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.05996,
+          "thigh_only": {
+            "max_gap_deg": 10.14,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 31.221,
+            "sustained_ms": 466,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.07217,
+          "thigh_only": {
+            "max_gap_deg": 32.999,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 371,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.911,
+        "peak_frame": 146,
+        "sustained_difference": false,
+        "usable_frames": 371
+      },
+      "person": "s03",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 7.296,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.05532,
+          "thigh_only": {
+            "max_gap_deg": 41.066,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 40.017,
+            "sustained_ms": 300,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.11499,
+          "thigh_only": {
+            "max_gap_deg": 57.953,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 296,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.707,
+        "peak_frame": 165,
+        "sustained_difference": false,
+        "usable_frames": 296
+      },
+      "person": "s03",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 16.24,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.08821,
+          "thigh_only": {
+            "max_gap_deg": 34.445,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 79.49,
+            "sustained_ms": 767,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.23619,
+          "thigh_only": {
+            "max_gap_deg": 33.485,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "unknown",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 411,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 8.563,
+        "peak_frame": 78,
+        "sustained_difference": false,
+        "usable_frames": 411
+      },
+      "person": "s03",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.761,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.06088,
+          "thigh_only": {
+            "max_gap_deg": 10.997,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 42.74,
+            "sustained_ms": 433,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.86634,
+          "thigh_only": {
+            "max_gap_deg": 57.477,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 410,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.805,
+        "peak_frame": 303,
+        "sustained_difference": false,
+        "usable_frames": 410
+      },
+      "person": "s03",
+      "rep": 5,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 2.721,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07019,
+          "thigh_only": {
+            "max_gap_deg": 7.28,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.427,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.63723,
+          "thigh_only": {
+            "max_gap_deg": 19.327,
+            "sustained_ms": 334,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 224,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.615,
+        "peak_frame": 125,
+        "sustained_difference": false,
+        "usable_frames": 224
+      },
+      "person": "s04",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.343,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09558,
+          "thigh_only": {
+            "max_gap_deg": 12.603,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 39.8,
+            "sustained_ms": 300,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.80812,
+          "thigh_only": {
+            "max_gap_deg": 21.665,
+            "sustained_ms": 134,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 303,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.897,
+        "peak_frame": 248,
+        "sustained_difference": false,
+        "usable_frames": 303
+      },
+      "person": "s04",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.68,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.10582,
+          "thigh_only": {
+            "max_gap_deg": 8.07,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 29.183,
+            "sustained_ms": 433,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.63809,
+          "thigh_only": {
+            "max_gap_deg": 24.72,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 274,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.939,
+        "peak_frame": 44,
+        "sustained_difference": false,
+        "usable_frames": 274
+      },
+      "person": "s04",
+      "rep": 4,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.634,
+            "sustained_ms": 333,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.11021,
+          "thigh_only": {
+            "max_gap_deg": 14.476,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 83.922,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.6514,
+          "thigh_only": {
+            "max_gap_deg": 43.866,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "fail",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 410,
+        "flexion_at_peak_deg": {
+          "left": 84.12,
+          "right": 101.075
+        },
+        "frames": 393,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 0,
+            "max_difference_deg": 14.401
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 730,
+            "max_difference_deg": 18.459
+          }
+        },
+        "longest_above_threshold_frames": [
+          228,
+          269
+        ],
+        "lowest_pelvis_frame": 265,
+        "max_difference_deg": 16.956,
+        "peak_frame": 249,
+        "sustained_difference": true,
+        "usable_frames": 393
+      },
+      "person": "s04",
+      "rep": 5,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 13.895,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.12729,
+          "thigh_only": {
+            "max_gap_deg": 10.845,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 66.985,
+            "sustained_ms": 166,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.91454,
+          "thigh_only": {
+            "max_gap_deg": 11.778,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "unknown",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 265,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 10.871,
+        "peak_frame": 261,
+        "sustained_difference": false,
+        "usable_frames": 265
+      },
+      "person": "s05",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 18.482,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.18915,
+          "thigh_only": {
+            "max_gap_deg": 9.255,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 89.505,
+            "sustained_ms": 500,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.96301,
+          "thigh_only": {
+            "max_gap_deg": 23.22,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "unknown",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 288,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 13.019,
+        "peak_frame": 154,
+        "sustained_difference": false,
+        "usable_frames": 288
+      },
+      "person": "s05",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 14.98,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.16693,
+          "thigh_only": {
+            "max_gap_deg": 6.204,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 40.318,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.72365,
+          "thigh_only": {
+            "max_gap_deg": 16.453,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "unknown",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 264,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 8.005,
+        "peak_frame": 0,
+        "sustained_difference": false,
+        "usable_frames": 264
+      },
+      "person": "s05",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 15.277,
+            "sustained_ms": 133,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.17595,
+          "thigh_only": {
+            "max_gap_deg": 4.63,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 88.029,
+            "sustained_ms": 1333,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.71373,
+          "thigh_only": {
+            "max_gap_deg": 13.04,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 314,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 7.404,
+        "peak_frame": 277,
+        "sustained_difference": false,
+        "usable_frames": 314
+      },
+      "person": "s05",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.19,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.19908,
+          "thigh_only": {
+            "max_gap_deg": 5.576,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 89.756,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.66962,
+          "thigh_only": {
+            "max_gap_deg": 22.505,
+            "sustained_ms": 600,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 316,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.057,
+        "peak_frame": 13,
+        "sustained_difference": false,
+        "usable_frames": 316
+      },
+      "person": "s05",
+      "rep": 5,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 7.421,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09046,
+          "thigh_only": {
+            "max_gap_deg": 40.051,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 95.28,
+            "sustained_ms": 300,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.03289,
+          "thigh_only": {
+            "max_gap_deg": 41.772,
+            "sustained_ms": 133,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 271,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 3.751,
+        "peak_frame": 45,
+        "sustained_difference": false,
+        "usable_frames": 271
+      },
+      "person": "s06",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "OBSERVATION_WINDOW_UNOBSERVED",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 10.558,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.39938,
+          "thigh_only": {
+            "max_gap_deg": 14.069,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 67.937,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.17948,
+          "thigh_only": {
+            "max_gap_deg": 69.244,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 284,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.711,
+        "peak_frame": 263,
+        "sustained_difference": false,
+        "usable_frames": 284
+      },
+      "person": "s06",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 10.377,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.15988,
+          "thigh_only": {
+            "max_gap_deg": 33.165,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 64.524,
+            "sustained_ms": 266,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.13735,
+          "thigh_only": {
+            "max_gap_deg": 46.147,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 268,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.079,
+        "peak_frame": 27,
+        "sustained_difference": false,
+        "usable_frames": 268
+      },
+      "person": "s06",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 9.034,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.09334,
+          "thigh_only": {
+            "max_gap_deg": 7.492,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 41.899,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.02174,
+          "thigh_only": {
+            "max_gap_deg": 86.845,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 257,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 3.621,
+        "peak_frame": 215,
+        "sustained_difference": false,
+        "usable_frames": 257
+      },
+      "person": "s06",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_ORIENTATION_CHANGED",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 19.119,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.29036,
+          "thigh_only": {
+            "max_gap_deg": 127.529,
+            "sustained_ms": 66,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 61.152,
+            "sustained_ms": 133,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.5552,
+          "thigh_only": {
+            "max_gap_deg": 127.278,
+            "sustained_ms": 467,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 331,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.167,
+        "peak_frame": 150,
+        "sustained_difference": false,
+        "usable_frames": 331
+      },
+      "person": "s06",
+      "rep": 5,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 3.774,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.02727,
+          "thigh_only": {
+            "max_gap_deg": 10.299,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.749,
+            "sustained_ms": 34,
+            "verdict": "unknown"
+          },
+          "stance_p90": 1.42342,
+          "thigh_only": {
+            "max_gap_deg": 29.155,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 225,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.293,
+        "peak_frame": 141,
+        "sustained_difference": false,
+        "usable_frames": 225
+      },
+      "person": "s07",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 21.312,
+            "sustained_ms": 333,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.09048,
+          "thigh_only": {
+            "max_gap_deg": 37.958,
+            "sustained_ms": 134,
+            "verdict": "fail"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 34.52,
+            "sustained_ms": 666,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.69518,
+          "thigh_only": {
+            "max_gap_deg": 51.962,
+            "sustained_ms": 766,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "fail",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 840,
+        "flexion_at_peak_deg": {
+          "left": 43.196,
+          "right": 61.405
+        },
+        "frames": 221,
+        "hip_marker_sensitivity": {
+          "ASIS_only": {
+            "above_threshold_duration_ms": 890,
+            "max_difference_deg": 18.91
+          },
+          "PSIS_only": {
+            "above_threshold_duration_ms": 770,
+            "max_difference_deg": 17.559
+          }
+        },
+        "longest_above_threshold_frames": [
+          82,
+          166
+        ],
+        "lowest_pelvis_frame": 119,
+        "max_difference_deg": 18.209,
+        "peak_frame": 118,
+        "sustained_difference": true,
+        "usable_frames": 221
+      },
+      "person": "s07",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 11.776,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.07148,
+          "thigh_only": {
+            "max_gap_deg": 34.762,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 13.787,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 1.2257,
+          "thigh_only": {
+            "max_gap_deg": 30.853,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 248,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 7.277,
+        "peak_frame": 0,
+        "sustained_difference": false,
+        "usable_frames": 248
+      },
+      "person": "s07",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 7.807,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.10614,
+          "thigh_only": {
+            "max_gap_deg": 17.911,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 67.547,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.90951,
+          "thigh_only": {
+            "max_gap_deg": 16.835,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 200,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.417,
+        "peak_frame": 0,
+        "sustained_difference": false,
+        "usable_frames": 200
+      },
+      "person": "s08",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 8.264,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.10602,
+          "thigh_only": {
+            "max_gap_deg": 9.894,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 71.074,
+            "sustained_ms": 333,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.03246,
+          "thigh_only": {
+            "max_gap_deg": 49.726,
+            "sustained_ms": 234,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "unknown",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 206,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 12.771,
+        "peak_frame": 74,
+        "sustained_difference": false,
+        "usable_frames": 206
+      },
+      "person": "s08",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "INSUFFICIENT_ANGLE_CONFIRMATION",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 7.409,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.08257,
+          "thigh_only": {
+            "max_gap_deg": 9.12,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 27.327,
+            "sustained_ms": 66,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.69167,
+          "thigh_only": {
+            "max_gap_deg": 21.033,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 220,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 6.404,
+        "peak_frame": 136,
+        "sustained_difference": false,
+        "usable_frames": 220
+      },
+      "person": "s08",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.897,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.10379,
+          "thigh_only": {
+            "max_gap_deg": 13.447,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 128.217,
+            "sustained_ms": 867,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.87034,
+          "thigh_only": {
+            "max_gap_deg": 37.481,
+            "sustained_ms": 133,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 233,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.937,
+        "peak_frame": 98,
+        "sustained_difference": false,
+        "usable_frames": 233
+      },
+      "person": "s08",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 5.777,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.0685,
+          "thigh_only": {
+            "max_gap_deg": 6.953,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "TRACKING_GAP",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.156,
+            "sustained_ms": 134,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.86037,
+          "thigh_only": {
+            "max_gap_deg": 13.488,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 196,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.049,
+        "peak_frame": 144,
+        "sustained_difference": false,
+        "usable_frames": 196
+      },
+      "person": "s08",
+      "rep": 5,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.419,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.06125,
+          "thigh_only": {
+            "max_gap_deg": 9.55,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 10.509,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 1.64037,
+          "thigh_only": {
+            "max_gap_deg": 37.824,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 250,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.832,
+        "peak_frame": 184,
+        "sustained_difference": false,
+        "usable_frames": 250
+      },
+      "person": "s09",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.145,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.18018,
+          "thigh_only": {
+            "max_gap_deg": 13.733,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 42.076,
+            "sustained_ms": 433,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.41556,
+          "thigh_only": {
+            "max_gap_deg": 20.032,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 256,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.889,
+        "peak_frame": 81,
+        "sustained_difference": false,
+        "usable_frames": 256
+      },
+      "person": "s09",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 7.311,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.05702,
+          "thigh_only": {
+            "max_gap_deg": 10.876,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 26.179,
+            "sustained_ms": 167,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.87173,
+          "thigh_only": {
+            "max_gap_deg": 20.9,
+            "sustained_ms": 100,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 268,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.575,
+        "peak_frame": 97,
+        "sustained_difference": false,
+        "usable_frames": 268
+      },
+      "person": "s09",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 38.198,
+            "sustained_ms": 467,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.14888,
+          "thigh_only": {
+            "max_gap_deg": 56.843,
+            "sustained_ms": 166,
+            "verdict": "fail"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 49.942,
+            "sustained_ms": 500,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.19116,
+          "thigh_only": {
+            "max_gap_deg": 104.815,
+            "sustained_ms": 500,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 290,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 5.447,
+        "peak_frame": 89,
+        "sustained_difference": false,
+        "usable_frames": 290
+      },
+      "person": "s09",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": null,
+            "verdict": "pass"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 7.681,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.08821,
+          "thigh_only": {
+            "max_gap_deg": 16.079,
+            "sustained_ms": 33,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 17.725,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.73774,
+          "thigh_only": {
+            "max_gap_deg": 31.908,
+            "sustained_ms": 234,
+            "verdict": "fail"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 210,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 4.808,
+        "peak_frame": 85,
+        "sustained_difference": false,
+        "usable_frames": 210
+      },
+      "person": "s09",
+      "rep": 5,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 6.667,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.10064,
+          "thigh_only": {
+            "max_gap_deg": 8.223,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 15.004,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.48247,
+          "thigh_only": {
+            "max_gap_deg": 9.365,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 210,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 0.895,
+        "peak_frame": 159,
+        "sustained_difference": false,
+        "usable_frames": 210
+      },
+      "person": "s10",
+      "rep": 1,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 8.258,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.10158,
+          "thigh_only": {
+            "max_gap_deg": 6.954,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 21.333,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.55518,
+          "thigh_only": {
+            "max_gap_deg": 10.77,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 207,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.446,
+        "peak_frame": 94,
+        "sustained_difference": false,
+        "usable_frames": 207
+      },
+      "person": "s10",
+      "rep": 2,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 8.726,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          },
+          "stance_p90": 0.09787,
+          "thigh_only": {
+            "max_gap_deg": 7.078,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "EXPERIMENTAL_PROJECTION_DEVIATION",
+            "verdict": "fail"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 19.759,
+            "sustained_ms": 200,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.62017,
+          "thigh_only": {
+            "max_gap_deg": 11.931,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 213,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.253,
+        "peak_frame": 194,
+        "sustained_difference": false,
+        "usable_frames": 213
+      },
+      "person": "s10",
+      "rep": 3,
+      "split": "development"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "FRONTAL_FEATURES_DISAGREE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 4.727,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.07429,
+          "thigh_only": {
+            "max_gap_deg": 6.487,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "INSUFFICIENT_LOADED_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 33.948,
+            "sustained_ms": 400,
+            "verdict": "fail"
+          },
+          "stance_p90": 0.82697,
+          "thigh_only": {
+            "max_gap_deg": 11.896,
+            "sustained_ms": 0,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 231,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 1.28,
+        "peak_frame": 118,
+        "sustained_difference": false,
+        "usable_frames": 231
+      },
+      "person": "s10",
+      "rep": 4,
+      "split": "previously_unpaired"
+    },
+    {
+      "form": "incorrect",
+      "methods": {
+        "zxy": {
+          "front": {
+            "reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 4.732,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          },
+          "stance_p90": 0.09377,
+          "thigh_only": {
+            "max_gap_deg": 5.299,
+            "sustained_ms": 0,
+            "verdict": "pass"
+          }
+        },
+        "zyx": {
+          "front": {
+            "reason": "DEGENERATE_FRONTAL_REFERENCE",
+            "verdict": "unknown"
+          },
+          "reconstructed_3d": {
+            "max_gap_deg": 73.399,
+            "sustained_ms": 500,
+            "verdict": "fail"
+          },
+          "stance_p90": 1.04743,
+          "thigh_only": {
+            "max_gap_deg": 18.589,
+            "sustained_ms": 67,
+            "verdict": "unknown"
+          }
+        }
+      },
+      "optical": "pass",
+      "optical_measurement": {
+        "above_threshold_duration_ms": 0,
+        "frames": 228,
+        "longest_above_threshold_frames": null,
+        "max_difference_deg": 2.127,
+        "peak_frame": 46,
+        "sustained_difference": false,
+        "usable_frames": 228
+      },
+      "person": "s10",
+      "rep": 5,
+      "split": "previously_unpaired"
+    }
+  ]
+}
