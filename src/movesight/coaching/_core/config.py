@@ -15,6 +15,33 @@ from movesight.coaching.version import VERSION
 
 
 @dataclass(frozen=True, slots=True)
+class KneeSpacingReference:
+    session_id: str
+    set_id: str
+    context_rev: int
+    width: int
+    height: int
+    first_end_frame: int
+    second_end_frame: int
+    first_spacing: float
+    second_spacing: float
+
+    def __post_init__(self):
+        if not all(isinstance(v, str) and v.strip() for v in (self.session_id, self.set_id)):
+            raise ValueError("Knee references need a session and set identity")
+        if type(self.context_rev) is not int or self.context_rev < 0:
+            raise ValueError("Invalid knee reference context revision")
+        for name in ("width", "height"):
+            _positive_int(getattr(self, name), name)
+        if (type(self.first_end_frame) is not int or type(self.second_end_frame) is not int
+                or not 0 <= self.first_end_frame < self.second_end_frame):
+            raise ValueError("Provide two chronologically distinct confirmed repetitions")
+        for value in (self.first_spacing, self.second_spacing):
+            if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
+                raise ValueError("Reference spacing must be positive and finite")
+
+
+@dataclass(frozen=True, slots=True)
 class RuleSettings:
     experimental_rules_enabled: bool = False
     min_visibility: float = 0.6
@@ -43,6 +70,7 @@ class RuleSettings:
     squat_knee_pass_max_ratio: float = 0.08
     squat_knee_fail_min_ratio: float = 0.18
     squat_knee_conservative_pass: bool = False
+    squat_knee_reference: KneeSpacingReference | None = None
     squat_symmetry_pass_max_deg: float = 8.0
     squat_symmetry_fail_min_deg: float = 15.0
     baseline_window_ms: int = 500
@@ -55,12 +83,22 @@ class RuleSettings:
     pushup_trunk_sag_min_ratio: float | None = None
     pushup_floor_caution_enabled: bool = False
     pushup_range_conflict_travel_ratio: float | None = None
+    pushup_range_grouped_supplement: bool = False
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
+        if isinstance(self.squat_knee_reference, dict):
+            try:
+                reference = KneeSpacingReference(**self.squat_knee_reference)
+            except TypeError as exc:
+                raise ValueError("Invalid knee reference fields") from exc
+            object.__setattr__(self, "squat_knee_reference", reference)
+        if self.squat_knee_reference is not None and not isinstance(self.squat_knee_reference, KneeSpacingReference):
+            raise ValueError("Invalid knee reference")
         _bool(self.squat_knee_conservative_pass, "squat_knee_conservative_pass")
         _bool(self.projection_observability_enabled, "projection_observability_enabled")
         _bool(self.pushup_floor_caution_enabled, "pushup_floor_caution_enabled")
+        _bool(self.pushup_range_grouped_supplement, "pushup_range_grouped_supplement")
         if self.pushup_range_conflict_travel_ratio is not None:
             _number(self.pushup_range_conflict_travel_ratio, "pushup_range_conflict_travel_ratio", .05, 1.)
         if self.pushup_floor_caution_enabled and self.pushup_trunk_sag_min_ratio is None:
@@ -174,6 +212,10 @@ class CoachingConfig:
 
     def to_dict(self) -> dict:
         data = asdict(self)
+        if self.rules.squat_knee_reference is None:
+            del data["rules"]["squat_knee_reference"]
+        if not self.rules.pushup_range_grouped_supplement:
+            del data["rules"]["pushup_range_grouped_supplement"]
         # Archived schema-1 configs predate this optional measurement. Preserve
         # their exact wire snapshot and digest when it is not requested.
         if self.rules.pushup_trunk_max_shoulder_span_ratio is None:

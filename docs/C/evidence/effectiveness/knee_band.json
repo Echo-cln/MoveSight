@@ -1,0 +1,3872 @@
+{
+  "ec3d_projection": {
+    "metrics": {
+      "classes": {
+        "fail": {
+          "f1": 1.0,
+          "fn_including_abstention": 0,
+          "fp": 0,
+          "n": 23,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 23,
+          "unknown": 0
+        },
+        "pass": {
+          "f1": 0.9354838709677419,
+          "fn_including_abstention": 4,
+          "fp": 0,
+          "n": 33,
+          "precision": 1.0,
+          "recall": 0.8787878787878788,
+          "tp": 29,
+          "unknown": 4
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 23
+        },
+        "pass": {
+          "pass": 29,
+          "unknown": 4
+        },
+        "unknown": {}
+      },
+      "coverage": 0.9285714285714286,
+      "known": 56,
+      "macro_f1": 0.967741935483871
+    },
+    "people": {
+      "Hugues": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 8,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 6
+          },
+          "pass": {
+            "pass": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 14,
+        "macro_f1": 1.0
+      },
+      "Isinsu": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 7,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 4,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 7
+          },
+          "pass": {
+            "pass": 4,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.7333333333333333,
+        "known": 15,
+        "macro_f1": 0.8333333333333333
+      },
+      "Sena": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 5,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 9,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5
+          },
+          "pass": {
+            "pass": 9
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 14,
+        "macro_f1": 1.0
+      },
+      "Vidit": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 5,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 8,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 5
+          },
+          "pass": {
+            "pass": 8
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 13,
+        "macro_f1": 1.0
+      }
+    },
+    "rows": [
+      {
+        "first": 242,
+        "group": "Hugues",
+        "last": 304,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2590372670853367,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          3
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 275,
+        "window_last": 279
+      },
+      {
+        "first": 305,
+        "group": "Hugues",
+        "last": 368,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2994711006694026,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          4
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 338,
+        "window_last": 342
+      },
+      {
+        "first": 369,
+        "group": "Hugues",
+        "last": 429,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2503468590590172,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          5
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 399,
+        "window_last": 403
+      },
+      {
+        "first": 430,
+        "group": "Hugues",
+        "last": 489,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2232847676172829,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          6
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 460,
+        "window_last": 464
+      },
+      {
+        "first": 490,
+        "group": "Hugues",
+        "last": 551,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2154392346871956,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          7
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 521,
+        "window_last": 525
+      },
+      {
+        "first": 552,
+        "group": "Hugues",
+        "last": 608,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.269400617762736,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          8
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 581,
+        "window_last": 585
+      },
+      {
+        "first": 609,
+        "group": "Hugues",
+        "last": 668,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.229016453543109,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          9
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 638,
+        "window_last": 642
+      },
+      {
+        "first": 669,
+        "group": "Hugues",
+        "last": 731,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2169740626277339,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          1,
+          10
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 700,
+        "window_last": 704
+      },
+      {
+        "first": 1701,
+        "group": "Hugues",
+        "last": 1771,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6074547374312992,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          3,
+          1
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 1736,
+        "window_last": 1740
+      },
+      {
+        "first": 1772,
+        "group": "Hugues",
+        "last": 1829,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6316911252060768,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          3,
+          2
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 1800,
+        "window_last": 1804
+      },
+      {
+        "first": 1830,
+        "group": "Hugues",
+        "last": 1890,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.8996316358051407,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          3,
+          3
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 1862,
+        "window_last": 1866
+      },
+      {
+        "first": 1891,
+        "group": "Hugues",
+        "last": 1954,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.7532956120434965,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          3,
+          4
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 1926,
+        "window_last": 1930
+      },
+      {
+        "first": 1955,
+        "group": "Hugues",
+        "last": 2019,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.7472413652845373,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          3,
+          5
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 1990,
+        "window_last": 1994
+      },
+      {
+        "first": 2020,
+        "group": "Hugues",
+        "last": 2083,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.7858676111835368,
+        "supports": [
+          123,
+          178
+        ],
+        "trial": [
+          "Hugues",
+          3,
+          6
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 2054,
+        "window_last": 2058
+      },
+      {
+        "first": 15512,
+        "group": "Isinsu",
+        "last": 15605,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.264344710509844,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          3
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15562,
+        "window_last": 15566
+      },
+      {
+        "first": 15606,
+        "group": "Isinsu",
+        "last": 15693,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 1.1832285405234417,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          4
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15651,
+        "window_last": 15655
+      },
+      {
+        "first": 15694,
+        "group": "Isinsu",
+        "last": 15797,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 1.1531170149925307,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          5
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15749,
+        "window_last": 15753
+      },
+      {
+        "first": 15798,
+        "group": "Isinsu",
+        "last": 15892,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2711212138739658,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          6
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15845,
+        "window_last": 15849
+      },
+      {
+        "first": 15893,
+        "group": "Isinsu",
+        "last": 15986,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 1.1537957684707099,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          7
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15938,
+        "window_last": 15942
+      },
+      {
+        "first": 15987,
+        "group": "Isinsu",
+        "last": 16158,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 1.1525583305157387,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          8
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 16071,
+        "window_last": 16075
+      },
+      {
+        "first": 16159,
+        "group": "Isinsu",
+        "last": 16263,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2513528746443519,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          9
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 16217,
+        "window_last": 16221
+      },
+      {
+        "first": 16264,
+        "group": "Isinsu",
+        "last": 16354,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2370226023019961,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          1,
+          10
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 16308,
+        "window_last": 16312
+      },
+      {
+        "first": 17177,
+        "group": "Isinsu",
+        "last": 17266,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.8455019118356981,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          1
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17225,
+        "window_last": 17229
+      },
+      {
+        "first": 17267,
+        "group": "Isinsu",
+        "last": 17363,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.7198820821736545,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          2
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17323,
+        "window_last": 17327
+      },
+      {
+        "first": 17364,
+        "group": "Isinsu",
+        "last": 17472,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6822026975110338,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          3
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17434,
+        "window_last": 17438
+      },
+      {
+        "first": 17473,
+        "group": "Isinsu",
+        "last": 17571,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.574380472985816,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          4
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17530,
+        "window_last": 17534
+      },
+      {
+        "first": 17572,
+        "group": "Isinsu",
+        "last": 17683,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.609423218941422,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          5
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17626,
+        "window_last": 17630
+      },
+      {
+        "first": 17684,
+        "group": "Isinsu",
+        "last": 17790,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.582199334241493,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          6
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17730,
+        "window_last": 17734
+      },
+      {
+        "first": 17791,
+        "group": "Isinsu",
+        "last": 17865,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.5861996884372196,
+        "supports": [
+          15322,
+          15425
+        ],
+        "trial": [
+          "Isinsu",
+          3,
+          7
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 17834,
+        "window_last": 17838
+      },
+      {
+        "first": 7976,
+        "group": "Sena",
+        "last": 8066,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9992919389657279,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          3
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8021,
+        "window_last": 8025
+      },
+      {
+        "first": 8067,
+        "group": "Sena",
+        "last": 8156,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0925448064049217,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          4
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8113,
+        "window_last": 8117
+      },
+      {
+        "first": 8157,
+        "group": "Sena",
+        "last": 8242,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0848573677011002,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          5
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8200,
+        "window_last": 8204
+      },
+      {
+        "first": 8243,
+        "group": "Sena",
+        "last": 8335,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1048508809443223,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          6
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8292,
+        "window_last": 8296
+      },
+      {
+        "first": 8336,
+        "group": "Sena",
+        "last": 8428,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1544126746825472,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          7
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8384,
+        "window_last": 8388
+      },
+      {
+        "first": 8429,
+        "group": "Sena",
+        "last": 8518,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2105099977801828,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          8
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8475,
+        "window_last": 8479
+      },
+      {
+        "first": 8519,
+        "group": "Sena",
+        "last": 8609,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0691433417021485,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          9
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8564,
+        "window_last": 8568
+      },
+      {
+        "first": 8610,
+        "group": "Sena",
+        "last": 8700,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0700780994504655,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          10
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8655,
+        "window_last": 8659
+      },
+      {
+        "first": 8701,
+        "group": "Sena",
+        "last": 8804,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1197476353721119,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          1,
+          11
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 8750,
+        "window_last": 8754
+      },
+      {
+        "first": 9517,
+        "group": "Sena",
+        "last": 9653,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.3348561033432814,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          3,
+          1
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 9613,
+        "window_last": 9617
+      },
+      {
+        "first": 9654,
+        "group": "Sena",
+        "last": 9741,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.32207120863702005,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          3,
+          2
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 9701,
+        "window_last": 9705
+      },
+      {
+        "first": 9742,
+        "group": "Sena",
+        "last": 9829,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.4807245148570164,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          3,
+          3
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 9785,
+        "window_last": 9789
+      },
+      {
+        "first": 9830,
+        "group": "Sena",
+        "last": 9917,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.3893884148723939,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          3,
+          4
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 9872,
+        "window_last": 9876
+      },
+      {
+        "first": 9918,
+        "group": "Sena",
+        "last": 10016,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.40906312348046114,
+        "supports": [
+          7777,
+          7892
+        ],
+        "trial": [
+          "Sena",
+          3,
+          5
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 9961,
+        "window_last": 9965
+      },
+      {
+        "first": 12171,
+        "group": "Vidit",
+        "last": 12225,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1659832007551563,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          3
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12198,
+        "window_last": 12202
+      },
+      {
+        "first": 12226,
+        "group": "Vidit",
+        "last": 12281,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1502232932865684,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          4
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12254,
+        "window_last": 12258
+      },
+      {
+        "first": 12282,
+        "group": "Vidit",
+        "last": 12336,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1784349701858277,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          5
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12309,
+        "window_last": 12313
+      },
+      {
+        "first": 12337,
+        "group": "Vidit",
+        "last": 12393,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.113775724179568,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          6
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12362,
+        "window_last": 12366
+      },
+      {
+        "first": 12394,
+        "group": "Vidit",
+        "last": 12451,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1288593415818955,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          7
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12420,
+        "window_last": 12424
+      },
+      {
+        "first": 12452,
+        "group": "Vidit",
+        "last": 12508,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.2279522050829543,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          8
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12479,
+        "window_last": 12483
+      },
+      {
+        "first": 12509,
+        "group": "Vidit",
+        "last": 12568,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.153379184387027,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          9
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12538,
+        "window_last": 12542
+      },
+      {
+        "first": 12569,
+        "group": "Vidit",
+        "last": 12623,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.1822379157241756,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          1,
+          10
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12595,
+        "window_last": 12599
+      },
+      {
+        "first": 13387,
+        "group": "Vidit",
+        "last": 13443,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6625232950766178,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          3,
+          1
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 13415,
+        "window_last": 13419
+      },
+      {
+        "first": 13444,
+        "group": "Vidit",
+        "last": 13498,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6014979022243035,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          3,
+          2
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 13471,
+        "window_last": 13475
+      },
+      {
+        "first": 13499,
+        "group": "Vidit",
+        "last": 13553,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.4916147624268038,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          3,
+          3
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 13526,
+        "window_last": 13530
+      },
+      {
+        "first": 13554,
+        "group": "Vidit",
+        "last": 13609,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6368264663594234,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          3,
+          4
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 13581,
+        "window_last": 13585
+      },
+      {
+        "first": 13610,
+        "group": "Vidit",
+        "last": 13668,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6213426129171404,
+        "supports": [
+          12067,
+          12117
+        ],
+        "trial": [
+          "Vidit",
+          3,
+          5
+        ],
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 13636,
+        "window_last": 13640
+      }
+    ],
+    "supports": [
+      {
+        "first": 123,
+        "group": "Hugues",
+        "last": 177,
+        "reason": null,
+        "spacing": 1.204288993245171,
+        "trial": [
+          "Hugues",
+          1,
+          1
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 148,
+        "window_last": 152
+      },
+      {
+        "first": 178,
+        "group": "Hugues",
+        "last": 241,
+        "reason": null,
+        "spacing": 1.2631979708569183,
+        "trial": [
+          "Hugues",
+          1,
+          2
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 213,
+        "window_last": 217
+      },
+      {
+        "first": 15322,
+        "group": "Isinsu",
+        "last": 15424,
+        "reason": null,
+        "spacing": 1.3607039094620377,
+        "trial": [
+          "Isinsu",
+          1,
+          1
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15380,
+        "window_last": 15384
+      },
+      {
+        "first": 15425,
+        "group": "Isinsu",
+        "last": 15511,
+        "reason": null,
+        "spacing": 1.2708804508344127,
+        "trial": [
+          "Isinsu",
+          1,
+          2
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 15469,
+        "window_last": 15473
+      },
+      {
+        "first": 7777,
+        "group": "Sena",
+        "last": 7891,
+        "reason": null,
+        "spacing": 1.0767511541928234,
+        "trial": [
+          "Sena",
+          1,
+          1
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 7850,
+        "window_last": 7854
+      },
+      {
+        "first": 7892,
+        "group": "Sena",
+        "last": 7975,
+        "reason": null,
+        "spacing": 1.0863122233969003,
+        "trial": [
+          "Sena",
+          1,
+          2
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 7937,
+        "window_last": 7941
+      },
+      {
+        "first": 12067,
+        "group": "Vidit",
+        "last": 12116,
+        "reason": null,
+        "spacing": 1.1614643085290735,
+        "trial": [
+          "Vidit",
+          1,
+          1
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12088,
+        "window_last": 12092
+      },
+      {
+        "first": 12117,
+        "group": "Vidit",
+        "last": 12170,
+        "reason": null,
+        "spacing": 1.1308081733403565,
+        "trial": [
+          "Vidit",
+          1,
+          2
+        ],
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "standardized_front",
+        "window_first": 12144,
+        "window_last": 12148
+      }
+    ]
+  },
+  "near_frontal": {
+    "metrics": {
+      "classes": {
+        "fail": {
+          "f1": 0.9473684210526315,
+          "fn_including_abstention": 1,
+          "fp": 0,
+          "n": 10,
+          "precision": 1.0,
+          "recall": 0.9,
+          "tp": 9,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.9491525423728814,
+          "fn_including_abstention": 3,
+          "fp": 0,
+          "n": 31,
+          "precision": 1.0,
+          "recall": 0.9032258064516129,
+          "tp": 28,
+          "unknown": 3
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 9,
+          "unknown": 1
+        },
+        "pass": {
+          "pass": 28,
+          "unknown": 3
+        },
+        "unknown": {}
+      },
+      "coverage": 0.9024390243902439,
+      "known": 41,
+      "macro_f1": 0.9482604817127565
+    },
+    "people": {
+      "Honza": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 8,
+        "macro_f1": 1.0
+      },
+      "Mima": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 3,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 3,
+            "unknown": 3
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 3,
+            "unknown": 3
+          },
+          "unknown": {}
+        },
+        "coverage": 0.625,
+        "known": 8,
+        "macro_f1": 0.8333333333333333
+      },
+      "Petra": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 8,
+        "macro_f1": 1.0
+      },
+      "Terka": {
+        "classes": {
+          "fail": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 0.875,
+        "known": 8,
+        "macro_f1": 0.8333333333333333
+      },
+      "Vasil": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 7,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 7
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 9,
+        "macro_f1": 1.0
+      }
+    },
+    "rows": [
+      {
+        "first": 1827,
+        "group": "Petra",
+        "last": 1927,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9872957832828164,
+        "supports": [
+          1603,
+          1710
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1873,
+        "window_last": 1877
+      },
+      {
+        "first": 1956,
+        "group": "Petra",
+        "last": 2042,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6894507509308827,
+        "supports": [
+          1603,
+          1710
+        ],
+        "truth": "fail",
+        "view": "1",
+        "window_first": 1988,
+        "window_last": 1992
+      },
+      {
+        "first": 2503,
+        "group": "Petra",
+        "last": 2593,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0072935681424287,
+        "supports": [
+          1603,
+          1710
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2543,
+        "window_last": 2547
+      },
+      {
+        "first": 2616,
+        "group": "Petra",
+        "last": 2703,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9658676315024418,
+        "supports": [
+          1603,
+          1710
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2661,
+        "window_last": 2665
+      },
+      {
+        "first": 13154,
+        "group": "Petra",
+        "last": 13254,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8281721270895546,
+        "supports": [
+          12928,
+          13040
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 13204,
+        "window_last": 13208
+      },
+      {
+        "first": 13273,
+        "group": "Petra",
+        "last": 13362,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.46554567391387475,
+        "supports": [
+          12928,
+          13040
+        ],
+        "truth": "fail",
+        "view": "3",
+        "window_first": 13310,
+        "window_last": 13314
+      },
+      {
+        "first": 13795,
+        "group": "Petra",
+        "last": 13880,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.7917096338413124,
+        "supports": [
+          12928,
+          13040
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 13834,
+        "window_last": 13838
+      },
+      {
+        "first": 13909,
+        "group": "Petra",
+        "last": 14002,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9833265563023272,
+        "supports": [
+          12928,
+          13040
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 13958,
+        "window_last": 13962
+      },
+      {
+        "first": 1371,
+        "group": "Terka",
+        "last": 1430,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9242669970503505,
+        "supports": [
+          1232,
+          1303
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1398,
+        "window_last": 1402
+      },
+      {
+        "first": 1454,
+        "group": "Terka",
+        "last": 1524,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6481242641944419,
+        "supports": [
+          1232,
+          1303
+        ],
+        "truth": "fail",
+        "view": "1",
+        "window_first": 1482,
+        "window_last": 1486
+      },
+      {
+        "first": 1936,
+        "group": "Terka",
+        "last": 2001,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9108585534241269,
+        "supports": [
+          1232,
+          1303
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1968,
+        "window_last": 1972
+      },
+      {
+        "first": 2013,
+        "group": "Terka",
+        "last": 2079,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9005091501978578,
+        "supports": [
+          1232,
+          1303
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2043,
+        "window_last": 2047
+      },
+      {
+        "first": 10012,
+        "group": "Terka",
+        "last": 10059,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9761483427080332,
+        "supports": [
+          9877,
+          9942
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 10032,
+        "window_last": 10036
+      },
+      {
+        "first": 10107,
+        "group": "Terka",
+        "last": 10183,
+        "prediction": "unknown",
+        "reason": "unobserved_current",
+        "spacing": null,
+        "supports": [
+          9877,
+          9942
+        ],
+        "truth": "fail",
+        "view": "3",
+        "window_first": 10148,
+        "window_last": 10152
+      },
+      {
+        "first": 10615,
+        "group": "Terka",
+        "last": 10670,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8966304410039604,
+        "supports": [
+          9877,
+          9942
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 10637,
+        "window_last": 10641
+      },
+      {
+        "first": 10688,
+        "group": "Terka",
+        "last": 10747,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9395944156428844,
+        "supports": [
+          9877,
+          9942
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 10711,
+        "window_last": 10715
+      },
+      {
+        "first": 1995,
+        "group": "Honza",
+        "last": 2101,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8754152879427197,
+        "supports": [
+          1744,
+          1872
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2046,
+        "window_last": 2050
+      },
+      {
+        "first": 2131,
+        "group": "Honza",
+        "last": 2232,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.48463723800051123,
+        "supports": [
+          1744,
+          1872
+        ],
+        "truth": "fail",
+        "view": "1",
+        "window_first": 2179,
+        "window_last": 2183
+      },
+      {
+        "first": 2818,
+        "group": "Honza",
+        "last": 2919,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9320007163377365,
+        "supports": [
+          1744,
+          1872
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2868,
+        "window_last": 2872
+      },
+      {
+        "first": 2944,
+        "group": "Honza",
+        "last": 3054,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9409377655626073,
+        "supports": [
+          1744,
+          1872
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2999,
+        "window_last": 3003
+      },
+      {
+        "first": 14492,
+        "group": "Honza",
+        "last": 14587,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9143375790486614,
+        "supports": [
+          14218,
+          14355
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 14538,
+        "window_last": 14542
+      },
+      {
+        "first": 14612,
+        "group": "Honza",
+        "last": 14712,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.44475929987762847,
+        "supports": [
+          14218,
+          14355
+        ],
+        "truth": "fail",
+        "view": "3",
+        "window_first": 14664,
+        "window_last": 14668
+      },
+      {
+        "first": 15291,
+        "group": "Honza",
+        "last": 15381,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8322088508999043,
+        "supports": [
+          14218,
+          14355
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 15334,
+        "window_last": 15338
+      },
+      {
+        "first": 15420,
+        "group": "Honza",
+        "last": 15517,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8249960211017472,
+        "supports": [
+          14218,
+          14355
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 15463,
+        "window_last": 15467
+      },
+      {
+        "first": 1364,
+        "group": "Mima",
+        "last": 1440,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9664722842308772,
+        "supports": [
+          1183,
+          1275
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1398,
+        "window_last": 1402
+      },
+      {
+        "first": 1459,
+        "group": "Mima",
+        "last": 1532,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6542496089386488,
+        "supports": [
+          1183,
+          1275
+        ],
+        "truth": "fail",
+        "view": "1",
+        "window_first": 1496,
+        "window_last": 1500
+      },
+      {
+        "first": 1918,
+        "group": "Mima",
+        "last": 1978,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8972712746697687,
+        "supports": [
+          1183,
+          1275
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1942,
+        "window_last": 1946
+      },
+      {
+        "first": 2010,
+        "group": "Mima",
+        "last": 2078,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9014473819478647,
+        "supports": [
+          1183,
+          1275
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2041,
+        "window_last": 2045
+      },
+      {
+        "first": 11293,
+        "group": "Mima",
+        "last": 11372,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.9262423917833051,
+        "supports": [
+          11113,
+          11208
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 11325,
+        "window_last": 11329
+      },
+      {
+        "first": 11418,
+        "group": "Mima",
+        "last": 11481,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6262910270743466,
+        "supports": [
+          11113,
+          11208
+        ],
+        "truth": "fail",
+        "view": "3",
+        "window_first": 11443,
+        "window_last": 11447
+      },
+      {
+        "first": 11902,
+        "group": "Mima",
+        "last": 11967,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.9463362086106322,
+        "supports": [
+          11113,
+          11208
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 11928,
+        "window_last": 11932
+      },
+      {
+        "first": 11985,
+        "group": "Mima",
+        "last": 12076,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.9597891307803039,
+        "supports": [
+          11113,
+          11208
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 12020,
+        "window_last": 12024
+      },
+      {
+        "first": 1588,
+        "group": "Vasil",
+        "last": 1635,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.5916900370197646,
+        "supports": [
+          1484,
+          1536
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1606,
+        "window_last": 1610
+      },
+      {
+        "first": 1659,
+        "group": "Vasil",
+        "last": 1717,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.9301742537367044,
+        "supports": [
+          1484,
+          1536
+        ],
+        "truth": "fail",
+        "view": "1",
+        "window_first": 1682,
+        "window_last": 1686
+      },
+      {
+        "first": 1864,
+        "group": "Vasil",
+        "last": 1921,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.5393288507731113,
+        "supports": [
+          1484,
+          1536
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1885,
+        "window_last": 1889
+      },
+      {
+        "first": 2475,
+        "group": "Vasil",
+        "last": 2526,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.5809237012561743,
+        "supports": [
+          1484,
+          1536
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2496,
+        "window_last": 2500
+      },
+      {
+        "first": 2533,
+        "group": "Vasil",
+        "last": 2578,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.6073946756703303,
+        "supports": [
+          1484,
+          1536
+        ],
+        "truth": "pass",
+        "view": "1",
+        "window_first": 2550,
+        "window_last": 2554
+      },
+      {
+        "first": 9904,
+        "group": "Vasil",
+        "last": 9946,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.3438698062972692,
+        "supports": [
+          9808,
+          9856
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 9919,
+        "window_last": 9923
+      },
+      {
+        "first": 9957,
+        "group": "Vasil",
+        "last": 10002,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.8559779029955604,
+        "supports": [
+          9808,
+          9856
+        ],
+        "truth": "fail",
+        "view": "3",
+        "window_first": 9972,
+        "window_last": 9976
+      },
+      {
+        "first": 10252,
+        "group": "Vasil",
+        "last": 10294,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.3374085726245222,
+        "supports": [
+          9808,
+          9856
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 10266,
+        "window_last": 10270
+      },
+      {
+        "first": 10302,
+        "group": "Vasil",
+        "last": 10345,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.3168624134540678,
+        "supports": [
+          9808,
+          9856
+        ],
+        "truth": "pass",
+        "view": "3",
+        "window_first": 10316,
+        "window_last": 10320
+      }
+    ],
+    "supports": [
+      {
+        "first": 1603,
+        "group": "Petra",
+        "last": 1687,
+        "spacing": 0.9687836935138413,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1641,
+        "window_last": 1645
+      },
+      {
+        "first": 1710,
+        "group": "Petra",
+        "last": 1800,
+        "spacing": 0.909405400407541,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1753,
+        "window_last": 1757
+      },
+      {
+        "first": 12928,
+        "group": "Petra",
+        "last": 13012,
+        "spacing": 0.796114204345937,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 12971,
+        "window_last": 12975
+      },
+      {
+        "first": 13040,
+        "group": "Petra",
+        "last": 13134,
+        "spacing": 0.8559506798931048,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 13082,
+        "window_last": 13086
+      },
+      {
+        "first": 1232,
+        "group": "Terka",
+        "last": 1292,
+        "spacing": 0.969154402195897,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1255,
+        "window_last": 1259
+      },
+      {
+        "first": 1303,
+        "group": "Terka",
+        "last": 1363,
+        "spacing": 0.8868048280110737,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1328,
+        "window_last": 1332
+      },
+      {
+        "first": 9877,
+        "group": "Terka",
+        "last": 9931,
+        "spacing": 0.9196922577546226,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 9900,
+        "window_last": 9904
+      },
+      {
+        "first": 9942,
+        "group": "Terka",
+        "last": 9997,
+        "spacing": 0.9773934451688012,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 9965,
+        "window_last": 9969
+      },
+      {
+        "first": 1744,
+        "group": "Honza",
+        "last": 1840,
+        "spacing": 0.8606236686108105,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1791,
+        "window_last": 1795
+      },
+      {
+        "first": 1872,
+        "group": "Honza",
+        "last": 1971,
+        "spacing": 0.8456491847045137,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1921,
+        "window_last": 1925
+      },
+      {
+        "first": 14218,
+        "group": "Honza",
+        "last": 14317,
+        "spacing": 0.8735545827984028,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 14271,
+        "window_last": 14275
+      },
+      {
+        "first": 14355,
+        "group": "Honza",
+        "last": 14457,
+        "spacing": 0.9101200397908668,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 14411,
+        "window_last": 14415
+      },
+      {
+        "first": 1183,
+        "group": "Mima",
+        "last": 1255,
+        "spacing": 0.9570188895946554,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1211,
+        "window_last": 1215
+      },
+      {
+        "first": 1275,
+        "group": "Mima",
+        "last": 1345,
+        "spacing": 0.9178602111222651,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1306,
+        "window_last": 1310
+      },
+      {
+        "first": 11113,
+        "group": "Mima",
+        "last": 11196,
+        "spacing": 0.9771916705675445,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 11152,
+        "window_last": 11156
+      },
+      {
+        "first": 11208,
+        "group": "Mima",
+        "last": 11282,
+        "spacing": 1.0794243410555875,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 11238,
+        "window_last": 11242
+      },
+      {
+        "first": 1484,
+        "group": "Vasil",
+        "last": 1530,
+        "spacing": 1.6420551804673122,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1501,
+        "window_last": 1505
+      },
+      {
+        "first": 1536,
+        "group": "Vasil",
+        "last": 1582,
+        "spacing": 1.602711841970252,
+        "truth": "pass",
+        "view": "1",
+        "window_first": 1552,
+        "window_last": 1556
+      },
+      {
+        "first": 9808,
+        "group": "Vasil",
+        "last": 9849,
+        "spacing": 1.3278318025856872,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 9823,
+        "window_last": 9827
+      },
+      {
+        "first": 9856,
+        "group": "Vasil",
+        "last": 9897,
+        "spacing": 1.3198751808924571,
+        "truth": "pass",
+        "view": "3",
+        "window_first": 9871,
+        "window_last": 9875
+      }
+    ]
+  },
+  "true_frontal": {
+    "metrics": {
+      "classes": {
+        "fail": {
+          "f1": 0.9523809523809523,
+          "fn_including_abstention": 1,
+          "fp": 0,
+          "n": 11,
+          "precision": 1.0,
+          "recall": 0.9090909090909091,
+          "tp": 10,
+          "unknown": 1
+        },
+        "pass": {
+          "f1": 0.8888888888888888,
+          "fn_including_abstention": 6,
+          "fp": 0,
+          "n": 30,
+          "precision": 1.0,
+          "recall": 0.8,
+          "tp": 24,
+          "unknown": 6
+        }
+      },
+      "confusion": {
+        "fail": {
+          "fail": 10,
+          "unknown": 1
+        },
+        "pass": {
+          "pass": 24,
+          "unknown": 6
+        },
+        "unknown": {}
+      },
+      "coverage": 0.8292682926829268,
+      "known": 41,
+      "macro_f1": 0.9206349206349206
+    },
+    "people": {
+      "Honza": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "unknown": {}
+        },
+        "coverage": 0.875,
+        "known": 8,
+        "macro_f1": 0.9545454545454546
+      },
+      "Mima": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 0.5,
+            "fn_including_abstention": 4,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2,
+            "unknown": 4
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 2,
+            "unknown": 4
+          },
+          "unknown": {}
+        },
+        "coverage": 0.5,
+        "known": 8,
+        "macro_f1": 0.75
+      },
+      "Petra": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 2
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 8,
+        "macro_f1": 1.0
+      },
+      "Terka": {
+        "classes": {
+          "fail": {
+            "f1": 0.6666666666666666,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "f1": 0.9090909090909091,
+            "fn_including_abstention": 1,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "tp": 5,
+            "unknown": 1
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 1,
+            "unknown": 1
+          },
+          "pass": {
+            "pass": 5,
+            "unknown": 1
+          },
+          "unknown": {}
+        },
+        "coverage": 0.75,
+        "known": 8,
+        "macro_f1": 0.7878787878787878
+      },
+      "Vasil": {
+        "classes": {
+          "fail": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 3,
+            "unknown": 0
+          },
+          "pass": {
+            "f1": 1.0,
+            "fn_including_abstention": 0,
+            "fp": 0,
+            "n": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 6,
+            "unknown": 0
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 3
+          },
+          "pass": {
+            "pass": 6
+          },
+          "unknown": {}
+        },
+        "coverage": 1.0,
+        "known": 9,
+        "macro_f1": 1.0
+      }
+    },
+    "rows": [
+      {
+        "first": 337,
+        "group": "Petra",
+        "last": 428,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.043595547183908,
+        "supports": [
+          94,
+          220
+        ],
+        "trial": "rehab-Petra-cam1-squat_knee_alignment-337",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 370,
+        "window_last": 374
+      },
+      {
+        "first": 458,
+        "group": "Petra",
+        "last": 548,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6797789039678015,
+        "supports": [
+          94,
+          220
+        ],
+        "trial": "rehab-Petra-cam1-squat_knee_alignment-458",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 496,
+        "window_last": 500
+      },
+      {
+        "first": 1006,
+        "group": "Petra",
+        "last": 1096,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9535774730091888,
+        "supports": [
+          94,
+          220
+        ],
+        "trial": "rehab-Petra-cam1-squat_knee_alignment-1006",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 1047,
+        "window_last": 1051
+      },
+      {
+        "first": 1117,
+        "group": "Petra",
+        "last": 1210,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.004061626647271,
+        "supports": [
+          94,
+          220
+        ],
+        "trial": "rehab-Petra-cam1-squat_knee_alignment-1117",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 1160,
+        "window_last": 1164
+      },
+      {
+        "first": 14485,
+        "group": "Petra",
+        "last": 14580,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8593171203092286,
+        "supports": [
+          14239,
+          14362
+        ],
+        "trial": "rehab-Petra-cam3-squat_knee_alignment-14485",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14531,
+        "window_last": 14535
+      },
+      {
+        "first": 14604,
+        "group": "Petra",
+        "last": 14680,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.5169813627627993,
+        "supports": [
+          14239,
+          14362
+        ],
+        "trial": "rehab-Petra-cam3-squat_knee_alignment-14604",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14641,
+        "window_last": 14645
+      },
+      {
+        "first": 15177,
+        "group": "Petra",
+        "last": 15268,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9499779761430149,
+        "supports": [
+          14239,
+          14362
+        ],
+        "trial": "rehab-Petra-cam3-squat_knee_alignment-15177",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 15219,
+        "window_last": 15223
+      },
+      {
+        "first": 15298,
+        "group": "Petra",
+        "last": 15386,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9297133405752059,
+        "supports": [
+          14239,
+          14362
+        ],
+        "trial": "rehab-Petra-cam3-squat_knee_alignment-15298",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 15338,
+        "window_last": 15342
+      },
+      {
+        "first": 171,
+        "group": "Terka",
+        "last": 238,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.926522048497113,
+        "supports": [
+          33,
+          104
+        ],
+        "trial": "rehab-Terka-cam1-squat_knee_alignment-171",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 202,
+        "window_last": 206
+      },
+      {
+        "first": 259,
+        "group": "Terka",
+        "last": 338,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6057939104120477,
+        "supports": [
+          33,
+          104
+        ],
+        "trial": "rehab-Terka-cam1-squat_knee_alignment-259",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 294,
+        "window_last": 298
+      },
+      {
+        "first": 855,
+        "group": "Terka",
+        "last": 930,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9657288329602692,
+        "supports": [
+          33,
+          104
+        ],
+        "trial": "rehab-Terka-cam1-squat_knee_alignment-855",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 892,
+        "window_last": 896
+      },
+      {
+        "first": 945,
+        "group": "Terka",
+        "last": 1005,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0098430891858239,
+        "supports": [
+          33,
+          104
+        ],
+        "trial": "rehab-Terka-cam1-squat_knee_alignment-945",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 970,
+        "window_last": 974
+      },
+      {
+        "first": 11210,
+        "group": "Terka",
+        "last": 11262,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.962341774398512,
+        "supports": [
+          11080,
+          11149
+        ],
+        "trial": "rehab-Terka-cam3-squat_knee_alignment-11210",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 11229,
+        "window_last": 11233
+      },
+      {
+        "first": 11302,
+        "group": "Terka",
+        "last": 11370,
+        "prediction": "unknown",
+        "reason": "unobserved_current",
+        "spacing": null,
+        "supports": [
+          11080,
+          11149
+        ],
+        "trial": "rehab-Terka-cam3-squat_knee_alignment-11302",
+        "truth": "fail",
+        "valid_fraction": 0.9420289855072463,
+        "view": "3",
+        "window_first": 11334,
+        "window_last": 11338
+      },
+      {
+        "first": 11775,
+        "group": "Terka",
+        "last": 11830,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9679500260878294,
+        "supports": [
+          11080,
+          11149
+        ],
+        "trial": "rehab-Terka-cam3-squat_knee_alignment-11775",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 11800,
+        "window_last": 11804
+      },
+      {
+        "first": 11846,
+        "group": "Terka",
+        "last": 11893,
+        "prediction": "unknown",
+        "reason": "unobserved_current",
+        "spacing": null,
+        "supports": [
+          11080,
+          11149
+        ],
+        "trial": "rehab-Terka-cam3-squat_knee_alignment-11846",
+        "truth": "pass",
+        "valid_fraction": 0.875,
+        "view": "3",
+        "window_first": 11864,
+        "window_last": 11868
+      },
+      {
+        "first": 295,
+        "group": "Honza",
+        "last": 398,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9647806069786443,
+        "supports": [
+          57,
+          177
+        ],
+        "trial": "rehab-Honza-cam1-squat_knee_alignment-295",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 348,
+        "window_last": 352
+      },
+      {
+        "first": 502,
+        "group": "Honza",
+        "last": 614,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.4272123838928616,
+        "supports": [
+          57,
+          177
+        ],
+        "trial": "rehab-Honza-cam1-squat_knee_alignment-502",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 556,
+        "window_last": 560
+      },
+      {
+        "first": 1268,
+        "group": "Honza",
+        "last": 1380,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9245369637144781,
+        "supports": [
+          57,
+          177
+        ],
+        "trial": "rehab-Honza-cam1-squat_knee_alignment-1268",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 1333,
+        "window_last": 1337
+      },
+      {
+        "first": 1402,
+        "group": "Honza",
+        "last": 1518,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8331371189145591,
+        "supports": [
+          57,
+          177
+        ],
+        "trial": "rehab-Honza-cam1-squat_knee_alignment-1402",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 1457,
+        "window_last": 1461
+      },
+      {
+        "first": 16102,
+        "group": "Honza",
+        "last": 16206,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9649327827234166,
+        "supports": [
+          15830,
+          15967
+        ],
+        "trial": "rehab-Honza-cam3-squat_knee_alignment-16102",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 16150,
+        "window_last": 16154
+      },
+      {
+        "first": 16231,
+        "group": "Honza",
+        "last": 16333,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.36560643866988146,
+        "supports": [
+          15830,
+          15967
+        ],
+        "trial": "rehab-Honza-cam3-squat_knee_alignment-16231",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 16281,
+        "window_last": 16285
+      },
+      {
+        "first": 16957,
+        "group": "Honza",
+        "last": 17054,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.8418325146495979,
+        "supports": [
+          15830,
+          15967
+        ],
+        "trial": "rehab-Honza-cam3-squat_knee_alignment-16957",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 17003,
+        "window_last": 17007
+      },
+      {
+        "first": 17084,
+        "group": "Honza",
+        "last": 17187,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.8906692766188417,
+        "supports": [
+          15830,
+          15967
+        ],
+        "trial": "rehab-Honza-cam3-squat_knee_alignment-17084",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 17139,
+        "window_last": 17143
+      },
+      {
+        "first": 265,
+        "group": "Mima",
+        "last": 337,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 0.9974881499160382,
+        "supports": [
+          76,
+          180
+        ],
+        "trial": "rehab-Mima-cam1-squat_knee_alignment-265",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 296,
+        "window_last": 300
+      },
+      {
+        "first": 356,
+        "group": "Mima",
+        "last": 434,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6118428856015982,
+        "supports": [
+          76,
+          180
+        ],
+        "trial": "rehab-Mima-cam1-squat_knee_alignment-356",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 396,
+        "window_last": 400
+      },
+      {
+        "first": 842,
+        "group": "Mima",
+        "last": 912,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.0104397640921245,
+        "supports": [
+          76,
+          180
+        ],
+        "trial": "rehab-Mima-cam1-squat_knee_alignment-842",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 871,
+        "window_last": 875
+      },
+      {
+        "first": 924,
+        "group": "Mima",
+        "last": 992,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.9497606919276058,
+        "supports": [
+          76,
+          180
+        ],
+        "trial": "rehab-Mima-cam1-squat_knee_alignment-924",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 953,
+        "window_last": 957
+      },
+      {
+        "first": 14547,
+        "group": "Mima",
+        "last": 14622,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.9091660556294886,
+        "supports": [
+          14383,
+          14463
+        ],
+        "trial": "rehab-Mima-cam3-squat_knee_alignment-14547",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14583,
+        "window_last": 14587
+      },
+      {
+        "first": 14636,
+        "group": "Mima",
+        "last": 14703,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.6982937739443101,
+        "supports": [
+          14383,
+          14463
+        ],
+        "trial": "rehab-Mima-cam3-squat_knee_alignment-14636",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14664,
+        "window_last": 14668
+      },
+      {
+        "first": 15040,
+        "group": "Mima",
+        "last": 15117,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.9046891878016223,
+        "supports": [
+          14383,
+          14463
+        ],
+        "trial": "rehab-Mima-cam3-squat_knee_alignment-15040",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 15078,
+        "window_last": 15082
+      },
+      {
+        "first": 15128,
+        "group": "Mima",
+        "last": 15199,
+        "prediction": "unknown",
+        "reason": "outside_agreement_bands",
+        "spacing": 0.888600733627719,
+        "supports": [
+          14383,
+          14463
+        ],
+        "trial": "rehab-Mima-cam3-squat_knee_alignment-15128",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 15157,
+        "window_last": 15161
+      },
+      {
+        "first": 230,
+        "group": "Vasil",
+        "last": 294,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.6259708592882953,
+        "supports": [
+          91,
+          166
+        ],
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-230",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 258,
+        "window_last": 262
+      },
+      {
+        "first": 440,
+        "group": "Vasil",
+        "last": 508,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 1.0283864869567256,
+        "supports": [
+          91,
+          166
+        ],
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-440",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 471,
+        "window_last": 475
+      },
+      {
+        "first": 531,
+        "group": "Vasil",
+        "last": 607,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 0.9614774165522261,
+        "supports": [
+          91,
+          166
+        ],
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-531",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 563,
+        "window_last": 567
+      },
+      {
+        "first": 1174,
+        "group": "Vasil",
+        "last": 1220,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.7443362839329832,
+        "supports": [
+          91,
+          166
+        ],
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-1174",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 1193,
+        "window_last": 1197
+      },
+      {
+        "first": 1227,
+        "group": "Vasil",
+        "last": 1272,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.7096469480270657,
+        "supports": [
+          91,
+          166
+        ],
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-1227",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 1243,
+        "window_last": 1247
+      },
+      {
+        "first": 10586,
+        "group": "Vasil",
+        "last": 10627,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.3938858188629968,
+        "supports": [
+          10491,
+          10537
+        ],
+        "trial": "rehab-Vasil-cam3-squat_knee_alignment-10586",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 10600,
+        "window_last": 10604
+      },
+      {
+        "first": 10656,
+        "group": "Vasil",
+        "last": 10701,
+        "prediction": "fail",
+        "reason": "narrower_than_both_references",
+        "spacing": 1.0310395689293383,
+        "supports": [
+          10491,
+          10537
+        ],
+        "trial": "rehab-Vasil-cam3-squat_knee_alignment-10656",
+        "truth": "fail",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 10672,
+        "window_last": 10676
+      },
+      {
+        "first": 10946,
+        "group": "Vasil",
+        "last": 10984,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.389670441165152,
+        "supports": [
+          10491,
+          10537
+        ],
+        "trial": "rehab-Vasil-cam3-squat_knee_alignment-10946",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 10959,
+        "window_last": 10963
+      },
+      {
+        "first": 10990,
+        "group": "Vasil",
+        "last": 11032,
+        "prediction": "pass",
+        "reason": "within_both_reference_bands",
+        "spacing": 1.3865309267996504,
+        "supports": [
+          10491,
+          10537
+        ],
+        "trial": "rehab-Vasil-cam3-squat_knee_alignment-10990",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 11005,
+        "window_last": 11009
+      }
+    ],
+    "supports": [
+      {
+        "first": 94,
+        "group": "Petra",
+        "last": 198,
+        "reason": null,
+        "spacing": 0.9838963543822397,
+        "trial": "rehab-Petra-cam1-squat_knee_alignment-94",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 141,
+        "window_last": 145
+      },
+      {
+        "first": 220,
+        "group": "Petra",
+        "last": 303,
+        "reason": null,
+        "spacing": 0.9897071558004198,
+        "trial": "rehab-Petra-cam1-squat_knee_alignment-220",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 254,
+        "window_last": 258
+      },
+      {
+        "first": 14239,
+        "group": "Petra",
+        "last": 14334,
+        "reason": null,
+        "spacing": 0.8466001394181475,
+        "trial": "rehab-Petra-cam3-squat_knee_alignment-14239",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14289,
+        "window_last": 14293
+      },
+      {
+        "first": 14362,
+        "group": "Petra",
+        "last": 14458,
+        "reason": null,
+        "spacing": 0.9005893394800649,
+        "trial": "rehab-Petra-cam3-squat_knee_alignment-14362",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14405,
+        "window_last": 14409
+      },
+      {
+        "first": 33,
+        "group": "Terka",
+        "last": 93,
+        "reason": null,
+        "spacing": 0.9338263469943531,
+        "trial": "rehab-Terka-cam1-squat_knee_alignment-33",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 57,
+        "window_last": 61
+      },
+      {
+        "first": 104,
+        "group": "Terka",
+        "last": 160,
+        "reason": null,
+        "spacing": 0.9276043259879182,
+        "trial": "rehab-Terka-cam1-squat_knee_alignment-104",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 126,
+        "window_last": 130
+      },
+      {
+        "first": 11080,
+        "group": "Terka",
+        "last": 11132,
+        "reason": null,
+        "spacing": 0.899262413232603,
+        "trial": "rehab-Terka-cam3-squat_knee_alignment-11080",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 11103,
+        "window_last": 11107
+      },
+      {
+        "first": 11149,
+        "group": "Terka",
+        "last": 11198,
+        "reason": null,
+        "spacing": 0.9326193750323057,
+        "trial": "rehab-Terka-cam3-squat_knee_alignment-11149",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 11166,
+        "window_last": 11170
+      },
+      {
+        "first": 57,
+        "group": "Honza",
+        "last": 168,
+        "reason": null,
+        "spacing": 0.7781317749439012,
+        "trial": "rehab-Honza-cam1-squat_knee_alignment-57",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 120,
+        "window_last": 124
+      },
+      {
+        "first": 177,
+        "group": "Honza",
+        "last": 276,
+        "reason": null,
+        "spacing": 0.9018533312250988,
+        "trial": "rehab-Honza-cam1-squat_knee_alignment-177",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 229,
+        "window_last": 233
+      },
+      {
+        "first": 15830,
+        "group": "Honza",
+        "last": 15937,
+        "reason": null,
+        "spacing": 0.9383081234845224,
+        "trial": "rehab-Honza-cam3-squat_knee_alignment-15830",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 15888,
+        "window_last": 15892
+      },
+      {
+        "first": 15967,
+        "group": "Honza",
+        "last": 16066,
+        "reason": null,
+        "spacing": 0.9395963252835559,
+        "trial": "rehab-Honza-cam3-squat_knee_alignment-15967",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 16016,
+        "window_last": 16020
+      },
+      {
+        "first": 76,
+        "group": "Mima",
+        "last": 168,
+        "reason": null,
+        "spacing": 1.1023284062912437,
+        "trial": "rehab-Mima-cam1-squat_knee_alignment-76",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 117,
+        "window_last": 121
+      },
+      {
+        "first": 180,
+        "group": "Mima",
+        "last": 249,
+        "reason": null,
+        "spacing": 0.9795610479604111,
+        "trial": "rehab-Mima-cam1-squat_knee_alignment-180",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 209,
+        "window_last": 213
+      },
+      {
+        "first": 14383,
+        "group": "Mima",
+        "last": 14448,
+        "reason": null,
+        "spacing": 1.064163159390383,
+        "trial": "rehab-Mima-cam3-squat_knee_alignment-14383",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14409,
+        "window_last": 14413
+      },
+      {
+        "first": 14463,
+        "group": "Mima",
+        "last": 14533,
+        "reason": null,
+        "spacing": 0.988054529073563,
+        "trial": "rehab-Mima-cam3-squat_knee_alignment-14463",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 14495,
+        "window_last": 14499
+      },
+      {
+        "first": 91,
+        "group": "Vasil",
+        "last": 154,
+        "reason": null,
+        "spacing": 1.6938531465679028,
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-91",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 121,
+        "window_last": 125
+      },
+      {
+        "first": 166,
+        "group": "Vasil",
+        "last": 223,
+        "reason": null,
+        "spacing": 1.6526953451406847,
+        "trial": "rehab-Vasil-cam1-squat_knee_alignment-166",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "1",
+        "window_first": 190,
+        "window_last": 194
+      },
+      {
+        "first": 10491,
+        "group": "Vasil",
+        "last": 10531,
+        "reason": null,
+        "spacing": 1.3570745416771117,
+        "trial": "rehab-Vasil-cam3-squat_knee_alignment-10491",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 10506,
+        "window_last": 10510
+      },
+      {
+        "first": 10537,
+        "group": "Vasil",
+        "last": 10579,
+        "reason": null,
+        "spacing": 1.3795841518975664,
+        "trial": "rehab-Vasil-cam3-squat_knee_alignment-10537",
+        "truth": "pass",
+        "valid_fraction": 1.0,
+        "view": "3",
+        "window_first": 10552,
+        "window_last": 10556
+      }
+    ]
+  }
+}

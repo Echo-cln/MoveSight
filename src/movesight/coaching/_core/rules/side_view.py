@@ -22,6 +22,8 @@ from movesight.coaching._core.geometry import (
 )
 from movesight.coaching._core.contracts.checks import CHECKS
 from .floor_motion import shoulder_travel
+from .floor_range import supplement as supplement_floor_range
+from .personal_knee import evaluate as evaluate_personal_knee
 
 Sample = tuple[PoseFrame, MotionFrame]
 SAG_WINDOW_MS = 200
@@ -572,7 +574,14 @@ def evaluate_checks(
             raise ValueError("CONTEXT_MISMATCH")
     results = []
     for check_id in context.required_check_ids:
+        if check_id == "squat_knee_alignment" and settings.squat_knee_reference is not None:
+            results.append(evaluate_personal_knee(samples, rep, context, settings, final))
+            continue
         result = _evaluate(check_id, samples, rep, context, settings, final)
+        if (check_id == "pushup_range" and final and context.exercise_id == "pushup"
+                and settings.experimental_rules_enabled and settings.pushup_range_grouped_supplement
+                and result.verdict == "unknown"):
+            result = supplement_floor_range(result, samples, rep, settings, _observe)
         if (check_id == "squat_symmetry" and settings.squat_symmetry_mode == "bilateral_shortening"
                 and result.verdict != "unknown"):
             angle_settings = replace(settings, squat_symmetry_mode="projected_knee_angles")

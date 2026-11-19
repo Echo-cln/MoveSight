@@ -147,7 +147,7 @@ def operating_point(train, task, group_scores):
     return c, p
 
 
-def grouped(rows, task):
+def grouped(rows, task, select=operating_point):
     train = [r for r in rows if r["cohort"] == "mendeley"]
     people = sorted({r["group"] for r in train})
     out = {}
@@ -165,7 +165,7 @@ def grouped(rows, task):
             c: [predict(r, task, fitted(excluded | {r["group"]}, c)) for r in inner]
             for c in STRENGTHS
         }
-        return operating_point(inner, task, scores)
+        return select(inner, task, scores)
 
     settings = {}
     for person in people:
@@ -175,7 +175,7 @@ def grouped(rows, task):
         for r in (r for r in train if r["group"] == person):
             label, p = predict(r, task, model)
             out[(r["group"], r["clip"], r["first"])] = (
-                label if p >= threshold else "unknown",
+                label if threshold < 1 and p >= threshold else "unknown",
                 round(p, 7),
             )
     c, threshold = choose(set())
@@ -184,7 +184,7 @@ def grouped(rows, task):
         if r["cohort"] != "mendeley":
             label, p = predict(r, task, full)
             out[(r["group"], r["clip"], r["first"])] = (
-                label if p >= threshold else "unknown",
+                label if threshold < 1 and p >= threshold else "unknown",
                 round(p, 7),
             )
     return out, settings, {"strength": c, "threshold": threshold, "models": full}

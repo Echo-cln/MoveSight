@@ -90,6 +90,24 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                 unknown_conditions=item.unknown_conditions+("large shoulder travel conflicts with shallow elbow evidence",))
             thresholds.update(pushup_range_conflict_travel_ratio=config.rules.pushup_range_conflict_travel_ratio,
                               floor_evidence_gap_ms=FLOOR_EVIDENCE_GAP_MS)
+        if key == "pushup_range" and config.rules.pushup_range_grouped_supplement:
+            joints = tuple(sorted({*joints, 27, 28}))
+            item = replace(item, check_version="1.6.0",
+                metric_definition=item.metric_definition+" On an unresolved complete floor repetition, estimates range from an observed shoulder, elbow and ankle across three phases. Adds elbow excursion when the wrist is visible.",
+                unknown_conditions=item.unknown_conditions+("incomplete phase or unsupported same-side arm travel",))
+            thresholds.update(floor_supplement_log_odds_boundary=0., floor_evidence_gap_ms=100.,
+                              minimum_shoulder_excursion_in_upper_arms=.05)
+        if key == "squat_knee_alignment" and config.rules.squat_knee_reference is not None:
+            ref = config.rules.squat_knee_reference
+            item = replace(item, check_version="1.4.0", unit="ratio",
+                metric_definition="Bottom knee spacing divided by ankle spacing on five consecutive frontal frames at 30 Hz, compared with two earlier confirmed repetitions.",
+                pass_semantics="Within 90% to 125% of both references.", fail_semantics="At most 82.5% of each confirmed spacing.",
+                unknown_conditions=("references disagree", "scope or timing differs", "insufficient observation", "between decision bands"))
+            thresholds = {name: float(getattr(config.rules, name)) for name in
+                          ("min_visibility", "min_presence", "min_view_confidence", "min_valid_coverage", "min_reference_length_px", "min_hip_width_ratio")}
+            thresholds.update(first_spacing=ref.first_spacing, second_spacing=ref.second_spacing, reference_spread_max=.15,
+                              pass_min=.90, pass_max=1.25, fail_max=.825, minimum_coverage=.75,
+                              minimum_frame_interval_ms=25.,maximum_frame_interval_ms=42., minimum_hip_excursion_ratio=.05)
         item = CheckDefinition(key, item.check_version, item.exercise_id, item.applicable_views,
             joints, item.metric_definition + side_note, item.unit, item.pass_semantics,
             item.fail_semantics, item.unknown_conditions,
