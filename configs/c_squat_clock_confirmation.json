@@ -1,0 +1,6 @@
+{
+  "question": "Can a time offset between frontal RGB and the optical recording explain the seven mistimed REHAB24 final alarms?",
+  "inputs": "All previously archived frontal RGB native repetitions with independent OptiTrack 2D projections. Compare the average vertical hip-to-ankle distance across the two legs. The temporal alignment never uses knees, asymmetry classes, error windows or the estimated error side.",
+  "protocol": "Estimate integer lag from -45 through +45 at 30 Hz per movie. Query-to-optical convention is optical_index = camera_index + lag. Use the same finite camera frames at all 91 candidate lags, at least 12 per cycle. Maximize median within-repetition Pearson correlation on the other repetitions in the same movie; tie-break by absolute lag. Hold each target repetition out of its clock fit. Also report odd/even and separate halves of the movement sequence for drift.",
+  "test": "Keep the earlier full-cycle alarm, signed window, independent optical reference and classified outcomes frozen. Transport each native alarm through that held repetition's non-knee estimated lag. Report residual gaps, frame overlap, same-side overlap and sustained hits. A clock audit does not create a new online decision rule."
+}
