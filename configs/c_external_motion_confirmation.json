@@ -1,0 +1,15 @@
+{
+  "authorized_additional_bytes": 200000000,
+  "previous_unique_source_bytes": 269603543,
+  "capital_max_bytes": 70000000,
+  "ucf_max_bytes": 65000000,
+  "capital_source": "https://zenodo.org/records/19720803",
+  "capital_people": ["15","16","18","19","20","21"],
+  "capital_seconds": 30,
+  "capital_design": "All previously unscreened participants with paired squat members in the two archived directories. Start with their first 30 s of optical data. Select frontal phone keypoints for every person with an accepted same-side Bell/Harrington error, and the first two remaining people with definite normal cycles to measure false alerts. Keep a record of changing formats, rejected clocks, absent members and indeterminate references. Fit the clean auxiliary projection model and unaugmented model on the previous seven camera people only, with fixed 0.60 and 0.80 cutoffs; confirm on newly paired phones. Register clean/0.60 as the transfer candidate after its correctly sided events on the earlier REHAB24 development data. Never count an optical-selected example as an unbiased prevalence estimate.",
+  "ucf_source": "https://www.crcv.ucf.edu/research/data-sets/ucf101/",
+  "ucf_archive": "https://huggingface.co/datasets/quchenyuan/UCF101-ZIP/resolve/04d4e5ca1dc93606cb58752b0c08331e598743a4/UCF-101.zip",
+  "ucf_archive_bytes": 6957373664,
+  "ucf_design": "External source confirmation. Take clip c01 from each of the 25 published UCF101 PushUps scene groups in numeric order. Screen the first eight groups as pilot, then process remaining groups. Keep one video per group including exclusions. Groups denote scenes, not verified unique people. Use all visible complete high-low-high ordinary palm-and-toe floor cycles with a side view; record partial, ambiguous, inclined, assisted or occluded cycles. Use native timestamps, explicit crop and head orientation, and retain unknown references. Label sag/pike/straight and evidence frames by blinded observation of original RGB before pose inference. Use the same criteria for range if visible. Never substitute UCF's activity label for the posture reference. No UCF training for this confirmation. Only derived numerical observations, scoped review records, hashes and links are published.",
+  "budget": "Download only target archive ranges to local cache. Count newly fetched compressed range bytes including directory overhead, track cache hits separately, verify Content-Range and member CRC when whole members are used. Never fetch a whole multi-GB archive. The two dataset pilots together reserve at most 135 MB of the additional 200 MB. The balance is available for follow-up without exhausting authorization."
+}

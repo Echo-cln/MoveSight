@@ -103,16 +103,15 @@ def balanced_samples(donors):
     return x, y, w * len(w) / w.sum(), meta
 
 
-def models(donors):
+def fit_classifiers(x, y, w, names):
     from sklearn.kernel_approximation import RBFSampler
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
 
-    x, y, w, meta = balanced_samples(donors)
     scale = StandardScaler().fit(x, sample_weight=w)
     z = scale.transform(x)
     fitted = {}
-    for name in ("linear", "fourier"):
+    for name in names:
         kernel = (
             RBFSampler(gamma=1 / 50, n_components=384, random_state=19).fit(z)
             if name == "fourier"
@@ -125,7 +124,12 @@ def models(donors):
         if list(classifier.classes_) != [-1, 0, 1]:
             raise ValueError("Unexpected state order")
         fitted[name] = scale, kernel, classifier
-    return fitted, meta
+    return fitted
+
+
+def models(donors):
+    x, y, w, meta = balanced_samples(donors)
+    return fit_classifiers(x, y, w, ("linear", "fourier")), meta
 
 
 def probabilities(model, x):
