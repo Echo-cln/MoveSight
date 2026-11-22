@@ -546,6 +546,11 @@ def build(base=BASE):
     prior_knee = read(e / "knee_prior_score_limits.json")
     clock_invariant = read(e / "knee_clock_invariant_control.json")
     capital_inventory = read(e / "capital_squat_reference_inventory.json")
+    signed_reference_support = {}
+    for side_name in ("left", "right"):
+        by_person = Counter(r["person"] for r in knee_progress["rows"]
+                            if r["reference"] == "fail" and any(w["side"] == side_name for w in r["optical_windows"]))
+        signed_reference_support[side_name] = {"repetitions": sum(by_person.values()), "by_person": dict(by_person)}
     held_rows = public_chain["rows"]["mendeley"]
     released = [r["release"] for rows in public_chain["rows"].values() for r in rows]
     labels = {"pike": "fail", "sag": "fail", "straight": "pass", "unknown": "unknown"}
@@ -625,6 +630,7 @@ def build(base=BASE):
                 "source": ["knee_matched_controls.json", "knee_prior_score_limits.json", "knee_clock_invariant_control.json",
                            "capital_squat_reference_inventory.json"],
                 "held_people": matched_knee["tables"]["all"],
+                "paired_optical_reference_by_more_flexed_knee": signed_reference_support,
                 "five_temporally_held_camera_cycles": matched_knee["tables"]["cached"],
                 "unlabelled_personal_history": {
                     m: prior_knee["tables"]["all"][m] for m in ("matched_history", "mixed_history")

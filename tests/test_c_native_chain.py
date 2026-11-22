@@ -216,6 +216,16 @@ class CachedKneeEvidenceTests(unittest.TestCase):
         check = json.loads((e / "knee_clock_invariant_control.json").read_bytes())
         self.assertFalse(check["clock"]["accepted"])
         self.assertNotIn("Capital/01", check["fit_subjects"])
+        table = json.loads((e / "scoreboard.json").read_bytes())
+        sides = table["supplementary"]["squat_symmetry_same_depth_controls"][
+            "paired_optical_reference_by_more_flexed_knee"
+        ]
+        self.assertEqual(
+            sides["left"], {"repetitions": 7, "by_person": {"REHAB24/8": 7}}
+        )
+        self.assertEqual(
+            (sides["right"]["repetitions"], len(sides["right"]["by_person"])), (20, 4)
+        )
         inventory = json.loads(
             (e / "capital_squat_reference_inventory.json").read_bytes()
         )
