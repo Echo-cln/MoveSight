@@ -13,10 +13,26 @@ from confirm_c_sumedipose_pilot import complete_records
 from fetch_c_sumedipose_frontal import real_grid
 from screen_c_sumedipose_motion_phase import motion_phase
 from study_c_knee_frontal_motion_gate import phase_slice
+from study_c_knee_new_front_training import standing_reference
 from study_c_knee_normal_window_loss import camera_windows, disposition, objective
 
 
 class NormalWindowStudyTests(unittest.TestCase):
+    def test_standing_reference_preserves_mirror_and_requires_four_observed_standing_frames(self):
+        x = np.ones((24, 50))
+        x[5:19, 0] = 4
+        x[5:19, -1] = 0.6
+        x[11] = np.nan
+        centered = standing_reference(x)
+        self.assertEqual(centered[0, 0], 0)
+        self.assertEqual(centered[9, 0], 3)
+        np.testing.assert_allclose(centered[:, 10:20], centered[:, :10] * x[:, 40:])
+        np.testing.assert_allclose(centered[:, 20:], x[:, 20:])
+        mir = np.r_[-np.ones(40), np.ones(10)]
+        np.testing.assert_allclose(standing_reference(x * mir), centered * mir)
+        x[3:] = np.nan
+        self.assertTrue(np.isnan(standing_reference(x)).all())
+
     def test_independent_height_alignment_recovers_a_clock_and_rejects_flat_motion(
         self,
     ):
