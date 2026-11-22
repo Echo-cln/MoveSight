@@ -542,6 +542,10 @@ def build(base=BASE):
     knee_clock = read(e / "squat_clock_confirmation.json")
     knee_tail = read(e / "knee_cached_tail.json")
     knee_windows = read(e / "knee_cached_optical_windows.json")
+    matched_knee = read(e / "knee_matched_controls.json")
+    prior_knee = read(e / "knee_prior_score_limits.json")
+    clock_invariant = read(e / "knee_clock_invariant_control.json")
+    capital_inventory = read(e / "capital_squat_reference_inventory.json")
     held_rows = public_chain["rows"]["mendeley"]
     released = [r["release"] for rows in public_chain["rows"].values() for r in rows]
     labels = {"pike": "fail", "sag": "fail", "straight": "pass", "unknown": "unknown"}
@@ -615,6 +619,28 @@ def build(base=BASE):
                     "paired_cycles_overlapping_primary_tail": len({
                         (r["person"], *r["optical_frames"]) for r in knee_windows["rows"] if r["overlaps_primary"]
                     }),
+                },
+            },
+            "squat_symmetry_same_depth_controls": {
+                "source": ["knee_matched_controls.json", "knee_prior_score_limits.json", "knee_clock_invariant_control.json",
+                           "capital_squat_reference_inventory.json"],
+                "held_people": matched_knee["tables"]["all"],
+                "five_temporally_held_camera_cycles": matched_knee["tables"]["cached"],
+                "unlabelled_personal_history": {
+                    m: prior_knee["tables"]["all"][m] for m in ("matched_history", "mixed_history")
+                },
+                "retrospective_cutoff_maxima": {
+                    m: {"max_macro_f1": entry["development"]["macro_f1"],
+                        "localized_error_decisions": entry["development"]["localized_error_decisions"],
+                        "examined_pairs": entry["cutoffs"]["examined_pairs"]}
+                    for m, entry in prior_knee["retrospective_cutoff_limits"].items()
+                },
+                "out_of_training_normal_controls_at_all_301_lags": clock_invariant["tables"],
+                "complete_local_capital_optical_prefixes": {
+                    "subjects": sum(v["status"] == "screened" for v in capital_inventory["people"].values()),
+                    "counts": capital_inventory["optical_counts"],
+                    "positive_people": capital_inventory["positive_people"],
+                    "positive_people_without_prior_paired_positive": capital_inventory["positive_people_without_prior_paired_positive"],
                 },
             },
             "additional_source_budget": {

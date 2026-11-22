@@ -168,6 +168,82 @@ class NativeChainTests(unittest.TestCase):
 
 
 class CachedKneeEvidenceTests(unittest.TestCase):
+    def test_cutoff_ceiling_uses_all_known_repetitions_and_keeps_rejections(self):
+        e = ROOT / "docs/C/evidence/effectiveness"
+        study = json.loads((e / "knee_prior_score_limits.json").read_bytes())
+        known = [
+            (r["reference"], r["peaks"]["mixed"])
+            for r in study["rows"]
+            if r["reference"] != "unknown"
+        ]
+        self.assertEqual(
+            [sum(ref == k for ref, _ in known) for k in ("fail", "pass")], [27, 90]
+        )
+        # The class F1 terms depend separately on the high and low cutoff.
+        # A missing measurement enters its reference-class denominator.
+        limits = sorted(
+            {-1.0, 0.5, 1.0, *(v["value"] for _, v in known if v["value"] is not None)}
+        )
+        best = best_pass = 0.0
+        for cutoff in limits:
+            passed = [
+                ref
+                for ref, v in known
+                if v["complete"] and v["value"] is not None and v["value"] <= cutoff
+            ]
+            best_pass = max(best_pass, 2 * passed.count("pass") / (90 + len(passed)))
+            if cutoff >= 0.5:
+                failed = [
+                    ref
+                    for ref, v in known
+                    if v["value"] is not None and v["value"] > cutoff
+                ]
+                best = max(
+                    best,
+                    (best_pass + 2 * failed.count("fail") / (27 + len(failed))) / 2,
+                )
+        observed = study["retrospective_cutoff_limits"]["mixed"]["development"]
+        self.assertAlmostEqual(best, observed["macro_f1"])
+        self.assertEqual(
+            (observed["false_positive"], observed["localized_error_decisions"]), (6, 4)
+        )
+        self.assertAlmostEqual(best, 0.6921052631578948)
+        for r in [*study["rows"], *study["cached_rows"]]:
+            self.assertTrue(all(end < r["frames"][0] for _, end in r["earlier"]))
+
+    def test_ambiguous_clock_control_only_counts_normality_true_at_every_offset(self):
+        e = ROOT / "docs/C/evidence/effectiveness"
+        check = json.loads((e / "knee_clock_invariant_control.json").read_bytes())
+        self.assertFalse(check["clock"]["accepted"])
+        self.assertNotIn("Capital/01", check["fit_subjects"])
+        inventory = json.loads(
+            (e / "capital_squat_reference_inventory.json").read_bytes()
+        )
+        self.assertEqual(len(inventory["people"]), 19)
+        self.assertEqual(
+            inventory["optical_counts"], {"fail": 23, "pass": 424, "unknown": 152}
+        )
+        self.assertEqual(inventory["positive_people_without_prior_paired_positive"], [])
+        self.assertEqual(
+            sum(len(person["rows"]) for person in inventory["people"].values()), 599
+        )
+        for r in check["rows"]:
+            self.assertEqual(sum(r["offset_counts"].values()), 301)
+            self.assertEqual(
+                r["reference"] == "pass", r["offset_counts"] == {"pass": 301}
+            )
+        result = check["tables"]["mixed_calibrated"]
+        self.assertIsNone(result["macro_f1"])
+        self.assertEqual(
+            (
+                result["known_reference"],
+                result["unknown_reference"],
+                result["false_positive"],
+                result["rejected_known"],
+            ),
+            (5, 4, 0, 0),
+        )
+
     def test_paired_optical_windows_exclude_test_people_and_keep_old_and_new_cycles_distinct(
         self,
     ):
