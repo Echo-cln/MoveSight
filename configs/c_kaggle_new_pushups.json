@@ -1,0 +1,9 @@
+{
+  "source": "https://www.kaggle.com/datasets/mohamadashrafsalama/pushup",
+  "version": 1,
+  "budget_bytes": 4800000,
+  "budget_basis": "Including the complete file index, the retained decoded MP4 byte payloads must fit this limit and the shared additional 200 MB ceiling. Previous UCF/Penn/Capital/QEVD/HMDB/LPCV work used 195092929 bytes. No credentials needed.",
+  "selection": "Exclude all 11 archived pilot members by filename and reject re-used SHA256 as new scenes. Sort numerically within wrong prefixed, wrong numeric, and correct groups. Choose 12, 8 and 4 evenly spaced midpoint ranks respectively in the remaining members, then round-robin those groups in that order. Skip a member exceeding the remaining byte limit. Do not replace candidates after visual review.",
+  "review": "A single model reader views source RGB mosaics and targeted native-frame crops before running any pose or quality predictor. Screen support at hands and feet, side view, one complete descent and ascent, sharpness and occlusion. Select at most the earliest clearly delimited complete cycle per source. A folder called wrong is not a subtype label. Record frame bounds, support, posture subtype and depth separately, permit unknown. Group repeated actors/settings conservatively for reporting and mark prior-scene overlap when recognizable. Temporal clocks come from original PTS. Keep licensed videos local.",
+  "scoring": "Replay the archived C 1.8 trunk and 1.7 range or later published research range via the established external panel path, plus the two already fitted Mendeley trunk hypotheses (single-side and the frozen sustained cutoff). Train these candidates only on Mendeley. Keep targeted earlier scenes and the new sample separate. Report external false cues, wrong passes and unknowns even if the new sample contains only one known reference class. No person-independent claim from filenames."
+}
