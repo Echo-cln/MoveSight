@@ -1,0 +1,220 @@
+{
+  "clips": {
+    "1360": {
+      "head_side": "right",
+      "possible_scene_overlap": null,
+      "reason": "At both high supports the trouser waist is raised relative to the shoulder and ankles. At the low hold the thighs and belly lie against the concrete; a continuously palm-and-toe-supported repetition cannot be established.",
+      "reps": [],
+      "review_frames": [
+        1,
+        7,
+        12,
+        18,
+        22,
+        23
+      ],
+      "roi": [
+        90,
+        76,
+        469,
+        279
+      ]
+    },
+    "1380": {
+      "head_side": "right",
+      "possible_scene_overlap": null,
+      "reason": "Both palms remain in place on the wooden floor, with straight knees clear of the floor and planted forefeet. Shoulder, pelvis and ankles maintain a continuous line through descent and recovery. The near upper arm reaches elbow height at the bottom.",
+      "reps": [
+        {
+          "bottom": 22,
+          "first": 1,
+          "last": 45,
+          "range": "pass",
+          "range_frames": [
+            20,
+            22,
+            24
+          ],
+          "trunk": "straight",
+          "trunk_frames": [
+            1,
+            22,
+            45
+          ]
+        }
+      ],
+      "review_frames": [
+        1,
+        13,
+        20,
+        24,
+        33,
+        45
+      ],
+      "roi": [
+        18,
+        180,
+        442,
+        360
+      ]
+    },
+    "1385": {
+      "head_side": "left",
+      "possible_scene_overlap": null,
+      "reason": "Near fingertips curl and lift at the low pause. Chest is supported by the floor while the feet stay at the barbell. Continuous palm support is uncertain.",
+      "reps": [],
+      "review_frames": [
+        1,
+        15,
+        24,
+        28,
+        42,
+        52
+      ],
+      "roi": [
+        8,
+        171,
+        379,
+        360
+      ]
+    },
+    "1410": {
+      "head_side": "right",
+      "possible_scene_overlap": null,
+      "reason": "The distant athlete pauses close to the dark exercise mat. The leg and hand contacts at the turn cannot be distinguished reliably in the small shadowed image.",
+      "reps": [],
+      "review_frames": [
+        1,
+        16,
+        28,
+        40,
+        46,
+        55,
+        59
+      ],
+      "roi": [
+        132,
+        198,
+        314,
+        310
+      ]
+    },
+    "1430": {
+      "head_side": "left",
+      "possible_scene_overlap": null,
+      "reason": "The red-shirted athlete lies chest and thighs on the mat during the low hold; shoulders lift while knees and thighs remain down on early recovery.",
+      "reps": [],
+      "review_frames": [
+        1,
+        13,
+        29,
+        46,
+        51,
+        58,
+        62
+      ],
+      "roi": [
+        121,
+        163,
+        349,
+        283
+      ]
+    },
+    "1455": {
+      "head_side": "right",
+      "possible_scene_overlap": null,
+      "reason": "The palms and forefeet support a full down-up movement. Both knees remain extended. The elevated diagonal view makes elbow-to-shoulder height and small hip displacement ambiguous.",
+      "reps": [
+        {
+          "bottom": 22,
+          "first": 1,
+          "last": 45,
+          "range": "unknown",
+          "range_frames": [
+            20,
+            22,
+            24
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            1,
+            22,
+            45
+          ]
+        }
+      ],
+      "review_frames": [
+        1,
+        13,
+        19,
+        22,
+        33,
+        45
+      ],
+      "roi": [
+        34,
+        12,
+        427,
+        270
+      ]
+    },
+    "1495": {
+      "head_side": "left",
+      "possible_scene_overlap": null,
+      "reason": "A prolonged low hold places the thighs and lower trunk against the floor. The leg remains down in early recovery. The two hands are visible but continuous toe-only lower support cannot be verified.",
+      "reps": [],
+      "review_frames": [
+        1,
+        40,
+        79,
+        110,
+        134,
+        150
+      ],
+      "roi": [
+        0,
+        24,
+        480,
+        270
+      ]
+    },
+    "1505": {
+      "head_side": "right",
+      "possible_scene_overlap": null,
+      "reason": "The bookshelf scene is almost side-on, but the distal feet lie at the image boundary and the black trousers merge with the floor during the low hold. Cannot verify foot and knee support.",
+      "reps": [],
+      "review_frames": [
+        1,
+        18,
+        28,
+        33,
+        43,
+        54
+      ],
+      "roi": [
+        0,
+        44,
+        480,
+        302
+      ]
+    },
+    "1540": {
+      "head_side": null,
+      "possible_scene_overlap": null,
+      "reason": "Camera looks directly along the body. The head covers the hips and feet throughout the cycle.",
+      "reps": [],
+      "review_frames": [
+        1,
+        8,
+        16,
+        22,
+        29
+      ],
+      "roi": null
+    }
+  },
+  "overlap": "No specific scene match identified for the scored wooden-floor 1380 and purple-floor 1455 clips; this does not authenticate distinct identities.",
+  "plan_sha256": "c712189b2a63bfa6a6822e064d10b693eff2672d4c943d29e8795c09e9c2892f",
+  "reviewer": "One model reader reviewed original pixels before any episode quality predictions. A prior separate sparse study had used released joint marks on these films. Person identity across movies is unknown. The excluded contact or view cases receive no repetition label.",
+  "source_sha256": "e6a9ec76a15840b86943b90947fd4d76e24790905cca5ee76b02965f1840f9c1"
+}
