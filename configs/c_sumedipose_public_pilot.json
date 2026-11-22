@@ -1,0 +1,11 @@
+{
+  "source": "SUMediPose version 1.0, Stellenbosch University, doi:10.7910/DVN/GRRROM. Use the unrestricted files in the official Harvard Dataverse record and its documented A3 squat. The paper specifies the world positions are measured with Vicon; its 2D annotation is reprojection of the same optical positions. Real-camera validation requires independently estimated pose from the matching photographs.",
+  "budget": {
+    "previous_additional_source_bytes": 199946624,
+    "additional_cap": 200000000,
+    "remaining_source_bytes": 53376,
+    "accounting": "Count disjoint remote ZIP bytes, including central directories and local file headers. Cache and verify each bounded response. Public catalog and paper metadata are separate. Reject a response to a data range unless it is 206 and exactly the expected original object range. Do not fetch complete camera archives."
+  },
+  "selection": "Start with the smallest world-coordinate subject archive which also lists all six RGB camera files for normal-speed A3 (S6). Inspect only ZIP metadata and the available original optical records. If per-frame files are directly addressable, use contiguous optical samples from a documented trial. For a compressed trial member, use only a prefix that fits, stopping at full records. Check official marker naming and timestamps before assigning sides. If only a partial visible motion can be recovered, report the observed duration, any sustained >=15-degree anatomical knee difference over 100 ms, and the missing coverage; a partial trace cannot label a whole squat as normal. Distinguish marker-derived references from actual camera estimates and preserve study scope.",
+  "control": "No camera-side rule or threshold may be chosen with this person's optical results. A new participant can count in the primary benchmark only with both a complete quality-eligible front RGB input and a synchronized independent full-cycle reference."
+}
