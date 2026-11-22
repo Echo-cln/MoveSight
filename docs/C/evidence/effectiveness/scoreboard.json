@@ -2474,6 +2474,357 @@
       "scope": "Twelve fixed ways to combine an observed external hip decision with a direct support-model decision on the same held-person cases. The two oracle union ceilings have access to the reference and bound only this family of permitted changes.",
       "source": "floor_posture_agreement.json"
     },
+    "floor_trunk_contour_transfer": {
+      "capture": {
+        "any_side_measured": 4935,
+        "landmarks_match": 6741,
+        "movies": 41,
+        "unique_frames": 6741
+      },
+      "primary_pose_student": {
+        "direct": {
+          "additional_false_corrections": 20,
+          "all_repetitions": 276,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.10989010989010989,
+              "abstentions": 10,
+              "f1": 0.7039106145251397,
+              "people": 16,
+              "precision": 0.7159090909090909,
+              "recall": 0.6923076923076923,
+              "support": 91
+            },
+            "pass": {
+              "abstention_rate": 0.1717171717171717,
+              "abstentions": 17,
+              "f1": 0.6551724137931034,
+              "people": 16,
+              "precision": 0.76,
+              "recall": 0.5757575757575758,
+              "support": 99
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 63,
+              "pass": 18,
+              "unknown": 10
+            },
+            "pass": {
+              "fail": 25,
+              "pass": 57,
+              "unknown": 17
+            },
+            "unknown": {
+              "fail": 44,
+              "pass": 27,
+              "unknown": 15
+            }
+          },
+          "coverage": 0.8578947368421053,
+          "direct_correct_subtype": 63,
+          "false_corrections_per_minute_of_rated_control_intervals": 10.062319297515948,
+          "false_positive": 25,
+          "false_positive_rate": 0.25252525252525254,
+          "known_control_seconds": 149.071,
+          "known_reference": 190,
+          "macro_f1": 0.6795415141591216,
+          "on_subtype": {
+            "pike": {
+              "fail": 23,
+              "pass": 6,
+              "unknown": 2
+            },
+            "sag": {
+              "fail": 40,
+              "pass": 12,
+              "unknown": 8
+            },
+            "straight": {
+              "fail": 25,
+              "pass": 57,
+              "unknown": 17
+            },
+            "unknown": {
+              "fail": 44,
+              "pass": 27,
+              "unknown": 15
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": [
+              0.5257815017724783,
+              0.7912557527942143
+            ],
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 3000
+          },
+          "previous_wrong_passes_corrected": 11,
+          "rejected_known": 27,
+          "subjects": 20,
+          "unknown_reference": 86,
+          "wrong_pass": 18
+        },
+        "supplement": {
+          "additional_false_corrections": 20,
+          "all_repetitions": 276,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.03296703296703297,
+              "abstentions": 3,
+              "f1": 0.745945945945946,
+              "people": 16,
+              "precision": 0.7340425531914894,
+              "recall": 0.7582417582417582,
+              "support": 91
+            },
+            "pass": {
+              "abstention_rate": 0.010101010101010102,
+              "abstentions": 1,
+              "f1": 0.7643979057591623,
+              "people": 16,
+              "precision": 0.7934782608695652,
+              "recall": 0.7373737373737373,
+              "support": 99
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 69,
+              "pass": 19,
+              "unknown": 3
+            },
+            "pass": {
+              "fail": 25,
+              "pass": 73,
+              "unknown": 1
+            },
+            "unknown": {
+              "fail": 47,
+              "pass": 35,
+              "unknown": 4
+            }
+          },
+          "coverage": 0.9789473684210527,
+          "direct_correct_subtype": 63,
+          "false_corrections_per_minute_of_rated_control_intervals": 10.062319297515948,
+          "false_positive": 25,
+          "false_positive_rate": 0.25252525252525254,
+          "known_control_seconds": 149.071,
+          "known_reference": 190,
+          "macro_f1": 0.7551719258525542,
+          "on_subtype": {
+            "pike": {
+              "fail": 24,
+              "pass": 7
+            },
+            "sag": {
+              "fail": 45,
+              "pass": 12,
+              "unknown": 3
+            },
+            "straight": {
+              "fail": 25,
+              "pass": 73,
+              "unknown": 1
+            },
+            "unknown": {
+              "fail": 47,
+              "pass": 35,
+              "unknown": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": [
+              0.6281678626578254,
+              0.8262593283582089
+            ],
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 3000
+          },
+          "previous_wrong_passes_corrected": 11,
+          "rejected_known": 4,
+          "subjects": 20,
+          "unknown_reference": 86,
+          "wrong_pass": 19
+        }
+      },
+      "reference_selected_cutoff_ceilings": {
+        "pose": {
+          "distinct_pairs": 5700,
+          "pike": 0.9398985668695735,
+          "reference_selected": {
+            "all_repetitions": 276,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.03296703296703297,
+                "abstentions": 3,
+                "f1": 0.7950310559006211,
+                "people": 16,
+                "precision": 0.9142857142857143,
+                "recall": 0.7032967032967034,
+                "support": 91
+              },
+              "pass": {
+                "abstention_rate": 0.010101010101010102,
+                "abstentions": 1,
+                "f1": 0.8558139534883721,
+                "people": 16,
+                "precision": 0.7931034482758621,
+                "recall": 0.9292929292929293,
+                "support": 99
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 64,
+                "pass": 24,
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 6,
+                "pass": 92,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 23,
+                "pass": 57,
+                "unknown": 6
+              }
+            },
+            "coverage": 0.9789473684210527,
+            "false_corrections_per_minute_of_rated_control_intervals": 2.4149566314038275,
+            "false_positive": 6,
+            "false_positive_rate": 0.06060606060606061,
+            "known_control_seconds": 149.071,
+            "known_reference": 190,
+            "macro_f1": 0.8254225046944965,
+            "rejected_known": 4,
+            "subjects": 20,
+            "unknown_reference": 86,
+            "wrong_pass": 24
+          },
+          "sag": null
+        },
+        "student": {
+          "distinct_pairs": 5520,
+          "pike": 0.9608506743305658,
+          "reference_selected": {
+            "all_repetitions": 276,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.03296703296703297,
+                "abstentions": 3,
+                "f1": 0.7875,
+                "people": 16,
+                "precision": 0.9130434782608695,
+                "recall": 0.6923076923076923,
+                "support": 91
+              },
+              "pass": {
+                "abstention_rate": 0.010101010101010102,
+                "abstentions": 1,
+                "f1": 0.8518518518518519,
+                "people": 16,
+                "precision": 0.7863247863247863,
+                "recall": 0.9292929292929293,
+                "support": 99
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 63,
+                "pass": 25,
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 6,
+                "pass": 92,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 23,
+                "pass": 57,
+                "unknown": 6
+              }
+            },
+            "coverage": 0.9789473684210527,
+            "false_corrections_per_minute_of_rated_control_intervals": 2.4149566314038275,
+            "false_positive": 6,
+            "false_positive_rate": 0.06060606060606061,
+            "known_control_seconds": 149.071,
+            "known_reference": 190,
+            "macro_f1": 0.8196759259259259,
+            "rejected_known": 4,
+            "subjects": 20,
+            "unknown_reference": 86,
+            "wrong_pass": 25
+          },
+          "sag": null
+        },
+        "teacher": {
+          "distinct_pairs": 574,
+          "pike": 0.9923086278123194,
+          "reference_selected": {
+            "all_repetitions": 276,
+            "classes": {
+              "fail": {
+                "abstention_rate": 0.03296703296703297,
+                "abstentions": 3,
+                "f1": 0.7692307692307693,
+                "people": 16,
+                "precision": 0.9230769230769231,
+                "recall": 0.6593406593406593,
+                "support": 91
+              },
+              "pass": {
+                "abstention_rate": 0.010101010101010102,
+                "abstentions": 1,
+                "f1": 0.8454545454545455,
+                "people": 16,
+                "precision": 0.768595041322314,
+                "recall": 0.9393939393939394,
+                "support": 99
+              }
+            },
+            "confusion": {
+              "fail": {
+                "fail": 60,
+                "pass": 28,
+                "unknown": 3
+              },
+              "pass": {
+                "fail": 5,
+                "pass": 93,
+                "unknown": 1
+              },
+              "unknown": {
+                "fail": 23,
+                "pass": 57,
+                "unknown": 6
+              }
+            },
+            "coverage": 0.9789473684210527,
+            "false_corrections_per_minute_of_rated_control_intervals": 2.01246385950319,
+            "false_positive": 5,
+            "false_positive_rate": 0.050505050505050504,
+            "known_control_seconds": 149.071,
+            "known_reference": 190,
+            "macro_f1": 0.8073426573426574,
+            "rejected_known": 4,
+            "subjects": 20,
+            "unknown_reference": 86,
+            "wrong_pass": 28
+          },
+          "sag": null
+        }
+      },
+      "scope": "The held-person student observes only pose. The teacher also requires silhouette edges from the original video. Each pair of retrospective cutoffs uses the known labels to bound that specific supplemental decision.",
+      "source": "floor_contours.jsonl.gz, floor_contour_transfer.json and held_cue_limits.json"
+    },
     "floor_trunk_equal_shoulder_height": {
       "earlier_four_panels": {
         "dynamic/logistic": {
@@ -8895,6 +9246,150 @@
       },
       "scope": "Four squats selected by the side depth device. The author clock pairs both devices. All four lack an agreed reference. Keep the single-device scores separate.",
       "source": "fms_four_rgb.json"
+    },
+    "squat_symmetry_frame_states": {
+      "optical_frame_support": {
+        "Capital": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": 0,
+          "errors": 4,
+          "marked": 75,
+          "normal_wins": 75,
+          "observable": 75,
+          "observed_for_100ms": 4,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": 4
+        },
+        "REHAB24": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": 0,
+          "errors": 7,
+          "marked": 80,
+          "normal_wins": 80,
+          "observable": 80,
+          "observed_for_100ms": 7,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": 7
+        }
+      },
+      "scope": "Held-person Fourier classifier at the registered 0.60 confidence. All signed optical windows retain their native time and anatomical side.",
+      "scores": {
+        "Capital": {
+          "all_repetitions": 38,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.5,
+              "abstentions": 2,
+              "f1": 0.0,
+              "people": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4
+            },
+            "pass": {
+              "abstention_rate": 0.3333333333333333,
+              "abstentions": 9,
+              "f1": 0.43243243243243246,
+              "people": 4,
+              "precision": 0.8,
+              "recall": 0.2962962962962963,
+              "support": 27
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 2,
+              "unknown": 2
+            },
+            "pass": {
+              "fail": 10,
+              "pass": 8,
+              "unknown": 9
+            },
+            "unknown": {
+              "fail": 2,
+              "pass": 2,
+              "unknown": 3
+            }
+          },
+          "coverage": 0.6451612903225806,
+          "errors_with_emitted_same_side_run": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 10.982306284319707,
+          "false_positive": 10,
+          "false_positive_rate": 0.37037037037037035,
+          "known_control_seconds": 54.63333333333333,
+          "known_reference": 31,
+          "macro_f1": 0.21621621621621623,
+          "native_reference_active_camera_frames": 75,
+          "opposite_side_frames": 0,
+          "rejected_known": 11,
+          "same_side_frames": 0,
+          "subjects": 4,
+          "sustained_same_side": 0,
+          "unknown_reference": 7,
+          "wrong_pass": 2
+        },
+        "REHAB24": {
+          "all_repetitions": 31,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 7
+            },
+            "pass": {
+              "abstention_rate": 0.5833333333333334,
+              "abstentions": 7,
+              "f1": 0.19047619047619047,
+              "people": 2,
+              "precision": 0.2222222222222222,
+              "recall": 0.16666666666666666,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {
+              "pass": 7
+            },
+            "pass": {
+              "fail": 3,
+              "pass": 2,
+              "unknown": 7
+            },
+            "unknown": {
+              "fail": 10,
+              "pass": 2
+            }
+          },
+          "coverage": 0.631578947368421,
+          "errors_with_emitted_same_side_run": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 5.162523900573614,
+          "false_positive": 3,
+          "false_positive_rate": 0.25,
+          "known_control_seconds": 34.86666666666667,
+          "known_reference": 19,
+          "macro_f1": 0.09523809523809523,
+          "native_reference_active_camera_frames": 80,
+          "opposite_side_frames": 0,
+          "rejected_known": 7,
+          "same_side_frames": 0,
+          "subjects": 3,
+          "sustained_same_side": 0,
+          "unknown_reference": 12,
+          "wrong_pass": 7
+        }
+      },
+      "source": "signed_knee_states.json and held_cue_limits.json"
     },
     "squat_symmetry_knee_free_endpoint_check": {
       "methods": {

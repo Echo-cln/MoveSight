@@ -1,0 +1,8079 @@
+{
+  "floor": {
+    "ceilings": {
+      "pose": {
+        "distinct_pairs": 5700,
+        "pike": 0.9398985668695735,
+        "reference_selected": {
+          "all_repetitions": 276,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.03296703296703297,
+              "abstentions": 3,
+              "f1": 0.7950310559006211,
+              "people": 16,
+              "precision": 0.9142857142857143,
+              "recall": 0.7032967032967034,
+              "support": 91
+            },
+            "pass": {
+              "abstention_rate": 0.010101010101010102,
+              "abstentions": 1,
+              "f1": 0.8558139534883721,
+              "people": 16,
+              "precision": 0.7931034482758621,
+              "recall": 0.9292929292929293,
+              "support": 99
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 64,
+              "pass": 24,
+              "unknown": 3
+            },
+            "pass": {
+              "fail": 6,
+              "pass": 92,
+              "unknown": 1
+            },
+            "unknown": {
+              "fail": 23,
+              "pass": 57,
+              "unknown": 6
+            }
+          },
+          "coverage": 0.9789473684210527,
+          "false_corrections_per_minute_of_rated_control_intervals": 2.4149566314038275,
+          "false_positive": 6,
+          "false_positive_rate": 0.06060606060606061,
+          "known_control_seconds": 149.071,
+          "known_reference": 190,
+          "macro_f1": 0.8254225046944965,
+          "rejected_known": 4,
+          "subjects": 20,
+          "unknown_reference": 86,
+          "wrong_pass": 24
+        },
+        "sag": null
+      },
+      "student": {
+        "distinct_pairs": 5520,
+        "pike": 0.9608506743305658,
+        "reference_selected": {
+          "all_repetitions": 276,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.03296703296703297,
+              "abstentions": 3,
+              "f1": 0.7875,
+              "people": 16,
+              "precision": 0.9130434782608695,
+              "recall": 0.6923076923076923,
+              "support": 91
+            },
+            "pass": {
+              "abstention_rate": 0.010101010101010102,
+              "abstentions": 1,
+              "f1": 0.8518518518518519,
+              "people": 16,
+              "precision": 0.7863247863247863,
+              "recall": 0.9292929292929293,
+              "support": 99
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 63,
+              "pass": 25,
+              "unknown": 3
+            },
+            "pass": {
+              "fail": 6,
+              "pass": 92,
+              "unknown": 1
+            },
+            "unknown": {
+              "fail": 23,
+              "pass": 57,
+              "unknown": 6
+            }
+          },
+          "coverage": 0.9789473684210527,
+          "false_corrections_per_minute_of_rated_control_intervals": 2.4149566314038275,
+          "false_positive": 6,
+          "false_positive_rate": 0.06060606060606061,
+          "known_control_seconds": 149.071,
+          "known_reference": 190,
+          "macro_f1": 0.8196759259259259,
+          "rejected_known": 4,
+          "subjects": 20,
+          "unknown_reference": 86,
+          "wrong_pass": 25
+        },
+        "sag": null
+      },
+      "teacher": {
+        "distinct_pairs": 574,
+        "pike": 0.9923086278123194,
+        "reference_selected": {
+          "all_repetitions": 276,
+          "classes": {
+            "fail": {
+              "abstention_rate": 0.03296703296703297,
+              "abstentions": 3,
+              "f1": 0.7692307692307693,
+              "people": 16,
+              "precision": 0.9230769230769231,
+              "recall": 0.6593406593406593,
+              "support": 91
+            },
+            "pass": {
+              "abstention_rate": 0.010101010101010102,
+              "abstentions": 1,
+              "f1": 0.8454545454545455,
+              "people": 16,
+              "precision": 0.768595041322314,
+              "recall": 0.9393939393939394,
+              "support": 99
+            }
+          },
+          "confusion": {
+            "fail": {
+              "fail": 60,
+              "pass": 28,
+              "unknown": 3
+            },
+            "pass": {
+              "fail": 5,
+              "pass": 93,
+              "unknown": 1
+            },
+            "unknown": {
+              "fail": 23,
+              "pass": 57,
+              "unknown": 6
+            }
+          },
+          "coverage": 0.9789473684210527,
+          "false_corrections_per_minute_of_rated_control_intervals": 2.01246385950319,
+          "false_positive": 5,
+          "false_positive_rate": 0.050505050505050504,
+          "known_control_seconds": 149.071,
+          "known_reference": 190,
+          "macro_f1": 0.8073426573426574,
+          "rejected_known": 4,
+          "subjects": 20,
+          "unknown_reference": 86,
+          "wrong_pass": 28
+        },
+        "sag": null
+      }
+    },
+    "rows": [
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.4,
+        "frames": [
+          57,
+          77
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": 0.8731478711490572,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8408920489054709,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.266,
+        "frames": [
+          79,
+          97
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5830029753611734
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5344957796099584
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5172455750654165
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 1.533,
+        "frames": [
+          13,
+          35
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": 0.7622650210104717,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.77413633320873,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5499674465409443
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 1.6,
+        "frames": [
+          43,
+          66
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.266,
+        "frames": [
+          358,
+          376
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5474555941896804
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5060454034317273
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.539222556735091
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.066,
+        "frames": [
+          223,
+          238
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.6372098022460417
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5775601650561204
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.6833498547297372
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 1.867,
+        "frames": [
+          138,
+          166
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 1.734,
+        "frames": [
+          314,
+          340
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5660948981496857
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7672567799491583
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 1.734,
+        "frames": [
+          74,
+          100
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": 0.6690467859963137,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.678026250830875,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 1.733,
+        "frames": [
+          211,
+          237
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.6841735965434603
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.57526410725456
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7320815149359985
+        }
+      },
+      {
+        "clip": "401ae46a",
+        "duration_seconds": 2.134,
+        "frames": [
+          239,
+          271
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.7773865898416196
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7386862706703203
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9248365323114364
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.2,
+        "frames": [
+          115,
+          133
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5295372167607988
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.6089217376507395
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.2,
+        "frames": [
+          133,
+          151
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5484815585743714
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5907698515066464
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.2,
+        "frames": [
+          151,
+          169
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7187713673873445
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 0.933,
+        "frames": [
+          169,
+          183
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5505807130366593
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7224266708559574
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.2,
+        "frames": [
+          273,
+          291
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.5010815828264037
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5777096769204719
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.2,
+        "frames": [
+          291,
+          309
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.6659376445745231
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5976680527856761
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7718213155293012
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.067,
+        "frames": [
+          309,
+          325
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.8018412785115588
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.736084848278701
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7730953297332985
+        }
+      },
+      {
+        "clip": "720e33ad",
+        "duration_seconds": 1.2,
+        "frames": [
+          325,
+          343
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/1",
+        "pose": {
+          "pike": null,
+          "sag": 0.6831975001630861
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6392467472401278
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.7452238656918885
+        }
+      },
+      {
+        "clip": "06612c4b",
+        "duration_seconds": 2.267,
+        "frames": [
+          17,
+          50
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9876826458374709
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9916597110754588
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "06612c4b",
+        "duration_seconds": 2.0,
+        "frames": [
+          54,
+          83
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.990928231131103
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9946579787636586
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.666,
+        "frames": [
+          1,
+          25
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8055266448924779
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8501327054857513
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.8578645165932545
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.466,
+        "frames": [
+          28,
+          49
+        ],
+        "held_18": "fail",
+        "label": "straight",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8539569097624367
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8850712994359919
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.333,
+        "frames": [
+          18,
+          52
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8074086184806533
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8708348435044789
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.133,
+        "frames": [
+          60,
+          91
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9245682351860717
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9625913224518379
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "06612c4b",
+        "duration_seconds": 2.8,
+        "frames": [
+          260,
+          301
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9800480088996331
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9870448911757211
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.934,
+        "frames": [
+          398,
+          441
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8308511556377007
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8995824701238969
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.6805683055441354
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 2.134,
+        "frames": [
+          434,
+          465
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9290441674235542
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9532627753351396
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 1.867,
+        "frames": [
+          216,
+          243
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8417356548597096
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9013073254443802
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5969493685406279
+        }
+      },
+      {
+        "clip": "06612c4b",
+        "duration_seconds": 2.267,
+        "frames": [
+          156,
+          189
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9977433836050792
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.998834941892145
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.467,
+        "frames": [
+          225,
+          246
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8919045603204058
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9221853715268328
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9543509708696699
+        }
+      },
+      {
+        "clip": "06612c4b",
+        "duration_seconds": 2.0,
+        "frames": [
+          89,
+          119
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9847718270752084
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9906070124418267
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "06612c4b",
+        "duration_seconds": 1.867,
+        "frames": [
+          228,
+          256
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.9875344464117555
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9908391597988639
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.0,
+        "frames": [
+          99,
+          129
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.7537901417454299
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8366588737019983
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.8385905129238418
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.0,
+        "frames": [
+          135,
+          165
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.7176963080475207
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8155741752830138
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 1.533,
+        "frames": [
+          177,
+          200
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.7997627565399306
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8646061849115845
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.8967566476639753
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.0,
+        "frames": [
+          293,
+          323
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.6858822536238359
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7825795951810456
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.6164393174402344
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 2.267,
+        "frames": [
+          327,
+          361
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8576960573695754
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9150279849361037
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "49b26c46",
+        "duration_seconds": 1.667,
+        "frames": [
+          369,
+          394
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8314941130918407
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8909375613861262
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.466,
+        "frames": [
+          73,
+          95
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8432089302308667
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8631990089092489
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.467,
+        "frames": [
+          95,
+          117
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8592442369097616
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8963103440241078
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.467,
+        "frames": [
+          117,
+          139
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.877449713824176
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9087274191592118
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.333,
+        "frames": [
+          139,
+          159
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8639493159183296
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.897123908037522
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.467,
+        "frames": [
+          159,
+          181
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8893467779934804
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9216293268216221
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.467,
+        "frames": [
+          294,
+          316
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8949889746863864
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9263506923912005
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.6,
+        "frames": [
+          316,
+          340
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.88946422332647
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9251156713890434
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.6,
+        "frames": [
+          340,
+          364
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8992946326747168
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9132210102968094
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.6,
+        "frames": [
+          364,
+          388
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8695871611017421
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9084609569954647
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "f3afceee",
+        "duration_seconds": 1.6,
+        "frames": [
+          388,
+          412
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/10",
+        "pose": {
+          "pike": null,
+          "sag": 0.8917986926107347
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9060768085601569
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "40a87958",
+        "duration_seconds": 1.4,
+        "frames": [
+          14,
+          34
+        ],
+        "held_18": "unknown",
+        "label": "sag",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "40a87958",
+        "duration_seconds": 1.2,
+        "frames": [
+          35,
+          52
+        ],
+        "held_18": "unknown",
+        "label": "sag",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "71a66f52",
+        "duration_seconds": 3.866,
+        "frames": [
+          16,
+          73
+        ],
+        "held_18": "fail",
+        "label": "straight",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": null,
+          "sag": 0.9378036936034809
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9251674094900705
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "71a66f52",
+        "duration_seconds": 2.6,
+        "frames": [
+          77,
+          115
+        ],
+        "held_18": "fail",
+        "label": "straight",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": null,
+          "sag": 0.9528071780048168
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9551511341689813
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9810505375148487
+        }
+      },
+      {
+        "clip": "71a66f52",
+        "duration_seconds": 3.533,
+        "frames": [
+          235,
+          287
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": 0.4956413958946362,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "71a66f52",
+        "duration_seconds": 2.467,
+        "frames": [
+          177,
+          213
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": 0.9412840416701358,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9351058609355888,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "40a87958",
+        "duration_seconds": 1.467,
+        "frames": [
+          110,
+          132
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/11",
+        "pose": {
+          "pike": null,
+          "sag": 0.9488412703389923
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9451745882477213
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9610277715211984
+        }
+      },
+      {
+        "clip": "235bcdc2",
+        "duration_seconds": 1.733,
+        "frames": [
+          1,
+          26
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "235bcdc2",
+        "duration_seconds": 2.334,
+        "frames": [
+          29,
+          63
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": 0.9159167606485376,
+          "sag": 0.4944679343385631
+        },
+        "student": {
+          "pike": 0.8951922545138145,
+          "sag": 0.5331214997168945
+        },
+        "teacher": {
+          "pike": 0.8656275554780113,
+          "sag": 0.7795749565642933
+        }
+      },
+      {
+        "clip": "27e73071",
+        "duration_seconds": 1.4,
+        "frames": [
+          1,
+          21
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": 0.5773985590154297
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6078273229798996
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "27e73071",
+        "duration_seconds": 1.333,
+        "frames": [
+          22,
+          41
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5145090926286933
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "235bcdc2",
+        "duration_seconds": 2.667,
+        "frames": [
+          300,
+          339
+        ],
+        "held_18": "fail",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": 0.9952110710439176,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9934877127858104,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "235bcdc2",
+        "duration_seconds": 2.667,
+        "frames": [
+          153,
+          192
+        ],
+        "held_18": "unknown",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "27e73071",
+        "duration_seconds": 1.333,
+        "frames": [
+          115,
+          135
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": 0.6268425138954951
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6947427655045278
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "27e73071",
+        "duration_seconds": 1.2,
+        "frames": [
+          266,
+          284
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": 0.7217968607284035
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7927504068313952
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "235bcdc2",
+        "duration_seconds": 2.666,
+        "frames": [
+          73,
+          113
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": 0.9982844853307629,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.997262193442917,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9999186382710669,
+          "sag": null
+        }
+      },
+      {
+        "clip": "235bcdc2",
+        "duration_seconds": 2.134,
+        "frames": [
+          236,
+          268
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": 0.953676055680112
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9697009557774954
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5195305987389126
+        }
+      },
+      {
+        "clip": "27e73071",
+        "duration_seconds": 1.333,
+        "frames": [
+          172,
+          192
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": 0.6500602187016236
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7300654616727066
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "27e73071",
+        "duration_seconds": 1.2,
+        "frames": [
+          192,
+          210
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/12",
+        "pose": {
+          "pike": null,
+          "sag": 0.628799947669508
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7091065660824006
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 1.133,
+        "frames": [
+          1,
+          17
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.6864482200886618,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.6065358059956828,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 1.0,
+        "frames": [
+          18,
+          32
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9ead346e",
+        "duration_seconds": 1.4,
+        "frames": [
+          8,
+          28
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.8876990585641109,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8705658036144541,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9ead346e",
+        "duration_seconds": 1.134,
+        "frames": [
+          29,
+          45
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.9035973847438685,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9026021557442561,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 0.866,
+        "frames": [
+          232,
+          244
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 1.067,
+        "frames": [
+          128,
+          143
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.557510319779473,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5467878161898356,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9ead346e",
+        "duration_seconds": 1.333,
+        "frames": [
+          102,
+          122
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9ead346e",
+        "duration_seconds": 1.2,
+        "frames": [
+          246,
+          264
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.7596097715822419,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.7124661939025638,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 1.2,
+        "frames": [
+          48,
+          66
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 1.067,
+        "frames": [
+          66,
+          82
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.7638071146335809,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.7425958129248534,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 0.934,
+        "frames": [
+          188,
+          202
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "3aaf9c1c",
+        "duration_seconds": 0.933,
+        "frames": [
+          202,
+          216
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9ead346e",
+        "duration_seconds": 1.067,
+        "frames": [
+          176,
+          192
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9ead346e",
+        "duration_seconds": 1.067,
+        "frames": [
+          192,
+          208
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": 0.9683000597290009,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9631735328267745,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.934,
+        "frames": [
+          14,
+          28
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.933,
+        "frames": [
+          28,
+          42
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.933,
+        "frames": [
+          42,
+          56
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.553253709212909
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5431766111560167
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.934,
+        "frames": [
+          56,
+          70
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.649227081087153
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6337956413436887
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 1.066,
+        "frames": [
+          70,
+          86
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.6678334697961368
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6641485722010398
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.934,
+        "frames": [
+          86,
+          100
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.6066789687751731
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6188073976474301
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 1.066,
+        "frames": [
+          100,
+          116
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.6418243990492812
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6586078067820551
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.934,
+        "frames": [
+          116,
+          130
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.7390942209374857
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7375588566670038
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 1.066,
+        "frames": [
+          130,
+          146
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.6076150500348678
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6034451944393794
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 1.067,
+        "frames": [
+          146,
+          162
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.6217037443257307
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6166903908669824
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 1.067,
+        "frames": [
+          162,
+          178
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.610371115834753
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6065768210307089
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.933,
+        "frames": [
+          178,
+          192
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.5620733551153462
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5355344341459737
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.933,
+        "frames": [
+          192,
+          206
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.5813447167384515
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6091773903723344
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.934,
+        "frames": [
+          206,
+          220
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.61223282542981
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6257888111919853
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 0.933,
+        "frames": [
+          220,
+          234
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.5390060692642104
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5794792226312078
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a058a82d",
+        "duration_seconds": 1.2,
+        "frames": [
+          234,
+          252
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/14",
+        "pose": {
+          "pike": null,
+          "sag": 0.5917600471071652
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5958640301452818
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.067,
+        "frames": [
+          26,
+          56
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.5170181390064664,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5257053263201132,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.067,
+        "frames": [
+          62,
+          92
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.6531105508715503,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.6683403483598508,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "986dfac8",
+        "duration_seconds": 2.8,
+        "frames": [
+          12,
+          53
+        ],
+        "held_18": "fail",
+        "label": "straight",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.9453536821568902,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9365858648216073,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9807372065870624,
+          "sag": null
+        }
+      },
+      {
+        "clip": "986dfac8",
+        "duration_seconds": 2.333,
+        "frames": [
+          57,
+          91
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.8109934982360613,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.7995921627494614,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "986dfac8",
+        "duration_seconds": 2.533,
+        "frames": [
+          135,
+          172
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.9644678013658359,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9608506743305658,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "986dfac8",
+        "duration_seconds": 2.267,
+        "frames": [
+          98,
+          131
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.8879767448605891,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.867149796734557,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.134,
+        "frames": [
+          164,
+          196
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.133,
+        "frames": [
+          348,
+          380
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": null,
+          "sag": 0.5842666547788194
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6076587360969153
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.0,
+        "frames": [
+          96,
+          126
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.5396091161547109,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5585146978248228,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.0,
+        "frames": [
+          239,
+          269
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": 0.4856313152304361,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.520824632712263,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.267,
+        "frames": [
+          273,
+          307
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": null,
+          "sag": 0.5010670805449978
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5158606350004795
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "1eee1667",
+        "duration_seconds": 2.134,
+        "frames": [
+          419,
+          451
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/15",
+        "pose": {
+          "pike": null,
+          "sag": 0.6773983483037224
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6549626092751379
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.066,
+        "frames": [
+          1,
+          16
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.4537567602361441,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.267,
+        "frames": [
+          18,
+          36
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.44885163974515163
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.4,
+        "frames": [
+          1,
+          21
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": 0.6593680229848485,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5725656194570145,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.5805829229239774,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.267,
+        "frames": [
+          26,
+          44
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.2,
+        "frames": [
+          383,
+          400
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5697994236604503
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 2.0,
+        "frames": [
+          343,
+          372
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5541430751702311
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.467,
+        "frames": [
+          186,
+          207
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.6360051831035356
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.467,
+        "frames": [
+          204,
+          225
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": 0.5144768132343647
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5489200654313964
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5251367477545315
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.2,
+        "frames": [
+          50,
+          68
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.6,
+        "frames": [
+          68,
+          92
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.467,
+        "frames": [
+          92,
+          114
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.733,
+        "frames": [
+          114,
+          140
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5433551091495655
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.334,
+        "frames": [
+          140,
+          160
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5287633920692547
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9521925609053155
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.6,
+        "frames": [
+          270,
+          294
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.333,
+        "frames": [
+          294,
+          314
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.467,
+        "frames": [
+          314,
+          336
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.49957256021498647
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.467,
+        "frames": [
+          336,
+          358
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "954fc414",
+        "duration_seconds": 1.4,
+        "frames": [
+          358,
+          379
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.334,
+        "frames": [
+          56,
+          76
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.466,
+        "frames": [
+          76,
+          98
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.467,
+        "frames": [
+          98,
+          120
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.5356383768041384
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.467,
+        "frames": [
+          120,
+          142
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.787152454776119
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.467,
+        "frames": [
+          252,
+          274
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.6643922464516644
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.466,
+        "frames": [
+          274,
+          296
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ca7fc91b",
+        "duration_seconds": 1.6,
+        "frames": [
+          296,
+          320
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/16",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.4390397582424793
+        }
+      },
+      {
+        "clip": "5b0ab909",
+        "duration_seconds": 1.334,
+        "frames": [
+          8,
+          27
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": 0.7033738103253698,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.744629378284918,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "5b0ab909",
+        "duration_seconds": 1.267,
+        "frames": [
+          29,
+          47
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": 0.630723903326593,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.6992174699687396,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "dae62fcb",
+        "duration_seconds": 1.067,
+        "frames": [
+          0,
+          15
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": 0.8099964900952453,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8239763301747989,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "dae62fcb",
+        "duration_seconds": 1.2,
+        "frames": [
+          17,
+          34
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": 0.5043087226884078,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5103646319635841,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "dae62fcb",
+        "duration_seconds": 1.733,
+        "frames": [
+          190,
+          215
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": null,
+          "sag": 0.6433047359653022
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6249082024473478
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "dae62fcb",
+        "duration_seconds": 1.467,
+        "frames": [
+          93,
+          114
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": 0.5074932444952805,
+          "sag": 0.5904893554039191
+        },
+        "student": {
+          "pike": 0.5390509766492309,
+          "sag": 0.558930076224453
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "5b0ab909",
+        "duration_seconds": 1.334,
+        "frames": [
+          86,
+          106
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/17",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "804fdf56",
+        "duration_seconds": 1.667,
+        "frames": [
+          8,
+          32
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": null,
+          "sag": 0.9177132425194895
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9224689646208111
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9592760132953161
+        }
+      },
+      {
+        "clip": "804fdf56",
+        "duration_seconds": 1.8,
+        "frames": [
+          34,
+          60
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.5559847290270307,
+          "sag": 0.9344500561855129
+        },
+        "student": {
+          "pike": 0.5654879367267553,
+          "sag": 0.9352998455413942
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.870658335914782
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 1.934,
+        "frames": [
+          8,
+          36
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.9994306345578159,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9997569877585459,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 1.667,
+        "frames": [
+          38,
+          62
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.9987703159875807,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9993662573646426,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "804fdf56",
+        "duration_seconds": 1.8,
+        "frames": [
+          172,
+          198
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": null,
+          "sag": 0.9501156668775801
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9542472886957818
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9257982721810445
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 2.0,
+        "frames": [
+          169,
+          198
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.99827387366701,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9989093249932781,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "804fdf56",
+        "duration_seconds": 1.8,
+        "frames": [
+          87,
+          113
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": null,
+          "sag": 0.919328090254876
+        },
+        "student": {
+          "pike": 0.43590022829521946,
+          "sag": 0.92287917266525
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.8854198205034545
+        }
+      },
+      {
+        "clip": "804fdf56",
+        "duration_seconds": 2.0,
+        "frames": [
+          114,
+          143
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": null,
+          "sag": 0.9357580907080709
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9302017910178655
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.957742458137273
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 1.467,
+        "frames": [
+          65,
+          86
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.9993671168551493,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9997070733469867,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 1.8,
+        "frames": [
+          87,
+          113
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.997899861922797,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9985014484164328,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 1.733,
+        "frames": [
+          201,
+          226
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.9976775275426382,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9984613218028088,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d0761757",
+        "duration_seconds": 1.667,
+        "frames": [
+          117,
+          141
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/18",
+        "pose": {
+          "pike": 0.9998097111423067,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9999489802217898,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.6,
+        "frames": [
+          26,
+          64
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.6495524878139624
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7328104692006144
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.266,
+        "frames": [
+          67,
+          100
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.553005045346652
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6775367075124247
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.8099862259696711
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.867,
+        "frames": [
+          6,
+          48
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": 0.5329769258744361,
+          "sag": 0.9934750774891976
+        },
+        "student": {
+          "pike": 0.49320878886860275,
+          "sag": 0.9970152084711542
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.267,
+        "frames": [
+          53,
+          86
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9949729921013019
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.997108521186842
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9999929106604857
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.534,
+        "frames": [
+          428,
+          465
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.708815914976145
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7712636520449581
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.133,
+        "frames": [
+          414,
+          445
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9839874065288365
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9881210137292932
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 1.867,
+        "frames": [
+          249,
+          276
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9703635317102196
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9817644208094074
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.267,
+        "frames": [
+          245,
+          278
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.7938063362109481
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8492722115250874
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.267,
+        "frames": [
+          134,
+          168
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.6816390499238769
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7682461074383274
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9195515071279208
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.267,
+        "frames": [
+          170,
+          204
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.6605230094545141
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7566904069186057
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.4,
+        "frames": [
+          316,
+          352
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.8231643721921464
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8625731628541095
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.4,
+        "frames": [
+          354,
+          390
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.7648063453872316
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8375393088494486
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2b6840fb",
+        "duration_seconds": 2.134,
+        "frames": [
+          392,
+          424
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.810979775349634
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8648954572065513
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.133,
+        "frames": [
+          90,
+          122
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9949010638757096
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9974282148047848
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9999864116552626
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 1.866,
+        "frames": [
+          130,
+          158
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9614537704974654
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9776332566955617
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 1.733,
+        "frames": [
+          160,
+          186
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9530478824948639
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9726774043157125
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.0,
+        "frames": [
+          318,
+          348
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9654910399049843
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9783615736193703
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.0,
+        "frames": [
+          348,
+          378
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9230710517250776
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9384607773328445
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e6293755",
+        "duration_seconds": 2.0,
+        "frames": [
+          378,
+          408
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/2",
+        "pose": {
+          "pike": null,
+          "sag": 0.9853096334510626
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9911661299011483
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "21c5f083",
+        "duration_seconds": 1.0,
+        "frames": [
+          4,
+          18
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.7750473349507057
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7937201996330954
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "21c5f083",
+        "duration_seconds": 0.933,
+        "frames": [
+          19,
+          32
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.7599399862068789
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7786471923663628
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 1.066,
+        "frames": [
+          7,
+          22
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.9477996092632628
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9541313577535201
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9955824509143314
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 0.867,
+        "frames": [
+          23,
+          35
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.9261175410069601
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9302187629484695
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9893311689643743
+        }
+      },
+      {
+        "clip": "21c5f083",
+        "duration_seconds": 0.933,
+        "frames": [
+          175,
+          188
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.8199116586745773
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8553060481225279
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 1.0,
+        "frames": [
+          173,
+          187
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.9126407625504336
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9185966539972518
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9789686192306504
+        }
+      },
+      {
+        "clip": "21c5f083",
+        "duration_seconds": 0.933,
+        "frames": [
+          73,
+          86
+        ],
+        "held_18": "unknown",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.8032925417263518
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.7956345903192332
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "21c5f083",
+        "duration_seconds": 0.933,
+        "frames": [
+          87,
+          100
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.8253094995734127
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8433795295332895
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 1.067,
+        "frames": [
+          75,
+          90
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.9519422302170063
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9527834400480167
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9912473985025699
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 1.0,
+        "frames": [
+          91,
+          105
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.9320531607155589
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9365700216210491
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9896718371502824
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 1.467,
+        "frames": [
+          200,
+          221
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.950684202027477
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9555501146926546
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9830024496313979
+        }
+      },
+      {
+        "clip": "a450c190",
+        "duration_seconds": 1.066,
+        "frames": [
+          133,
+          148
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.9504759386230873
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.952020109696097
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9860733541918631
+        }
+      },
+      {
+        "clip": "21c5f083",
+        "duration_seconds": 0.867,
+        "frames": [
+          137,
+          149
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/21",
+        "pose": {
+          "pike": null,
+          "sag": 0.8639686980552125
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8800284907144741
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.267,
+        "frames": [
+          15,
+          33
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.266,
+        "frames": [
+          34,
+          52
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 1.0,
+        "frames": [
+          2,
+          16
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 1.067,
+        "frames": [
+          17,
+          32
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.267,
+        "frames": [
+          177,
+          195
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": 0.5247279423261707,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5136650890146187,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 1.0,
+        "frames": [
+          173,
+          187
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": 0.5520133633636077
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5723678848218865
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.133,
+        "frames": [
+          70,
+          86
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": 0.6392139302016671,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.6188045559739177,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.333,
+        "frames": [
+          87,
+          106
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": 0.5319110471958126,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5159932426944126,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 0.933,
+        "frames": [
+          76,
+          89
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 1.0,
+        "frames": [
+          90,
+          104
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.133,
+        "frames": [
+          216,
+          232
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0f9ccd56",
+        "duration_seconds": 1.267,
+        "frames": [
+          125,
+          143
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 1.067,
+        "frames": [
+          132,
+          147
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": 0.5168626872996559
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.568800175193865
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "2d141409",
+        "duration_seconds": 0.934,
+        "frames": [
+          230,
+          244
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/22",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d79cdc9a",
+        "duration_seconds": 1.4,
+        "frames": [
+          1,
+          21
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9802240587669664,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9820740027833617,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d79cdc9a",
+        "duration_seconds": 1.467,
+        "frames": [
+          23,
+          44
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9678217586363231,
+          "sag": 0.630244339630683
+        },
+        "student": {
+          "pike": 0.9720262223106979,
+          "sag": 0.5622860368866311
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.667,
+        "frames": [
+          14,
+          38
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.8016628138742616,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.7910462817366879,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.958793801097252,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.467,
+        "frames": [
+          39,
+          60
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.8215859393566721,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8158507122929184,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9751756750781956,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.6,
+        "frames": [
+          180,
+          203
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.8547893533196929,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8399624282280156,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9627157776373366,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.6,
+        "frames": [
+          84,
+          107
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9004604253214821,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8855477556483707,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9791540547598045,
+          "sag": null
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.6,
+        "frames": [
+          108,
+          131
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9267750967389712,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9156147599400053,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9838374758238965,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d79cdc9a",
+        "duration_seconds": 1.8,
+        "frames": [
+          143,
+          169
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9741174852064688,
+          "sag": 0.6731829292385931
+        },
+        "student": {
+          "pike": 0.9761087558241044,
+          "sag": 0.6396998620291747
+        },
+        "teacher": {
+          "pike": 0.9992812178939667,
+          "sag": 0.8369410486674543
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.467,
+        "frames": [
+          135,
+          156
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.7942304094406588,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.782055033055356,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9625290611656422,
+          "sag": null
+        }
+      },
+      {
+        "clip": "d79cdc9a",
+        "duration_seconds": 1.667,
+        "frames": [
+          93,
+          117
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9776271162708214,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9796661593577092,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9988187852329331,
+          "sag": 0.5813353932078663
+        }
+      },
+      {
+        "clip": "e221cf56",
+        "duration_seconds": 1.6,
+        "frames": [
+          232,
+          256
+        ],
+        "held_18": "pass",
+        "label": "pike",
+        "person": "mendeley/23",
+        "pose": {
+          "pike": 0.9398985668695735,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9312957538298323,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9923086278123194,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.067,
+        "frames": [
+          8,
+          23
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.9799294667737196
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.97830217344014
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9992426372825615
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.0,
+        "frames": [
+          24,
+          38
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.9682773288766093
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9690297850159076
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.997269397013198
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.6,
+        "frames": [
+          5,
+          28
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.960459269548081
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9568016657471943
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.334,
+        "frames": [
+          29,
+          48
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.9063373203687259
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9070304811986623
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.666,
+        "frames": [
+          172,
+          196
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": 0.5788092269363668,
+          "sag": 0.7716233586965546
+        },
+        "student": {
+          "pike": 0.6108483205079123,
+          "sag": 0.7985385835067141
+        },
+        "teacher": {
+          "pike": 0.8891588864654122,
+          "sag": 0.9549450102877279
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.666,
+        "frames": [
+          169,
+          193
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.786004554311328
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8467536836526692
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.533,
+        "frames": [
+          76,
+          98
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.8617244156127974
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8385775829032164
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.533,
+        "frames": [
+          99,
+          121
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.9228277828305769
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.93000997640685
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.533,
+        "frames": [
+          70,
+          92
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.8993177672534842
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9027749472607838
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.6,
+        "frames": [
+          93,
+          116
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.8497354016857607
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8594158698053963
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.6,
+        "frames": [
+          275,
+          298
+        ],
+        "held_18": "unknown",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.667,
+        "frames": [
+          141,
+          165
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": 0.4654064304962109,
+          "sag": 0.8055267018566268
+        },
+        "student": {
+          "pike": 0.47263764815966886,
+          "sag": 0.833865082165336
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "c27059c7",
+        "duration_seconds": 1.867,
+        "frames": [
+          222,
+          250
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.9017055690685186
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9250000549934771
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.334,
+        "frames": [
+          125,
+          145
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.8650106464581472
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8945751811742843
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "15aaf44a",
+        "duration_seconds": 1.533,
+        "frames": [
+          145,
+          168
+        ],
+        "held_18": "unknown",
+        "label": "unknown",
+        "person": "mendeley/24",
+        "pose": {
+          "pike": null,
+          "sag": 0.9100291478353327
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9217726753325769
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "853a68fb",
+        "duration_seconds": 2.266,
+        "frames": [
+          31,
+          64
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/4",
+        "pose": {
+          "pike": null,
+          "sag": 0.9722210344443736
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9829483721222434
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "853a68fb",
+        "duration_seconds": 2.2,
+        "frames": [
+          68,
+          100
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/4",
+        "pose": {
+          "pike": null,
+          "sag": 0.9776202272383934
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9863063238656684
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "853a68fb",
+        "duration_seconds": 2.533,
+        "frames": [
+          150,
+          188
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/4",
+        "pose": {
+          "pike": null,
+          "sag": 0.9912604624218485
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9946848592096666
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "853a68fb",
+        "duration_seconds": 2.4,
+        "frames": [
+          242,
+          278
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/4",
+        "pose": {
+          "pike": null,
+          "sag": 0.9517873684122328
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9667843023695105
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9d38a6e2",
+        "duration_seconds": 2.066,
+        "frames": [
+          22,
+          52
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.9320170142249272,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9652720247569543,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9d38a6e2",
+        "duration_seconds": 1.866,
+        "frames": [
+          55,
+          82
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.83312080695141,
+          "sag": 0.6244835032229561
+        },
+        "student": {
+          "pike": 0.9008003599255726,
+          "sag": 0.5366421864578151
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b0cb41b2",
+        "duration_seconds": 1.6,
+        "frames": [
+          4,
+          27
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b0cb41b2",
+        "duration_seconds": 1.467,
+        "frames": [
+          30,
+          51
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.8301594777985848,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8886690269703754,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9d38a6e2",
+        "duration_seconds": 2.467,
+        "frames": [
+          182,
+          218
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.9188444784668617,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9448753368206536,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b0cb41b2",
+        "duration_seconds": 1.8,
+        "frames": [
+          224,
+          250
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b0cb41b2",
+        "duration_seconds": 1.666,
+        "frames": [
+          142,
+          166
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.905444658686643,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9629439330336873,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.6704751135888084,
+          "sag": 0.6693011168113955
+        }
+      },
+      {
+        "clip": "9d38a6e2",
+        "duration_seconds": 1.867,
+        "frames": [
+          119,
+          146
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.8454869462696432,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.8753955024557859,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b0cb41b2",
+        "duration_seconds": 1.333,
+        "frames": [
+          55,
+          75
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b0cb41b2",
+        "duration_seconds": 1.6,
+        "frames": [
+          196,
+          220
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/5",
+        "pose": {
+          "pike": 0.957253985747951,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9888116723885824,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9807080414224757,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0d7d490b",
+        "duration_seconds": 1.333,
+        "frames": [
+          7,
+          26
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0d7d490b",
+        "duration_seconds": 1.133,
+        "frames": [
+          28,
+          44
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9b0fc853",
+        "duration_seconds": 1.933,
+        "frames": [
+          19,
+          47
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": 0.999913189480433,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9999970055845879,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9b0fc853",
+        "duration_seconds": 1.933,
+        "frames": [
+          49,
+          77
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": 0.9998546830537111,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9999691366022523,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9b0fc853",
+        "duration_seconds": 1.8,
+        "frames": [
+          228,
+          254
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": 0.9996744329378613,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9999068505419985,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9b0fc853",
+        "duration_seconds": 2.066,
+        "frames": [
+          136,
+          166
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": 0.9998330332880557,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9999726872620373,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0d7d490b",
+        "duration_seconds": 1.2,
+        "frames": [
+          101,
+          119
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0d7d490b",
+        "duration_seconds": 1.334,
+        "frames": [
+          251,
+          271
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0d7d490b",
+        "duration_seconds": 1.333,
+        "frames": [
+          174,
+          194
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/6",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a4d4c4e3",
+        "duration_seconds": 1.934,
+        "frames": [
+          14,
+          42
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": 0.9645687378176916,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9579966798071206,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.9920991112606704,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a4d4c4e3",
+        "duration_seconds": 1.8,
+        "frames": [
+          44,
+          70
+        ],
+        "held_18": "unknown",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": 0.6468571139669058,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.6154378507124266,
+          "sag": null
+        },
+        "teacher": {
+          "pike": 0.6453413607834526,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.333,
+        "frames": [
+          7,
+          26
+        ],
+        "held_18": "unknown",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.066,
+        "frames": [
+          28,
+          43
+        ],
+        "held_18": "unknown",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a4d4c4e3",
+        "duration_seconds": 1.667,
+        "frames": [
+          188,
+          212
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": 0.5594414601395943,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5439901518493954,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "a4d4c4e3",
+        "duration_seconds": 1.867,
+        "frames": [
+          125,
+          152
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": 0.9237767106498344,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9064736617368262,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.334,
+        "frames": [
+          116,
+          136
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.2,
+        "frames": [
+          280,
+          298
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.2,
+        "frames": [
+          188,
+          206
+        ],
+        "held_18": "pass",
+        "label": "sag",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": 0.5006750177557454
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5068702898056638
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.066,
+        "frames": [
+          208,
+          224
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "ccb1a329",
+        "duration_seconds": 1.2,
+        "frames": [
+          224,
+          242
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/7",
+        "pose": {
+          "pike": null,
+          "sag": null
+        },
+        "student": {
+          "pike": null,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0bbf9421",
+        "duration_seconds": 2.0,
+        "frames": [
+          17,
+          46
+        ],
+        "held_18": "unknown",
+        "label": "unknown",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": 0.9384403250900263,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9240725765202623,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0bbf9421",
+        "duration_seconds": 1.666,
+        "frames": [
+          49,
+          73
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": 0.9173198323797146,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9004897786391634,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "78a7039b",
+        "duration_seconds": 2.133,
+        "frames": [
+          9,
+          40
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": null,
+          "sag": 0.8661632028707477
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8598820656864101
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "78a7039b",
+        "duration_seconds": 1.933,
+        "frames": [
+          42,
+          70
+        ],
+        "held_18": "pass",
+        "label": "straight",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": null,
+          "sag": 0.5568945908547055
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.5375161946800073
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0bbf9421",
+        "duration_seconds": 2.266,
+        "frames": [
+          199,
+          232
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": null,
+          "sag": 0.6262708760768076
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.6386565278932909
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "0bbf9421",
+        "duration_seconds": 1.867,
+        "frames": [
+          108,
+          135
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": 0.8632425744410243,
+          "sag": 0.5265794521824435
+        },
+        "student": {
+          "pike": 0.8439647639675021,
+          "sag": 0.543339859755411
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "78a7039b",
+        "duration_seconds": 1.867,
+        "frames": [
+          104,
+          132
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": null,
+          "sag": 0.8454510659482612
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8150724570266553
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "78a7039b",
+        "duration_seconds": 1.866,
+        "frames": [
+          238,
+          266
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/8",
+        "pose": {
+          "pike": null,
+          "sag": 0.8242254331666046
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8033714267337494
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b833002d",
+        "duration_seconds": 1.333,
+        "frames": [
+          1,
+          20
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": 0.995321219645316,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.9969556155868018,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b833002d",
+        "duration_seconds": 1.533,
+        "frames": [
+          25,
+          47
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": 0.6111491099061849,
+          "sag": null
+        },
+        "student": {
+          "pike": 0.5952155502270097,
+          "sag": null
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9df45723",
+        "duration_seconds": 1.867,
+        "frames": [
+          5,
+          32
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": null,
+          "sag": 0.6615639676063509
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.677204121837145
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9df45723",
+        "duration_seconds": 2.0,
+        "frames": [
+          35,
+          64
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": null,
+          "sag": 0.8463774930039718
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.8514873455713144
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "9df45723",
+        "duration_seconds": 2.933,
+        "frames": [
+          166,
+          209
+        ],
+        "held_18": "pass",
+        "label": "unknown",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": null,
+          "sag": 0.9571604560890411
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9618717328594145
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b833002d",
+        "duration_seconds": 1.734,
+        "frames": [
+          188,
+          213
+        ],
+        "held_18": "fail",
+        "label": "sag",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": null,
+          "sag": 0.9935676264736293
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9957056947917533
+        },
+        "teacher": {
+          "pike": null,
+          "sag": 0.9994502534405205
+        }
+      },
+      {
+        "clip": "9df45723",
+        "duration_seconds": 2.067,
+        "frames": [
+          99,
+          129
+        ],
+        "held_18": "fail",
+        "label": "unknown",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": null,
+          "sag": 0.9668189320261695
+        },
+        "student": {
+          "pike": null,
+          "sag": 0.9697870529314698
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      },
+      {
+        "clip": "b833002d",
+        "duration_seconds": 2.867,
+        "frames": [
+          111,
+          153
+        ],
+        "held_18": "fail",
+        "label": "pike",
+        "person": "mendeley/9",
+        "pose": {
+          "pike": 0.9704873438305532,
+          "sag": 0.755879569720024
+        },
+        "student": {
+          "pike": 0.9761070627174474,
+          "sag": 0.7481732610692508
+        },
+        "teacher": {
+          "pike": null,
+          "sag": null
+        }
+      }
+    ]
+  },
+  "knee_results_sha256": "5140194f000e68472de90380c8d889f880e2417bdbc7f10151c88c0dc6913456",
+  "knees": {
+    "rows": [
+      {
+        "frames": [
+          10,
+          57
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          58,
+          110
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          111,
+          172
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          173,
+          229
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          230,
+          285
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          286,
+          339
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          340,
+          397
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          398,
+          455
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          456,
+          512
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          513,
+          572
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          573,
+          631
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          632,
+          690
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          691,
+          752
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          753,
+          814
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          815,
+          874
+        ],
+        "person": "Capital/02",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          24,
+          80
+        ],
+        "person": "Capital/04",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          81,
+          139
+        ],
+        "person": "Capital/04",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          140,
+          202
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          203,
+          267
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          268,
+          337
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          338,
+          408
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          409,
+          472
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          473,
+          542
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          543,
+          599
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          600,
+          677
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          678,
+          752
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          753,
+          824
+        ],
+        "person": "Capital/04",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          825,
+          890
+        ],
+        "person": "Capital/04",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          50,
+          110
+        ],
+        "person": "Capital/08",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          111,
+          169
+        ],
+        "person": "Capital/08",
+        "reference": "fail",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 20,
+          "normal_wins": 20,
+          "observable": 20,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          170,
+          243
+        ],
+        "person": "Capital/08",
+        "reference": "fail",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 22,
+          "normal_wins": 22,
+          "observable": 22,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          244,
+          341
+        ],
+        "person": "Capital/08",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          4,
+          55
+        ],
+        "person": "Capital/10",
+        "reference": "fail",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 17,
+          "normal_wins": 17,
+          "observable": 17,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          56,
+          122
+        ],
+        "person": "Capital/10",
+        "reference": "fail",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 16,
+          "normal_wins": 16,
+          "observable": 16,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          123,
+          183
+        ],
+        "person": "Capital/10",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          184,
+          244
+        ],
+        "person": "Capital/10",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          245,
+          305
+        ],
+        "person": "Capital/10",
+        "reference": "pass",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          306,
+          355
+        ],
+        "person": "Capital/10",
+        "reference": "unknown",
+        "source": "Capital",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          130,
+          200
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          201,
+          280
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          281,
+          370
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          371,
+          450
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          451,
+          530
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          630,
+          745
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          746,
+          840
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          841,
+          940
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          941,
+          1030
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          1031,
+          1120
+        ],
+        "person": "REHAB24/4",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          95,
+          210
+        ],
+        "person": "REHAB24/8",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          211,
+          360
+        ],
+        "person": "REHAB24/8",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          361,
+          510
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 5,
+          "normal_wins": 5,
+          "observable": 5,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          511,
+          650
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 9,
+          "normal_wins": 9,
+          "observable": 9,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          651,
+          805
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 10,
+          "normal_wins": 10,
+          "observable": 10,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          955,
+          1045
+        ],
+        "person": "REHAB24/8",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          1046,
+          1145
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 9,
+          "normal_wins": 9,
+          "observable": 9,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          1146,
+          1250
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 24,
+          "normal_wins": 24,
+          "observable": 24,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          1251,
+          1360
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 13,
+          "normal_wins": 13,
+          "observable": 13,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          1361,
+          1465
+        ],
+        "person": "REHAB24/8",
+        "reference": "fail",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 10,
+          "normal_wins": 10,
+          "observable": 10,
+          "observed_for_100ms": true,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          30,
+          130
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          131,
+          205
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          206,
+          290
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          291,
+          375
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          376,
+          460
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          461,
+          545
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          770,
+          835
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          836,
+          910
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          911,
+          975
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          976,
+          1045
+        ],
+        "person": "REHAB24/9",
+        "reference": "pass",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      },
+      {
+        "frames": [
+          1046,
+          1110
+        ],
+        "person": "REHAB24/9",
+        "reference": "unknown",
+        "source": "REHAB24",
+        "support": {
+          "correct_at_060": 0,
+          "correct_at_080": 0,
+          "correct_top_for_100ms": false,
+          "marked": 0,
+          "normal_wins": 0,
+          "observable": 0,
+          "observed_for_100ms": false,
+          "opposite_wins": 0,
+          "same_wins": 0,
+          "tied": 0,
+          "whole_rep_eligible": true
+        }
+      }
+    ],
+    "source_reference_errors": {
+      "Capital": {
+        "correct_at_060": 0,
+        "correct_at_080": 0,
+        "correct_top_for_100ms": 0,
+        "errors": 4,
+        "marked": 75,
+        "normal_wins": 75,
+        "observable": 75,
+        "observed_for_100ms": 4,
+        "opposite_wins": 0,
+        "same_wins": 0,
+        "tied": 0,
+        "whole_rep_eligible": 4
+      },
+      "REHAB24": {
+        "correct_at_060": 0,
+        "correct_at_080": 0,
+        "correct_top_for_100ms": 0,
+        "errors": 7,
+        "marked": 80,
+        "normal_wins": 80,
+        "observable": 80,
+        "observed_for_100ms": 7,
+        "opposite_wins": 0,
+        "same_wins": 0,
+        "tied": 0,
+        "whole_rep_eligible": 7
+      }
+    }
+  },
+  "scope": "Retrospective diagnostics on the fixed held-person scores. The per-subtype oracle chooses two cutoffs using the known labels; it is not a tested policy. Optical support is diagnostic only.",
+  "trunk_results_sha256": "5a4ca745452341314a135cde316100cce8cc83dfc50d30e50e249aaccaa3073f"
+}

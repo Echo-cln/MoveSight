@@ -85,13 +85,13 @@ def train_rows(data):
     return output
 
 
-def supported_cue(centers, times, probabilities, classes):
+def supported_cue(centers, times, probabilities, classes, cutoff=0.60):
     """Accept continuous native frame indices within a single high-probability subtype."""
     previous = previous_label = first = None
     for frame, scores in zip(centers, probabilities, strict=True):
         best = int(np.argmax(scores))
         label = str(classes[best])
-        if label not in ("sag", "pike") or scores[best] < 0.60:
+        if label not in ("sag", "pike") or scores[best] < cutoff:
             previous = previous_label = None
             continue
         if (

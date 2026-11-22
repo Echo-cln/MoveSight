@@ -468,6 +468,20 @@ def build(base=BASE):
     }
     equal_height = read(e / "floor_equal_shoulder_height.json")
     equal_height_new = read(e / "floor_uncounted_movies/equal_height.json")
+    contours = read(e / "floor_contour_transfer.json")
+    knee_states = read(e / "signed_knee_states.json")
+    cue_limits = read(e / "held_cue_limits.json")
+    contour_rows = [
+        ({"straight": "pass", "pike": "fail", "sag": "fail", "unknown": "unknown"}[r["label"]],
+         r["held_18"], r["duration_seconds"], r["person"])
+        for r in contours["rows"]
+    ]
+    if summarize(contour_rows)["confusion"] != expanded["trunk_1_8"]["confusion"]:
+        raise ValueError("Silhouette evaluation used different five-panel controls or errors")
+    for source, tab in knee_states["tables"]["source"].items():
+        observed = cue_limits["knees"]["source_reference_errors"][source]
+        if observed["marked"] != tab["person/fourier/0.60"]["native_reference_active_camera_frames"]:
+            raise ValueError("Knee window diagnostic changed the optical frame denominator")
     remaining_scores = {}
     for item, label in (("range", "prior"), ("range", "forearm_held"), ("trunk", "held_18")):
         scored = []
@@ -501,6 +515,19 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "floor_trunk_contour_transfer": {
+                "source": "floor_contours.jsonl.gz, floor_contour_transfer.json and held_cue_limits.json",
+                "scope": "The held-person student observes only pose. The teacher also requires silhouette edges from the original video. Each pair of retrospective cutoffs uses the known labels to bound that specific supplemental decision.",
+                "capture": contours["capture"],
+                "primary_pose_student": contours["panels"]["all"]["student/0.80"],
+                "reference_selected_cutoff_ceilings": cue_limits["floor"]["ceilings"],
+            },
+            "squat_symmetry_frame_states": {
+                "source": "signed_knee_states.json and held_cue_limits.json",
+                "scope": "Held-person Fourier classifier at the registered 0.60 confidence. All signed optical windows retain their native time and anatomical side.",
+                "scores": {source: tab["person/fourier/0.60"] for source, tab in knee_states["tables"]["source"].items()},
+                "optical_frame_support": cue_limits["knees"]["source_reference_errors"],
+            },
             "squat_symmetry_linked_legs": {
                 "source": "capital_phone_pair_linked_legs.json",
                 "scope": "Same 38 two-phone Capital episodes. Cameras, per-leg bone lengths and optional stationary ankle positions fit only the opposite half. All six test points must be observed in both cameras. Reference timing is only used for comparison after prediction.",

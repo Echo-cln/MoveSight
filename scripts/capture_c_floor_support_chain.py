@@ -13,9 +13,11 @@ MEMBERS = EVIDENCE / "floor_evidence_frame_transfer.json"
 EXTRA = (25, 26, 31, 32)
 
 
-def catalog():
+def catalog(segments=None):
+    if segments is None:
+        segments = inputs()
     movies = {}
-    for _, key, clip, segment, _ in inputs():
+    for _, key, clip, segment, _ in segments:
         entry = movies.setdefault(key, (clip, {}))
         if any(entry[0][k] != clip[k] for k in ("source_sha256", "roi", "head_side")):
             raise ValueError("Clip identity, crop or direction changed")
@@ -25,7 +27,9 @@ def catalog():
     return movies
 
 
-def capture(model_path, out, workers):
+def capture_archived(
+    model_path, out, workers, movies, header, measure, fields, *, masks=False
+):
     import mediapipe as mp
     import numpy as np
 
@@ -33,7 +37,7 @@ def capture(model_path, out, workers):
         raise ValueError("Expected a new output path and at least one worker")
     if floor.sha256(model_path) != floor.MODEL_SHA:
         raise ValueError("MediaPipe Lite model differs from original extraction")
-    movies, sources = catalog(), floor.inventory()
+    sources = floor.inventory()
 
     def capture_movie(key):
         clip, expected = movies[key]
@@ -46,6 +50,7 @@ def capture(model_path, out, workers):
             base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path)),
             running_mode=mp.tasks.vision.RunningMode.VIDEO,
             num_poses=1,
+            output_segmentation_masks=masks,
         )
         with mp.tasks.vision.PoseLandmarker.create_from_options(options) as tracker:
             for i, t, image in floor.decoded_frames(path, 0, max(expected)):
@@ -70,7 +75,7 @@ def capture(model_path, out, workers):
                             round(p.presence, 7),
                         ]
                 agrees = {j: current[j] for j in floor.JOINTS if j in current} == old
-                new = [current[j] for j in EXTRA] if agrees and current else []
+                new = measure(det, current, clip, expected[i], agrees)
                 result.append([key, i, t, agrees, new])
         if [r[1] for r in result] != sorted(expected):
             raise ValueError("Missing source frame in " + key)
@@ -78,12 +83,10 @@ def capture(model_path, out, workers):
         return result
 
     header = {
-        "kind": "floor_support_chain",
-        "plan_sha256": floor.sha256(PLAN),
-        "reviewed_rows_sha256": floor.sha256(MEMBERS),
+        **header,
         "model_sha256": floor.MODEL_SHA,
         "mediapipe": mp.__version__,
-        "joints": list(EXTRA),
+        **fields,
         "movies": {
             k: {
                 "sha256": v[0]["source_sha256"],
@@ -109,6 +112,20 @@ def capture(model_path, out, workers):
         for values in pool.map(capture_movie, sorted(movies)):
             for rec in values:
                 save(rec)
+
+
+def capture(model_path, out, workers):
+    def extra(det, current, clip, frame, agrees):
+        return [current[j] for j in EXTRA] if agrees and current else []
+
+    header = {
+        "kind": "floor_support_chain",
+        "plan_sha256": floor.sha256(PLAN),
+        "reviewed_rows_sha256": floor.sha256(MEMBERS),
+    }
+    capture_archived(
+        model_path, out, workers, catalog(), header, extra, {"joints": list(EXTRA)}
+    )
 
 
 def read_tracks(path):
