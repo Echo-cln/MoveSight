@@ -1,0 +1,2740 @@
+{
+  "camera_training_people": [
+    "Capital/02",
+    "Capital/04",
+    "Capital/08",
+    "Capital/10",
+    "REHAB24/4",
+    "REHAB24/8",
+    "REHAB24/9"
+  ],
+  "clocks": {
+    "15": {
+      "qa": {
+        "accepted": true,
+        "alternative": 0.90723,
+        "camera_complete_cycles": 15,
+        "camera_valleys": [
+          41,
+          98,
+          144,
+          203,
+          258,
+          309,
+          361,
+          418,
+          475,
+          532,
+          594,
+          652,
+          708,
+          767,
+          824,
+          881
+        ],
+        "correlation": 0.99345,
+        "lag_frames": -3,
+        "lag_ms": -100,
+        "margin": 0.08621,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          38,
+          95,
+          141,
+          200,
+          254,
+          306,
+          358,
+          415,
+          472,
+          529,
+          590,
+          649,
+          705,
+          764,
+          820,
+          878
+        ],
+        "rejected": [],
+        "timed_matches": 15
+      },
+      "unmatched_optical_cycles": [
+        15
+      ]
+    },
+    "16": {
+      "qa": {
+        "accepted": true,
+        "alternative": 0.8853,
+        "camera_complete_cycles": 15,
+        "camera_valleys": [
+          42,
+          115,
+          173,
+          229,
+          285,
+          344,
+          403,
+          461,
+          519,
+          580,
+          642,
+          696,
+          753,
+          809,
+          869
+        ],
+        "correlation": 0.99463,
+        "lag_frames": 16,
+        "lag_ms": 533,
+        "margin": 0.10933,
+        "one_to_one": true,
+        "optical_valleys_on_30hz": [
+          11,
+          57,
+          131,
+          188,
+          244,
+          302,
+          360,
+          418,
+          477,
+          534,
+          595,
+          657,
+          712,
+          768,
+          825,
+          884
+        ],
+        "rejected": [
+          [
+            839,
+            869,
+            892,
+            "outside paired observation"
+          ]
+        ],
+        "timed_matches": 14
+      },
+      "unmatched_optical_cycles": []
+    }
+  },
+  "front_manifest_sha256": "4b89dbbdbeb434373dfcc58ad5061385870ac980a25cf10ba2290f0532698ee9",
+  "plan_sha256": "59f3b2af0f7a4169a20f7e357979edc323d2fd509c2b723a0b1692d1750a2822",
+  "rows": [
+    {
+      "frames": [
+        8,
+        69
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 62,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 62,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 62,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 62,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 0,
+      "optical_frames": [
+        20,
+        267
+      ],
+      "optical_turn": 152,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        70,
+        119
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 50,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                2333,
+                2433,
+                2567
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 50,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 50,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                2333,
+                2433,
+                2533
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 50,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 1,
+      "optical_frames": [
+        268,
+        467
+      ],
+      "optical_turn": 380,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        120,
+        173
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                5600,
+                5700,
+                5767
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 2,
+      "optical_frames": [
+        468,
+        683
+      ],
+      "optical_turn": 564,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        174,
+        228
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 55,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 55,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 55,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                7500,
+                7600,
+                7600
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 55,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 3,
+      "optical_frames": [
+        684,
+        903
+      ],
+      "optical_turn": 800,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        229,
+        282
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                7633,
+                7733,
+                7867
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                7633,
+                7733,
+                7833
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 4,
+      "optical_frames": [
+        904,
+        1119
+      ],
+      "optical_turn": 1016,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        283,
+        334
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "pass",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 52,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 52,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 52,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 52,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 5,
+      "optical_frames": [
+        1120,
+        1327
+      ],
+      "optical_turn": 1224,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        335,
+        388
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 6,
+      "optical_frames": [
+        1328,
+        1543
+      ],
+      "optical_turn": 1432,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        389,
+        446
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                13067,
+                13167,
+                13167
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 7,
+      "optical_frames": [
+        1544,
+        1775
+      ],
+      "optical_turn": 1660,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        447,
+        502
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 8,
+      "optical_frames": [
+        1776,
+        1999
+      ],
+      "optical_turn": 1888,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        503,
+        560
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                16800,
+                16900,
+                17033
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                16867,
+                16967,
+                16967
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                16800,
+                16900,
+                17000
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                16833,
+                16933,
+                16967
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 9,
+      "optical_frames": [
+        2000,
+        2231
+      ],
+      "optical_turn": 2116,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        561,
+        623
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 63,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                18700,
+                18800,
+                18933
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 63,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 63,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                18700,
+                18800,
+                18967
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 63,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 10,
+      "optical_frames": [
+        2232,
+        2483
+      ],
+      "optical_turn": 2360,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        624,
+        680
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                20900,
+                21000,
+                21033
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                20800,
+                20900,
+                21033
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 11,
+      "optical_frames": [
+        2484,
+        2711
+      ],
+      "optical_turn": 2596,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        681,
+        736
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                22700,
+                22800,
+                22867
+              ]
+            },
+            {
+              "more_flexed": "right",
+              "ms": [
+                24333,
+                24433,
+                24533
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 12,
+      "optical_frames": [
+        2712,
+        2935
+      ],
+      "optical_turn": 2820,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        737,
+        793
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                24567,
+                24667,
+                24833
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                24667,
+                24767,
+                24800
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                24567,
+                24667,
+                24800
+              ]
+            },
+            {
+              "more_flexed": "right",
+              "ms": [
+                26267,
+                26367,
+                26433
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 13,
+      "optical_frames": [
+        2936,
+        3163
+      ],
+      "optical_turn": 3056,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        794,
+        852
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                26500,
+                26600,
+                26733
+              ]
+            },
+            {
+              "more_flexed": "right",
+              "ms": [
+                28200,
+                28300,
+                28400
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                26633,
+                26733,
+                26733
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                26467,
+                26567,
+                26733
+              ]
+            },
+            {
+              "more_flexed": "right",
+              "ms": [
+                28200,
+                28300,
+                28400
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "right",
+              "ms": [
+                28233,
+                28333,
+                28400
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 14,
+      "optical_frames": [
+        3164,
+        3399
+      ],
+      "optical_turn": 3280,
+      "person": "Capital/15",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        19,
+        77
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                633,
+                733,
+                833
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                2433,
+                2533,
+                2567
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                633,
+                733,
+                833
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                633,
+                733,
+                800
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                2100,
+                2200,
+                2200
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                2433,
+                2533,
+                2567
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                633,
+                733,
+                767
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 0,
+      "optical_frames": [
+        140,
+        375
+      ],
+      "optical_turn": 228,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        78,
+        142
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 65,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 65,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 65,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 65,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 1,
+      "optical_frames": [
+        376,
+        635
+      ],
+      "optical_turn": 524,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        143,
+        200
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4767,
+                4867,
+                5100
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                6433,
+                6533,
+                6667
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4900,
+                5000,
+                5033
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                6433,
+                6533,
+                6667
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                4767,
+                4867,
+                5033
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                6433,
+                6533,
+                6667
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                6500,
+                6600,
+                6667
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 2,
+      "optical_frames": [
+        636,
+        867
+      ],
+      "optical_turn": 752,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        201,
+        256
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                6700,
+                6800,
+                6967
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                8300,
+                8400,
+                8533
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                6700,
+                6800,
+                6967
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                8333,
+                8433,
+                8467
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                6700,
+                6800,
+                6933
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                8300,
+                8400,
+                8533
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 56,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                6700,
+                6800,
+                6800
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                8333,
+                8433,
+                8533
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 3,
+      "optical_frames": [
+        868,
+        1091
+      ],
+      "optical_turn": 976,
+      "person": "Capital/16",
+      "reference": "unknown",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        257,
+        314
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                10233,
+                10333,
+                10367
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                10267,
+                10367,
+                10467
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 4,
+      "optical_frames": [
+        1092,
+        1323
+      ],
+      "optical_turn": 1208,
+      "person": "Capital/16",
+      "reference": "unknown",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        315,
+        372
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                10500,
+                10600,
+                10800
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                12167,
+                12267,
+                12400
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                10567,
+                10667,
+                10767
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                10500,
+                10600,
+                10767
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                12167,
+                12267,
+                12400
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                10500,
+                10600,
+                10600
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                12167,
+                12267,
+                12400
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 5,
+      "optical_frames": [
+        1324,
+        1555
+      ],
+      "optical_turn": 1440,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        373,
+        431
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                12500,
+                12600,
+                12667
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                14167,
+                14267,
+                14367
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                14167,
+                14267,
+                14367
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                12433,
+                12533,
+                12600
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                14167,
+                14267,
+                14367
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                14200,
+                14300,
+                14367
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 6,
+      "optical_frames": [
+        1556,
+        1791
+      ],
+      "optical_turn": 1672,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        432,
+        488
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                14400,
+                14500,
+                14633
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                14400,
+                14500,
+                14600
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                16133,
+                16233,
+                16267
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 7,
+      "optical_frames": [
+        1792,
+        2019
+      ],
+      "optical_turn": 1908,
+      "person": "Capital/16",
+      "reference": "unknown",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        489,
+        549
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                16300,
+                16400,
+                16567
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                17967,
+                18067,
+                18300
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                16333,
+                16433,
+                16433
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                18000,
+                18100,
+                18300
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                16300,
+                16400,
+                16533
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                17967,
+                18067,
+                18300
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                16300,
+                16400,
+                16500
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                18033,
+                18133,
+                18267
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 8,
+      "optical_frames": [
+        2020,
+        2263
+      ],
+      "optical_turn": 2136,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        550,
+        610
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                18333,
+                18433,
+                18667
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                18333,
+                18433,
+                18633
+              ]
+            }
+          ]
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                18333,
+                18433,
+                18633
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                20000,
+                20100,
+                20333
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 61,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                18333,
+                18433,
+                18600
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 9,
+      "optical_frames": [
+        2264,
+        2507
+      ],
+      "optical_turn": 2380,
+      "person": "Capital/16",
+      "reference": "unknown",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        611,
+        668
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                22067,
+                22167,
+                22267
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 58,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 10,
+      "optical_frames": [
+        2508,
+        2739
+      ],
+      "optical_turn": 2628,
+      "person": "Capital/16",
+      "reference": "unknown",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        669,
+        722
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 54,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 11,
+      "optical_frames": [
+        2740,
+        2955
+      ],
+      "optical_turn": 2848,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        723,
+        779
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                25767,
+                25867,
+                25933
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                25733,
+                25833,
+                25967
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 57,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                25833,
+                25933,
+                25933
+              ]
+            }
+          ]
+        }
+      },
+      "optical_cycle": 12,
+      "optical_frames": [
+        2956,
+        3183
+      ],
+      "optical_turn": 3072,
+      "person": "Capital/16",
+      "reference": "unknown",
+      "signed_reference": []
+    },
+    {
+      "frames": [
+        780,
+        838
+      ],
+      "methods": {
+        "camera/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                27633,
+                27733,
+                27733
+              ]
+            }
+          ]
+        },
+        "camera/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        },
+        "clean/0.60": {
+          "decision": "fail",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": [
+            {
+              "more_flexed": "left",
+              "ms": [
+                26200,
+                26300,
+                26300
+              ]
+            },
+            {
+              "more_flexed": "left",
+              "ms": [
+                27633,
+                27733,
+                27767
+              ]
+            }
+          ]
+        },
+        "clean/0.80": {
+          "decision": "unknown",
+          "max_gap_ms": 34.0,
+          "native_reference_active_camera_frames": 0,
+          "observed": 59,
+          "opposite_side_frames": 0,
+          "same_side_frames": 0,
+          "sustained_same_side": false,
+          "windows_ms": []
+        }
+      },
+      "optical_cycle": 13,
+      "optical_frames": [
+        3184,
+        3419
+      ],
+      "optical_turn": 3300,
+      "person": "Capital/16",
+      "reference": "pass",
+      "signed_reference": []
+    }
+  ],
+  "screen_sha256": "fb9d29ead46a804fdbc3019a4a9fc0b5cc7487c14fa956cfa7f9889384a06bb3",
+  "tables": {
+    "camera/0.60": {
+      "all_repetitions": 29,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.34782608695652173,
+          "abstentions": 8,
+          "f1": 0.08333333333333333,
+          "people": 2,
+          "precision": 1.0,
+          "recall": 0.043478260869565216,
+          "support": 23
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "fail": 14,
+          "pass": 1,
+          "unknown": 8
+        },
+        "unknown": {
+          "fail": 5,
+          "unknown": 1
+        }
+      },
+      "coverage": 0.6521739130434783,
+      "errors_with_emitted_same_side_run": 0,
+      "false_corrections_per_minute_of_rated_control_intervals": 19.45945945945946,
+      "false_positive": 14,
+      "false_positive_rate": 0.6086956521739131,
+      "known_control_seconds": 43.166666666666664,
+      "known_reference": 23,
+      "macro_f1": null,
+      "native_reference_active_camera_frames": 0,
+      "opposite_side_frames": 0,
+      "rejected_known": 8,
+      "same_side_frames": 0,
+      "subjects": 2,
+      "sustained_same_side": 0,
+      "unknown_reference": 6,
+      "wrong_pass": 0
+    },
+    "camera/0.80": {
+      "all_repetitions": 29,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.6521739130434783,
+          "abstentions": 15,
+          "f1": 0.0,
+          "people": 2,
+          "precision": null,
+          "recall": 0.0,
+          "support": 23
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "fail": 8,
+          "unknown": 15
+        },
+        "unknown": {
+          "fail": 2,
+          "unknown": 4
+        }
+      },
+      "coverage": 0.34782608695652173,
+      "errors_with_emitted_same_side_run": 0,
+      "false_corrections_per_minute_of_rated_control_intervals": 11.11969111969112,
+      "false_positive": 8,
+      "false_positive_rate": 0.34782608695652173,
+      "known_control_seconds": 43.166666666666664,
+      "known_reference": 23,
+      "macro_f1": null,
+      "native_reference_active_camera_frames": 0,
+      "opposite_side_frames": 0,
+      "rejected_known": 15,
+      "same_side_frames": 0,
+      "subjects": 2,
+      "sustained_same_side": 0,
+      "unknown_reference": 6,
+      "wrong_pass": 0
+    },
+    "clean/0.60": {
+      "all_repetitions": 29,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.30434782608695654,
+          "abstentions": 7,
+          "f1": 0.0,
+          "people": 2,
+          "precision": null,
+          "recall": 0.0,
+          "support": 23
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "fail": 16,
+          "unknown": 7
+        },
+        "unknown": {
+          "fail": 6
+        }
+      },
+      "coverage": 0.6956521739130435,
+      "errors_with_emitted_same_side_run": 0,
+      "false_corrections_per_minute_of_rated_control_intervals": 22.23938223938224,
+      "false_positive": 16,
+      "false_positive_rate": 0.6956521739130435,
+      "known_control_seconds": 43.166666666666664,
+      "known_reference": 23,
+      "macro_f1": null,
+      "native_reference_active_camera_frames": 0,
+      "opposite_side_frames": 0,
+      "rejected_known": 7,
+      "same_side_frames": 0,
+      "subjects": 2,
+      "sustained_same_side": 0,
+      "unknown_reference": 6,
+      "wrong_pass": 0
+    },
+    "clean/0.80": {
+      "all_repetitions": 29,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.6956521739130435,
+          "abstentions": 16,
+          "f1": 0.0,
+          "people": 2,
+          "precision": null,
+          "recall": 0.0,
+          "support": 23
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "fail": 7,
+          "unknown": 16
+        },
+        "unknown": {
+          "fail": 3,
+          "unknown": 3
+        }
+      },
+      "coverage": 0.30434782608695654,
+      "errors_with_emitted_same_side_run": 0,
+      "false_corrections_per_minute_of_rated_control_intervals": 9.72972972972973,
+      "false_positive": 7,
+      "false_positive_rate": 0.30434782608695654,
+      "known_control_seconds": 43.166666666666664,
+      "known_reference": 23,
+      "macro_f1": null,
+      "native_reference_active_camera_frames": 0,
+      "opposite_side_frames": 0,
+      "rejected_known": 16,
+      "same_side_frames": 0,
+      "subjects": 2,
+      "sustained_same_side": 0,
+      "unknown_reference": 6,
+      "wrong_pass": 0
+    }
+  }
+}

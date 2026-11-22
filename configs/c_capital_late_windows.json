@@ -1,0 +1,11 @@
+{
+  "parent": "c_external_motion_confirmation.json",
+  "reason": "The first 30 seconds of six new optical participants contained no sustained agreed failures. Verify later parts of the same recordings independently of camera predictions. Keep the 30-second controls and all false alerts in the earlier report.",
+  "capital_max_bytes": 135000000,
+  "stages": {
+    "late": {"people":["19","16","20","15","18","21"], "seconds":90, "after":{"19":30,"16":30,"20":30,"15":30,"18":30,"21":30}},
+    "additional": {"people":["05","06","07","08","09","11","12","13","14"], "seconds":60, "after":{"05":6,"06":6,"07":6,"08":12,"09":12,"11":12,"12":12,"13":12,"14":12}}
+  },
+  "selection": "Use one contiguous native 120-Hz recording per participant, all complete optical cycles starting at or after their previously inspected interval. Use the published nominal 30-Hz phone timebase and exactly the earlier trunk-independent gross height synchronization. Select every person with a sustained co-signed Bell/Harrington error in the new windows for a frontal phone prefix. Compute the known-control false positives and rejected cases on these same selected people; the two independently selected 30-second controls remain separately reported. Compare the pre-frozen clean/0.60 with the camera-only baseline and the two 0.80 controls. Do not fit, select cutoffs, or estimate prevalence on these recordings.",
+  "budget": "Optical and phone ranges share the same Capital cache with the first 30-second experiment. Cap cumulative Capital at 135 MB of the 200 MB additional allowance. Reserve the final 15 MB of this cap for phones. Stop before a new person's optical prefix if budget exhausts and name any unscreened people. Debit actual distinct archive blocks including overhead."
+}
