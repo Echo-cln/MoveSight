@@ -1,0 +1,6404 @@
+{
+  "catalog_sha256": "497bb09c76c1a87571e65fa5e2d11da6796cc94024947c0c2361334c87461043",
+  "counts": {
+    "fail": 1,
+    "pass": 67,
+    "unknown": 68
+  },
+  "dataset": "SUMediPose v1.0, 10.7910/DVN/GRRROM, CC BY-NC-SA 4.0",
+  "new_optical_bytes": 30552134,
+  "people": [
+    {
+      "compressed_bytes": 905778,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 170,
+            "peak_abs_gap_deg": 12.353,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 17.95,
+          "frames": [
+            39,
+            146,
+            208
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 8.455,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 8.606,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 12.353,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 144,
+            "peak_abs_gap_deg": 6.368,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.66,
+          "frames": [
+            209,
+            284,
+            352
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 144,
+              "peak_abs_gap_deg": 2.018,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 144,
+              "peak_abs_gap_deg": 2.022,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 144,
+              "peak_abs_gap_deg": 6.368,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 132,
+            "peak_abs_gap_deg": 6.572,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.33,
+          "frames": [
+            353,
+            424,
+            484
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 132,
+              "peak_abs_gap_deg": 2.101,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 132,
+              "peak_abs_gap_deg": 2.095,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 132,
+              "peak_abs_gap_deg": 6.572,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 128,
+            "peak_abs_gap_deg": 9.109,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.14,
+          "frames": [
+            485,
+            552,
+            612
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 128,
+              "peak_abs_gap_deg": 4.881,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 128,
+              "peak_abs_gap_deg": 4.872,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 128,
+              "peak_abs_gap_deg": 9.109,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 9.615,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 15.64,
+          "frames": [
+            613,
+            678,
+            796
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 5.827,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 5.847,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 9.615,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 116,
+            "peak_abs_gap_deg": 94.441,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  874,
+                  880,
+                  910
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 397.23,
+          "frames": [
+            797,
+            892,
+            912
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 116,
+              "peak_abs_gap_deg": 87.1,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    874,
+                    880,
+                    910
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 116,
+              "peak_abs_gap_deg": 87.451,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    874,
+                    880,
+                    910
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 116,
+              "peak_abs_gap_deg": 94.441,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    872,
+                    878,
+                    911
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629830,
+      "frames": 915,
+      "member": "S6A3D1.json",
+      "member_crc32": "8485c0bc",
+      "member_header_offset": 2596453,
+      "person": "S6"
+    },
+    {
+      "compressed_bytes": 1190459,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 228,
+            "peak_abs_gap_deg": 4.796,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.43,
+          "frames": [
+            79,
+            228,
+            306
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 228,
+              "peak_abs_gap_deg": 4.796,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 228,
+              "peak_abs_gap_deg": 4.69,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 228,
+              "peak_abs_gap_deg": 3.747,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 218,
+            "peak_abs_gap_deg": 5.104,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 6.91,
+          "frames": [
+            307,
+            424,
+            524
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 218,
+              "peak_abs_gap_deg": 4.726,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 218,
+              "peak_abs_gap_deg": 4.584,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 218,
+              "peak_abs_gap_deg": 5.104,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 180,
+            "peak_abs_gap_deg": 4.652,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.05,
+          "frames": [
+            525,
+            618,
+            704
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 180,
+              "peak_abs_gap_deg": 4.652,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 180,
+              "peak_abs_gap_deg": 4.289,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 180,
+              "peak_abs_gap_deg": 4.455,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 160,
+            "peak_abs_gap_deg": 4.493,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.21,
+          "frames": [
+            705,
+            792,
+            864
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 160,
+              "peak_abs_gap_deg": 4.493,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 160,
+              "peak_abs_gap_deg": 4.14,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 160,
+              "peak_abs_gap_deg": 4.202,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 204,
+            "peak_abs_gap_deg": 4.413,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.51,
+          "frames": [
+            865,
+            950,
+            1068
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 204,
+              "peak_abs_gap_deg": 4.38,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 204,
+              "peak_abs_gap_deg": 4.217,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 204,
+              "peak_abs_gap_deg": 4.413,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 138,
+            "peak_abs_gap_deg": 105.841,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1142,
+                  1148,
+                  1201
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 549.13,
+          "frames": [
+            1069,
+            1168,
+            1206
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 138,
+              "peak_abs_gap_deg": 98.488,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1142,
+                    1148,
+                    1201
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 138,
+              "peak_abs_gap_deg": 103.145,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1141,
+                    1147,
+                    1202
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 138,
+              "peak_abs_gap_deg": 105.841,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1141,
+                    1147,
+                    1201
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629824,
+      "frames": 1209,
+      "member": "S28A3D1.json",
+      "member_crc32": "980514ba",
+      "member_header_offset": 1306723,
+      "person": "S28"
+    },
+    {
+      "compressed_bytes": 837982,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 140,
+            "peak_abs_gap_deg": 4.562,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 4.98,
+          "frames": [
+            17,
+            90,
+            156
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 140,
+              "peak_abs_gap_deg": 4.313,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 140,
+              "peak_abs_gap_deg": 4.562,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 140,
+              "peak_abs_gap_deg": 4.158,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 3.116,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.43,
+          "frames": [
+            157,
+            236,
+            340
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 3.099,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 3.116,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 2.648,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 198,
+            "peak_abs_gap_deg": 3.14,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.24,
+          "frames": [
+            341,
+            434,
+            538
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 2.119,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 2.114,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 3.14,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 214,
+            "peak_abs_gap_deg": 3.728,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 4.87,
+          "frames": [
+            539,
+            644,
+            752
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 214,
+              "peak_abs_gap_deg": 3.4,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 214,
+              "peak_abs_gap_deg": 3.172,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 214,
+              "peak_abs_gap_deg": 3.728,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 98,
+            "peak_abs_gap_deg": 109.982,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  812,
+                  818,
+                  848
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 428.68,
+          "frames": [
+            753,
+            832,
+            850
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 98,
+              "peak_abs_gap_deg": 104.16,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    812,
+                    818,
+                    848
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 98,
+              "peak_abs_gap_deg": 109.745,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    811,
+                    817,
+                    849
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 98,
+              "peak_abs_gap_deg": 109.982,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    812,
+                    818,
+                    849
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629811,
+      "frames": 854,
+      "member": "S17A3D1.json",
+      "member_crc32": "9cffe246",
+      "member_header_offset": 1832253,
+      "person": "S17"
+    },
+    {
+      "compressed_bytes": 1160656,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 178,
+            "peak_abs_gap_deg": 6.14,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.18,
+          "frames": [
+            25,
+            114,
+            202
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 5.751,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 5.806,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 6.14,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 204,
+            "peak_abs_gap_deg": 6.298,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.79,
+          "frames": [
+            203,
+            310,
+            406
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 204,
+              "peak_abs_gap_deg": 5.737,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 204,
+              "peak_abs_gap_deg": 5.682,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 204,
+              "peak_abs_gap_deg": 6.298,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 198,
+            "peak_abs_gap_deg": 6.619,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 19.93,
+          "frames": [
+            407,
+            512,
+            604
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 5.851,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 5.993,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 6.619,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 198,
+            "peak_abs_gap_deg": 7.261,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 19.88,
+          "frames": [
+            605,
+            714,
+            802
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 6.469,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 6.539,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 198,
+              "peak_abs_gap_deg": 7.261,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 200,
+            "peak_abs_gap_deg": 7.153,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.36,
+          "frames": [
+            803,
+            916,
+            1002
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 6.46,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 6.435,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 7.153,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 164,
+            "peak_abs_gap_deg": 128.804,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1025,
+                  1031,
+                  1156
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 595.5,
+          "frames": [
+            1003,
+            1098,
+            1166
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 118.678,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1025,
+                    1031,
+                    1156
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 118.518,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1025,
+                    1031,
+                    1158
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 128.804,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1025,
+                    1031,
+                    1159
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629810,
+      "frames": 1177,
+      "member": "S16A3D1.json",
+      "member_crc32": "f36ed1bb",
+      "member_header_offset": 2209398,
+      "person": "S16"
+    },
+    {
+      "compressed_bytes": 1196525,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 194,
+            "peak_abs_gap_deg": 7.519,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 4.96,
+          "frames": [
+            47,
+            148,
+            240
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 2.861,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 3.912,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 7.519,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 182,
+            "peak_abs_gap_deg": 7.389,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.43,
+          "frames": [
+            241,
+            336,
+            422
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 182,
+              "peak_abs_gap_deg": 3.358,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 182,
+              "peak_abs_gap_deg": 3.291,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 182,
+              "peak_abs_gap_deg": 7.389,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 208,
+            "peak_abs_gap_deg": 6.054,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.74,
+          "frames": [
+            423,
+            538,
+            630
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 208,
+              "peak_abs_gap_deg": 2.053,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 208,
+              "peak_abs_gap_deg": 1.971,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 208,
+              "peak_abs_gap_deg": 6.054,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 200,
+            "peak_abs_gap_deg": 4.714,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.8,
+          "frames": [
+            631,
+            736,
+            830
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 1.165,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 1.04,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 4.714,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 224,
+            "peak_abs_gap_deg": 4.967,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.61,
+          "frames": [
+            831,
+            940,
+            1054
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 2.498,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 2.539,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 4.967,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 148,
+            "peak_abs_gap_deg": 51.851,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1108,
+                  1114,
+                  1195
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 295.92,
+          "frames": [
+            1055,
+            1154,
+            1202
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 148,
+              "peak_abs_gap_deg": 45.571,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1108,
+                    1114,
+                    1195
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 148,
+              "peak_abs_gap_deg": 45.986,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1108,
+                    1114,
+                    1195
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 148,
+              "peak_abs_gap_deg": 51.851,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1106,
+                    1112,
+                    1197
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629814,
+      "frames": 1212,
+      "member": "S2A3D1.json",
+      "member_crc32": "6ed893a1",
+      "member_header_offset": 1973585,
+      "person": "S2"
+    },
+    {
+      "compressed_bytes": 1152654,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 212,
+            "peak_abs_gap_deg": 21.097,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 19.98,
+          "frames": [
+            61,
+            200,
+            272
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 212,
+              "peak_abs_gap_deg": 16.691,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 212,
+              "peak_abs_gap_deg": 21.097,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    74,
+                    80,
+                    81
+                  ],
+                  "side": "left"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 212,
+              "peak_abs_gap_deg": 20.103,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    74,
+                    80,
+                    81
+                  ],
+                  "side": "left"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 11.538,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.76,
+          "frames": [
+            273,
+            390,
+            456
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 7.084,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 6.953,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 11.538,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 154,
+            "peak_abs_gap_deg": 12.418,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 14.43,
+          "frames": [
+            457,
+            548,
+            610
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 154,
+              "peak_abs_gap_deg": 12.418,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 154,
+              "peak_abs_gap_deg": 12.059,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 154,
+              "peak_abs_gap_deg": 11.133,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 150,
+            "peak_abs_gap_deg": 9.898,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.97,
+          "frames": [
+            611,
+            694,
+            760
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 150,
+              "peak_abs_gap_deg": 8.584,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 150,
+              "peak_abs_gap_deg": 8.998,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 150,
+              "peak_abs_gap_deg": 9.898,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 224,
+            "peak_abs_gap_deg": 16.019,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.35,
+          "frames": [
+            761,
+            842,
+            984
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 14.003,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 10.158,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 16.019,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 108.679,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1088,
+                  1094,
+                  1157
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 518.67,
+          "frames": [
+            985,
+            1122,
+            1160
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 98.522,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1088,
+                    1094,
+                    1157
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 103.641,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1087,
+                    1093,
+                    1158
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 108.679,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1087,
+                    1093,
+                    1157
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629817,
+      "frames": 1166,
+      "member": "S22A3D1.json",
+      "member_crc32": "19771cb5",
+      "member_header_offset": 0,
+      "person": "S22"
+    },
+    {
+      "compressed_bytes": 1298496,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 216,
+            "peak_abs_gap_deg": 5.672,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 10.8,
+          "frames": [
+            85,
+            226,
+            300
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 216,
+              "peak_abs_gap_deg": 5.641,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 216,
+              "peak_abs_gap_deg": 5.672,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 216,
+              "peak_abs_gap_deg": 5.313,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 166,
+            "peak_abs_gap_deg": 4.116,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.02,
+          "frames": [
+            301,
+            392,
+            466
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 166,
+              "peak_abs_gap_deg": 3.992,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 166,
+              "peak_abs_gap_deg": 4.116,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 166,
+              "peak_abs_gap_deg": 3.791,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 164,
+            "peak_abs_gap_deg": 4.916,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.49,
+          "frames": [
+            467,
+            548,
+            630
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 4.291,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 4.38,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 4.916,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 178,
+            "peak_abs_gap_deg": 4.631,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.24,
+          "frames": [
+            631,
+            724,
+            808
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 4.548,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 4.631,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 4.399,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 298,
+            "peak_abs_gap_deg": 21.845,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 29.4,
+          "frames": [
+            809,
+            898,
+            1106
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 298,
+              "peak_abs_gap_deg": 17.067,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1020,
+                    1026,
+                    1026
+                  ],
+                  "side": "left"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 298,
+              "peak_abs_gap_deg": 21.845,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1016,
+                    1022,
+                    1029
+                  ],
+                  "side": "left"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 298,
+              "peak_abs_gap_deg": 13.393,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629825,
+      "frames": 1306,
+      "member": "S4A3D1.json",
+      "member_crc32": "b9d25794",
+      "member_header_offset": 3015240,
+      "person": "S4"
+    },
+    {
+      "compressed_bytes": 1613202,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 354,
+            "peak_abs_gap_deg": 9.792,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.22,
+          "frames": [
+            107,
+            342,
+            460
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 354,
+              "peak_abs_gap_deg": 2.711,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 354,
+              "peak_abs_gap_deg": 2.669,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 354,
+              "peak_abs_gap_deg": 9.792,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 292,
+            "peak_abs_gap_deg": 9.492,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 12.28,
+          "frames": [
+            461,
+            632,
+            752
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 292,
+              "peak_abs_gap_deg": 1.527,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 292,
+              "peak_abs_gap_deg": 1.243,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 292,
+              "peak_abs_gap_deg": 9.492,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 252,
+            "peak_abs_gap_deg": 9.067,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 12.25,
+          "frames": [
+            753,
+            890,
+            1004
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 1.641,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 1.308,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 9.067,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 248,
+            "peak_abs_gap_deg": 11.94,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 12.42,
+          "frames": [
+            1005,
+            1136,
+            1252
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 2.936,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 2.96,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 11.94,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 272,
+            "peak_abs_gap_deg": 11.325,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.23,
+          "frames": [
+            1253,
+            1382,
+            1524
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 272,
+              "peak_abs_gap_deg": 3.216,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 272,
+              "peak_abs_gap_deg": 3.302,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 272,
+              "peak_abs_gap_deg": 11.325,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 128,
+            "peak_abs_gap_deg": 90.353,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1582,
+                  1588,
+                  1643
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 367.88,
+          "frames": [
+            1525,
+            1612,
+            1652
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 128,
+              "peak_abs_gap_deg": 85.548,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1581,
+                    1587,
+                    1644
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 128,
+              "peak_abs_gap_deg": 90.353,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1579,
+                    1585,
+                    1646
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 128,
+              "peak_abs_gap_deg": 85.826,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1582,
+                    1588,
+                    1643
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629820,
+      "frames": 1659,
+      "member": "S24A3D1.json",
+      "member_crc32": "5ebdc4c4",
+      "member_header_offset": 1460460,
+      "person": "S24"
+    },
+    {
+      "compressed_bytes": 1388818,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 264,
+            "peak_abs_gap_deg": 7.087,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.78,
+          "frames": [
+            75,
+            240,
+            338
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 264,
+              "peak_abs_gap_deg": 6.077,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 264,
+              "peak_abs_gap_deg": 7.087,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 264,
+              "peak_abs_gap_deg": 6.411,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 256,
+            "peak_abs_gap_deg": 6.042,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.94,
+          "frames": [
+            339,
+            492,
+            594
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 256,
+              "peak_abs_gap_deg": 4.008,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 256,
+              "peak_abs_gap_deg": 3.813,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 256,
+              "peak_abs_gap_deg": 6.042,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 216,
+            "peak_abs_gap_deg": 6.463,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.76,
+          "frames": [
+            595,
+            716,
+            810
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 216,
+              "peak_abs_gap_deg": 5.742,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 216,
+              "peak_abs_gap_deg": 5.508,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 216,
+              "peak_abs_gap_deg": 6.463,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 194,
+            "peak_abs_gap_deg": 6.158,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.77,
+          "frames": [
+            811,
+            918,
+            1004
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 4.546,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 4.302,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 6.158,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 238,
+            "peak_abs_gap_deg": 5.854,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.7,
+          "frames": [
+            1005,
+            1106,
+            1242
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 5.569,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 5.734,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 5.854,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 158,
+            "peak_abs_gap_deg": 106.495,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1317,
+                  1323,
+                  1395
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 472.35,
+          "frames": [
+            1243,
+            1372,
+            1400
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 158,
+              "peak_abs_gap_deg": 102.553,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1317,
+                    1323,
+                    1397
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 158,
+              "peak_abs_gap_deg": 106.495,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1317,
+                    1323,
+                    1399
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 158,
+              "peak_abs_gap_deg": 104.818,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1317,
+                    1323,
+                    1395
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629858,
+      "frames": 1408,
+      "member": "S8A3D1.json",
+      "member_crc32": "0619a132",
+      "member_header_offset": 2182234,
+      "person": "S8"
+    },
+    {
+      "compressed_bytes": 1909385,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 394,
+            "peak_abs_gap_deg": 13.207,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 15.39,
+          "frames": [
+            45,
+            268,
+            438
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 394,
+              "peak_abs_gap_deg": 6.762,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 394,
+              "peak_abs_gap_deg": 4.319,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 394,
+              "peak_abs_gap_deg": 13.207,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 342,
+            "peak_abs_gap_deg": 13.808,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 15.12,
+          "frames": [
+            439,
+            658,
+            780
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 342,
+              "peak_abs_gap_deg": 4.979,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 342,
+              "peak_abs_gap_deg": 4.879,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 342,
+              "peak_abs_gap_deg": 13.808,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 320,
+            "peak_abs_gap_deg": 14.924,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 15.14,
+          "frames": [
+            781,
+            958,
+            1100
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 320,
+              "peak_abs_gap_deg": 4.582,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 320,
+              "peak_abs_gap_deg": 4.384,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 320,
+              "peak_abs_gap_deg": 14.924,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 340,
+            "peak_abs_gap_deg": 14.112,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 15.01,
+          "frames": [
+            1101,
+            1292,
+            1440
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 340,
+              "peak_abs_gap_deg": 5.155,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 340,
+              "peak_abs_gap_deg": 4.665,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 340,
+              "peak_abs_gap_deg": 14.112,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 328,
+            "peak_abs_gap_deg": 13.839,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 14.93,
+          "frames": [
+            1441,
+            1630,
+            1768
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 328,
+              "peak_abs_gap_deg": 5.738,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 328,
+              "peak_abs_gap_deg": 5.584,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 328,
+              "peak_abs_gap_deg": 13.839,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 170,
+            "peak_abs_gap_deg": 88.459,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1821,
+                  1827,
+                  1931
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 497.28,
+          "frames": [
+            1769,
+            1860,
+            1938
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 76.109,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1821,
+                    1827,
+                    1931
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 80.665,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1819,
+                    1825,
+                    1933
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 88.459,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1817,
+                    1823,
+                    1934
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629818,
+      "frames": 1946,
+      "member": "S20A3D1.json",
+      "member_crc32": "7648cf5d",
+      "member_header_offset": 1670635,
+      "person": "S20"
+    },
+    {
+      "compressed_bytes": 1205726,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 248,
+            "peak_abs_gap_deg": 22.386,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  65,
+                  71,
+                  72
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 41.52,
+          "frames": [
+            31,
+            180,
+            278
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 18.517,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    65,
+                    71,
+                    72
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 18.676,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    65,
+                    71,
+                    72
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 22.386,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    63,
+                    69,
+                    74
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "fail"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 7.247,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.48,
+          "frames": [
+            279,
+            372,
+            462
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 5.931,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 6.002,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 7.247,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 7.357,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 11.71,
+          "frames": [
+            463,
+            548,
+            638
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 5.505,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 5.665,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 7.357,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 168,
+            "peak_abs_gap_deg": 5.21,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.61,
+          "frames": [
+            639,
+            724,
+            806
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 168,
+              "peak_abs_gap_deg": 5.21,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 168,
+              "peak_abs_gap_deg": 3.737,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 168,
+              "peak_abs_gap_deg": 4.611,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 268,
+            "peak_abs_gap_deg": 18.6,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 35.87,
+          "frames": [
+            807,
+            902,
+            1074
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 268,
+              "peak_abs_gap_deg": 11.897,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 268,
+              "peak_abs_gap_deg": 18.6,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1033,
+                    1039,
+                    1040
+                  ],
+                  "side": "left"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 268,
+              "peak_abs_gap_deg": 16.744,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 136,
+            "peak_abs_gap_deg": 118.923,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1143,
+                  1149,
+                  1204
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 518.29,
+          "frames": [
+            1075,
+            1172,
+            1210
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 136,
+              "peak_abs_gap_deg": 113.361,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1143,
+                    1149,
+                    1204
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 136,
+              "peak_abs_gap_deg": 118.923,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1142,
+                    1148,
+                    1207
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 136,
+              "peak_abs_gap_deg": 118.509,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1143,
+                    1149,
+                    1207
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629809,
+      "frames": 1219,
+      "member": "S14A3D1.json",
+      "member_crc32": "0b1406b8",
+      "member_header_offset": 3287578,
+      "person": "S14"
+    },
+    {
+      "compressed_bytes": 1536669,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 234,
+            "peak_abs_gap_deg": 12.523,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 12.97,
+          "frames": [
+            85,
+            250,
+            318
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 234,
+              "peak_abs_gap_deg": 8.267,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 234,
+              "peak_abs_gap_deg": 8.899,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 234,
+              "peak_abs_gap_deg": 12.523,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 202,
+            "peak_abs_gap_deg": 5.419,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.03,
+          "frames": [
+            319,
+            416,
+            520
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 202,
+              "peak_abs_gap_deg": 2.963,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 202,
+              "peak_abs_gap_deg": 3.105,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 202,
+              "peak_abs_gap_deg": 5.419,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 238,
+            "peak_abs_gap_deg": 4.525,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.34,
+          "frames": [
+            521,
+            660,
+            758
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 4.525,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 4.408,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 3.967,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 232,
+            "peak_abs_gap_deg": 4.46,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 2.89,
+          "frames": [
+            759,
+            888,
+            990
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 232,
+              "peak_abs_gap_deg": 4.46,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 232,
+              "peak_abs_gap_deg": 4.35,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 232,
+              "peak_abs_gap_deg": 4.063,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 332,
+            "peak_abs_gap_deg": 12.292,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.82,
+          "frames": [
+            991,
+            1124,
+            1322
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 332,
+              "peak_abs_gap_deg": 10.398,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 332,
+              "peak_abs_gap_deg": 12.007,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 332,
+              "peak_abs_gap_deg": 12.292,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 238,
+            "peak_abs_gap_deg": 90.052,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1451,
+                  1457,
+                  1557
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 507.01,
+          "frames": [
+            1323,
+            1506,
+            1560
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 87.977,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1451,
+                    1457,
+                    1558
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 87.765,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1450,
+                    1456,
+                    1558
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 90.052,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1451,
+                    1457,
+                    1557
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629807,
+      "frames": 1566,
+      "member": "S13A3D1.json",
+      "member_crc32": "babc72f5",
+      "member_header_offset": 2531832,
+      "person": "S13"
+    },
+    {
+      "compressed_bytes": 1372871,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 246,
+            "peak_abs_gap_deg": 15.374,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 19.34,
+          "frames": [
+            57,
+            208,
+            302
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 246,
+              "peak_abs_gap_deg": 9.482,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 246,
+              "peak_abs_gap_deg": 11.772,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 246,
+              "peak_abs_gap_deg": 15.374,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 206,
+            "peak_abs_gap_deg": 3.632,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 10.78,
+          "frames": [
+            303,
+            392,
+            508
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 1.387,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 1.464,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 3.632,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 234,
+            "peak_abs_gap_deg": 3.618,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 10.34,
+          "frames": [
+            509,
+            606,
+            742
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 234,
+              "peak_abs_gap_deg": 1.523,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 234,
+              "peak_abs_gap_deg": 1.626,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 234,
+              "peak_abs_gap_deg": 3.618,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 212,
+            "peak_abs_gap_deg": 4.49,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 10.53,
+          "frames": [
+            743,
+            834,
+            954
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 212,
+              "peak_abs_gap_deg": 2.561,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 212,
+              "peak_abs_gap_deg": 2.625,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 212,
+              "peak_abs_gap_deg": 4.49,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 260,
+            "peak_abs_gap_deg": 7.989,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 10.3,
+          "frames": [
+            955,
+            1046,
+            1214
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 260,
+              "peak_abs_gap_deg": 3.864,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 260,
+              "peak_abs_gap_deg": 4.264,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 260,
+              "peak_abs_gap_deg": 7.989,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 114.386,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1285,
+                  1291,
+                  1383
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 600.76,
+          "frames": [
+            1215,
+            1328,
+            1390
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 99.086,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1285,
+                    1291,
+                    1383
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 103.062,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1284,
+                    1290,
+                    1385
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 114.386,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1283,
+                    1289,
+                    1387
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629813,
+      "frames": 1396,
+      "member": "S18A3D1.json",
+      "member_crc32": "08240b75",
+      "member_header_offset": 1740487,
+      "person": "S18"
+    },
+    {
+      "compressed_bytes": 1426024,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 240,
+            "peak_abs_gap_deg": 7.55,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 14.01,
+          "frames": [
+            37,
+            170,
+            276
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.756,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 7.55,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.145,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 282,
+            "peak_abs_gap_deg": 8.594,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 16.96,
+          "frames": [
+            277,
+            434,
+            558
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 282,
+              "peak_abs_gap_deg": 8.474,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 282,
+              "peak_abs_gap_deg": 8.594,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 282,
+              "peak_abs_gap_deg": 6.664,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 252,
+            "peak_abs_gap_deg": 6.482,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.65,
+          "frames": [
+            559,
+            698,
+            810
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 5.492,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 5.534,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 6.482,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 248,
+            "peak_abs_gap_deg": 4.539,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.78,
+          "frames": [
+            811,
+            946,
+            1058
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 4.168,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 4.539,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 248,
+              "peak_abs_gap_deg": 3.388,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 240,
+            "peak_abs_gap_deg": 5.766,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 13.68,
+          "frames": [
+            1059,
+            1180,
+            1298
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.073,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.766,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.281,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 142,
+            "peak_abs_gap_deg": 81.796,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1324,
+                  1330,
+                  1437
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 462.08,
+          "frames": [
+            1299,
+            1354,
+            1440
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 142,
+              "peak_abs_gap_deg": 79.533,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1323,
+                    1329,
+                    1437
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 142,
+              "peak_abs_gap_deg": 81.796,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1322,
+                    1328,
+                    1438
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 142,
+              "peak_abs_gap_deg": 76.104,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1324,
+                    1330,
+                    1437
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629819,
+      "frames": 1445,
+      "member": "S25A3D1.json",
+      "member_crc32": "e1dc2d5b",
+      "member_header_offset": 1720794,
+      "person": "S25"
+    },
+    {
+      "compressed_bytes": 1196714,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 178,
+            "peak_abs_gap_deg": 10.655,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.22,
+          "frames": [
+            35,
+            124,
+            212
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 10.655,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 10.453,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 6.654,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 8.523,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.47,
+          "frames": [
+            213,
+            310,
+            396
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 8.523,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 8.317,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 4.873,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 8.33,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.62,
+          "frames": [
+            397,
+            500,
+            572
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 8.33,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 8.153,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 4.699,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 7.774,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.51,
+          "frames": [
+            573,
+            660,
+            748
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 7.774,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 7.592,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 3.697,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 9.435,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 6.98,
+          "frames": [
+            749,
+            834,
+            932
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 9.435,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 9.231,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 5.181,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 8.374,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.85,
+          "frames": [
+            933,
+            1026,
+            1108
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 8.374,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 8.182,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 4.139,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 92,
+            "peak_abs_gap_deg": 106.556,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1145,
+                  1151,
+                  1194
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 517.33,
+          "frames": [
+            1109,
+            1168,
+            1200
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 92,
+              "peak_abs_gap_deg": 104.033,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1145,
+                    1151,
+                    1194
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 92,
+              "peak_abs_gap_deg": 104.756,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1145,
+                    1151,
+                    1194
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 92,
+              "peak_abs_gap_deg": 106.556,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1145,
+                    1151,
+                    1194
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629804,
+      "frames": 1205,
+      "member": "S1A3D1.json",
+      "member_crc32": "14330229",
+      "member_header_offset": 4009588,
+      "person": "S1"
+    },
+    {
+      "compressed_bytes": 1548772,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 300,
+            "peak_abs_gap_deg": 10.39,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 32.52,
+          "frames": [
+            67,
+            268,
+            366
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 300,
+              "peak_abs_gap_deg": 10.39,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 300,
+              "peak_abs_gap_deg": 7.765,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 300,
+              "peak_abs_gap_deg": 6.81,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 210,
+            "peak_abs_gap_deg": 6.019,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.81,
+          "frames": [
+            367,
+            482,
+            576
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 210,
+              "peak_abs_gap_deg": 3.803,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 210,
+              "peak_abs_gap_deg": 4.683,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 210,
+              "peak_abs_gap_deg": 6.019,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 194,
+            "peak_abs_gap_deg": 6.244,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 4.15,
+          "frames": [
+            577,
+            674,
+            770
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 5.296,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 5.104,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 194,
+              "peak_abs_gap_deg": 6.244,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 252,
+            "peak_abs_gap_deg": 6.414,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 4.13,
+          "frames": [
+            771,
+            888,
+            1022
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 4.951,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 5.689,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 252,
+              "peak_abs_gap_deg": 6.414,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 450,
+            "peak_abs_gap_deg": 9.582,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 37.83,
+          "frames": [
+            1023,
+            1154,
+            1472
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 450,
+              "peak_abs_gap_deg": 8.056,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 450,
+              "peak_abs_gap_deg": 8.529,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 450,
+              "peak_abs_gap_deg": 9.582,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 88,
+            "peak_abs_gap_deg": 124.152,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1505,
+                  1511,
+                  1552
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 599.66,
+          "frames": [
+            1473,
+            1526,
+            1560
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 88,
+              "peak_abs_gap_deg": 113.622,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1505,
+                    1511,
+                    1552
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 88,
+              "peak_abs_gap_deg": 117.553,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1505,
+                    1511,
+                    1553
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 88,
+              "peak_abs_gap_deg": 124.152,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1505,
+                    1511,
+                    1555
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629857,
+      "frames": 1568,
+      "member": "S9A3D1.json",
+      "member_crc32": "cb7944eb",
+      "member_header_offset": 2737802,
+      "person": "S9"
+    },
+    {
+      "compressed_bytes": 1327458,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 280,
+            "peak_abs_gap_deg": 6.333,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.99,
+          "frames": [
+            45,
+            196,
+            324
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 280,
+              "peak_abs_gap_deg": 5.413,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 280,
+              "peak_abs_gap_deg": 5.427,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 280,
+              "peak_abs_gap_deg": 6.333,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 262,
+            "peak_abs_gap_deg": 7.405,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.17,
+          "frames": [
+            325,
+            482,
+            586
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 262,
+              "peak_abs_gap_deg": 5.993,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 262,
+              "peak_abs_gap_deg": 6.037,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 262,
+              "peak_abs_gap_deg": 7.405,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 240,
+            "peak_abs_gap_deg": 6.786,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.71,
+          "frames": [
+            587,
+            722,
+            826
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.53,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 5.576,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 6.786,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 224,
+            "peak_abs_gap_deg": 8.472,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.72,
+          "frames": [
+            827,
+            954,
+            1050
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 6.768,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 6.354,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 224,
+              "peak_abs_gap_deg": 8.472,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 206,
+            "peak_abs_gap_deg": 5.704,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.38,
+          "frames": [
+            1051,
+            1166,
+            1256
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 3.743,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 3.763,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 5.704,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        }
+      ],
+      "datafile_id": 10629823,
+      "frames": 1347,
+      "member": "S26A3D1.json",
+      "member_crc32": "b4899275",
+      "member_header_offset": 1640251,
+      "person": "S26"
+    },
+    {
+      "compressed_bytes": 1169896,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 236,
+            "peak_abs_gap_deg": 9.789,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 6.34,
+          "frames": [
+            59,
+            178,
+            294
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 9.292,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 9.194,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 9.789,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 208,
+            "peak_abs_gap_deg": 9.831,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.99,
+          "frames": [
+            295,
+            404,
+            502
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 208,
+              "peak_abs_gap_deg": 8.894,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 208,
+              "peak_abs_gap_deg": 8.888,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 208,
+              "peak_abs_gap_deg": 9.831,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 190,
+            "peak_abs_gap_deg": 10.168,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.86,
+          "frames": [
+            503,
+            606,
+            692
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 8.87,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 8.727,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 10.168,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 190,
+            "peak_abs_gap_deg": 9.676,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.54,
+          "frames": [
+            693,
+            792,
+            882
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 8.184,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 8.138,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 9.676,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 196,
+            "peak_abs_gap_deg": 8.482,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.74,
+          "frames": [
+            883,
+            964,
+            1078
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 6.997,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 7.113,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 8.482,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 110,
+            "peak_abs_gap_deg": 117.022,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1143,
+                  1149,
+                  1180
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 548.65,
+          "frames": [
+            1079,
+            1162,
+            1188
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 110,
+              "peak_abs_gap_deg": 106.369,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1143,
+                    1149,
+                    1180
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 110,
+              "peak_abs_gap_deg": 109.609,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1143,
+                    1149,
+                    1182
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 110,
+              "peak_abs_gap_deg": 117.022,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1143,
+                    1149,
+                    1182
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629816,
+      "frames": 1195,
+      "member": "S21A3D1.json",
+      "member_crc32": "fac1e4d5",
+      "member_header_offset": 1223347,
+      "person": "S21"
+    },
+    {
+      "compressed_bytes": 1249595,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 238,
+            "peak_abs_gap_deg": 4.961,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.92,
+          "frames": [
+            55,
+            200,
+            292
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 3.201,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 3.318,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 238,
+              "peak_abs_gap_deg": 4.961,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 196,
+            "peak_abs_gap_deg": 3.489,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.48,
+          "frames": [
+            293,
+            408,
+            488
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 2.887,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 2.981,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 3.489,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 186,
+            "peak_abs_gap_deg": 5.203,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.42,
+          "frames": [
+            489,
+            596,
+            674
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 186,
+              "peak_abs_gap_deg": 2.772,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 186,
+              "peak_abs_gap_deg": 3.394,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 186,
+              "peak_abs_gap_deg": 5.203,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 3.054,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.78,
+          "frames": [
+            675,
+            778,
+            858
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 2.088,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 1.97,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 3.054,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 190,
+            "peak_abs_gap_deg": 1.936,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.9,
+          "frames": [
+            859,
+            964,
+            1048
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 1.918,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 1.695,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 190,
+              "peak_abs_gap_deg": 1.936,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 206,
+            "peak_abs_gap_deg": 100.975,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1089,
+                  1095,
+                  1249
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 464.45,
+          "frames": [
+            1049,
+            1134,
+            1254
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 95.248,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1089,
+                    1095,
+                    1249
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 94.795,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1089,
+                    1095,
+                    1250
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 206,
+              "peak_abs_gap_deg": 100.975,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1087,
+                    1093,
+                    1250
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629826,
+      "frames": 1259,
+      "member": "S3A3D1.json",
+      "member_crc32": "28123814",
+      "member_header_offset": 2999003,
+      "person": "S3"
+    },
+    {
+      "compressed_bytes": 1816758,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 336,
+            "peak_abs_gap_deg": 8.195,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.49,
+          "frames": [
+            65,
+            272,
+            400
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 336,
+              "peak_abs_gap_deg": 6.003,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 336,
+              "peak_abs_gap_deg": 5.207,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 336,
+              "peak_abs_gap_deg": 8.195,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 318,
+            "peak_abs_gap_deg": 8.412,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 11.51,
+          "frames": [
+            401,
+            560,
+            718
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 318,
+              "peak_abs_gap_deg": 6.435,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 318,
+              "peak_abs_gap_deg": 5.797,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 318,
+              "peak_abs_gap_deg": 8.412,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 294,
+            "peak_abs_gap_deg": 7.231,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 10.75,
+          "frames": [
+            719,
+            874,
+            1012
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 294,
+              "peak_abs_gap_deg": 5.742,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 294,
+              "peak_abs_gap_deg": 4.61,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 294,
+              "peak_abs_gap_deg": 7.231,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 310,
+            "peak_abs_gap_deg": 6.969,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 11.55,
+          "frames": [
+            1013,
+            1198,
+            1322
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 310,
+              "peak_abs_gap_deg": 5.595,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 310,
+              "peak_abs_gap_deg": 5.437,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 310,
+              "peak_abs_gap_deg": 6.969,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 306,
+            "peak_abs_gap_deg": 9.201,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.18,
+          "frames": [
+            1323,
+            1472,
+            1628
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 306,
+              "peak_abs_gap_deg": 9.201,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 306,
+              "peak_abs_gap_deg": 6.8,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 306,
+              "peak_abs_gap_deg": 7.654,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 200,
+            "peak_abs_gap_deg": 110.842,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1710,
+                  1716,
+                  1824
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 584.95,
+          "frames": [
+            1629,
+            1782,
+            1828
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 103.932,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1710,
+                    1716,
+                    1824
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 104.615,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1672,
+                    1678,
+                    1679
+                  ],
+                  "side": "right"
+                },
+                {
+                  "frames": [
+                    1709,
+                    1715,
+                    1824
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 200,
+              "peak_abs_gap_deg": 110.842,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1709,
+                    1715,
+                    1824
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629808,
+      "frames": 1835,
+      "member": "S12A3D1.json",
+      "member_crc32": "71c4242f",
+      "member_header_offset": 2399060,
+      "person": "S12"
+    },
+    {
+      "compressed_bytes": 1321348,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 230,
+            "peak_abs_gap_deg": 10.305,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 18.41,
+          "frames": [
+            79,
+            226,
+            308
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 230,
+              "peak_abs_gap_deg": 7.517,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 230,
+              "peak_abs_gap_deg": 8.453,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 230,
+              "peak_abs_gap_deg": 10.305,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 170,
+            "peak_abs_gap_deg": 6.022,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 8.15,
+          "frames": [
+            309,
+            398,
+            478
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 2.76,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 2.324,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 6.022,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 178,
+            "peak_abs_gap_deg": 7.034,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 7.19,
+          "frames": [
+            479,
+            564,
+            656
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 4.105,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 4.302,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 178,
+              "peak_abs_gap_deg": 7.034,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 184,
+            "peak_abs_gap_deg": 7.744,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 6.86,
+          "frames": [
+            657,
+            750,
+            840
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 4.555,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 4.728,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 184,
+              "peak_abs_gap_deg": 7.744,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 288,
+            "peak_abs_gap_deg": 10.857,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 27.43,
+          "frames": [
+            841,
+            938,
+            1128
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 288,
+              "peak_abs_gap_deg": 9.468,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 288,
+              "peak_abs_gap_deg": 10.857,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 288,
+              "peak_abs_gap_deg": 8.111,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 202,
+            "peak_abs_gap_deg": 96.928,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1259,
+                  1265,
+                  1326
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 559.06,
+          "frames": [
+            1129,
+            1294,
+            1330
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 202,
+              "peak_abs_gap_deg": 94.059,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1259,
+                    1265,
+                    1326
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 202,
+              "peak_abs_gap_deg": 94.111,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1259,
+                    1265,
+                    1327
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 202,
+              "peak_abs_gap_deg": 96.928,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1259,
+                    1265,
+                    1328
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629815,
+      "frames": 1335,
+      "member": "S19A3D1.json",
+      "member_crc32": "bbaafa9b",
+      "member_header_offset": 1969956,
+      "person": "S19"
+    },
+    {
+      "compressed_bytes": 1435700,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 222,
+            "peak_abs_gap_deg": 11.365,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 9.93,
+          "frames": [
+            137,
+            252,
+            358
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 222,
+              "peak_abs_gap_deg": 11.365,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 222,
+              "peak_abs_gap_deg": 10.73,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 222,
+              "peak_abs_gap_deg": 8.849,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 236,
+            "peak_abs_gap_deg": 9.573,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 11.26,
+          "frames": [
+            359,
+            482,
+            594
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 9.573,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 9.141,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 7.171,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 240,
+            "peak_abs_gap_deg": 9.476,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 11.6,
+          "frames": [
+            595,
+            730,
+            834
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 9.476,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 9.067,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 240,
+              "peak_abs_gap_deg": 6.897,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 228,
+            "peak_abs_gap_deg": 8.306,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 12.01,
+          "frames": [
+            835,
+            946,
+            1062
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 228,
+              "peak_abs_gap_deg": 8.306,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 228,
+              "peak_abs_gap_deg": 7.912,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 228,
+              "peak_abs_gap_deg": 6.122,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 306,
+            "peak_abs_gap_deg": 15.346,
+            "verdict": "unknown",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 47.6,
+          "frames": [
+            1063,
+            1166,
+            1368
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 306,
+              "peak_abs_gap_deg": 13.103,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 306,
+              "peak_abs_gap_deg": 9.438,
+              "verdict": "unknown",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 306,
+              "peak_abs_gap_deg": 15.346,
+              "verdict": "unknown",
+              "windows": []
+            }
+          },
+          "reference": "unknown"
+        },
+        {
+          "agreement": {
+            "frames_observed": 86,
+            "peak_abs_gap_deg": 105.038,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1420,
+                  1426,
+                  1451
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 406.32,
+          "frames": [
+            1369,
+            1434,
+            1454
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 86,
+              "peak_abs_gap_deg": 98.745,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1419,
+                    1425,
+                    1451
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 86,
+              "peak_abs_gap_deg": 105.038,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1419,
+                    1425,
+                    1452
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 86,
+              "peak_abs_gap_deg": 101.909,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1420,
+                    1426,
+                    1451
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629821,
+      "frames": 1459,
+      "member": "S23A3D1.json",
+      "member_crc32": "172d273d",
+      "member_header_offset": 1946821,
+      "person": "S23"
+    },
+    {
+      "compressed_bytes": 1311314,
+      "cycles": [
+        {
+          "agreement": {
+            "frames_observed": 264,
+            "peak_abs_gap_deg": 5.885,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 5.6,
+          "frames": [
+            127,
+            310,
+            390
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 264,
+              "peak_abs_gap_deg": 5.885,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 264,
+              "peak_abs_gap_deg": 5.785,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 264,
+              "peak_abs_gap_deg": 4.526,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 164,
+            "peak_abs_gap_deg": 3.12,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 2.78,
+          "frames": [
+            391,
+            476,
+            554
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 3.12,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 3.026,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 164,
+              "peak_abs_gap_deg": 1.963,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 176,
+            "peak_abs_gap_deg": 4.147,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 2.51,
+          "frames": [
+            555,
+            648,
+            730
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 4.147,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 3.925,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 176,
+              "peak_abs_gap_deg": 2.947,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 170,
+            "peak_abs_gap_deg": 5.396,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 2.73,
+          "frames": [
+            731,
+            824,
+            900
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 5.396,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 5.298,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 170,
+              "peak_abs_gap_deg": 5.366,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 236,
+            "peak_abs_gap_deg": 5.037,
+            "verdict": "pass",
+            "windows": []
+          },
+          "ankle_max_above_floor_mm": 3.05,
+          "frames": [
+            901,
+            980,
+            1136
+          ],
+          "grounded": true,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 5.037,
+              "verdict": "pass",
+              "windows": []
+            },
+            "harrington": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 4.948,
+              "verdict": "pass",
+              "windows": []
+            },
+            "published_joint_centres": {
+              "frames_observed": 236,
+              "peak_abs_gap_deg": 4.333,
+              "verdict": "pass",
+              "windows": []
+            }
+          },
+          "reference": "pass"
+        },
+        {
+          "agreement": {
+            "frames_observed": 196,
+            "peak_abs_gap_deg": 111.921,
+            "verdict": "fail",
+            "windows": [
+              {
+                "frames": [
+                  1240,
+                  1246,
+                  1264
+                ],
+                "side": "right"
+              },
+              {
+                "frames": [
+                  1281,
+                  1287,
+                  1324
+                ],
+                "side": "right"
+              }
+            ]
+          },
+          "ankle_max_above_floor_mm": 484.33,
+          "frames": [
+            1137,
+            1302,
+            1332
+          ],
+          "grounded": false,
+          "per_definition": {
+            "bell": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 107.888,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1205,
+                    1211,
+                    1217
+                  ],
+                  "side": "left"
+                },
+                {
+                  "frames": [
+                    1240,
+                    1246,
+                    1269
+                  ],
+                  "side": "right"
+                },
+                {
+                  "frames": [
+                    1280,
+                    1286,
+                    1325
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "harrington": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 109.717,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1203,
+                    1209,
+                    1220
+                  ],
+                  "side": "left"
+                },
+                {
+                  "frames": [
+                    1240,
+                    1246,
+                    1271
+                  ],
+                  "side": "right"
+                },
+                {
+                  "frames": [
+                    1280,
+                    1286,
+                    1325
+                  ],
+                  "side": "right"
+                }
+              ]
+            },
+            "published_joint_centres": {
+              "frames_observed": 196,
+              "peak_abs_gap_deg": 111.921,
+              "verdict": "fail",
+              "windows": [
+                {
+                  "frames": [
+                    1239,
+                    1245,
+                    1264
+                  ],
+                  "side": "right"
+                },
+                {
+                  "frames": [
+                    1281,
+                    1287,
+                    1324
+                  ],
+                  "side": "right"
+                }
+              ]
+            }
+          },
+          "reference": "unknown"
+        }
+      ],
+      "datafile_id": 10629822,
+      "frames": 1341,
+      "member": "S27A3D1.json",
+      "member_crc32": "0625ae38",
+      "member_header_offset": 1877692,
+      "person": "S27"
+    }
+  ],
+  "plan_sha256": "91d7f0d047c031ec2b825242cb6f4e8cf67adbfbfa4c5346cfded22e2444134c",
+  "reused_pilot_bytes": 53376,
+  "source_intervals": [
+    {
+      "bytes": 1254,
+      "file": "10629804.24724457.24725711.bin",
+      "sha256": "2d3ebc6952cdede3810a238a3145fa0523d5ab47d0fd50eb14ec1f86b3daade4"
+    },
+    {
+      "bytes": 22,
+      "file": "10629804.24725711.24725733.bin",
+      "sha256": "3be92ecb97bc5ed28b082982241ca2074120f8c355976336ac56b744b218a170"
+    },
+    {
+      "bytes": 1196755,
+      "file": "10629804.4009588.5206343.bin",
+      "sha256": "75007cb78b9f6d0b16b2bd3ec6f3e5d7208bddb13ea7e4ca7669c434ae16e2e1"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629807.24528307.24529641.bin",
+      "sha256": "48684e146383201c48af53ae395e49a175d35b543eea17c38da9dc3ef47c90aa"
+    },
+    {
+      "bytes": 22,
+      "file": "10629807.24529641.24529663.bin",
+      "sha256": "65410e3afcb105441a69f85b5c072f5d6eb735542f1f839989e3c7d6ff3025cd"
+    },
+    {
+      "bytes": 1536711,
+      "file": "10629807.2531832.4068543.bin",
+      "sha256": "30e77f32ece46401b4127d62949679fd4ae39d0ded28afacdc8a2d6bda62225f"
+    },
+    {
+      "bytes": 1816800,
+      "file": "10629808.2399060.4215860.bin",
+      "sha256": "24e439f364a4b9998eae115292fa6e68694c431d58085272cff93400d649ffc7"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629808.27340344.27341678.bin",
+      "sha256": "8f0f3988c8b33e0ea4a645e203e0ac8fa74b6d990b76eafbbc72cf5154a28ff8"
+    },
+    {
+      "bytes": 22,
+      "file": "10629808.27341678.27341700.bin",
+      "sha256": "d9a68287f564e067038b50e8a8b8cdff8451f7c302f91aec7738162d54ab3045"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629809.24038488.24039822.bin",
+      "sha256": "58124ff7d1187214171fcba570d2b1b52beb1f7874d57269ea59598fc971c293"
+    },
+    {
+      "bytes": 22,
+      "file": "10629809.24039822.24039844.bin",
+      "sha256": "e1116b99cbddf616efb5f3f74a7fae3d27aa6a3d14eadedcfe77f13fbd376837"
+    },
+    {
+      "bytes": 1205768,
+      "file": "10629809.3287578.4493346.bin",
+      "sha256": "ca0d57c1c4f4f486defa64fa6fef1e2c45ef05fb899e7371e49cb175de433d07"
+    },
+    {
+      "bytes": 1160698,
+      "file": "10629810.2209398.3370096.bin",
+      "sha256": "1613c9a249191a2eecae31d7a8508345e6bb5176fd72451f9604edb470c6bf59"
+    },
+    {
+      "bytes": 1276,
+      "file": "10629810.22772307.22773583.bin",
+      "sha256": "ab99352276835e2d198a04552bacf956f7520d08d9b989622b04924ccc5779d4"
+    },
+    {
+      "bytes": 22,
+      "file": "10629810.22773583.22773605.bin",
+      "sha256": "81dc4023f6351f01da8e5d0526c48a804aed666807121189b26738e5d45b2adc"
+    },
+    {
+      "bytes": 838024,
+      "file": "10629811.1832253.2670277.bin",
+      "sha256": "b4f6e9c992c6d99378ee0316d81a06aaba8a31b891e400a2bcd900fb23dcc95c"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629811.21576486.21577820.bin",
+      "sha256": "fdb9630bb2d6a15e468c4a52dc5b90b420dbe874993cfa6ef6c4722734e66757"
+    },
+    {
+      "bytes": 22,
+      "file": "10629811.21577820.21577842.bin",
+      "sha256": "06cc488b1c25953420cff7f57106609eb5c97f3f1457fb389783420bc867c5a7"
+    },
+    {
+      "bytes": 1218,
+      "file": "10629812.27704386.27705604.bin",
+      "sha256": "d28d22ea0d5b9dd37acd4307f9a47a7b451296cbf4072352560d39a784441c39"
+    },
+    {
+      "bytes": 22,
+      "file": "10629812.27705604.27705626.bin",
+      "sha256": "aee39be4684d0c8ee77424ef43db63bba00665ecf28a14ef3eb57f1108e2b87e"
+    },
+    {
+      "bytes": 1372913,
+      "file": "10629813.1740487.3113400.bin",
+      "sha256": "1be8e2c45523bdd97248b2ed27760c21ad65d9b15c3cc11fba347d39e9517cce"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629813.24535690.24537024.bin",
+      "sha256": "3b83bfe326a8f8332d519637c6cca0766948d41c1f37dc4fac603485da458b92"
+    },
+    {
+      "bytes": 22,
+      "file": "10629813.24537024.24537046.bin",
+      "sha256": "0c4c1094bca0571169d1b58ce8279e1d5a4efc313b5e5884a460af2c5db916db"
+    },
+    {
+      "bytes": 1083,
+      "file": "10629814.19273921.19275004.bin",
+      "sha256": "7bfe9159507b57ae37ef0ccb1aca5f797fbc5cf94fb381d22c1ead797f3497f5"
+    },
+    {
+      "bytes": 22,
+      "file": "10629814.19275004.19275026.bin",
+      "sha256": "bb3966677b11c29fd26be452659ad33ea6ea2cbf42a2eb073c7f23e88dc2aeb4"
+    },
+    {
+      "bytes": 1196566,
+      "file": "10629814.1973585.3170151.bin",
+      "sha256": "5b42246b99e72f7c24997e889ee124ca71e7417b4259a0017c1bbb86651fff5a"
+    },
+    {
+      "bytes": 1321390,
+      "file": "10629815.1969956.3291346.bin",
+      "sha256": "21112267597f837008ab1e16e9abb78826a5e08a73a1e2107dc0c1bed3d93e84"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629815.27406353.27407687.bin",
+      "sha256": "8d390ab37fbbc246fb2b929c2bc7581ad560f5ae5d0e3c35c848e0e614bc3a4a"
+    },
+    {
+      "bytes": 22,
+      "file": "10629815.27407687.27407709.bin",
+      "sha256": "0ed132bbb8412623831a97465b7c9f007f252ce79acda55ae33b059324e43d41"
+    },
+    {
+      "bytes": 1169938,
+      "file": "10629816.1223347.2393285.bin",
+      "sha256": "bbb78766182fb4b810a6be8c1884a204eb11e44ec39cef736efac2f7e0c5ed4d"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629816.25794906.25796240.bin",
+      "sha256": "7a2e437723e4f443888382e956077ae83288dd2da4059e68dba04482cfd71510"
+    },
+    {
+      "bytes": 22,
+      "file": "10629816.25796240.25796262.bin",
+      "sha256": "bd6a15ed15e461d34815adaa54aa55779e03835413f309c9364dfb211c0f2c03"
+    },
+    {
+      "bytes": 1152696,
+      "file": "10629817.0.1152696.bin",
+      "sha256": "1d81901b51ff41cd98aa52de273b187f41e73bc3ff41819297dca0276a36381a"
+    },
+    {
+      "bytes": 1218,
+      "file": "10629817.19295256.19296474.bin",
+      "sha256": "684604a96358021c9ac7a2ff95a1fc2e07bdca47d0be9277bf41098c5c1e1126"
+    },
+    {
+      "bytes": 22,
+      "file": "10629817.19296474.19296496.bin",
+      "sha256": "12f8fd78675494b0cb16e1d2c5bfd155bff1babe6a02d083904b3e7e0643cde1"
+    },
+    {
+      "bytes": 1909427,
+      "file": "10629818.1670635.3580062.bin",
+      "sha256": "ab467bfb6cdb58b2cab4ae06aa10cc2026223b16a4b86ec06fe46e8522a50a53"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629818.23976908.23978242.bin",
+      "sha256": "f7738de2ac9794e1c3546bff998ec819f7301fc4dd171b00566b8c4014d08b97"
+    },
+    {
+      "bytes": 22,
+      "file": "10629818.23978242.23978264.bin",
+      "sha256": "8c2326ec199176b2fef590fbe082fc909d73f5615944f56488183e2bcc531719"
+    },
+    {
+      "bytes": 1426066,
+      "file": "10629819.1720794.3146860.bin",
+      "sha256": "a8a6ad62b28d931f92806629848b72193ba5978860dcced01e921ae32ee6fe8e"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629819.24703224.24704558.bin",
+      "sha256": "c9d703e50e5ed8aee0f8ef49874066886f7c9347218e340e0b628b0765aa17fc"
+    },
+    {
+      "bytes": 22,
+      "file": "10629819.24704558.24704580.bin",
+      "sha256": "bdcbd3b88a5336462369e8aafe04e828d2047c00e434b2c9015873c83dd38abc"
+    },
+    {
+      "bytes": 1613244,
+      "file": "10629820.1460460.3073704.bin",
+      "sha256": "4091fa60e940024031023f62e77b7c58387377a2e10ffc8cc810b46e520bdf94"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629820.23371971.23373305.bin",
+      "sha256": "4e399e83ac5f2e64ac44c92ce9c0c575184e4b526e3e2543c701dda81fc3865b"
+    },
+    {
+      "bytes": 22,
+      "file": "10629820.23373305.23373327.bin",
+      "sha256": "e6fe59a7ecf9597152d819eee70fc62297642021f37bae2548aeb7ba9ad7d037"
+    },
+    {
+      "bytes": 1435742,
+      "file": "10629821.1946821.3382563.bin",
+      "sha256": "7a87acf43567e7849713aba98a982858762b8bf8a5245b75d171557891f6a316"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629821.27438106.27439440.bin",
+      "sha256": "2434ec301c05b5aa2372d953fe597acb3e531cf57fb5c11d915388edda355db2"
+    },
+    {
+      "bytes": 22,
+      "file": "10629821.27439440.27439462.bin",
+      "sha256": "5843ab2db61d0347a02182fb5eaf047e6777a1b3003ca1e49dea954b24271a53"
+    },
+    {
+      "bytes": 1311356,
+      "file": "10629822.1877692.3189048.bin",
+      "sha256": "975b41b7670fc81f6d4a10ce23afcd733cff9e9616b7d7a10180429ee1b9235b"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629822.27509389.27510723.bin",
+      "sha256": "b2474b26d60abea768b1405b4fd994c72f5baf6ffa39f3e8e2e0d81e42216a5d"
+    },
+    {
+      "bytes": 22,
+      "file": "10629822.27510723.27510745.bin",
+      "sha256": "857069f33d947d56488039c90c3028c8b4c7fd2448da0b018307316395ec85f6"
+    },
+    {
+      "bytes": 1327500,
+      "file": "10629823.1640251.2967751.bin",
+      "sha256": "d530031befae16a55b77d814edf0c7e73c6acfff2b58924543f8ba86f62ad541"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629823.25259869.25261203.bin",
+      "sha256": "45459d8d8eec2fb2a82a0d0f564c336f05e9822a6e973d6fd4b12248d18d575b"
+    },
+    {
+      "bytes": 22,
+      "file": "10629823.25261203.25261225.bin",
+      "sha256": "0137a1d19ed172256b762b18d8246282da448dd2d05b35af65193eab587337bf"
+    },
+    {
+      "bytes": 1190501,
+      "file": "10629824.1306723.2497224.bin",
+      "sha256": "0d97a7041669bb4e7242f77ec9329853395655c028d32aa13f8dacad9289351e"
+    },
+    {
+      "bytes": 1334,
+      "file": "10629824.20677026.20678360.bin",
+      "sha256": "3da6550ebfa9fe73402993b130bd6094cde6933fcdcb1499192ad750efe5c712"
+    },
+    {
+      "bytes": 22,
+      "file": "10629824.20678360.20678382.bin",
+      "sha256": "6ad7d0be8220456094d9d0d650e082625d518962c375a19dcbadc3ac293f35d2"
+    },
+    {
+      "bytes": 1311,
+      "file": "10629825.23033619.23034930.bin",
+      "sha256": "e9d91fc7897ad98dad8b0b3800e1292d1bf357021e7a8c4106e63b8ae9103adc"
+    },
+    {
+      "bytes": 22,
+      "file": "10629825.23034930.23034952.bin",
+      "sha256": "50aae5b1585b6af81c5b30b9772106336b6b6a9d88db0de593aa4743e129d458"
+    },
+    {
+      "bytes": 1298537,
+      "file": "10629825.3015240.4313777.bin",
+      "sha256": "c5f18fd10d051b4e88f818fbf658cb74c899f8467cf5a0f13a8bf4caaa64d1ff"
+    },
+    {
+      "bytes": 1311,
+      "file": "10629826.26084894.26086205.bin",
+      "sha256": "1522c1bc8926ebb7e129f9a018e7c9618eda1d1ef56a02b2f622410b6fe4202d"
+    },
+    {
+      "bytes": 22,
+      "file": "10629826.26086205.26086227.bin",
+      "sha256": "f8d32a8928aaedab714d5b82026cee7169169ab36c6e06304a3b37e097c89514"
+    },
+    {
+      "bytes": 1249636,
+      "file": "10629826.2999003.4248639.bin",
+      "sha256": "9399ad85dca45e97092ec9a696f7deaf6a2b7aa65277d57bf30b973e70879522"
+    },
+    {
+      "bytes": 853776,
+      "file": "10629830.2648496.3502272.bin",
+      "sha256": "338814183145af3d86359e8fdd54be099e95b0d1766de11aece778b7eb6b311a"
+    },
+    {
+      "bytes": 1254,
+      "file": "10629857.25026772.25028026.bin",
+      "sha256": "a0236ccbefe47486bc8fcce04faf7635196e87c7140001dad11acb333c0c832f"
+    },
+    {
+      "bytes": 22,
+      "file": "10629857.25028026.25028048.bin",
+      "sha256": "6db2efdfe0b6a891190ce5eee6d4ffd7a993564069581feee2d09ab6365ac7ce"
+    },
+    {
+      "bytes": 1548813,
+      "file": "10629857.2737802.4286615.bin",
+      "sha256": "1d252cb2180f65eb6aaeb90b9e27a95289a76f86e92e2299034b71c46dfa152b"
+    },
+    {
+      "bytes": 1388859,
+      "file": "10629858.2182234.3571093.bin",
+      "sha256": "a381933cc6ae7a527d0fd6a5c5267a4f0770b02e4afe5cdec9ca27de9d0875d9"
+    },
+    {
+      "bytes": 1311,
+      "file": "10629858.23755702.23757013.bin",
+      "sha256": "6d38558f9e988a27ffa015df6d629b61ffbbb05d41186cd3a1833dacb793f449"
+    },
+    {
+      "bytes": 22,
+      "file": "10629858.23757013.23757035.bin",
+      "sha256": "1c1c37454059d777f487ade76719aed69b456a72b68e05ba0674446de8e5a422"
+    }
+  ],
+  "stop_reason": "registered optical allocation"
+}

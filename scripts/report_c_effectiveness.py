@@ -139,6 +139,51 @@ def pooled_floor(range_rows, trunk_rows):
     }
 
 
+def new_frontal_confirmation(e):
+    first = read(e / "sumedipose_optical.json")
+    phase = read(e / "sumedipose_motion_phase.json")
+    photos = read(e / "sumedipose_frontal_sources.json")
+    screen = read(e / "capital_complete_motion_tails.json")
+    tail = read(e / "capital_paired_full_tail.json")
+    second = read(e / "capital_second_paired_tail.json")
+    retrained = read(e / "knee_new_front_training.json")
+    amounts = {
+        "sumedipose_first_optical": first["new_optical_bytes"],
+        "sumedipose_additional_optical": phase["this_stage_bytes"],
+        "sumedipose_camera_and_clock": photos["new_camera_bytes"],
+        "capital_training_excluded_optical": screen["source_bytes_added"],
+        "capital_08_paired_tail": tail["source_bytes_added"],
+        "capital_06_paired_tail": second["source_bytes_added"],
+    }
+    totals = list(amounts.values())
+    if (sum(totals[:3]) != photos["total_new_tranche_bytes"]
+            or sum(totals[:4]) != screen["total_tranche_bytes"]
+            or sum(totals[:5]) != tail["total_tranche_bytes"]
+            or sum(totals) != second["total_tranche_bytes"]):
+        raise ValueError("Public source byte receipts disagree across acquisition stages")
+    limit = read(ROOT / "configs/c_sumedipose_frontal_confirmation.json")["new_public_data_allowance_bytes"]
+    if sum(totals) > limit:
+        raise ValueError("Additional source budget exceeded")
+    gate = read(e / "knee_frontal_motion_gate.json")
+    return {
+        "budget": {"limit": limit, "used": sum(totals), "remaining": limit - sum(totals),
+                   "breakdown": amounts, "earlier_pilot_bytes_reused": first["reused_pilot_bytes"]},
+        "sumedipose_motion_phase": {"people": len({t["person"] for t in phase["trials"]}),
+                                    "recordings": len(phase["trials"]), "counts": phase["reference_counts"]},
+        "sumedipose_s14_external": read(e / "sumedipose_frontal_scores.json")["tables"],
+        "capital_new_subjects": {"people": len(screen["optical_screening"]),
+            "counts": dict(Counter(c["whole"]["verdict"] for p in screen["optical_screening"].values() for c in p["cycles"])),
+            "new_error_people": screen["new_error_people"]},
+        "capital_08_tail": {"optical": tail["complete_optical_tail_counts"], "phone_paired": len(tail["paired_rows"]),
+                            "unpaired_optical_errors": tail["unmatched_optical_error_cycles"], "tables": tail["tables"]},
+        "capital_06_tail": {"phone_paired": len(second["paired_rows"]["augmented"]), "tables": second["tables"]},
+        "camera_motion_gate_original_panel": gate["tables"]["all"],
+        "training_with_new_real_cameras": retrained["tables"],
+        "ui_kinect_vicon_external": read(e / "knee_opposite_sides.json")["tables"]["all"],
+        "kinect_assisted_training_rgb_held": read(e / "knee_depth_sensor_training.json")["tables"]["all"],
+    }
+
+
 def build(base=BASE):
     e = base / "effectiveness"
     grouped = read(e / "floor_supplement.json")
@@ -658,6 +703,7 @@ def build(base=BASE):
                 "five_temporally_held_cases": normal_window["tables"]["cached_tail"],
                 "clock_invariant_control": normal_window["tables"]["clock_control"],
             },
+            "new_frontal_confirmation": new_frontal_confirmation(e),
             "external_sumedipose_optical_prefix": {
                 "source": "sumedipose_pilot.json",
                 **{k: new_optical_source[k] for k in ("member", "partial_frames", "complete_squats_scored",

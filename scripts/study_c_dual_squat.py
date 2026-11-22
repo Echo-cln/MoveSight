@@ -23,7 +23,7 @@ def optical_markers(path, seconds=30):
         raise ValueError("Unexpected source TRC rate/units")
     names = lines[3].split()[2:]
     records = np.genfromtxt(lines[5:], delimiter="\t", usecols=range(2 + 3 * len(names)))
-    count = seconds * 120
+    count = len(records) if seconds is None else seconds * 120
     if (
         len(set(names)) != len(names)
         or not np.array_equal(records[:, 0], np.arange(1, count + 1))
