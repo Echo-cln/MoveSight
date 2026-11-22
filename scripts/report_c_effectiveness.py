@@ -438,6 +438,7 @@ def build(base=BASE):
     external_floor = read(e / "floor_external_four_panels.json")
     support_chain = read(e / "floor_support_chain.json")
     posture_agreement = read(e / "floor_posture_agreement.json")["panels"]["all"]
+    linked = read(e / "capital_phone_pair_linked_legs.json")
     phone_pairs = {}
     for label in ("geometry", "bypass", "alignment", "metric_fixed", "metric_focal", "metric_fixed_refit", "metric_focal_refit"):
         source = f"capital_phone_pair_{label}.json"
@@ -452,11 +453,21 @@ def build(base=BASE):
         }
     remaining = read(e / "floor_remaining/results.json")
     previous_range = read(e / "floor_forearm_bound.json")["rows"]
-    pooled = pooled_floor(
-        [r for r in previous_range if r["panel"] in ("original", "unused", "tail")]
-        + remaining["rows"],
-        floor_donors["rows"],
-    )
+    older_range = [r for r in previous_range if r["panel"] in ("original", "unused", "tail")] + remaining["rows"]
+    pooled = pooled_floor(older_range, floor_donors["rows"])
+    added = read(e / "floor_uncounted_movies/results.json")
+    added_trunk = [
+        {**r, "label": r["trunk"]["subtype"], "prior": r["trunk"]["held_18"]}
+        for r in added["rows"]
+    ]
+    expanded = pooled_floor(older_range + added["rows"], floor_donors["rows"] + added_trunk)
+    current = {
+        **items,
+        "pushup_range": expanded["range_1_6"],
+        "pushup_trunk_control": expanded["trunk_1_8"],
+    }
+    equal_height = read(e / "floor_equal_shoulder_height.json")
+    equal_height_new = read(e / "floor_uncounted_movies/equal_height.json")
     remaining_scores = {}
     for item, label in (("range", "prior"), ("range", "forearm_held"), ("trunk", "held_18")):
         scored = []
@@ -470,12 +481,31 @@ def build(base=BASE):
         remaining_scores[item + "_" + label] = metrics
     return {
         "target": TARGET,
+        "current_six_item_summary": {
+            "population": "Listed primary squat panels and all five held-person floor panels. The two floor items share 276 episodes from 20 participant groups.",
+            "at_numeric_target": sum(v["macro_f1"] is not None and v["macro_f1"] >= TARGET for v in current.values()),
+            "items": {
+                k: {
+                    f: v[f] for f in (
+                        "macro_f1", "all_repetitions", "subjects", "classes", "false_positive",
+                        "wrong_pass", "known_reference", "rejected_known", "unknown_reference",
+                        "false_corrections_per_minute_of_rated_control_intervals",
+                    )
+                }
+                for k, v in current.items()
+            },
+        },
         "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
         "all_six_reach_target_in_listed_panels": all(
             v["meets_numeric_target_in_this_panel"] for v in items.values()
         ),
         "items": items,
         "supplementary": {
+            "squat_symmetry_linked_legs": {
+                "source": "capital_phone_pair_linked_legs.json",
+                "scope": "Same 38 two-phone Capital episodes. Cameras, per-leg bone lengths and optional stationary ankle positions fit only the opposite half. All six test points must be observed in both cameras. Reference timing is only used for comparison after prediction.",
+                "scores": linked["tables"],
+            },
             "squat_symmetry_phone_pair_geometry": {
                 "scope": "Two real phone views in four Capital participants. Every pose fit excluded both knees and used only the opposite half. Only the pre-existing gross-motion clock alignment used optical data. The final scoring reference is the frozen optical agreement on 38 episodes.",
                 "methods": phone_pairs,
@@ -499,8 +529,20 @@ def build(base=BASE):
             },
             "all_reviewed_floor_repetitions": {
                 "source": "floor_forearm_bound.json, floor_remaining/results.json, floor_evidence_frame_transfer.json",
-                "scope": "All 260 distinct reviewed repetitions, 20 participant groups. Baseline person-held predictions only. Both items use the same native episode durations. Per-person resampling preserves the repeated participants across the four panels. The people and the visual review method were reused in development.",
+                "scope": "The earlier 260 distinct reviewed repetitions, 20 participant groups. Baseline person-held predictions only. Both items use the same native episode durations. Per-person resampling preserves the repeated participants across the four panels. The people and the visual review method were reused in development.",
                 **pooled,
+            },
+            "floor_complete_cached_movie_screen": {
+                "source": "floor_uncounted_movies/index.json, review.json and results.json",
+                "scope": "All 48 source files checked for exact duplicates. Five additional distinct movies were visually screened. Sixteen eligible cycles are from one previously represented participant in another movie. One reader; both known-label subsets here only contain controls.",
+                "new_movie": {"range": added["range"], "trunk": added["trunk"]},
+                "five_panels": expanded,
+            },
+            "floor_trunk_equal_shoulder_height": {
+                "source": "floor_equal_shoulder_height.json, floor_uncounted_movies/equal_height.json",
+                "scope": "Same shoulder heights during descent and ascent. Both the scaler and classifier exclude all clips from the query person. The new-movie predictions fit only the earlier 260 cycles.",
+                "earlier_four_panels": equal_height["panels"]["all"],
+                "new_movie": equal_height_new["panels"]["all"],
             },
             "squat_symmetry_leg_pair_training": {
                 "source": "paired_leg_training.json",
@@ -673,7 +715,7 @@ if __name__ == "__main__":
     with args.out.open("x", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    for k, r in data["items"].items():
+    for k, r in data["current_six_item_summary"]["items"].items():
         print(
             k,
             r["macro_f1"],

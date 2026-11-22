@@ -1,0 +1,3229 @@
+{
+  "folds": {
+    "mendeley/14/dynamic": {
+      "class_counts": {
+        "pike": 26,
+        "sag": 58,
+        "straight": 69
+      },
+      "people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "people_per_class": {
+        "pike": 8,
+        "sag": 10,
+        "straight": 15
+      }
+    },
+    "mendeley/14/static": {
+      "class_counts": {
+        "pike": 26,
+        "sag": 58,
+        "straight": 69
+      },
+      "people": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "people_per_class": {
+        "pike": 8,
+        "sag": 10,
+        "straight": 15
+      }
+    }
+  },
+  "inputs": {
+    "c_floor_uncounted_movies.json": "a97c850b54bb8efabd50843dfaeb4ce43a908e0adb65693b18c6a069d59cf4b8",
+    "index.json": "d6aab2e0442b4bb64dc6477bb582ec95ace7448dc79ed74057cc3734981953f9",
+    "poses.jsonl.gz": "816a840fc9acafe8c6a13bd6ec660d6abb6ddeebc9d834884955735becbfc2f4",
+    "results.json": "fddb7326cb2174397f8bc659ff90e786a5027c08fb30f483df5ed03afdd8c833",
+    "review.json": "2ddb159f92751292a7790fba7f47f1c67d9a3936d577eed29b2b49271a132ead"
+  },
+  "panels": {
+    "all": {
+      "dynamic/logistic": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      },
+      "dynamic/rbf": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.2857142857142857,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 50.0,
+          "false_positive": 10,
+          "false_positive_rate": 0.8333333333333334,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.2857142857142857,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 50.0,
+          "false_positive": 10,
+          "false_positive_rate": 0.8333333333333334,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      },
+      "static/logistic": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      },
+      "static/rbf": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "person_resampled_metric": {
+            "percentile_95": null,
+            "resamples": 3000,
+            "seed": 851119,
+            "with_both_classes": 0
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      }
+    },
+    "uncounted": {
+      "dynamic/logistic": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      },
+      "dynamic/rbf": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.2857142857142857,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 50.0,
+          "false_positive": 10,
+          "false_positive_rate": 0.8333333333333334,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.2857142857142857,
+              "people": 1,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 50.0,
+          "false_positive": 10,
+          "false_positive_rate": 0.8333333333333334,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 10,
+              "pass": 2
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      },
+      "static/logistic": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      },
+      "static/rbf": {
+        "direct": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        },
+        "fallback_18": {
+          "all_repetitions": 16,
+          "classes": {
+            "fail": {
+              "abstention_rate": null,
+              "abstentions": 0,
+              "f1": null,
+              "people": 0,
+              "precision": 0.0,
+              "recall": null,
+              "support": 0
+            },
+            "pass": {
+              "abstention_rate": 0.0,
+              "abstentions": 0,
+              "f1": 0.0,
+              "people": 1,
+              "precision": null,
+              "recall": 0.0,
+              "support": 12
+            }
+          },
+          "confusion": {
+            "fail": {},
+            "pass": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "coverage": 1.0,
+          "direct_correct_subtype": 0,
+          "false_corrections_per_minute_of_rated_control_intervals": 60.0,
+          "false_positive": 12,
+          "false_positive_rate": 1.0,
+          "known_control_seconds": 12.0,
+          "known_reference": 12,
+          "macro_f1": null,
+          "on_subtype": {
+            "pike": {},
+            "sag": {},
+            "straight": {
+              "fail": 12
+            },
+            "unknown": {
+              "fail": 4
+            }
+          },
+          "rejected_known": 0,
+          "subjects": 1,
+          "unknown_reference": 4,
+          "wrong_pass": 0
+        }
+      }
+    }
+  },
+  "plan_sha256": "5fe70f3d308fb7d3d88f7186b411ff6cc60cdd0046f1f3ea20b7f38da519c219",
+  "rows": [
+    {
+      "camera_turn_frame": 19,
+      "clip": "a058a82d",
+      "duration_seconds": 0.934,
+      "features": {
+        "dynamic": [
+          0.15929609135879177,
+          0.4579147119155511,
+          0.01155323463716297,
+          0.1700908790279578,
+          0.4516236590101592,
+          0.00969890765689289,
+          0.18253832937638392,
+          0.4463828707891019,
+          0.009509744308225028,
+          0.1984021723920848,
+          0.4439855516153074,
+          0.013380586769133708,
+          -0.0025839290468433473,
+          -0.002709049967500765,
+          -0.003061627840737038,
+          0.0026541595535128915,
+          -0.012929668897985136,
+          0.0005712715379634324,
+          0.008566452872027785,
+          -0.017926575266041633,
+          0.005997687541092558,
+          0.014555527076126729,
+          -0.015893507515353955,
+          0.012200503803119378,
+          0.23709679204187867,
+          0.3322073907480192
+        ],
+        "static": [
+          0.15929609135879177,
+          0.4579147119155511,
+          0.01155323463716297,
+          0.1700908790279578,
+          0.4516236590101592,
+          0.00969890765689289,
+          0.18253832937638392,
+          0.4463828707891019,
+          0.009509744308225028,
+          0.1984021723920848,
+          0.4439855516153074,
+          0.013380586769133708,
+          0.23709679204187867,
+          0.3322073907480192
+        ]
+      },
+      "frames": [
+        14,
+        28
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              9,
+              10
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.25611891178310675
+          },
+          {
+            "ascent_indices": [
+              9,
+              10
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.2751410315243349
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.29416315126556297
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.3131852710067911
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3322073907480192,
+          0.23709679204187867,
+          0.3624834601913004
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "pass",
+          "fallback_18": "pass",
+          "subtype": "straight"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 33,
+      "clip": "a058a82d",
+      "duration_seconds": 0.933,
+      "features": {
+        "dynamic": [
+          0.16359145030339917,
+          0.4476767287330158,
+          0.003940655344258958,
+          0.17471684489571157,
+          0.446299690275712,
+          0.0050691810559611175,
+          0.18895887804967904,
+          0.44618377707109563,
+          0.009606548697458455,
+          0.20291902411063212,
+          0.4465695645444465,
+          0.014029951775008768,
+          -0.004216085245722534,
+          -0.002302538566901935,
+          -0.0040679155064126,
+          -0.0060979985871787434,
+          -0.002026668058547898,
+          -0.0055163938098898215,
+          -0.011214728694845882,
+          -0.0030630027633268275,
+          -0.010657003904156422,
+          -0.014387726665239242,
+          -0.004545849146162018,
+          -0.014131236495128638,
+          0.25635215249654464,
+          0.3394940325649056
+        ],
+        "static": [
+          0.16359145030339917,
+          0.4476767287330158,
+          0.003940655344258958,
+          0.17471684489571157,
+          0.446299690275712,
+          0.0050691810559611175,
+          0.18895887804967904,
+          0.44618377707109563,
+          0.009606548697458455,
+          0.20291902411063212,
+          0.4465695645444465,
+          0.014029951775008768,
+          0.25635215249654464,
+          0.3394940325649056
+        ]
+      },
+      "frames": [
+        28,
+        42
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2729805285102168
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.28960890452388904
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.3062372805375612
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.32286565655123345
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3649663315479857,
+          0.25635215249654464,
+          0.3394940325649056
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "pass",
+          "fallback_18": "pass",
+          "subtype": "straight"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 48,
+      "clip": "a058a82d",
+      "duration_seconds": 0.933,
+      "features": {
+        "dynamic": [
+          0.14806817278068707,
+          0.45813949399083675,
+          -0.0005387648236709927,
+          0.1646615944046474,
+          0.4568544697159136,
+          0.003625114239027464,
+          0.17643458223687464,
+          0.45421108663826326,
+          0.0031493413272631753,
+          0.1874506474872391,
+          0.45437181468649834,
+          0.0026532343215490174,
+          -0.005567794426285744,
+          -0.0008230666312177282,
+          -0.0042672360612013615,
+          -0.010707459351662757,
+          -0.008180332626470221,
+          -0.01083708087055407,
+          -0.006583416698812711,
+          -0.012217057068452608,
+          -0.008316131450888357,
+          -0.008656596821018353,
+          -0.009516772507577764,
+          -0.009608610876763487,
+          0.2360389963439891,
+          0.3394940325649056
+        ],
+        "static": [
+          0.14806817278068707,
+          0.45813949399083675,
+          -0.0005387648236709927,
+          0.1646615944046474,
+          0.4568544697159136,
+          0.003625114239027464,
+          0.17643458223687464,
+          0.45421108663826326,
+          0.0031493413272631753,
+          0.1874506474872391,
+          0.45437181468649834,
+          0.0026532343215490174,
+          0.2360389963439891,
+          0.3394940325649056
+        ]
+      },
+      "frames": [
+        42,
+        56
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2567300035881724
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.2774210108323557
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.298112018076539
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.31880302532072236
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3394940325649056,
+          0.2360389963439891,
+          0.34417259171212494
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 63,
+      "clip": "a058a82d",
+      "duration_seconds": 0.934,
+      "features": {
+        "dynamic": [
+          0.12826060851161822,
+          0.4455939653919549,
+          0.0005406097634438906,
+          0.14280679458494916,
+          0.4496373245322759,
+          -0.001819630390570987,
+          0.15845090076668183,
+          0.45314067863171953,
+          -0.003476180094603044,
+          0.17367964592164906,
+          0.45696079638338566,
+          -0.005501821917495027,
+          -0.011587009028910203,
+          0.01754852070442048,
+          -0.009552358025234634,
+          -0.013264520166518134,
+          0.004946315348886066,
+          -0.011590621848986639,
+          -0.012746191087322695,
+          -0.00873590008840286,
+          -0.012221504772772998,
+          -0.0031651329513861515,
+          -0.027100503256550224,
+          -0.0068380593496076844,
+          0.18757250898574596,
+          0.3420323653000903
+        ],
+        "static": [
+          0.12826060851161822,
+          0.4455939653919549,
+          0.0005406097634438906,
+          0.14280679458494916,
+          0.4496373245322759,
+          -0.001819630390570987,
+          0.15845090076668183,
+          0.45314067863171953,
+          -0.003476180094603044,
+          0.17367964592164906,
+          0.45696079638338566,
+          -0.005501821917495027,
+          0.18757250898574596,
+          0.3420323653000903
+        ]
+      },
+      "frames": [
+        56,
+        70
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.2184644802486148
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.2493564515114837
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.2802484227743526
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.31114039403722143
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3420323653000903,
+          0.18757250898574596,
+          0.3516530763287017
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 77,
+      "clip": "a058a82d",
+      "duration_seconds": 1.066,
+      "features": {
+        "dynamic": [
+          0.14821211521371408,
+          0.4465182370424188,
+          -0.01110509028955255,
+          0.16334485891411482,
+          0.4468965481062508,
+          -0.00931230501044374,
+          0.18152701860563097,
+          0.44519652936341736,
+          -0.004908759792382244,
+          0.20069650103291284,
+          0.4400467494595977,
+          0.00029822852558755876,
+          -0.008563392415866594,
+          0.017043214023793885,
+          -0.005252572129173792,
+          -0.0024688243678732125,
+          0.01157857656843736,
+          -0.0010819535365898195,
+          0.005726231798529685,
+          0.012348395035595094,
+          0.005283251618790388,
+          0.0016004627727363996,
+          0.009367311130140332,
+          -0.0008562958740060068,
+          0.24977749259663146,
+          0.36548659016832874
+        ],
+        "static": [
+          0.14821211521371408,
+          0.4465182370424188,
+          -0.01110509028955255,
+          0.16334485891411482,
+          0.4468965481062508,
+          -0.00931230501044374,
+          0.18152701860563097,
+          0.44519652936341736,
+          -0.004908759792382244,
+          0.20069650103291284,
+          0.4400467494595977,
+          0.00029822852558755876,
+          0.24977749259663146,
+          0.36548659016832874
+        ]
+      },
+      "frames": [
+        70,
+        86
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              7,
+              6
+            ],
+            "level": 0.2729193121109709
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.2960611316253104
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.3192029511396498
+          },
+          {
+            "ascent_indices": [
+              13,
+              14
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.34234477065398927
+          }
+        ],
+        "frames": 17,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.36548659016832874,
+          0.24977749259663146,
+          0.36665925850537523
+        ],
+        "usable": 17
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 92,
+      "clip": "a058a82d",
+      "duration_seconds": 0.934,
+      "features": {
+        "dynamic": [
+          0.12558076436301993,
+          0.4426049476441729,
+          -0.011088851843395975,
+          0.13858259078231122,
+          0.44039379828292974,
+          -0.013477782248463802,
+          0.1521703169011801,
+          0.44327777914894884,
+          -0.014155895788135829,
+          0.1722033979279566,
+          0.44827754658849306,
+          -0.008616789431579753,
+          -0.00960669869322646,
+          -0.010595188381215204,
+          -0.010586225632527875,
+          -0.008114625934771663,
+          -0.014980021384629949,
+          -0.010384573111053166,
+          -0.0032199565602600566,
+          -0.02248895301998649,
+          -0.008210338678878194,
+          0.003603031236721732,
+          -0.011338205878221042,
+          -0.0009956613117262508,
+          0.20760231005189098,
+          0.3369072697276482
+        ],
+        "static": [
+          0.12558076436301993,
+          0.4426049476441729,
+          -0.011088851843395975,
+          0.13858259078231122,
+          0.44039379828292974,
+          -0.013477782248463802,
+          0.1521703169011801,
+          0.44327777914894884,
+          -0.014155895788135829,
+          0.1722033979279566,
+          0.44827754658849306,
+          -0.008616789431579753,
+          0.20760231005189098,
+          0.3369072697276482
+        ]
+      },
+      "frames": [
+        86,
+        100
+      ],
+      "held_18": "pass",
+      "label": "unknown",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.2334633019870424
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.25932429392219386
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.28518528585734526
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.3110462777924967
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3429803839285531,
+          0.20760231005189098,
+          0.3369072697276482
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 107,
+      "clip": "a058a82d",
+      "duration_seconds": 1.066,
+      "features": {
+        "dynamic": [
+          0.11261997393397755,
+          0.4455576607183758,
+          -0.008737445790540475,
+          0.12655110602808617,
+          0.4441720674681465,
+          -0.014088514571007885,
+          0.14784076743810154,
+          0.44425303682457945,
+          -0.01211052901110082,
+          0.17347787369699266,
+          0.4431386719286762,
+          -0.006930429398188869,
+          -0.010936923888540298,
+          0.002902049340225754,
+          -0.010505962996109269,
+          -0.007749192827888593,
+          -0.003851571555751221,
+          -0.007685508592506617,
+          -0.0004325412869678469,
+          -0.007703601387109571,
+          -0.0008656940237386623,
+          -0.0038863066657003897,
+          -0.014143595157217748,
+          -0.006085073885580738,
+          0.17391131787999226,
+          0.34061492910941465
+        ],
+        "static": [
+          0.11261997393397755,
+          0.4455576607183758,
+          -0.008737445790540475,
+          0.12655110602808617,
+          0.4441720674681465,
+          -0.014088514571007885,
+          0.14784076743810154,
+          0.44425303682457945,
+          -0.01211052901110082,
+          0.17347787369699266,
+          0.4431386719286762,
+          -0.006930429398188869,
+          0.17391131787999226,
+          0.34061492910941465
+        ]
+      },
+      "frames": [
+        100,
+        116
+      ],
+      "held_18": "pass",
+      "label": "unknown",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              7,
+              6
+            ],
+            "level": 0.20725204012587672
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.24059276237176122
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.27393348461764566
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.3072742068635302
+          }
+        ],
+        "frames": 17,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.34061492910941465,
+          0.17391131787999226,
+          0.35784597324184786
+        ],
+        "usable": 17
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 123,
+      "clip": "a058a82d",
+      "duration_seconds": 0.934,
+      "features": {
+        "dynamic": [
+          0.1150851390925461,
+          0.4524171991960748,
+          -0.00988464134024919,
+          0.1308286568157921,
+          0.4402526671732122,
+          -0.010409824194869707,
+          0.14522581209715052,
+          0.4375664635046367,
+          -0.011123366359855825,
+          0.16072617408789885,
+          0.4385932168035056,
+          -0.010777815528954876,
+          0.00269972121051254,
+          -0.01602435615707759,
+          0.0008561029723922527,
+          0.0046703393140557214,
+          -0.013048546830451035,
+          0.003025654995404862,
+          0.009187958337093488,
+          -0.004111607426130648,
+          0.00875781981487869,
+          0.013955538320454014,
+          -0.008475490436575306,
+          0.012343815991365997,
+          0.1871836523745389,
+          0.31709835700940026
+        ],
+        "static": [
+          0.1150851390925461,
+          0.4524171991960748,
+          -0.00988464134024919,
+          0.1308286568157921,
+          0.4402526671732122,
+          -0.010409824194869707,
+          0.14522581209715052,
+          0.4375664635046367,
+          -0.011123366359855825,
+          0.16072617408789885,
+          0.4385932168035056,
+          -0.010777815528954876,
+          0.1871836523745389,
+          0.31709835700940026
+        ]
+      },
+      "frames": [
+        116,
+        130
+      ],
+      "held_18": "pass",
+      "label": "unknown",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.21316659330151116
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.23914953422848345
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2651324751554557
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.29111541608242797
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3582317216308615,
+          0.1871836523745389,
+          0.31709835700940026
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 137,
+      "clip": "a058a82d",
+      "duration_seconds": 1.066,
+      "features": {
+        "dynamic": [
+          0.14352976093714942,
+          0.4467415048830231,
+          -0.00753919294301977,
+          0.15605332647666847,
+          0.44758118228585236,
+          -0.006772505050606842,
+          0.17110310327219747,
+          0.44648732835274585,
+          -0.0043112341270109215,
+          0.18761103611156404,
+          0.4451074959306348,
+          -0.0011798828820930158,
+          -0.0012096685111686045,
+          0.00388441386931504,
+          0.0016502098332343467,
+          0.002256061070339349,
+          -0.004175617540638221,
+          0.00359672883959475,
+          0.0008430697863309466,
+          -0.007712634853101752,
+          0.0020403850068352524,
+          -0.002775246335916637,
+          -0.007992786269006402,
+          -0.001321497662737391,
+          0.23816809925608368,
+          0.34514614918695663
+        ],
+        "static": [
+          0.14352976093714942,
+          0.4467415048830231,
+          -0.00753919294301977,
+          0.15605332647666847,
+          0.44758118228585236,
+          -0.006772505050606842,
+          0.17110310327219747,
+          0.44648732835274585,
+          -0.0043112341270109215,
+          0.18761103611156404,
+          0.4451074959306348,
+          -0.0011798828820930158,
+          0.23816809925608368,
+          0.34514614918695663
+        ]
+      },
+      "frames": [
+        130,
+        146
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              7,
+              6
+            ],
+            "level": 0.25956370924225824
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.28095931922843287
+          },
+          {
+            "ascent_indices": [
+              13,
+              14
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.30235492921460744
+          },
+          {
+            "ascent_indices": [
+              13,
+              14
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.32375053920078206
+          }
+        ],
+        "frames": 17,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3498205042182663,
+          0.23816809925608368,
+          0.34514614918695663
+        ],
+        "usable": 17
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 153,
+      "clip": "a058a82d",
+      "duration_seconds": 1.067,
+      "features": {
+        "dynamic": [
+          0.13870237816241152,
+          0.4408834707982836,
+          -0.008946870978518259,
+          0.15493139420859298,
+          0.4416577205762914,
+          -0.005847840284521066,
+          0.17493472080880404,
+          0.4428947332365528,
+          0.0003321851320228402,
+          0.1961079373975706,
+          0.4422783131075152,
+          0.006988431049216742,
+          -0.004751610290056163,
+          0.008582057775329555,
+          -0.0025011558699192023,
+          -0.008784033092994775,
+          0.0004949153312168164,
+          -0.007963002313199855,
+          -0.016435659134611202,
+          -0.006765997643555399,
+          -0.01717595397408398,
+          -0.024514403196535722,
+          -0.009324439259544848,
+          -0.025852783353547952,
+          0.22812118145402244,
+          0.3452706507369583
+        ],
+        "static": [
+          0.13870237816241152,
+          0.4408834707982836,
+          -0.008946870978518259,
+          0.15493139420859298,
+          0.4416577205762914,
+          -0.005847840284521066,
+          0.17493472080880404,
+          0.4428947332365528,
+          0.0003321851320228402,
+          0.1961079373975706,
+          0.4422783131075152,
+          0.006988431049216742,
+          0.22812118145402244,
+          0.3452706507369583
+        ]
+      },
+      "frames": [
+        146,
+        162
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.2515510753106096
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2749809691671968
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.29841086302378395
+          },
+          {
+            "ascent_indices": [
+              13,
+              14
+            ],
+            "descent_indices": [
+              2,
+              1
+            ],
+            "level": 0.3218407568803711
+          }
+        ],
+        "frames": 17,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.3452706507369583,
+          0.22812118145402244,
+          0.35706532404905245
+        ],
+        "usable": 17
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 169,
+      "clip": "a058a82d",
+      "duration_seconds": 1.067,
+      "features": {
+        "dynamic": [
+          0.13845496642874833,
+          0.4424089344685891,
+          -0.009310586028851141,
+          0.15060522616215682,
+          0.4412563021394891,
+          -0.011418934645044149,
+          0.16983630975732336,
+          0.44019567160648193,
+          -0.0075297420149451995,
+          0.19021482277364277,
+          0.43776471220245294,
+          -0.0026708481901571083,
+          -0.006145599099888571,
+          0.009932400371847727,
+          -0.0024618316342423854,
+          -0.009280458529379226,
+          -0.0004036658854340014,
+          -0.008059336440545031,
+          -0.015187746833382032,
+          -0.004722010363102158,
+          -0.013315497396741939,
+          -0.014340148033063438,
+          -0.001371875464107275,
+          -0.010708674312594493,
+          0.22765898520997574,
+          0.35352478820954975
+        ],
+        "static": [
+          0.13845496642874833,
+          0.4424089344685891,
+          -0.009310586028851141,
+          0.15060522616215682,
+          0.4412563021394891,
+          -0.011418934645044149,
+          0.16983630975732336,
+          0.44019567160648193,
+          -0.0075297420149451995,
+          0.19021482277364277,
+          0.43776471220245294,
+          -0.0026708481901571083,
+          0.22765898520997574,
+          0.35352478820954975
+        ]
+      },
+      "frames": [
+        162,
+        178
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.25283214580989055
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.27800530640980536
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.3031784670097201
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.32835162760963493
+          }
+        ],
+        "frames": 17,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.35352478820954975,
+          0.22765898520997574,
+          0.3612649335915746
+        ],
+        "usable": 17
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 184,
+      "clip": "a058a82d",
+      "duration_seconds": 0.933,
+      "features": {
+        "dynamic": [
+          0.1516357204521393,
+          0.45153248744840935,
+          -0.003664520411977895,
+          0.16944528366212744,
+          0.44554249597432505,
+          0.0016236859941716592,
+          0.18079795659405828,
+          0.4435915474797313,
+          0.0015241607796665107,
+          0.19100278056896822,
+          0.441608224302114,
+          0.0003771331031023374,
+          -0.005234441822068336,
+          -0.017208572693020008,
+          -0.005560688051957322,
+          -0.013253218075439721,
+          -0.01295678164210401,
+          -0.011948121573066451,
+          -0.012942365261729205,
+          -0.010928817337017505,
+          -0.011064437662460267,
+          -0.013597909397403962,
+          -0.004670196637269974,
+          -0.010579450986684785,
+          0.2492760429121523,
+          0.34763062959374524
+        ],
+        "static": [
+          0.1516357204521393,
+          0.45153248744840935,
+          -0.003664520411977895,
+          0.16944528366212744,
+          0.44554249597432505,
+          0.0016236859941716592,
+          0.18079795659405828,
+          0.4435915474797313,
+          0.0015241607796665107,
+          0.19100278056896822,
+          0.441608224302114,
+          0.0003771331031023374,
+          0.2492760429121523,
+          0.34763062959374524
+        ]
+      },
+      "frames": [
+        178,
+        192
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.26894696024847087
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.28861787758478946
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.30828879492110806
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.32795971225742665
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.363601311592222,
+          0.2492760429121523,
+          0.34763062959374524
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 198,
+      "clip": "a058a82d",
+      "duration_seconds": 0.933,
+      "features": {
+        "dynamic": [
+          0.1565976454926748,
+          0.44261713157220395,
+          -0.004421257282870695,
+          0.168167984137289,
+          0.43946679516165976,
+          -0.0026289490051690408,
+          0.17901415693523806,
+          0.43480982109220495,
+          -0.0018109963472896743,
+          0.18814612022694405,
+          0.4317265345116835,
+          -0.0021443567871675113,
+          -0.00034705629021683504,
+          -0.007001809427630901,
+          0.00038846366496716935,
+          -0.0054134586407140195,
+          -0.004960631684238381,
+          -0.003075603250703227,
+          -0.0090012589424871,
+          -0.001650476303670101,
+          -0.004969212267674514,
+          -0.008832299693737028,
+          -0.0020936397035776766,
+          -0.004901658710612132,
+          0.2598705013463432,
+          0.33568215012233216
+        ],
+        "static": [
+          0.1565976454926748,
+          0.44261713157220395,
+          -0.004421257282870695,
+          0.168167984137289,
+          0.43946679516165976,
+          -0.0026289490051690408,
+          0.17901415693523806,
+          0.43480982109220495,
+          -0.0018109963472896743,
+          0.18814612022694405,
+          0.4317265345116835,
+          -0.0021443567871675113,
+          0.2598705013463432,
+          0.33568215012233216
+        ]
+      },
+      "frames": [
+        192,
+        206
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              9,
+              10
+            ],
+            "descent_indices": [
+              6,
+              5
+            ],
+            "level": 0.275032831101541
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2901951608567388
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.30535749061193657
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.3205198203671344
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.348501403222824,
+          0.2598705013463432,
+          0.33568215012233216
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 211,
+      "clip": "a058a82d",
+      "duration_seconds": 0.934,
+      "features": {
+        "dynamic": [
+          0.14599528969477088,
+          0.42946514639686784,
+          -0.011420298462466113,
+          0.15387992860542993,
+          0.4266103737676178,
+          -0.013996893206726788,
+          0.16911963713811093,
+          0.43340835997194205,
+          -0.007016979914489485,
+          0.1796001629174343,
+          0.43014095778127753,
+          -0.007181093381025095,
+          0.006190016152940875,
+          -0.0028370967722973206,
+          0.008504567478114032,
+          0.00782364210965239,
+          0.00030065693279451855,
+          0.011715643733807757,
+          -0.0005706417182528289,
+          -0.017837984578886634,
+          -7.653045507286307e-05,
+          -0.0013734683129842662,
+          -0.013786245883030346,
+          0.0005340755541308985,
+          0.2529756012483155,
+          0.33408691925086154
+        ],
+        "static": [
+          0.14599528969477088,
+          0.42946514639686784,
+          -0.011420298462466113,
+          0.15387992860542993,
+          0.4266103737676178,
+          -0.013996893206726788,
+          0.16911963713811093,
+          0.43340835997194205,
+          -0.007016979914489485,
+          0.1796001629174343,
+          0.43014095778127753,
+          -0.007181093381025095,
+          0.2529756012483155,
+          0.33408691925086154
+        ]
+      },
+      "frames": [
+        206,
+        220
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              9,
+              10
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2691978648488247
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2854201284493339
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.3016423920498431
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.3178646556503523
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.33408691925086154,
+          0.2529756012483155,
+          0.33976839802782566
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 225,
+      "clip": "a058a82d",
+      "duration_seconds": 0.933,
+      "features": {
+        "dynamic": [
+          0.15149648133157456,
+          0.43872832358555275,
+          -0.0026403652083835313,
+          0.16591098392854026,
+          0.43869837429776265,
+          0.0010234786867441789,
+          0.17883904781277604,
+          0.43569561250111666,
+          0.0025175484831268455,
+          0.18796482346376867,
+          0.4294610130367943,
+          -0.000205220976958069,
+          -0.012031073138156573,
+          -0.008909599089433118,
+          -0.011487746205270231,
+          -0.015001999111213554,
+          -0.008454342021295025,
+          -0.014235714346945667,
+          -0.009719242827236962,
+          0.00015199782173053178,
+          -0.00713695855684824,
+          -0.008410451228205384,
+          0.006414423041664119,
+          -0.004004679349921752,
+          0.24501392657655227,
+          0.33576962548269323
+        ],
+        "static": [
+          0.15149648133157456,
+          0.43872832358555275,
+          -0.0026403652083835313,
+          0.16591098392854026,
+          0.43869837429776265,
+          0.0010234786867441789,
+          0.17883904781277604,
+          0.43569561250111666,
+          0.0025175484831268455,
+          0.18796482346376867,
+          0.4294610130367943,
+          -0.000205220976958069,
+          0.24501392657655227,
+          0.33576962548269323
+        ]
+      },
+      "frames": [
+        220,
+        234
+      ],
+      "held_18": "pass",
+      "label": "unknown",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              9,
+              10
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2631650663577805
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              4,
+              3
+            ],
+            "level": 0.28131620613900865
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.2994673459202368
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.31761848570146506
+          }
+        ],
+        "frames": 15,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.33576962548269323,
+          0.24501392657655227,
+          0.3418407455325001
+        ],
+        "usable": 15
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    },
+    {
+      "camera_turn_frame": 242,
+      "clip": "a058a82d",
+      "duration_seconds": 1.2,
+      "features": {
+        "dynamic": [
+          0.12151241529274967,
+          0.44217484178330896,
+          -0.005829400893099905,
+          0.13488198176414956,
+          0.44409540993924645,
+          -0.008446987327461384,
+          0.15458401213884349,
+          0.44302777763500323,
+          -0.0056241257879070935,
+          0.17561923317338982,
+          0.4353248090959815,
+          -0.002841213603867903,
+          -0.0007033537115434113,
+          0.0019740116074405956,
+          0.00012577567187161548,
+          0.0002464687234728369,
+          -0.003172531624670405,
+          0.001026505037713503,
+          -0.00546028316088662,
+          -0.006476680636131271,
+          -0.004838206121940089,
+          -0.008578743327993854,
+          -0.00031424371191834943,
+          -0.006986570727639873,
+          0.19244606364166722,
+          0.332713553271951
+        ],
+        "static": [
+          0.12151241529274967,
+          0.44217484178330896,
+          -0.005829400893099905,
+          0.13488198176414956,
+          0.44409540993924645,
+          -0.008446987327461384,
+          0.15458401213884349,
+          0.44302777763500323,
+          -0.0056241257879070935,
+          0.17561923317338982,
+          0.4353248090959815,
+          -0.002841213603867903,
+          0.19244606364166722,
+          0.332713553271951
+        ]
+      },
+      "frames": [
+        234,
+        252
+      ],
+      "held_18": "pass",
+      "label": "straight",
+      "measurement": {
+        "crossings": [
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              7,
+              6
+            ],
+            "level": 0.220499561567724
+          },
+          {
+            "ascent_indices": [
+              10,
+              11
+            ],
+            "descent_indices": [
+              7,
+              6
+            ],
+            "level": 0.24855305949378073
+          },
+          {
+            "ascent_indices": [
+              11,
+              12
+            ],
+            "descent_indices": [
+              5,
+              4
+            ],
+            "level": 0.2766065574198375
+          },
+          {
+            "ascent_indices": [
+              12,
+              13
+            ],
+            "descent_indices": [
+              3,
+              2
+            ],
+            "level": 0.30466005534589424
+          }
+        ],
+        "frames": 19,
+        "max_gap_ms": 67,
+        "reason": null,
+        "shoulder_heights": [
+          0.332713553271951,
+          0.19244606364166722,
+          0.431203849849941
+        ],
+        "usable": 18
+      },
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "predictions": {
+        "dynamic/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "dynamic/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/logistic": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        },
+        "static/rbf": {
+          "direct": "fail",
+          "fallback_18": "fail",
+          "subtype": "sag"
+        }
+      }
+    }
+  ],
+  "training_scope": "Fitted only on other participants from the earlier 260. Every new movie is excluded."
+}

@@ -23,6 +23,8 @@ PLAN = ROOT / "configs/c_capital_camera_pair_geometry.json"
 ALIGNMENT = ROOT / "configs/c_capital_camera_pair_alignment.json"
 ESSENTIAL = ROOT / "configs/c_capital_essential_camera_pair.json"
 REFIT = ROOT / "configs/c_capital_essential_refit.json"
+LINKED = ROOT / "configs/c_capital_linked_leg_trajectory.json"
+FOCAL_ARCHIVE = EVIDENCE / "capital_phone_pair_metric_focal_refit.json"
 EARLIER = EVIDENCE / "capital_cross_ankle_stereo.json"
 CALIBRATION = (0, 1, 2, 3, 4, 5, 6, 7, 10, 11)
 METHODS = ("largest_canvas", "qualified_largest_canvas", "all_canvases")
@@ -301,8 +303,18 @@ def stereo_streams(person, sec, views, rules, policy):
     largest = np.full_like(next(iter(guarded.values())), np.nan)
     largest_pair = (max(sizes[0]), max(sizes[1]))
     diagnostics = []
-    direct = policy.startswith("metric_")
-    for test in np.array_split(idx, 2):
+    linked = policy == "linked_legs"
+    direct = policy.startswith("metric_") or linked
+    if linked:
+        from c_linked_leg_trajectory import linked_angles
+
+        frozen = read(FOCAL_ARCHIVE)["cameras"][person]
+        for view, (path, lag) in views.items():
+            if frozen["phones"][view] != {"sha256": sha256(path), "lag": lag}:
+                raise ValueError(
+                    "Held-half geometry is from a different phone or clock"
+                )
+    for half, test in enumerate(np.array_split(idx, 2)):
         train = idx[((idx < test[0]) | (idx > test[-1]))][::3]
         side, pairing = registered_side, {}
         if policy == "image_alignment":
@@ -318,7 +330,32 @@ def stereo_streams(person, sec, views, rules, policy):
             summary["alignment"] = pairing
         geometry = {}
         for key in size_pairs:
-            if direct:
+            sf, ss = key
+            canvas = f"{sf[0]}x{sf[1]}_{ss[0]}x{ss[1]}"
+            if linked:
+                h = frozen["halves"][half]
+                if h["test_front_frames"] != [test[0], test[-1]]:
+                    raise ValueError("Held-half boundaries changed")
+                archived = h["canvas_pairs"][canvas]
+                factors = archived["focal_factors"]
+                pairs = training_pairs(front[train], side[train])
+                scales = pairs[2]["leg_scale_px"]
+                cams, count, n = (
+                    fit_metric(pairs, key, factors, refine=True)
+                    if factors
+                    else (None, 0, 0)
+                )
+                _, quality = measure_angles(
+                    front[test], side[test], cams, count, scales
+                )
+                quality.update(calibration_inliers=n, focal_factors=factors)
+                if any(archived[k] != v for k, v in quality.items()):
+                    raise ValueError(
+                        "The earlier raw camera qualification did not reproduce"
+                    )
+                values, detail = linked_angles(front, side, train, test, cams, scales)
+                quality["linked_trajectory"] = detail
+            elif direct:
                 values, quality = calibrated_geometry(
                     front,
                     side,
@@ -332,8 +369,7 @@ def stereo_streams(person, sec, views, rules, policy):
                 values, quality = reconstructed(
                     front[test], side[test], solution, summary["leg_scale_px"], key
                 )
-            sf, ss = key
-            geometry[f"{sf[0]}x{sf[1]}_{ss[0]}x{ss[1]}"] = quality
+            geometry[canvas] = quality
             if key == largest_pair:
                 largest[test] = values
             if quality["qualified"]:
@@ -480,7 +516,13 @@ def run(extension, phones, out, policy="original"):
             s["same_side_frames"],
         )
     plans = {"plan_sha256": sha256(PLAN)}
-    if policy != "original":
+    if policy == "linked_legs":
+        plans.update(
+            policy=policy,
+            linked_plan_sha256=sha256(LINKED),
+            focal_archive_sha256=sha256(FOCAL_ARCHIVE),
+        )
+    elif policy != "original":
         field, path = (
             ("metric_plan_sha256", ESSENTIAL)
             if policy.startswith("metric_")
@@ -516,6 +558,7 @@ if __name__ == "__main__":
             "metric_focal",
             "metric_fixed_refit",
             "metric_focal_refit",
+            "linked_legs",
         ),
         default="original",
     )

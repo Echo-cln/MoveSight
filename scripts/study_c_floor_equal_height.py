@@ -2,10 +2,10 @@
 
 import argparse
 from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
-
 from study_c_external_floor_panels import LABEL, floor, inputs, prior_results
 from study_c_floor_support_chain import posture, report
 from study_c_upper_arm import CONFIG
@@ -16,7 +16,7 @@ MODELS = ("logistic", "rbf")
 
 
 def crossing(ordered, times, measurements, level):
-    for a, b in zip(ordered, ordered[1:]):
+    for a, b in pairwise(ordered):
         before, after = measurements[a], measurements[b]
         if abs(times[b] - times[a]) > 135 or after[0] <= before[0]:
             continue

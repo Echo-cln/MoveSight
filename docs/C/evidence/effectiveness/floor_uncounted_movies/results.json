@@ -1,0 +1,761 @@
+{
+  "hashes": {
+    "c_floor_uncounted_movies.json": "a97c850b54bb8efabd50843dfaeb4ce43a908e0adb65693b18c6a069d59cf4b8",
+    "floor_predictions.json": "e3eab9c472c765ebab95e9c675adb61799b0905f7eb02eafb08bbd7ea0b7a4f7",
+    "floor_supplement.json": "1189b741329cc2da7ac36e5b219434d22ae81a7f5668714f2ec9dd0edecb3834",
+    "index.json": "d6aab2e0442b4bb64dc6477bb582ec95ace7448dc79ed74057cc3734981953f9",
+    "poses.jsonl.gz": "816a840fc9acafe8c6a13bd6ec660d6abb6ddeebc9d834884955735becbfc2f4",
+    "review.json": "2ddb159f92751292a7790fba7f47f1c67d9a3936d577eed29b2b49271a132ead"
+  },
+  "native_frames": {
+    "a058a82d": 254
+  },
+  "range": {
+    "prior": {
+      "all_repetitions": 16,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.6,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "support": 7
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "fail": 4,
+          "pass": 3
+        },
+        "unknown": {
+          "fail": 2,
+          "pass": 6,
+          "unknown": 1
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 33.333333333333336,
+      "false_positive": 4,
+      "false_positive_rate": 0.5714285714285714,
+      "known_control_seconds": 7.2,
+      "known_reference": 7,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 1,
+      "unknown_reference": 9,
+      "wrong_pass": 0
+    },
+    "public_full_fit": {
+      "all_repetitions": 16,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.8333333333333334,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "support": 7
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "fail": 2,
+          "pass": 5
+        },
+        "unknown": {
+          "fail": 1,
+          "pass": 7,
+          "unknown": 1
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 16.666666666666668,
+      "false_positive": 2,
+      "false_positive_rate": 0.2857142857142857,
+      "known_control_seconds": 7.2,
+      "known_reference": 7,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 1,
+      "unknown_reference": 9,
+      "wrong_pass": 0
+    }
+  },
+  "rows": [
+    {
+      "alias": "5a35aa41-1",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "frames": [
+        14,
+        28
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": null
+    },
+    {
+      "alias": "5a35aa41-2",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "frames": [
+        28,
+        42
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "unknown",
+      "public_full_fit": "unknown",
+      "support_normal": null,
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": null
+    },
+    {
+      "alias": "5a35aa41-3",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "frames": [
+        42,
+        56
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5066327486092586,
+        0.34464445330982146,
+        0.6292326804767673,
+        0.6005606177608557
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.38975427687691394,
+        0.21756241622317324,
+        0.6173589358442922,
+        0.5873249813370164
+      ]
+    },
+    {
+      "alias": "5a35aa41-4",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "frames": [
+        56,
+        70
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5311465989286279,
+        0.4438612210673434,
+        0.7355125649498249,
+        0.8618218596496665
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3975993343622374,
+        0.3143750527968805,
+        0.7275308175595512,
+        0.9400591964642554
+      ]
+    },
+    {
+      "alias": "5a35aa41-5",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.066,
+      "frames": [
+        70,
+        86
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.508291480547107,
+        0.3746244166879439,
+        0.6273304696510997,
+        0.6384368420560071
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.3984195256564481,
+        0.25565236742540337,
+        0.5664451992155226,
+        0.4020226550426631
+      ]
+    },
+    {
+      "alias": "5a35aa41-6",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "frames": [
+        86,
+        100
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5061845864014218,
+        0.3763307978904911,
+        0.7301273773441997,
+        0.6863903793535457
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.3714389656206282,
+        0.22911293712947844,
+        0.7283623819600934,
+        0.6100462548115755
+      ]
+    },
+    {
+      "alias": "5a35aa41-7",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.066,
+      "frames": [
+        100,
+        116
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.25591480191664945,
+        0.2472009264040128,
+        0.9097683661956758,
+        0.9586267222057894
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.10173813960535007,
+        0.09832734425569066,
+        0.8661339861804448,
+        0.8824795195293647
+      ]
+    },
+    {
+      "alias": "5a35aa41-8",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "frames": [
+        116,
+        130
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.3207669391462301,
+        0.2553190730019056,
+        0.9962646121374819,
+        0.7804152706619538
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.1797918274537328,
+        0.10613186084069826,
+        0.8961959837372753,
+        0.7699332463268448
+      ]
+    },
+    {
+      "alias": "5a35aa41-9",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.066,
+      "frames": [
+        130,
+        146
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.5054913964836095,
+        0.3979774800049295,
+        0.6418829622422382,
+        0.6316568404923654
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.37109225758279907,
+        0.2672384652100351,
+        0.6478203526888026,
+        0.6967462831303056
+      ]
+    },
+    {
+      "alias": "5a35aa41-10",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.067,
+      "frames": [
+        146,
+        162
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.4156906552808583,
+        0.3581020360929759,
+        0.6901136854446165,
+        0.7444958361661572
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.2842343545838217,
+        0.22419168670133557,
+        0.7129905923046729,
+        0.7161113993801863
+      ]
+    },
+    {
+      "alias": "5a35aa41-11",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 1.067,
+      "frames": [
+        162,
+        178
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.6053035968358487,
+        0.5355306696607944,
+        0.7432472790352217,
+        0.7528396656148103
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.4689072957819151,
+        0.4024043340018195,
+        0.7692892190893621,
+        0.7706058380675985
+      ]
+    },
+    {
+      "alias": "5a35aa41-12",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_SHORT_ELBOW_EXCURSION",
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "frames": [
+        178,
+        192
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.6390539632677561,
+        0.5841724697230202,
+        0.763066234419598,
+        0.6171809104570815
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.5249587770017452,
+        0.4692938159224424,
+        0.8009316594442486,
+        0.6873536117791345
+      ]
+    },
+    {
+      "alias": "5a35aa41-13",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_SHORT_ELBOW_EXCURSION",
+      "clip": "a058a82d",
+      "corroborated_shallow": true,
+      "duration_seconds": 0.933,
+      "frames": [
+        192,
+        206
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": [
+        0.6811037740174488,
+        0.6610400628940064,
+        0.5872975054678534,
+        0.4844106220101999
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "unknown",
+      "vertical": [
+        0.5632215003081155,
+        0.53671429841457,
+        0.6269290489348369,
+        0.5201318569737453
+      ]
+    },
+    {
+      "alias": "5a35aa41-14",
+      "base": "fail",
+      "base_reason": "EXPERIMENTAL_SHORT_ELBOW_EXCURSION",
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.934,
+      "frames": [
+        206,
+        220
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "public_full_fit": "fail",
+      "support_normal": null,
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": null
+    },
+    {
+      "alias": "5a35aa41-15",
+      "base": "pass",
+      "base_reason": null,
+      "clip": "a058a82d",
+      "corroborated_shallow": false,
+      "duration_seconds": 0.933,
+      "frames": [
+        220,
+        234
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "pass",
+      "public_full_fit": "pass",
+      "support_normal": null,
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "truth": "unknown",
+      "vertical": null
+    },
+    {
+      "alias": "5a35aa41-16",
+      "base": "unknown",
+      "base_reason": "BORDERLINE_OR_UNSTABLE_EVIDENCE",
+      "clip": "a058a82d",
+      "corroborated_shallow": true,
+      "duration_seconds": 1.2,
+      "frames": [
+        234,
+        252
+      ],
+      "panel": "uncounted",
+      "person": "mendeley/14",
+      "prior": "fail",
+      "public_full_fit": "pass",
+      "support_normal": [
+        0.7764275441092202,
+        0.7463427267750805,
+        0.6614717291608876,
+        1.1988876665385508
+      ],
+      "trunk": {
+        "held_18": "pass",
+        "public_18": "pass",
+        "subtype": "straight",
+        "truth": "pass"
+      },
+      "truth": "pass",
+      "vertical": [
+        0.6772717431978008,
+        0.6140795486011952,
+        0.6468514447591581,
+        1.2056472737042365
+      ]
+    }
+  ],
+  "training": {
+    "mendeley/14": {
+      "grouped_eligible_pool": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/24",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/7",
+        "mendeley/8",
+        "mendeley/9"
+      ],
+      "midpoint": [
+        "mendeley/1",
+        "mendeley/10",
+        "mendeley/11",
+        "mendeley/12",
+        "mendeley/15",
+        "mendeley/16",
+        "mendeley/17",
+        "mendeley/18",
+        "mendeley/2",
+        "mendeley/21",
+        "mendeley/22",
+        "mendeley/23",
+        "mendeley/4",
+        "mendeley/5",
+        "mendeley/6",
+        "mendeley/8",
+        "mendeley/9"
+      ]
+    }
+  },
+  "trunk": {
+    "held_18": {
+      "all_repetitions": 16,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": null,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 12
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "pass": 12
+        },
+        "unknown": {
+          "pass": 4
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 12.0,
+      "known_reference": 12,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 1,
+      "unknown_reference": 4,
+      "wrong_pass": 0
+    },
+    "public_18": {
+      "all_repetitions": 16,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": null,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 12
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "pass": 12
+        },
+        "unknown": {
+          "pass": 4
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 12.0,
+      "known_reference": 12,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 1,
+      "unknown_reference": 4,
+      "wrong_pass": 0
+    }
+  }
+}
