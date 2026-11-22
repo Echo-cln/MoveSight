@@ -97,7 +97,7 @@ def predictors(segments, depths, refs):
     return rows
 
 
-def fit(rows, field):
+def fit(rows, field, *, fourier=False):
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
 
@@ -112,6 +112,13 @@ def fit(rows, field):
     weights *= len(donors) / weights.sum()
     x = np.array([r[field] for r in donors])
     scaler = StandardScaler().fit(x, sample_weight=weights)
+    if fourier:
+        from sklearn.kernel_approximation import RBFSampler
+        from sklearn.pipeline import make_pipeline
+
+        mapping = RBFSampler(gamma=1 / x.shape[1], n_components=256, random_state=31)
+        mapping.fit(scaler.transform(x))
+        scaler = make_pipeline(scaler, mapping)
     clf = LogisticRegression(C=1, max_iter=1500)
     clf.fit(scaler.transform(x), [r["label"] for r in donors], sample_weight=weights)
     return scaler, clf, sorted({r["person"] for r in donors})

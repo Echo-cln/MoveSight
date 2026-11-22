@@ -482,6 +482,23 @@ def build(base=BASE):
     bilateral_depth = read(e / "floor_bilateral_depth_results.json")
     penn = read(e / "penn_spatial_results.json")
     upper_knees = read(e / "expanded_knee_upper_body.json")["tables"]["all"]
+    history = read(e / "knee_previous_repetitions.json")
+    matched_depth = read(e / "floor_matched_depth.json")
+    penn_correction = read(e / "penn_calibration_transfer.json")
+    for panel, original in relative_depth.items():
+        confusion = original["xyz/add/0.80"]["confusion"]
+        if any(study["tables"][panel]["single"]["confusion"] != confusion
+               for study in (matched_depth, penn_correction)):
+            raise ValueError("A supplemental study changed the fixed single-side control")
+    source_bytes = {
+        "earlier_tranche_evidence": read(ROOT / "configs/c_penn_posture_calibration.json")["baseline_added_source_bytes"],
+        "penn_sparse_calibration": read(e / "penn_calibration_sources.json")["additional_unique_source_bytes"],
+        "penn_remaining_episode_frames": read(e / "penn_episode_sources.json")["additional_unique_source_bytes"],
+        "lpcv_supplement_including_index": read(e / "lpcv_sources.json")["additional_source_bytes"],
+    }
+    limit = read(ROOT / "configs/c_external_motion_confirmation.json")["authorized_additional_bytes"]
+    if sum(source_bytes.values()) > limit:
+        raise ValueError("Published source files exceed the additional budget")
     if relative_depth["mendeley"]["held_18"]["confusion"] != current["pushup_trunk_control"]["confusion"]:
         raise ValueError("Relative depth study changed a held-person baseline")
     projected = read(e / "projected_knee_motion.json")["tables"]["source"]
@@ -535,6 +552,10 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "additional_source_budget": {
+                "limit_bytes": limit, "unique_source_bytes": sum(source_bytes.values()),
+                "remaining_bytes": limit - sum(source_bytes.values()), "breakdown": source_bytes,
+            },
             "external_capital_camera_confirmation": {
                 "source": "capital_{new,late,additional}_{screen,pairs}.json, expanded_camera_knees.json, expanded_knee_window_support.json and expanded_side_scores.json",
                 "scope": "Frozen frontal transfer and held-person camera refitting remain separate. Side-only observations were assessed at the same optical intervals as the new frontal cases.",
@@ -545,6 +566,12 @@ def build(base=BASE):
                 "side_only": side,
                 "capital_only_with_shoulders": upper_knees["upper/0.60"],
                 "matched_capital_only_leg_control": upper_knees["x/0.60"],
+                "earlier_same_person_camera": {
+                    "source": "knee_previous_repetitions.json",
+                    "registered_linear": history["tables"]["all"]["history/linear"],
+                    "linear_without_history": history["tables"]["all"]["baseline/linear"],
+                    "repetitions_with_history": sum(r["history_frames"] > 0 for r in history["rows"]),
+                },
             },
             "external_floor_movies": {
                 "source": "ucf_external_scores.json, hmdb_external_scores.json and qevd_floor_screen.json",
@@ -552,6 +579,8 @@ def build(base=BASE):
                 "ucf": read(e / "ucf_external_scores.json")["tables"],
                 "hmdb": read(e / "hmdb_external_scores.json")["scene_overlap"],
                 "qevd_eligible": read(e / "qevd_floor_screen.json")["scored_repetitions"],
+                "lpcv_supplement_eligible": read(e / "lpcv_screen.json")["scored_repetitions"],
+                "penn_additional_spatial": read(e / "penn_episode_results.json")["tables"]["all"],
                 "penn_spatial_only": {
                     "source": "penn_spatial_results.json",
                     "scope": "Five original JPEG sequences with blind episode references, separately rated on spatial geometry without a native-fps assumption. No live or per-minute rates.",
@@ -566,6 +595,16 @@ def build(base=BASE):
                 "mendeley_person_resampled_interval": depth_interval,
                 "bilateral_primary": bilateral_depth["tables"]["mendeley"]["scores"]["both/0.80"],
                 "bilateral_measurable": bilateral_depth["tables"]["mendeley"]["measured"],
+                "matched_shoulder_height_depth": {
+                    "source": "floor_matched_depth.json",
+                    "measurable": sum(r["measurement"]["reason"] is None for r in matched_depth["rows"]["mendeley"]),
+                    "scores": {k: v["dynamic"] for k, v in matched_depth["tables"].items()},
+                },
+                "penn_joint_calibration": {
+                    "source": "penn_calibration_transfer.json",
+                    "localization": penn_correction["localization"]["tables"]["all"],
+                    "scores": {k: v["added_to_single"] for k, v in penn_correction["tables"].items()},
+                },
                 "retrospective_two_cutoff_ceiling": bilateral_depth["single_side_retrospective_bounds"]["xyz"]["reference_selected"]["macro_f1"],
             },
             "floor_trunk_repeated_posture": {

@@ -1,0 +1,254 @@
+{
+  "native_rate": null,
+  "plan_sha256": "c712189b2a63bfa6a6822e064d10b693eff2672d4c943d29e8795c09e9c2892f",
+  "poses_sha256": "0377734b79208aaf102eeb7242114812d4de7fde2a1626ec90a8da25ad4474cd",
+  "review_sha256": "7bf0a844b1f749b87b594916a5d19eac7589bba9f56e471465df3d4e79552df0",
+  "rows": [
+    {
+      "assumed_rates": {
+        "24": {
+          "decision": "pass",
+          "reason": null,
+          "relative_depth": "pass",
+          "source_frames": [
+            1,
+            45
+          ],
+          "turn": 23
+        },
+        "25": {
+          "decision": "pass",
+          "reason": null,
+          "relative_depth": "pass",
+          "source_frames": [
+            1,
+            45
+          ],
+          "turn": 23
+        },
+        "30": {
+          "decision": "pass",
+          "reason": null,
+          "relative_depth": "pass",
+          "source_frames": [
+            1,
+            45
+          ],
+          "turn": 23
+        }
+      },
+      "bottom": 22,
+      "clip": "1380",
+      "frames": [
+        1,
+        45
+      ],
+      "label": "straight",
+      "possible_scene_overlap": null,
+      "probabilities": {
+        "pike": 0.10243021419370427,
+        "sag": 0.039719673753282426,
+        "straight": 0.8578501120530133
+      },
+      "spatial": "pass",
+      "truth": "pass"
+    },
+    {
+      "assumed_rates": {
+        "24": {
+          "decision": "pass",
+          "reason": null,
+          "relative_depth": "pass",
+          "source_frames": [
+            1,
+            45
+          ],
+          "turn": 20
+        },
+        "25": {
+          "decision": "pass",
+          "reason": null,
+          "relative_depth": "pass",
+          "source_frames": [
+            1,
+            45
+          ],
+          "turn": 20
+        },
+        "30": {
+          "decision": "pass",
+          "reason": null,
+          "relative_depth": "pass",
+          "source_frames": [
+            1,
+            45
+          ],
+          "turn": 20
+        }
+      },
+      "bottom": 22,
+      "clip": "1455",
+      "frames": [
+        1,
+        45
+      ],
+      "label": "unknown",
+      "possible_scene_overlap": null,
+      "probabilities": {
+        "pike": 0.01785634788481611,
+        "sag": 1.3895546012317998e-08,
+        "straight": 0.9821436382196378
+      },
+      "spatial": "pass",
+      "truth": "unknown"
+    }
+  ],
+  "source_sha256": "e6a9ec76a15840b86943b90947fd4d76e24790905cca5ee76b02965f1840f9c1",
+  "tables": {
+    "all": {
+      "24": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      },
+      "25": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      },
+      "30": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      },
+      "spatial": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      }
+    },
+    "without_flagged_scenes": {
+      "24": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      },
+      "25": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      },
+      "30": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      },
+      "spatial": {
+        "confusion": {
+          "fail": {},
+          "pass": {
+            "pass": 1
+          },
+          "unknown": {
+            "pass": 1
+          }
+        },
+        "false_positive": 0,
+        "known_reference": 1,
+        "rejected_known": 0,
+        "wrong_pass": 0
+      }
+    }
+  },
+  "training_people": [
+    "mendeley/1",
+    "mendeley/10",
+    "mendeley/11",
+    "mendeley/12",
+    "mendeley/14",
+    "mendeley/15",
+    "mendeley/16",
+    "mendeley/17",
+    "mendeley/18",
+    "mendeley/2",
+    "mendeley/21",
+    "mendeley/22",
+    "mendeley/23",
+    "mendeley/4",
+    "mendeley/5",
+    "mendeley/6",
+    "mendeley/7",
+    "mendeley/8",
+    "mendeley/9"
+  ]
+}

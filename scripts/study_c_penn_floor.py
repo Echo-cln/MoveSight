@@ -23,27 +23,32 @@ SOURCES = EVIDENCE / "penn_frame_sources.json"
 ROSTER = EVIDENCE / "penn_roster.json"
 
 
-def identity():
+def identity(review=REVIEW, sources=SOURCES, plan=PLAN):
     return dict(
-        plan_sha256=floor.sha256(PLAN),
-        review_sha256=floor.sha256(REVIEW),
-        source_sha256=floor.sha256(SOURCES),
+        plan_sha256=floor.sha256(plan),
+        review_sha256=floor.sha256(review),
+        source_sha256=floor.sha256(sources),
         roster_sha256=floor.sha256(ROSTER),
     )
 
 
-def capture(cache, model, out):
+def capture(cache, model, out, *, review=REVIEW, sources_path=SOURCES, plan=PLAN):
     import mediapipe as mp
     from PIL import Image
     from scipy.io import loadmat
 
     if floor.sha256(model) != floor.MODEL_SHA:
         raise ValueError("Unexpected pose model")
-    refs, sources, roster = (floor.read(f) for f in (REVIEW, SOURCES, ROSTER))
-    if refs["source_sha256"] != floor.sha256(SOURCES) or sources[
+    refs, sources, roster = (floor.read(f) for f in (review, sources_path, ROSTER))
+    if refs["source_sha256"] != floor.sha256(sources_path) or sources[
         "roster_sha256"
     ] != floor.sha256(ROSTER):
         raise ValueError("External review and source roster differ")
+    if sources["plan_sha256"] != floor.sha256(plan):
+        raise ValueError("Unexpected Penn selection protocol")
+    frames = sources.get("frames")
+    if frames is None:
+        frames = {k: r["frames"] for k, r in sources["members"].items()}
     options = mp.tasks.vision.PoseLandmarkerOptions(
         base_options=mp.tasks.BaseOptions(model_asset_path=str(model)),
         running_mode=mp.tasks.vision.RunningMode.IMAGE,
@@ -63,7 +68,7 @@ def capture(cache, model, out):
 
         emit(
             {
-                **identity(),
+                **identity(review, sources_path, plan),
                 "model_sha256": floor.MODEL_SHA,
                 "mediapipe": mp.__version__,
                 "clock": "native one-based image number, no acquisition FPS asserted",
@@ -83,7 +88,7 @@ def capture(cache, model, out):
             selected = {i for r in episodes for i in range(r["first"], r["last"] + 1)}
             x0, y0, x1, y1 = info["roi"]
             emitted = set()
-            for entry in sources["frames"][key]:
+            for entry in frames[key]:
                 i = entry["frame"]
                 if i not in selected:
                     continue
