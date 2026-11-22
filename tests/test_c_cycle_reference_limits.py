@@ -17,6 +17,28 @@ def read(name):
 
 
 class CycleEvidenceTests(unittest.TestCase):
+    def test_phase_interaction_predictions_use_other_people_and_preserve_missing_frames(
+        self,
+    ):
+        phase = read("floor_phase_interactions.json")
+        previous = read("floor_sustained_hip_offset.json")
+        baseline = {
+            (r["person"], r["clip"], *r["frames"]): r["predictions"]["depth"][
+                "decision"
+            ]
+            for r in previous["rows"]["mendeley"]
+        }
+        for r in phase["rows"]["mendeley"]:
+            self.assertEqual(
+                r["base"], baseline.pop((r["person"], r["clip"], *r["frames"]))
+            )
+            for people in phase["folds"][r["person"]].values():
+                self.assertNotIn(r["person"], people)
+            if r["probabilities"] is None:
+                self.assertEqual((r["primary"], r["direct"]), (r["base"], "unknown"))
+        self.assertFalse(baseline)
+        self.assertEqual(len(phase["rows"]["kaggle"]), 5)
+
     def test_directional_models_exclude_the_target_and_each_person_votes_once(self):
         sustained = read("floor_sustained_hip_offset.json")
         conditioned = read("floor_view_offset.json")

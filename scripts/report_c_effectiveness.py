@@ -610,6 +610,7 @@ def build(base=BASE):
                 "camera_conditioned_peak": read(e / "floor_view_offset.json")["tables"]["mendeley"]["global_and_view"],
                 "three_person_trajectory_vote": read(e / "floor_trajectory_neighbors.json")["tables"]["mendeley"]["augmented"],
                 "two_straight_confirmations": read(e / "floor_straight_confirmation.json")["tables"]["mendeley"]["retained"]["both_unknown"],
+                "nonlinear_phase_interactions": read(e / "floor_phase_interactions.json")["tables"]["mendeley"]["retained"]["primary"],
                 "error_trained_peaks": error_limits["tables"]["mendeley"],
                 "retrospective_sustained_peak_ceiling": error_limits["retrospective_oracle"],
                 "bilateral_primary": bilateral_depth["tables"]["mendeley"]["scores"]["both/0.80"],

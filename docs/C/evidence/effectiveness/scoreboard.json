@@ -7982,6 +7982,66 @@
         "seed": 851119,
         "with_both_classes": 3000
       },
+      "nonlinear_phase_interactions": {
+        "all_repetitions": 276,
+        "classes": {
+          "fail": {
+            "abstention_rate": 0.03296703296703297,
+            "abstentions": 3,
+            "f1": 0.7590361445783133,
+            "people": 16,
+            "precision": 0.84,
+            "recall": 0.6923076923076923,
+            "support": 91
+          },
+          "pass": {
+            "abstention_rate": 0.010101010101010102,
+            "abstentions": 1,
+            "f1": 0.819047619047619,
+            "people": 16,
+            "precision": 0.7747747747747747,
+            "recall": 0.8686868686868687,
+            "support": 99
+          }
+        },
+        "confusion": {
+          "fail": {
+            "fail": 63,
+            "pass": 25,
+            "unknown": 3
+          },
+          "pass": {
+            "fail": 12,
+            "pass": 86,
+            "unknown": 1
+          },
+          "unknown": {
+            "fail": 40,
+            "pass": 43,
+            "unknown": 3
+          }
+        },
+        "coverage": 0.9789473684210527,
+        "false_corrections_per_minute_of_rated_control_intervals": 4.829913262807655,
+        "false_positive": 12,
+        "false_positive_rate": 0.12121212121212122,
+        "interval": {
+          "percentile_95": [
+            0.6999945229488443,
+            0.8522058823529413
+          ],
+          "resamples": 3000,
+          "seed": 851119,
+          "with_both_classes": 3000
+        },
+        "known_control_seconds": 149.071,
+        "known_reference": 190,
+        "macro_f1": 0.7890418818129661,
+        "rejected_known": 4,
+        "subjects": 20,
+        "unknown_reference": 86,
+        "wrong_pass": 25
+      },
       "penn_joint_calibration": {
         "localization": {
           "corrected_median_absolute_error": [
