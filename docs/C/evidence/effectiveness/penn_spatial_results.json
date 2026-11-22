@@ -1,0 +1,661 @@
+{
+  "plan_sha256": "785331454d278be394aece6210bd6dc98b9f01f5678849cba17ccf6fc582057b",
+  "poses_sha256": "15f2b0672398c29a5aab9df8626aa6d4be8f612fc98a69f1ee00b8ed0aabb85d",
+  "review_sha256": "14d9f4f9a01b74686e082b9bdaeea6a6bf2196599cd0f924ec681ac12949bacc",
+  "roster_sha256": "459ed731a9851875973a05901c32b0c5dda1a42fa15ea31f4198f939fb450272",
+  "rows": [
+    {
+      "bottom": 22,
+      "clip": "1350",
+      "elbow_angle_error_deg": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "frames": [
+        1,
+        43
+      ],
+      "hip_offset_error_fraction": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "label": "unknown",
+      "marked_xy": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      },
+      "measured_turn": 7,
+      "median_joint_errors_px": {
+        "11": {
+          "median": null,
+          "n": 0
+        },
+        "13": {
+          "median": 90.76642107862695,
+          "n": 6
+        },
+        "15": {
+          "median": 113.00042570637693,
+          "n": 5
+        },
+        "23": {
+          "median": null,
+          "n": 0
+        },
+        "27": {
+          "median": null,
+          "n": 0
+        }
+      },
+      "range_label": "pass",
+      "tracked_side": "left",
+      "visible_side_comparison": {
+        "marked_side": "right",
+        "marked_xy": {
+          "decision": "fail",
+          "probabilities": {
+            "pike": 0.9829996937090445,
+            "sag": 2.893121477257974e-05,
+            "straight": 0.016971375076183008
+          }
+        },
+        "opposite_named": {
+          "elbow_error_deg": {
+            "median": 2.442264564650273,
+            "n": 12
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.07816952595014073,
+            "n": 12
+          },
+          "joint_distance_px": {
+            "median": 11.14133879855039,
+            "n": 60
+          }
+        },
+        "same_named": {
+          "elbow_error_deg": {
+            "median": 9.112527093750742,
+            "n": 8
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.017634947611560203,
+            "n": 1
+          },
+          "joint_distance_px": {
+            "median": 74.76316662227458,
+            "n": 44
+          }
+        },
+        "same_observed_joint_and_frame": {
+          "median_distance_px": {
+            "opposite_named": 13.127866243411448,
+            "same_named": 74.76316662227458
+          },
+          "pairs": 44
+        },
+        "visible_triples_by_side": [
+          0,
+          43
+        ]
+      },
+      "xy": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      },
+      "xyz": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      }
+    },
+    {
+      "bottom": 23,
+      "clip": "1370",
+      "elbow_angle_error_deg": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "frames": [
+        1,
+        45
+      ],
+      "hip_offset_error_fraction": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "label": "straight",
+      "marked_xy": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      },
+      "measured_turn": 22,
+      "median_joint_errors_px": {
+        "11": {
+          "median": null,
+          "n": 0
+        },
+        "13": {
+          "median": 37.83040232700606,
+          "n": 6
+        },
+        "15": {
+          "median": null,
+          "n": 0
+        },
+        "23": {
+          "median": 18.25021871121143,
+          "n": 26
+        },
+        "27": {
+          "median": 10.77810632683572,
+          "n": 45
+        }
+      },
+      "range_label": "pass",
+      "tracked_side": "left",
+      "visible_side_comparison": {
+        "marked_side": "right",
+        "marked_xy": {
+          "decision": "fail",
+          "probabilities": {
+            "pike": 0.020459789117554243,
+            "sag": 0.5193056333784934,
+            "straight": 0.4602345775039523
+          }
+        },
+        "opposite_named": {
+          "elbow_error_deg": {
+            "median": 4.987807824045319,
+            "n": 45
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.030556660647987247,
+            "n": 45
+          },
+          "joint_distance_px": {
+            "median": 8.285600149375304,
+            "n": 225
+          }
+        },
+        "same_named": {
+          "elbow_error_deg": {
+            "median": null,
+            "n": 0
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.00844683985351797,
+            "n": 27
+          },
+          "joint_distance_px": {
+            "median": 10.29448012926929,
+            "n": 117
+          }
+        },
+        "same_observed_joint_and_frame": {
+          "median_distance_px": {
+            "opposite_named": 10.443198238076308,
+            "same_named": 10.29448012926929
+          },
+          "pairs": 117
+        },
+        "visible_triples_by_side": [
+          0,
+          45
+        ]
+      },
+      "xy": {
+        "decision": "pass",
+        "probabilities": {
+          "pike": 0.4176837342967029,
+          "sag": 0.020095698110533803,
+          "straight": 0.5622205675927632
+        }
+      },
+      "xyz": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 0.7139687894804111,
+          "sag": 0.00017122198174032762,
+          "straight": 0.28585998853784866
+        }
+      }
+    },
+    {
+      "bottom": 29,
+      "clip": "1405",
+      "elbow_angle_error_deg": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "frames": [
+        1,
+        63
+      ],
+      "hip_offset_error_fraction": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "label": "sag",
+      "marked_xy": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      },
+      "measured_turn": 24,
+      "median_joint_errors_px": {
+        "12": {
+          "median": null,
+          "n": 0
+        },
+        "14": {
+          "median": 19.839536719020426,
+          "n": 27
+        },
+        "16": {
+          "median": 22.05465168382218,
+          "n": 13
+        },
+        "24": {
+          "median": 11.476921952156651,
+          "n": 30
+        },
+        "28": {
+          "median": null,
+          "n": 0
+        }
+      },
+      "range_label": "pass",
+      "tracked_side": "right",
+      "visible_side_comparison": {
+        "marked_side": "left",
+        "marked_xy": {
+          "decision": "fail",
+          "probabilities": {
+            "pike": 1.2231368615497431e-12,
+            "sag": 0.9999999998465383,
+            "straight": 1.5223836391057303e-10
+          }
+        },
+        "opposite_named": {
+          "elbow_error_deg": {
+            "median": 13.361040035646091,
+            "n": 63
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.036711309603790154,
+            "n": 63
+          },
+          "joint_distance_px": {
+            "median": 6.592437397169585,
+            "n": 315
+          }
+        },
+        "same_named": {
+          "elbow_error_deg": {
+            "median": null,
+            "n": 0
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.03016034667059208,
+            "n": 22
+          },
+          "joint_distance_px": {
+            "median": 7.08482656546056,
+            "n": 149
+          }
+        },
+        "same_observed_joint_and_frame": {
+          "median_distance_px": {
+            "opposite_named": 6.882489702171453,
+            "same_named": 7.08482656546056
+          },
+          "pairs": 149
+        },
+        "visible_triples_by_side": [
+          63,
+          0
+        ]
+      },
+      "xy": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 1.7259918427803174e-06,
+          "sag": 0.9997760830929409,
+          "straight": 0.0002221909152165469
+        }
+      },
+      "xyz": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 0.0008113210248659708,
+          "sag": 0.9700305557170402,
+          "straight": 0.029158123258093815
+        }
+      }
+    },
+    {
+      "bottom": 15,
+      "clip": "1420",
+      "elbow_angle_error_deg": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "frames": [
+        1,
+        30
+      ],
+      "hip_offset_error_fraction": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "label": "sag",
+      "marked_xy": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      },
+      "measured_turn": 17,
+      "median_joint_errors_px": {
+        "11": {
+          "median": null,
+          "n": 0
+        },
+        "13": {
+          "median": 24.831405404115326,
+          "n": 15
+        },
+        "15": {
+          "median": 26.058624757552366,
+          "n": 12
+        },
+        "23": {
+          "median": null,
+          "n": 0
+        },
+        "27": {
+          "median": null,
+          "n": 0
+        }
+      },
+      "range_label": "pass",
+      "tracked_side": "left",
+      "visible_side_comparison": {
+        "marked_side": "right",
+        "marked_xy": {
+          "decision": "fail",
+          "probabilities": {
+            "pike": 2.565153227968516e-06,
+            "sag": 0.9951057382022327,
+            "straight": 0.004891696644539376
+          }
+        },
+        "opposite_named": {
+          "elbow_error_deg": {
+            "median": 5.191938013813825,
+            "n": 18
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.02050940500359668,
+            "n": 18
+          },
+          "joint_distance_px": {
+            "median": 5.363658086599404,
+            "n": 90
+          }
+        },
+        "same_named": {
+          "elbow_error_deg": {
+            "median": 11.234756590980737,
+            "n": 2
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.010606410837759907,
+            "n": 10
+          },
+          "joint_distance_px": {
+            "median": 6.330621555741694,
+            "n": 56
+          }
+        },
+        "same_observed_joint_and_frame": {
+          "median_distance_px": {
+            "opposite_named": 4.977796617290338,
+            "same_named": 6.330621555741694
+          },
+          "pairs": 56
+        },
+        "visible_triples_by_side": [
+          0,
+          30
+        ]
+      },
+      "xy": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 3.827557753371202e-06,
+          "sag": 0.9994569117749704,
+          "straight": 0.0005392606672763437
+        }
+      },
+      "xyz": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 9.134297300386968e-12,
+          "sag": 0.999997885397232,
+          "straight": 2.1145936336579296e-06
+        }
+      }
+    },
+    {
+      "bottom": 26,
+      "clip": "1465",
+      "elbow_angle_error_deg": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "frames": [
+        1,
+        51
+      ],
+      "hip_offset_error_fraction": {
+        "median_absolute": null,
+        "n": 0
+      },
+      "label": "unknown",
+      "marked_xy": {
+        "decision": "unknown",
+        "probabilities": {
+          "pike": null,
+          "sag": null,
+          "straight": null
+        }
+      },
+      "measured_turn": 25,
+      "median_joint_errors_px": {
+        "11": {
+          "median": 52.933408874456426,
+          "n": 8
+        },
+        "13": {
+          "median": 65.24638146217002,
+          "n": 7
+        },
+        "15": {
+          "median": 69.66315654478404,
+          "n": 14
+        },
+        "23": {
+          "median": null,
+          "n": 0
+        },
+        "27": {
+          "median": 22.661761270478546,
+          "n": 20
+        }
+      },
+      "range_label": "pass",
+      "tracked_side": "left",
+      "visible_side_comparison": {
+        "marked_side": "right",
+        "marked_xy": {
+          "decision": "fail",
+          "probabilities": {
+            "pike": 0.9988145181671964,
+            "sag": 1.41973504580877e-05,
+            "straight": 0.0011712844823457032
+          }
+        },
+        "opposite_named": {
+          "elbow_error_deg": {
+            "median": 9.6763543128218,
+            "n": 51
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.03380880818557627,
+            "n": 51
+          },
+          "joint_distance_px": {
+            "median": 10.645182233357168,
+            "n": 255
+          }
+        },
+        "same_named": {
+          "elbow_error_deg": {
+            "median": 15.348739603893279,
+            "n": 11
+          },
+          "hip_offset_error_fraction": {
+            "median": 0.028846688271335474,
+            "n": 32
+          },
+          "joint_distance_px": {
+            "median": 31.136767090393974,
+            "n": 161
+          }
+        },
+        "same_observed_joint_and_frame": {
+          "median_distance_px": {
+            "opposite_named": 12.4176952711829,
+            "same_named": 31.136767090393974
+          },
+          "pairs": 161
+        },
+        "visible_triples_by_side": [
+          0,
+          51
+        ]
+      },
+      "xy": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 0.9913512685629665,
+          "sag": 4.384280775261929e-07,
+          "straight": 0.008648293008956148
+        }
+      },
+      "xyz": {
+        "decision": "fail",
+        "probabilities": {
+          "pike": 0.9899222917068261,
+          "sag": 1.90403724263235e-13,
+          "straight": 0.010077708292983534
+        }
+      }
+    }
+  ],
+  "source_sha256": "e59378380983cf0a1ce8d777a9e87f5a968b79b024857d64e9acb9fd2e131f7f",
+  "tables": {
+    "marked_xy": {
+      "confusion": {
+        "fail": {
+          "unknown": 2
+        },
+        "pass": {
+          "unknown": 1
+        },
+        "unknown": {
+          "unknown": 2
+        }
+      },
+      "false_positive": 0,
+      "known_reference": 3,
+      "rejected_known": 3,
+      "wrong_pass": 0
+    },
+    "visible_marked_xy": {
+      "confusion": {
+        "fail": {
+          "fail": 2
+        },
+        "pass": {
+          "fail": 1
+        },
+        "unknown": {
+          "fail": 2
+        }
+      },
+      "false_positive": 1,
+      "known_reference": 3,
+      "rejected_known": 0,
+      "wrong_pass": 0
+    },
+    "xy": {
+      "confusion": {
+        "fail": {
+          "fail": 2
+        },
+        "pass": {
+          "pass": 1
+        },
+        "unknown": {
+          "fail": 1,
+          "unknown": 1
+        }
+      },
+      "false_positive": 0,
+      "known_reference": 3,
+      "rejected_known": 0,
+      "wrong_pass": 0
+    },
+    "xyz": {
+      "confusion": {
+        "fail": {
+          "fail": 2
+        },
+        "pass": {
+          "fail": 1
+        },
+        "unknown": {
+          "fail": 1,
+          "unknown": 1
+        }
+      },
+      "false_positive": 1,
+      "known_reference": 3,
+      "rejected_known": 0,
+      "wrong_pass": 0
+    }
+  }
+}

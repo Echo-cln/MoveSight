@@ -14,8 +14,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from confirm_c_external_squat import select_people
 from fetch_c_external_motion import CHUNK, CachedRanges, prefix
+from fetch_c_penn_floor import side_tests
 from fetch_c_qevd_windows import windows
 from study_c_expanded_camera_knees import stance_relative, window_support
+from study_c_expanded_knee_upper_body import contextual, reflect_extended
+from study_c_floor_bilateral_depth import bilateral
 from study_c_floor_causal_posture import continuity, corroborate
 from study_c_floor_relative_depth import aggregate, geometry
 from study_c_frontal_knee_alignment import RULES
@@ -215,3 +218,51 @@ class ExternalMotionTests(unittest.TestCase):
         self.assertEqual(
             sum(r["previous_ucf_scene"] is not None for r in floors["rows"]["hmdb"]), 1
         )
+
+    def test_penn_sampling_uses_negative_one_test_flag_and_keeps_off_axis_frames_out(
+        self,
+    ):
+        index = {
+            1: dict(train=1, action="pushup", view="left"),
+            2: dict(train=-1, action="pushup", view="right"),
+            3: dict(train=-1, action="pushup", view="front"),
+            4: dict(train=-1, action="pullup", view="left"),
+        }
+        self.assertEqual(side_tests(index), [2])
+        self.assertEqual(side_tests({3: index[3]}), [3])
+        self.assertEqual(side_tests({4: index[4]}), [])
+        with self.assertRaisesRegex(ValueError, "flag"):
+            side_tests({1: {**index[1], "train": 0}})
+
+    def test_extra_front_features_change_sign_with_anatomical_side_and_reject_missing_edges(
+        self,
+    ):
+        g = np.random.default_rng(409)
+        x = g.normal(size=(32, 50))
+        pts = np.ones((32, 8, 3))
+        pts[:, :, :2] = g.uniform(150, 500, size=(32, 8, 2))
+        mirror = pts[:, [1, 0, 3, 2, 5, 4, 7, 6]].copy()
+        mirror[:, :, 0] = 800 - mirror[:, :, 0]
+        np.testing.assert_allclose(
+            contextual(reflect(x), mirror),
+            reflect_extended(contextual(x, pts)),
+            atol=1e-10,
+        )
+        pts[:4, 0, 2] = 0
+        self.assertTrue(np.isnan(contextual(x, pts)).all())
+
+    def test_bilateral_midpoint_is_invariant_to_anatomical_side_and_preserves_missing_training_classes(
+        self,
+    ):
+        left = np.array([[40.0, 25.0, 3.0], [110.0, 52.0, 45.0], [190.0, 58.0, 60.0]])
+        right = left + [[6.0, 18.0, 20.0], [-4.0, -10.0, 5.0], [7.0, 9.0, -10.0]]
+        np.testing.assert_allclose(bilateral(left, right), bilateral(right, left))
+        data = read(
+            ROOT / "docs/C/evidence/effectiveness/floor_bilateral_depth_results.json"
+        )
+        missing = [who for who, v in data["folds"].items() if not v["fitted"]]
+        self.assertEqual(len(missing), 1)
+        for r in data["rows"]["mendeley"]:
+            if r["person"] in missing:
+                self.assertEqual(r["both/0.80"], r["single"])
+                self.assertIsNone(r["probabilities"]["pike"])

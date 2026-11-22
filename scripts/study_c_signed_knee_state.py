@@ -74,13 +74,13 @@ def observations(extension, phones, rules):
     return trials
 
 
-def balanced_samples(donors):
+def balanced_samples(donors, mirror=reflect):
     chunks, groups, reps = [], defaultdict(set), Counter()
     for r in donors:
         p, x, y = r["person"], r["x"], r["y"]
         ok = np.isfinite(x).all(axis=1) & np.isfinite(y)
         x, y = x[ok], y[ok].astype(int)
-        x, y = np.vstack((x, reflect(x))), np.r_[y, -y]
+        x, y = np.vstack((x, mirror(x))), np.r_[y, -y]
         for state in np.unique(y):
             part = x[y == state]
             chunks.append((part, p, state))
@@ -132,7 +132,7 @@ def models(donors):
     return fit_classifiers(x, y, w, ("linear", "fourier")), meta
 
 
-def probabilities(model, x):
+def probabilities(model, x, mirror=reflect):
     scale, kernel, clf = model
     valid = np.isfinite(x).all(axis=1)
     probs = np.full((len(x), 3), np.nan)
@@ -143,7 +143,7 @@ def probabilities(model, x):
             return clf.predict_proba(kernel.transform(z) if kernel is not None else z)
 
         direct = infer(x[valid])
-        reflected = infer(reflect(x[valid]))[:, ::-1]
+        reflected = infer(mirror(x[valid]))[:, ::-1]
         probs[valid] = (direct + reflected) / 2
     smoothed = smooth_supported(probs)
     return smoothed / smoothed.sum(axis=1, keepdims=True)

@@ -472,7 +472,16 @@ def build(base=BASE):
     knee_states = read(e / "signed_knee_states.json")
     cue_limits = read(e / "held_cue_limits.json")
     causal = read(e / "floor_causal_posture.json")["summary"]
-    relative_depth = read(e / "floor_relative_depth_results.json")["tables"]
+    relative_study = read(e / "floor_relative_depth_results.json")
+    relative_depth = relative_study["tables"]
+    depth_interval = subject_interval([
+        ({"straight":"pass","pike":"fail","sag":"fail","unknown":"unknown"}[row["label"]],
+         row["xyz"]["decisions"]["add/0.80"], row["duration_seconds"], row["person"])
+        for row in relative_study["rows"]["mendeley"]
+    ])
+    bilateral_depth = read(e / "floor_bilateral_depth_results.json")
+    penn = read(e / "penn_spatial_results.json")
+    upper_knees = read(e / "expanded_knee_upper_body.json")["tables"]["all"]
     if relative_depth["mendeley"]["held_18"]["confusion"] != current["pushup_trunk_control"]["confusion"]:
         raise ValueError("Relative depth study changed a held-person baseline")
     projected = read(e / "projected_knee_motion.json")["tables"]["source"]
@@ -534,6 +543,8 @@ def build(base=BASE):
                 "expanded_training": {name:table["expanded/relative/0.60"] for name,table in camera_training["source"].items()},
                 "optical_window_support": read(e / "expanded_knee_window_support.json")["cohorts"],
                 "side_only": side,
+                "capital_only_with_shoulders": upper_knees["upper/0.60"],
+                "matched_capital_only_leg_control": upper_knees["x/0.60"],
             },
             "external_floor_movies": {
                 "source": "ucf_external_scores.json, hmdb_external_scores.json and qevd_floor_screen.json",
@@ -541,12 +552,21 @@ def build(base=BASE):
                 "ucf": read(e / "ucf_external_scores.json")["tables"],
                 "hmdb": read(e / "hmdb_external_scores.json")["scene_overlap"],
                 "qevd_eligible": read(e / "qevd_floor_screen.json")["scored_repetitions"],
+                "penn_spatial_only": {
+                    "source": "penn_spatial_results.json",
+                    "scope": "Five original JPEG sequences with blind episode references, separately rated on spatial geometry without a native-fps assumption. No live or per-minute rates.",
+                    "outcomes": penn["tables"],
+                },
             },
             "floor_trunk_relative_depth": {
                 "source": "floor_relative_depth_results.json",
                 "scope": "Frozen auxiliary posture classifier. Every Mendeley test person's recordings were excluded from fitting. External movies only received models trained on Mendeley. The comparison uses the public landmark depth estimated from the same camera.",
                 "primary": {name:table["xyz/add/0.80"] for name,table in relative_depth.items()},
                 "xy_control": {name:table["xy/add/0.80"] for name,table in relative_depth.items()},
+                "mendeley_person_resampled_interval": depth_interval,
+                "bilateral_primary": bilateral_depth["tables"]["mendeley"]["scores"]["both/0.80"],
+                "bilateral_measurable": bilateral_depth["tables"]["mendeley"]["measured"],
+                "retrospective_two_cutoff_ceiling": bilateral_depth["single_side_retrospective_bounds"]["xyz"]["reference_selected"]["macro_f1"],
             },
             "floor_trunk_repeated_posture": {
                 "source": "floor_causal_posture.json",
