@@ -1,0 +1,20 @@
+{
+  "candidate": "pushup_trunk_control 1.9.0, optional research profile",
+  "locked_source": "floor_directional_chain.json / agreement",
+  "selection": "Selected after comparison of five registered variants on the 20-person development cohort.",
+  "inference_order": [
+    "keep existing final failure",
+    "whole-cycle image-plus-relative-depth subtype probability >= 0.80",
+    "same-side signed hip-offset continuously above the fitted 97.5th normal person-balanced percentile for 100 ms",
+    "both local models probability >= 0.80 for the same direction in the same continuous 100 ms"
+  ],
+  "fit": "Regenerate individual 1.7, 1.8 and 1.9 models and 1.7 confidence threshold for each held person. Use all development people to fit the public profile and to evaluate external movies.",
+  "check": "Drive every archived native cycle through reset, process and flush. Report any differences from locked predictions individually, the effect of public input-quality gates, release replay separately from person-held-out scores, and unresolved visual references.",
+  "restrictions": [
+    "side-view tracked subject",
+    "normalize extracted archive z by full image width",
+    "no evidence across missing observations, incompatible timestamps or views",
+    "an all-zero depth placeholder cannot support a new correction"
+  ],
+  "acceptance": "Per-person held Macro-F1 >= 0.85 is a research point target. Report per-item false alarms and abstentions. Selection uncertainty and external directional errors remain visible."
+}
