@@ -108,13 +108,14 @@ def pose_output(path):
         os.link(partial, path)
 
 
-def capture(args, *, labels_path=LABELS, sources_path=SOURCES):
+def capture(args, *, labels_path=LABELS, sources_path=SOURCES, clip_paths=None):
     import mediapipe as mp
     import numpy as np
     if sha256(args.model) != MODEL_SHA:
         raise ValueError("Unexpected MediaPipe Lite model")
     labels, sources = locked_inputs(labels_path, sources_path)
-    clips = inventory()
+    if clip_paths is None:
+        clip_paths = {k: v[0] for k, v in inventory().items()}
     options = mp.tasks.vision.PoseLandmarkerOptions(
         base_options=mp.tasks.BaseOptions(model_asset_path=str(args.model)),
         running_mode=mp.tasks.vision.RunningMode.VIDEO, num_poses=1)
@@ -125,7 +126,7 @@ def capture(args, *, labels_path=LABELS, sources_path=SOURCES):
         emit(dict(version=1, model=MODEL_SHA, joints=JOINTS, labels=semantic_hash(labels),
                   sources=semantic_hash(sources), mediapipe=mp.__version__))
         for key, clip in sorted(labels.items()):
-            source = clips[key][0]
+            source = clip_paths[key]
             if sha256(source) != clip["source_sha256"]:
                 raise ValueError("Source changed: " + key)
             x0, y0, x1, y1 = clip["roi"]

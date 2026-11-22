@@ -1,0 +1,9 @@
+{
+  "source": "https://www.qualcomm.com/developer/software/qevd-dataset",
+  "mirror": "https://huggingface.co/datasets/Voxel51/qualcomm-exercise-video-dataset-benchmark/resolve/0120718af698ba7e2558aa4417bdd916b20080bb/",
+  "metadata_bytes": 748270,
+  "max_range_bytes": 44000000,
+  "order": ["0015","0165","0050","0006","0011","0013","0014","0016","0017","0023","0025","0077","0149","0154","0155","0166","0010","0012","0019"],
+  "design": "External control and error search. Register every benchmark recording whose transition explicitly requests pushups. Start with three source sessions with a range cue, then proceed in the registered order, including substitutions and nonperformance. Preserve all source groups and exclusion reasons. Use only the exercise window between this transition and the next (one-based source frame supports), validate 30-Hz original PTS and publish only derived observations. Feedback timestamps locate an exercise; they never label every repetition or establish trunk subtype. Do not use model predictions while annotating the original pixels. Retain only completed ordinary two-palm and toe floor pushups viewed sufficiently from the side, with the same visual standards and current public profiles as the UCF test. No model fitting. Session IDs do not establish distinct people. When a clip is not usable record the reason. Do not use source exercise instructions as proof that it was performed.",
+  "budget": "Up to 44 MB of new video byte ranges, including MP4 index and keyframes. Combined maximum Capital 135 MB, UCF actual 14,227,680 bytes, below 2 MB of metadata and this 44 MB stay inside the new 200 MB allowance."
+}
