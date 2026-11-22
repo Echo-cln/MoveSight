@@ -1,0 +1,380 @@
+{
+  "clips": {
+    "g01c01": {
+      "file": "g01.avi",
+      "reason": "Earlier c01 release; existing references and public outputs retained separately.",
+      "reps": [],
+      "source_sha256": "7f50773e420b2fae53b38a3f7c8c37df2a069914e7b63cf1007eba96fda39068"
+    },
+    "g01c02": {
+      "file": "g01c02.avi",
+      "head_side": "right",
+      "reason": "Two side-on full cycles on palms and toes. The hips are hidden by the loose white shorts as the elbow passes the shoulder. Borderline hip rise could not be graded. The elbows reach shoulder height.",
+      "reps": [
+        {
+          "bottom": 14,
+          "first": 1,
+          "last": 25,
+          "overlap": true,
+          "possible_earlier_intervals": [
+            {
+              "clip": "g01c02",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                41,
+                48
+              ],
+              "interval": [
+                11,
+                18
+              ]
+            },
+            {
+              "clip": "g01c02",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                50,
+                55
+              ],
+              "interval": [
+                20,
+                25
+              ]
+            },
+            {
+              "clip": "g01c02",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                11,
+                28
+              ],
+              "interval": [
+                11,
+                28
+              ]
+            }
+          ],
+          "range": "pass",
+          "range_frames": [
+            12,
+            14,
+            16
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            1,
+            9,
+            14,
+            21,
+            25
+          ]
+        },
+        {
+          "bottom": 41,
+          "first": 26,
+          "last": 51,
+          "overlap": true,
+          "possible_earlier_intervals": [
+            {
+              "clip": "g01c02",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                39,
+                46
+              ],
+              "interval": [
+                36,
+                43
+              ]
+            },
+            {
+              "clip": "g01c02",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                10,
+                19
+              ],
+              "interval": [
+                37,
+                46
+              ]
+            },
+            {
+              "clip": "g01c02",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                8,
+                15
+              ],
+              "interval": [
+                36,
+                43
+              ]
+            }
+          ],
+          "range": "pass",
+          "range_frames": [
+            39,
+            41,
+            43
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            26,
+            36,
+            41,
+            48,
+            51
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "source_sha256": "8636a8b1204113e3b378a070104034c408339c782aca65fe09d8e907c8111b7a"
+    },
+    "g01c03": {
+      "file": "g01c03.avi",
+      "head_side": "right",
+      "reason": "Two full cycles beside the same orange wall. Palms and forefeet keep their position. The waist is hidden by the white shorts and the slight apparent arch is ambiguous. The shoulder reaches the elbow in both cycles.",
+      "reps": [
+        {
+          "bottom": 13,
+          "first": 0,
+          "last": 24,
+          "overlap": true,
+          "possible_earlier_intervals": [
+            {
+              "clip": "g01c03",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                40,
+                46
+              ],
+              "interval": [
+                10,
+                16
+              ]
+            },
+            {
+              "clip": "g01c03",
+              "earlier": "g01c01",
+              "earlier_interval": [
+                48,
+                55
+              ],
+              "interval": [
+                18,
+                25
+              ]
+            },
+            {
+              "clip": "g01c03",
+              "earlier": "g01c02",
+              "earlier_interval": [
+                26,
+                31
+              ],
+              "interval": [
+                0,
+                5
+              ]
+            },
+            {
+              "clip": "g01c03",
+              "earlier": "g01c02",
+              "earlier_interval": [
+                7,
+                15
+              ],
+              "interval": [
+                6,
+                14
+              ]
+            }
+          ],
+          "range": "pass",
+          "range_frames": [
+            11,
+            13,
+            15
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            0,
+            8,
+            13,
+            20,
+            24
+          ]
+        },
+        {
+          "bottom": 39,
+          "first": 25,
+          "last": 49,
+          "overlap": true,
+          "possible_earlier_intervals": [
+            {
+              "clip": "g01c03",
+              "earlier": "g01c02",
+              "earlier_interval": [
+                17,
+                25
+              ],
+              "interval": [
+                42,
+                50
+              ]
+            }
+          ],
+          "range": "pass",
+          "range_frames": [
+            37,
+            39,
+            41
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            25,
+            34,
+            39,
+            46,
+            49
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "source_sha256": "b51d2f1c0071e57cc679fb823437a273b2431b3905ba14d32fdbbaa9857de710"
+    },
+    "g01c04": {
+      "file": "g01c04.avi",
+      "reason": "Both hands grasp the elevated handles of kettlebells.",
+      "reps": [],
+      "source_sha256": "bdb79d1b80459a96e39a8e2ff71418e249a63205e4442fe43cbbf494ff2c9307"
+    },
+    "g01c05": {
+      "file": "g01c05.avi",
+      "reason": "Both feet rest on the large red exercise ball rather than the floor.",
+      "reps": [],
+      "source_sha256": "d3896a6821163d191af0db48dcc65faa841985ec6ed51decc747a13a6a2168e9"
+    },
+    "g03c01": {
+      "file": "g03.avi",
+      "reason": "Earlier c01 release; existing references and public outputs retained separately.",
+      "reps": [],
+      "source_sha256": "85eb978b0ea2807ec83ee920ad3e5920d1a3a1f56abe44ba2b5a38ad6ee7a25d"
+    },
+    "g03c02": {
+      "file": "g03c02.avi",
+      "reason": "The elbows are already bent at the beginning, before descent proceeds; the first full extension occurs at the end. A long visually matched interval also recurs in c01.",
+      "reps": [],
+      "source_sha256": "3db427917f88edeaa1fb8f1daca44be2ae54802e79b438d72ee68dd067d9fc04"
+    },
+    "g03c03": {
+      "file": "g03c03.avi",
+      "head_side": "left",
+      "reason": "Complete top-to-top cycle on two palms and toes. The near shoulder lowers to elbow level; head turns towards the camera. A small apparent hip rise under the black shirt at the low point is too ambiguous to call pike or straight.",
+      "reps": [
+        {
+          "bottom": 28,
+          "first": 2,
+          "last": 55,
+          "overlap": false,
+          "possible_earlier_intervals": [],
+          "range": "pass",
+          "range_frames": [
+            26,
+            28,
+            30
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            2,
+            23,
+            28,
+            35,
+            55
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "source_sha256": "fd126d709e7d33cc8343cc2556bd67fa8888b4bdf7f619094c4b64bbdad4d389"
+    },
+    "g03c04": {
+      "file": "g03c04.avi",
+      "head_side": "left",
+      "reason": "Complete full-depth cycle on both palms and toes. In the low hold and initial push the pelvis and proximal thigh hang below the line from the near shoulder to the shoe; the white stripe on the thigh and visible knee remain low as the shoulder starts to rise. Both top positions and the lower legs are visible. Scored the observed sag independently of the group-level pike cue.",
+      "reps": [
+        {
+          "bottom": 38,
+          "first": 2,
+          "last": 69,
+          "overlap": false,
+          "possible_earlier_intervals": [],
+          "range": "pass",
+          "range_frames": [
+            36,
+            38,
+            40
+          ],
+          "trunk": "sag",
+          "trunk_frames": [
+            2,
+            33,
+            38,
+            45,
+            69
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "source_sha256": "5817e5f63b70ecf8ee52fbfbb849a579fa52a330d85222e9e6c078ddc55d2c51"
+    },
+    "g09c01": {
+      "file": "g09.avi",
+      "reason": "Earlier c01 release; existing references and public outputs retained separately.",
+      "reps": [],
+      "source_sha256": "cf24337161af10848d1e164b37bfe2bb36c22de228798abd13652529d26a0679"
+    },
+    "g09c02": {
+      "file": "g09c02.avi",
+      "reason": "Front oblique kitchen view with the trunk directed towards the left wall. Feet are obscured and the hands move underneath the chest.",
+      "reps": [],
+      "source_sha256": "cf032c4acada2d1beffeb8be58c6aec3a7841f62d8baeeae17b6fd83d63763b0"
+    },
+    "g09c03": {
+      "file": "g09c03.avi",
+      "reason": "Same kitchen, front oblique. The far leg is hidden by the corner and the athlete shifts one hand outwards.",
+      "reps": [],
+      "source_sha256": "82baafe95fad5d7e940e28c698f095b45b8f1115db55148fe18063ef0a5bd1cf"
+    },
+    "g09c04": {
+      "file": "g09c04.avi",
+      "reason": "The athlete extends one hand away to the side; the wall conceals ankle support, outside ordinary side-view movement.",
+      "reps": [],
+      "source_sha256": "92fb57166a53bcf1905c42d87d092ce3fd8db953c0ea496301424a0118f101de"
+    }
+  },
+  "overlap_sha256": "2c9fad75cf405fc31e21695547d3ce36bcfd8f2efbc4e96778fb6e513642c092",
+  "plan_sha256": "aac273f3a124c44190e68a9532af936bd2a946ab223a8127d2b684a319a20974",
+  "review": "One model reader inspected original AVIs before running pose or quality inference on the new clips. FitAQA names informed source selection, but have no per-AVI media hash or matched repetition. A moving run of at least six visually similar frames overlapping a previously decoded member is conservatively flagged as possible reuse; this can also flag near-identical repeated movements. These new clips are from previously studied scene groups.",
+  "source_sha256": "2915068d1f5fcc78dbd8749794479da2261d7c892a3188be178a895da6960903"
+}
