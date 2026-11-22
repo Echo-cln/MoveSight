@@ -1,0 +1,10 @@
+{
+  "registration": "The original 06 extension has been evaluated under the frozen previous models. Reuse it as training only when the corresponding person is entirely outside the evaluation fold. Repeat the established person-held evaluation. The 06 and 08 tails and the 171 original camera cycles have already been seen in research.",
+  "inputs": "All ten independently aligned non-overlapping 06 late cycles. Assign signed frames from original 120 Hz Bell/Harrington consensus. Neutral labels require both angles <=8 degrees and reference-unknown repetitions contribute no labels. Keep the 08 and SUMediPose controls from the immediately prior augmentation. No threshold selection using observed test outcomes.",
+  "variants": [
+    "Add the 06 records to otherwise unchanged camera-only matched plus ordinary linear training.",
+    "Repeat on the same training and test data after subtracting the median left-right leg feature difference at standing from every frame of that same complete repetition. Estimate standing from finite camera observations in the outer quarters whose hip-ankle height is at or above the 80th percentile of valid repetition heights. Require four such frames, otherwise abstain. Recompute the original interaction between difference and mean; temporal derivatives of constant offsets and the mean remain unchanged."
+  ],
+  "evaluation": "All inner people and all outer people remain disjoint from their respective fitting rounds. Recover original fixed cutoff and normal calibration. Publish the full ten-person 171-repetition panel, people other than 06, and the 06/08 and historical tails separately. Primary research candidate is the centered model with other-person normal thresholds estimated anew; record fixed and previously frozen cutoff comparators and time+side as well as all false passes, alarms and abstentions. Reproduction of the previous model when 06 is excluded is a required control for the uncentered variant.",
+  "scope": "Offline exploratory reuse only, no new source bytes. These results cannot replace a future unseen-person confirmation of any selected representation."
+}
