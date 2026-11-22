@@ -1,0 +1,194 @@
+{
+  "clips": {
+    "1350": {
+      "head_side": "left",
+      "reason": "Gym floor, flat palms and toes; the near shoulder descends to elbow level. The steep camera angle and black waist clothing obscure small departures from a straight torso.",
+      "reps": [
+        {
+          "bottom": 22,
+          "first": 1,
+          "last": 43,
+          "range": "pass",
+          "range_frames": [
+            19,
+            22,
+            25
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            1,
+            22,
+            41
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        480,
+        393
+      ]
+    },
+    "1370": {
+      "head_side": "left",
+      "reason": "Stable palms and toes on the lifting platform, knees extended. The trunk and legs rise together with no clear persistent bend, and the shoulder reaches the elbow at the pause.",
+      "reps": [
+        {
+          "bottom": 23,
+          "first": 1,
+          "last": 45,
+          "range": "pass",
+          "range_frames": [
+            19,
+            23,
+            26
+          ],
+          "trunk": "straight",
+          "trunk_frames": [
+            1,
+            13,
+            23,
+            34,
+            43
+          ]
+        }
+      ],
+      "roi": [
+        45,
+        115,
+        455,
+        342
+      ]
+    },
+    "1405": {
+      "head_side": "right",
+      "reason": "Foreground athlete in front of a mirror. The toes stay at the same spot and the knees lift at the high position. At the initial support and during recovery the shoulder rises while the pelvis stays visibly below the shoulder-to-ankle line. The near shoulder reaches elbow height at the low pause.",
+      "reps": [
+        {
+          "bottom": 29,
+          "first": 1,
+          "last": 63,
+          "range": "pass",
+          "range_frames": [
+            22,
+            29,
+            37
+          ],
+          "trunk": "sag",
+          "trunk_frames": [
+            1,
+            10,
+            53,
+            58,
+            61
+          ]
+        }
+      ],
+      "roi": [
+        47,
+        164,
+        354,
+        327
+      ]
+    },
+    "1420": {
+      "head_side": "left",
+      "reason": "Both palms on a towel and forefeet on the court in front of a red barbell. At the turn and early ascent the waist remains below the shoulder-to-ankle segment. Shoulder drops to elbow height. This court, athlete and clothing differ from HMDB h14 on green turf.",
+      "reps": [
+        {
+          "bottom": 15,
+          "first": 1,
+          "last": 30,
+          "range": "pass",
+          "range_frames": [
+            13,
+            15,
+            17
+          ],
+          "trunk": "sag",
+          "trunk_frames": [
+            7,
+            13,
+            16,
+            19,
+            22
+          ]
+        }
+      ],
+      "roi": [
+        117,
+        218,
+        397,
+        351
+      ]
+    },
+    "1450": {
+      "head_side": "left",
+      "reason": "First 120 images show the descent and a long low pause. No recovered top appears within the registered prefix.",
+      "reps": [],
+      "roi": [
+        0,
+        0,
+        480,
+        360
+      ]
+    },
+    "1465": {
+      "head_side": "left",
+      "reason": "Both palms are flat and the near upper arm reaches horizontal at the bottom. The overhead-oblique camera and loose red shirt leave marginal hip position uncertain.",
+      "reps": [
+        {
+          "bottom": 26,
+          "first": 1,
+          "last": 51,
+          "range": "pass",
+          "range_frames": [
+            22,
+            26,
+            31
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            1,
+            19,
+            26,
+            43
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        40,
+        465,
+        355
+      ]
+    },
+    "1515": {
+      "head_side": "right",
+      "reason": "Fists hold cables hanging from above during the entire cycle; outside the ordinary palms-on-floor population.",
+      "reps": [],
+      "roi": [
+        0,
+        0,
+        480,
+        318
+      ]
+    },
+    "1550": {
+      "head_side": "right",
+      "reason": "Near-frontal view; the farther hip, feet and supporting toes are hidden behind the torso. Inadequate profile for a side posture or range reference.",
+      "reps": [],
+      "roi": [
+        0,
+        0,
+        480,
+        360
+      ]
+    }
+  },
+  "followup": "Only 1450 was truncated by the 120-frame cap. Check the remaining 34 original frames for an actual recovered top before any pose inference. Report the extension as a supplementary cycle from this sequence if complete.",
+  "overlap": "No definite duplicate of a scored central UCF/HMDB scene among the scored clips by direct RGB review.",
+  "plan_sha256": "785331454d278be394aece6210bd6dc98b9f01f5678849cba17ccf6fc582057b",
+  "reviewer": "One model reader, original JPEGs only before viewing joint coordinates or predictions. Source train/action/view metadata visible; no individual identity claims. Frame numbers are the original one-based sequence indices.",
+  "source_sha256": "e59378380983cf0a1ce8d777a9e87f5a968b79b024857d64e9acb9fd2e131f7f"
+}

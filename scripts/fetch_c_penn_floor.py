@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from time import sleep
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -18,10 +19,12 @@ def acquire(root, names, bound, cap):
     cfg = read(PLAN)
     def transfer(name):
         dest=root/name
-        u="https://www.kaggle.com/api/v1/datasets/download/"+cfg["mirror"]+"?"+urlencode(
-            {"datasetVersionNumber":cfg["version"],"filename":"Penn_Action/"+name})
+        params = [("datasetVersionNumber",cfg["version"]),("filename","Penn_Action/"+name)]
         errors = []
-        for _ in range(2):
+        for attempt in range(4):
+            host = "www.kaggle.com" if attempt < 2 else "api.kaggle.com"
+            base = f"https://{host}/api/v1/datasets/download/"+cfg["mirror"]+"?"
+            u = base + urlencode(params if attempt % 2 == 0 else params[::-1])
             try:
                 with urlopen(Request(u,headers={"Accept-Encoding":"identity","User-Agent":"MoveSight-C-research",
                                                 "Range":f"bytes=0-{bound-1}"}),
@@ -29,6 +32,8 @@ def acquire(root, names, bound, cap):
                     if int(res.headers.get("Content-Length",0)) > bound:
                         raise ValueError("Individual Penn member exceeds allocation")
                     payload=res.read(bound)
+                    if res.status == 206 and res.headers.get("Content-Range") != f"bytes 0-{len(payload)-1}/{len(payload)}":
+                        raise OSError("Incomplete Penn member range")
                     if len(payload) >= bound:
                         raise ValueError("Unbounded Penn member")
                 if name.endswith(".mat"):
@@ -40,10 +45,12 @@ def acquire(root, names, bound, cap):
                 return
             except OSError as exc:
                 errors.append(str(exc))
+                if attempt < 3:
+                    sleep(1 + attempt)
         raise OSError("Cannot read "+name+": "+" | ".join(errors))
 
     pending=[s for s in names if not (root/s).exists()]
-    spent=sum(f.stat().st_size for f in root.glob("**/*") if f.is_file() and f.suffix in {".mat",".jpg"})
+    spent=sum(f.stat().st_size for pattern in ("labels/*.mat","frames/*/*.jpg") for f in root.glob(pattern))
     with ThreadPoolExecutor(8) as pool:
         while pending:
             n=min(len(pending),8,(cap-spent)//bound)
@@ -79,7 +86,9 @@ def roster(root,out):
     if hits:
         lo,hi=max(1,min(hits)-50),min(2326,max(hits)+50)
         index.update(inspect(range(lo,hi+1,5)))
-    cases=[i for i,d in sorted(index.items()) if pushup(d) and not d["train"]]
+    if any(d["train"] not in (-1,1) for d in index.values()):
+        raise ValueError("Unexpected official Penn train/test flag")
+    cases=[i for i,d in sorted(index.items()) if pushup(d) and d["train"] == -1]
     side=[i for i in cases if index[i]["view"].lower() in {"left","right","side","left_side","right_side"}]
     choices=side or cases
     size=min(8,len(choices))
@@ -94,19 +103,27 @@ def frames(root,manifest,out):
     m=read(manifest)
     if m["plan_sha256"]!=sha256(PLAN):
         raise ValueError("Sampling plan changed")
-    results={}
+    results, problems, unused = {}, {}, {}
     for key in m["selected"]:
         last=min(120,m["index"][key]["nframes"])
         files=[f"frames/{key}/{i:06}.jpg" for i in range(1,last+1)]
-        acquire(root,files,192000,cfg["max_bytes"])
-        rows=[dict(frame=i+1,sha256=sha256(root/f),bytes=(root/f).stat().st_size)
-              for i,f in enumerate(files) if (root/f).exists()]
-        if [r["frame"] for r in rows]!=list(range(1,len(rows)+1)):
-            raise ValueError("Non-contiguous acquired JPEGs")
+        try:
+            acquire(root,files,192000,cfg["max_bytes"])
+        except OSError as exc:
+            problems[key]=str(exc)
+        rows=[]
+        for i,f in enumerate(files,1):
+            if not (root/f).exists():
+                break
+            rows.append(dict(frame=i,sha256=sha256(root/f),bytes=(root/f).stat().st_size))
+        unused[key]=[dict(frame=i,bytes=(root/f).stat().st_size,sha256=sha256(root/f))
+                     for i,f in enumerate(files,1) if i>len(rows) and (root/f).exists()]
         results[key]=rows
         print(key,len(rows),"/",last,flush=True)
     write_json(out,dict(plan_sha256=sha256(PLAN),roster_sha256=sha256(manifest),frames=results,
-                        unique_source_bytes=m["labels_bytes"]+sum(r["bytes"] for rows in results.values() for r in rows)))
+                        unavailable=problems,acquired_after_gap=unused,
+                        unique_source_bytes=m["labels_bytes"]+sum(r["bytes"] for groups in (results,unused)
+                        for rows in groups.values() for r in rows)))
 
 
 if __name__=="__main__":
