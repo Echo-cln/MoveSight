@@ -126,9 +126,21 @@ def frames(root,manifest,out):
                         for rows in groups.values() for r in rows)))
 
 
+def tail(root,manifest,out):
+    review=read(manifest)
+    if not review["followup"].startswith("Only 1450") or review["clips"]["1450"]["reps"]:
+        raise ValueError("No registered incomplete Penn sequence")
+    names=[f"frames/1450/{i:06}.jpg" for i in range(121,155)]
+    acquire(root,names,192000,read(PLAN)["max_bytes"])
+    records=[dict(frame=i,bytes=(root/name).stat().st_size,sha256=sha256(root/name))
+             for i,name in enumerate(names,121)]
+    write_json(out,dict(primary_review_sha256=sha256(manifest),clip="1450",frames=records,
+                        unique_source_bytes=sum(r["bytes"] for r in records)))
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("task",choices=("roster","frames"))
+    p.add_argument("task",choices=("roster","frames","tail"))
     p.add_argument("--cache",type=Path,required=True)
     p.add_argument("--manifest",type=Path)
     p.add_argument("--out",type=Path,required=True)
@@ -137,5 +149,7 @@ if __name__=="__main__":
         raise FileExistsError(args.out)
     if args.task=="roster":
         roster(args.cache,args.out)
-    else:
+    elif args.task=="frames":
         frames(args.cache,args.manifest,args.out)
+    else:
+        tail(args.cache,args.manifest,args.out)
