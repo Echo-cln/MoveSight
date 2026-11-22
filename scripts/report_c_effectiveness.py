@@ -483,6 +483,8 @@ def build(base=BASE):
     penn = read(e / "penn_spatial_results.json")
     upper_knees = read(e / "expanded_knee_upper_body.json")["tables"]["all"]
     history = read(e / "knee_previous_repetitions.json")
+    cycle_limits = read(e / "knee_cycle_limits.json")["tables"]
+    error_limits = read(e / "floor_error_peak_limits.json")
     matched_depth = read(e / "floor_matched_depth.json")
     penn_correction = read(e / "penn_calibration_transfer.json")
     for panel, original in relative_depth.items():
@@ -495,6 +497,8 @@ def build(base=BASE):
         "penn_sparse_calibration": read(e / "penn_calibration_sources.json")["additional_unique_source_bytes"],
         "penn_remaining_episode_frames": read(e / "penn_episode_sources.json")["additional_unique_source_bytes"],
         "lpcv_supplement_including_index": read(e / "lpcv_sources.json")["additional_source_bytes"],
+        "ucf_hip_groups_extra_blocks": read(e / "ucf_hip_group_sources.json")["additional_unique_source_bytes"],
+        "kaggle_additional_movies_and_index": read(e / "kaggle_new_sources.json")["source_bytes"],
     }
     limit = read(ROOT / "configs/c_external_motion_confirmation.json")["authorized_additional_bytes"]
     if sum(source_bytes.values()) > limit:
@@ -572,6 +576,10 @@ def build(base=BASE):
                     "linear_without_history": history["tables"]["all"]["baseline/linear"],
                     "repetitions_with_history": sum(r["history_frames"] > 0 for r in history["rows"]),
                 },
+                "whole_cycle_normal_calibration": {
+                    "source": "knee_cycle_limits.json",
+                    "outcomes": {group: cycle_limits[group]["pooled"] for group in ("all", "Capital", "REHAB24")},
+                },
             },
             "external_floor_movies": {
                 "source": "ucf_external_scores.json, hmdb_external_scores.json and qevd_floor_screen.json",
@@ -580,6 +588,8 @@ def build(base=BASE):
                 "hmdb": read(e / "hmdb_external_scores.json")["scene_overlap"],
                 "qevd_eligible": read(e / "qevd_floor_screen.json")["scored_repetitions"],
                 "lpcv_supplement_eligible": read(e / "lpcv_screen.json")["scored_repetitions"],
+                "targeted_ucf_hip_groups": read(e / "ucf_hip_group_scores.json")["tables"],
+                "additional_kaggle_pushups": read(e / "kaggle_new_scores.json")["tables"],
                 "penn_additional_spatial": read(e / "penn_episode_results.json")["tables"]["all"],
                 "penn_spatial_only": {
                     "source": "penn_spatial_results.json",
@@ -593,6 +603,15 @@ def build(base=BASE):
                 "primary": {name:table["xyz/add/0.80"] for name,table in relative_depth.items()},
                 "xy_control": {name:table["xy/add/0.80"] for name,table in relative_depth.items()},
                 "mendeley_person_resampled_interval": depth_interval,
+                "sustained_hip_offset": {
+                    "source": "floor_sustained_hip_offset.json",
+                    "scores": {k: v["depth"] for k, v in read(e / "floor_sustained_hip_offset.json")["tables"].items()},
+                },
+                "camera_conditioned_peak": read(e / "floor_view_offset.json")["tables"]["mendeley"]["global_and_view"],
+                "three_person_trajectory_vote": read(e / "floor_trajectory_neighbors.json")["tables"]["mendeley"]["augmented"],
+                "two_straight_confirmations": read(e / "floor_straight_confirmation.json")["tables"]["mendeley"]["retained"]["both_unknown"],
+                "error_trained_peaks": error_limits["tables"]["mendeley"],
+                "retrospective_sustained_peak_ceiling": error_limits["retrospective_oracle"],
                 "bilateral_primary": bilateral_depth["tables"]["mendeley"]["scores"]["both/0.80"],
                 "bilateral_measurable": bilateral_depth["tables"]["mendeley"]["measured"],
                 "matched_shoulder_height_depth": {

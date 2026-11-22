@@ -1,0 +1,247 @@
+{
+  "config_digests": {
+    "range": "37a062ce52a262b660762b9404db5ef5adb89f55b2e3b3b4efda5e393a76d45a",
+    "trunk": "e775bb4638e394ad6bda87bd88d3c7c923ac005eebcaf89d327ba1da988f311c"
+  },
+  "poses_sha256": "534d4ff46a0cc108c6096e127d64f69d00dd4ffdd93a82b1d60981df9b9ae9e5",
+  "review_sha256": "4118ae747e06bdb4ac8e1a63235c5c117ae7985ea10863be9753f54b0104702e",
+  "rows": [
+    {
+      "duration_seconds": 1.0,
+      "frames": [
+        1,
+        25
+      ],
+      "group": "g01c02",
+      "range": {
+        "associated_frames": 25,
+        "decision": "pass",
+        "phase_turn": 14,
+        "reason": null,
+        "subtype": "pass",
+        "truth": "pass"
+      },
+      "trunk": {
+        "associated_frames": 25,
+        "decision": "fail",
+        "phase_turn": 14,
+        "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "visual_bottom": 14
+    },
+    {
+      "duration_seconds": 1.04,
+      "frames": [
+        26,
+        51
+      ],
+      "group": "g01c02",
+      "range": {
+        "associated_frames": 26,
+        "decision": "pass",
+        "phase_turn": 38,
+        "reason": null,
+        "subtype": "pass",
+        "truth": "pass"
+      },
+      "trunk": {
+        "associated_frames": 26,
+        "decision": "fail",
+        "phase_turn": 38,
+        "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "visual_bottom": 41
+    },
+    {
+      "duration_seconds": 1.0,
+      "frames": [
+        0,
+        24
+      ],
+      "group": "g01c03",
+      "range": {
+        "associated_frames": 25,
+        "decision": "pass",
+        "phase_turn": 12,
+        "reason": null,
+        "subtype": "pass",
+        "truth": "pass"
+      },
+      "trunk": {
+        "associated_frames": 25,
+        "decision": "pass",
+        "phase_turn": 12,
+        "reason": null,
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "visual_bottom": 13
+    },
+    {
+      "duration_seconds": 1.0,
+      "frames": [
+        25,
+        49
+      ],
+      "group": "g01c03",
+      "range": {
+        "associated_frames": 25,
+        "decision": "pass",
+        "phase_turn": 36,
+        "reason": null,
+        "subtype": "pass",
+        "truth": "pass"
+      },
+      "trunk": {
+        "associated_frames": 25,
+        "decision": "pass",
+        "phase_turn": 36,
+        "reason": null,
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "visual_bottom": 39
+    },
+    {
+      "duration_seconds": 2.16,
+      "frames": [
+        2,
+        55
+      ],
+      "group": "g03c03",
+      "range": {
+        "associated_frames": 54,
+        "decision": "pass",
+        "phase_turn": 25,
+        "reason": null,
+        "subtype": "pass",
+        "truth": "pass"
+      },
+      "trunk": {
+        "associated_frames": 54,
+        "decision": "fail",
+        "phase_turn": 25,
+        "reason": "EXPERIMENTAL_GROUPED_FLOOR_TRUNK",
+        "subtype": "unknown",
+        "truth": "unknown"
+      },
+      "visual_bottom": 28
+    },
+    {
+      "duration_seconds": 2.72,
+      "frames": [
+        2,
+        69
+      ],
+      "group": "g03c04",
+      "range": {
+        "associated_frames": 68,
+        "decision": "pass",
+        "phase_turn": 44,
+        "reason": null,
+        "subtype": "pass",
+        "truth": "pass"
+      },
+      "trunk": {
+        "associated_frames": 68,
+        "decision": "pass",
+        "phase_turn": 44,
+        "reason": null,
+        "subtype": "sag",
+        "truth": "fail"
+      },
+      "visual_bottom": 38
+    }
+  ],
+  "tables": {
+    "range": {
+      "all_repetitions": 6,
+      "classes": {
+        "fail": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": null,
+          "recall": null,
+          "support": 0
+        },
+        "pass": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 1.0,
+          "people": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        }
+      },
+      "confusion": {
+        "fail": {},
+        "pass": {
+          "pass": 6
+        },
+        "unknown": {}
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": 0.0,
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "known_control_seconds": 8.92,
+      "known_reference": 6,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 4,
+      "unknown_reference": 0,
+      "wrong_pass": 0
+    },
+    "trunk": {
+      "all_repetitions": 6,
+      "classes": {
+        "fail": {
+          "abstention_rate": 0.0,
+          "abstentions": 0,
+          "f1": 0.0,
+          "people": 1,
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        },
+        "pass": {
+          "abstention_rate": null,
+          "abstentions": 0,
+          "f1": null,
+          "people": 0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "confusion": {
+        "fail": {
+          "pass": 1
+        },
+        "pass": {},
+        "unknown": {
+          "fail": 3,
+          "pass": 2
+        }
+      },
+      "coverage": 1.0,
+      "false_corrections_per_minute_of_rated_control_intervals": null,
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "known_control_seconds": 0,
+      "known_reference": 1,
+      "macro_f1": null,
+      "rejected_known": 0,
+      "subjects": 4,
+      "unknown_reference": 5,
+      "wrong_pass": 1
+    }
+  }
+}
