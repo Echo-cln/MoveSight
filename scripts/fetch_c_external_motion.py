@@ -15,6 +15,7 @@ from study_c_side_camera_squat import EVIDENCE, OLD
 from study_c_side_pushups import ROOT, read, sha256, write_json
 
 PLAN = ROOT / "configs/c_external_motion_confirmation.json"
+EXTENSION = ROOT / "configs/c_capital_late_windows.json"
 OPTICAL = "02_markerbased_data.zip"
 PHONE = "03_markerless_data.zip"
 CHUNK = 512 * 1024
@@ -42,15 +43,10 @@ class CachedRanges(io.RawIOBase):
         return self.position
 
     def seek(self, offset, whence=0):
-        pos = offset + (
-            0
-            if whence == 0
-            else self.position
-            if whence == 1
-            else self.size
-            if whence == 2
-            else -self.size * 2
-        )
+        origins = (0, self.position, self.size)
+        if whence not in (0, 1, 2):
+            raise ValueError("Unknown seek origin")
+        pos = offset + origins[whence]
         if pos < 0 or pos > self.size:
             raise OSError("Seek outside the registered archive")
         self.position = pos
@@ -249,33 +245,43 @@ def prefix(lines, optical, seconds):
     return b"".join(kept)
 
 
-def capital(directory, cache, out, archive, people):
+def capital(directory, cache, out, archive, people, stage=None):
     plan = read(PLAN)
+    optical = archive == OPTICAL
+    cap, seconds, output_root = plan["capital_max_bytes"], plan["capital_seconds"], cache
+    if stage:
+        limits = read(EXTENSION)
+        cap = limits["capital_max_bytes"] - (15_000_000 if optical else 0)
+        seconds = limits["stages"][stage]["seconds"]
+        output_root = cache / stage
     entries = capital_entries(directory, archive)
     meta = read(OLD / "dual_sources.json")[archive]
     remote = CachedRanges(
         urls_for(19720803, archive),
         meta["bytes"],
         cache / "ranges" / archive,
-        plan["capital_max_bytes"],
+        cap,
     )
-    optical = archive == OPTICAL
     records = {}
+    stopped = None
     for who in people:
         name = (
             f"02_markerbased_data/{who}/Squat.trc"
             if optical
             else f"03_markerless_data/{who}/front/Squat.csv"
         )
-        where = cache / name
-        data = prefix(
-            compressed_lines(remote, *entries[name], name),
-            optical,
-            plan["capital_seconds"],
-        )
+        where = output_root / name
+        try:
+            data = prefix(compressed_lines(remote, *entries[name], name), optical, seconds)
+        except ValueError as exc:
+            if str(exc) != "Registered source budget exhausted" or not stage:
+                raise
+            stopped = who
+            break
         publish(where, data)
         records[who] = {
-            "member": name,
+            "member": where.relative_to(cache).as_posix(),
+            "archive_member": name,
             "sha256": sha256(where),
             "bytes": len(data),
             "source_header": data.splitlines()[2].decode("utf8", "replace")[:180]
@@ -289,6 +295,11 @@ def capital(directory, cache, out, archive, people):
         {
             "source": plan["capital_source"],
             "plan_sha256": sha256(PLAN),
+            "stage_sha256": sha256(EXTENSION) if stage else None,
+            "stage": stage,
+            "seconds": seconds,
+            "budget_stopped_at": stopped,
+            "not_acquired": [p for p in people if p not in records],
             "members": records,
             "blocks": blocks,
             "unique_source_bytes": sum(x["bytes"] for x in blocks.values()),
@@ -302,6 +313,7 @@ if __name__ == "__main__":
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--directory-cache", type=Path)
     p.add_argument("--screen", type=Path)
+    p.add_argument("--stage", choices=("late","additional"))
     p.add_argument("--groups", nargs=2, type=int, default=(1, 8))
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
@@ -313,12 +325,12 @@ if __name__ == "__main__":
             raise ValueError("Unexpected group")
         ucf(a.cache, a.out, range(first, last + 1))
     else:
-        people = read(PLAN)["capital_people"]
+        people = read(EXTENSION)["stages"][a.stage]["people"] if a.stage else read(PLAN)["capital_people"]
         if a.task == "phones":
             screen = read(a.screen)
             if screen["plan_sha256"] != sha256(PLAN) or not set(
                 screen["take_front"]
-            ) <= set(people):
+            ) <= set(people) or screen.get("stage") != a.stage:
                 raise ValueError("Unregistered optical selection")
             people = screen["take_front"]
         capital(
@@ -326,5 +338,5 @@ if __name__ == "__main__":
             a.cache,
             a.out,
             OPTICAL if a.task == "optical" else PHONE,
-            people,
+            people, a.stage,
         )
