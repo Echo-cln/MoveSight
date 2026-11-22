@@ -1,5 +1,6 @@
 """Regression checks for silhouette coordinates, temporal support, and side-specific validation."""
 
+import subprocess
 import sys
 import unittest
 from itertools import product
@@ -32,6 +33,25 @@ from study_c_signed_knee_state import RULES, decide, probabilities, reflect
 
 
 class ContoursAndKnees(unittest.TestCase):
+    def test_reading_contours_and_scoring_cues_works_with_base_dependencies(self):
+        # A fresh interpreter catches eager imports even on a full research machine.
+        code = """
+import sys
+from importlib.abc import MetaPathFinder
+
+class BaseEnvironment(MetaPathFinder):
+    def find_spec(self, name, path, target=None):
+        if name.split('.')[0] in {'scipy', 'sklearn', 'mediapipe', 'cv2'}:
+            raise ModuleNotFoundError(name)
+
+sys.meta_path.insert(0, BaseEnvironment())
+from diagnose_c_held_cues import TRACKS, run_scores
+from capture_c_floor_contours import read_contours
+
+assert len(read_contours(TRACKS)[0]['movies']) == 41
+"""
+        subprocess.run([sys.executable, "-c", code], cwd=ROOT / "scripts", check=True)
+
     def test_crop_scaling_and_head_orientation_preserve_vertical_edge_sign(self):
         mask = np.zeros((140, 220))
         mask[50:69, :] = 1
