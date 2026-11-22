@@ -1,0 +1,8 @@
+{
+  "source": "https://serre.lab.brown.edu/hmdb51.html",
+  "mirror": "CVML-TueAI/HMDB51",
+  "revision": "2f6bb8a260f65aa846d2aafd80ca83a3b075786c",
+  "directory": "hmdb51_org/pushup",
+  "budget": 34000000,
+  "design": "Group the 103 published pushup AVIs by their source-movie prefix before the final _pushup_ attributes. Take the middle file in stable filename order from EVERY group first, without selecting by movie title, released viewpoint tag, apparent ability or predicted outcome. Place all remaining files in an independent-by-clip reserve (same scenes may recur). On the central-clip panel, apply the ordinary two-palm and toe, side-view, full-cycle criteria established in the UCF test, review original RGB and lock evidence frames before any inference. Keep reference-unknown items. Mark a visually reused UCF or older source scene separately; appearance or movie ID is not proof of a unique subject. Where suspected duplication cannot be excluded do not count the scene as a new independent confirmation. Preserve original PTS and run the released public full-donor rules without retraining on these clips. The original action and view tags never serve as form truth."
+}
