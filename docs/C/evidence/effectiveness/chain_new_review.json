@@ -1,0 +1,101 @@
+{
+  "clips": {
+    "079108ce2": {
+      "file": "079108ce2.mp4",
+      "head_side": "right",
+      "previously_seen_scene": false,
+      "reason": "Feet and distal legs are outside the left border throughout; toe support and the projected trunk line cannot be verified.",
+      "reps": [],
+      "roi": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "scene": "orange_white_studio",
+      "source_sha256": "d1b08e851503adb7e30a56572bc20750f8ac7f2691bc476de96e43b2b5f288b2",
+      "variant": "unconfirmed_support"
+    },
+    "853c4b195": {
+      "file": "853c4b195.mp4",
+      "head_side": "right",
+      "previously_seen_scene": true,
+      "reason": "Visible toe support and space under the legs. At the bottom the black sleeve merges with the shirt and the carpet hides the hand contour. The pelvis in loose trousers is close to the shoulder-to-ankle line with a small uncertain offset. Elbow height is unresolved.",
+      "reps": [
+        {
+          "bottom": 31,
+          "first": 7,
+          "last": 54,
+          "range": "unknown",
+          "range_frames": [
+            20,
+            29,
+            31,
+            34,
+            40
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            12,
+            20,
+            29,
+            34,
+            40,
+            48
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "scene": "carpet_room",
+      "source_sha256": "601cec0c61a90321516e7d9febc60203eb967ae5b55731cea528458b82be32d1",
+      "variant": "palms_toes_floor"
+    },
+    "de1b52234": {
+      "file": "de1b52234.mp4",
+      "head_side": "right",
+      "previously_seen_scene": true,
+      "reason": "Continuous toe and palm support. At the bottom the head flexes strongly, the upper arm is foreshortened and the pelvic deviation is borderline across the cycle. The overlay does not identify an item reference.",
+      "reps": [
+        {
+          "bottom": 23,
+          "first": 0,
+          "last": 43,
+          "range": "unknown",
+          "range_frames": [
+            15,
+            20,
+            23,
+            26,
+            34
+          ],
+          "trunk": "unknown",
+          "trunk_frames": [
+            0,
+            8,
+            15,
+            23,
+            34,
+            43
+          ]
+        }
+      ],
+      "roi": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "scene": "blue_shorts_studio",
+      "source_sha256": "28ee658acb7f70156987d3d6d281bb903cf1059bcd072431dc3a14fa50dda549",
+      "variant": "palms_toes_floor"
+    }
+  },
+  "plan_sha256": "70848a4e4d0645743f0abdb4f98434a1c6efc12c9c096ec129c3fd2540261b69",
+  "review": "Single model reader, original RGB at native frame numbers before prediction. Repeated visual settings are treated as overlapping.",
+  "source_sha256": "7814658e3098127589d81713eb7e9a7b9aa5938ac8f87ea3867ca6b5e86f7f5e"
+}
