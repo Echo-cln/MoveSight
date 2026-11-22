@@ -83,6 +83,9 @@ def trunk_vector(samples, rules, observe):
     return [round(v, 8) for v in values]
 
 
+MIN_CLASS_PROBABILITY = 0.5
+
+
 def supplement(result, samples, rep, rules, observe):
     if result.verdict != "unknown" or not (
         selected := supported_cycle(samples, rep, rules)
@@ -100,7 +103,7 @@ def supplement(result, samples, rep, rules, observe):
         return result
     highest = max(logits)
     probability = 1 / sum(exp(v - highest) for v in logits)
-    if probability < 0.5:
+    if probability < MIN_CLASS_PROBABILITY:
         return result
     fail = logits.index(highest) != 2
     side = int(selected[0][0].view == "right_side")

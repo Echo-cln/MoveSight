@@ -27,12 +27,12 @@ METHODS = (
 )
 
 
-def inputs():
+def inputs(*, with_closing=False):
     for name, key, clip, track, a, b, base, reference in evidence_rows():
         if name != "mmfit":
             if base:
                 raise ValueError("Expected original source frame numbering")
-            yield name, key, clip, track[a : b + 1], reference["person"]
+            yield name, key, clip, track[a : b + 1 + with_closing], reference["person"]
     clips, sources, people = locked_panel()
     tracks = floor.load_poses(POSES, clips, sources)
     remaining_clips, remaining_people = panel()
@@ -48,7 +48,7 @@ def inputs():
         for key, clip in sorted(catalog.items()):
             for rep in clip["reps"]:
                 a, b = rep["first"], rep["last"]
-                yield name, key, clip, observations[key][a : b + 1], owners[key]
+                yield name, key, clip, observations[key][a : b + 1 + with_closing], owners[key]
 
 
 def prior_results():

@@ -61,7 +61,7 @@ def load_depths(path, expected=None):
     return records
 
 
-def external_inputs(review, poses):
+def external_inputs(review, poses, *, with_closing=False):
     clips, sources = panel(review)
     tracks = load_poses(poses, clips, sources)
     for key, clip in clips.items():
@@ -70,7 +70,7 @@ def external_inputs(review, poses):
                 "external",
                 key,
                 clip,
-                tracks[key][ref["first"] : ref["last"] + 1],
+                tracks[key][ref["first"] : ref["last"] + 1 + with_closing],
                 key,
             )
 

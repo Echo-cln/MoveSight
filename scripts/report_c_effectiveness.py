@@ -499,6 +499,7 @@ def build(base=BASE):
         "lpcv_supplement_including_index": read(e / "lpcv_sources.json")["additional_source_bytes"],
         "ucf_hip_groups_extra_blocks": read(e / "ucf_hip_group_sources.json")["additional_unique_source_bytes"],
         "kaggle_additional_movies_and_index": read(e / "kaggle_new_sources.json")["source_bytes"],
+        "chain_postfreeze_public_movies": read(e / "chain_new_sources.json")["source_bytes"],
     }
     limit = read(ROOT / "configs/c_external_motion_confirmation.json")["authorized_additional_bytes"]
     if sum(source_bytes.values()) > limit:
@@ -534,10 +535,31 @@ def build(base=BASE):
         if metrics != remaining[item][label]:
             raise ValueError("Remaining RGB-reviewed interval scores changed")
         remaining_scores[item + "_" + label] = metrics
+    public_chain = read(e / "floor_chain_public.json")
+    directional = read(e / "floor_directional_chain.json")
+    knee_progress = read(e / "knee_phase_progress.json")
+    knee_neighbors = read(e / "knee_pose_neighbors.json")
+    knee_clock = read(e / "squat_clock_confirmation.json")
+    knee_tail = read(e / "knee_cached_tail.json")
+    knee_windows = read(e / "knee_cached_optical_windows.json")
+    held_rows = public_chain["rows"]["mendeley"]
+    released = [r["release"] for rows in public_chain["rows"].values() for r in rows]
+    labels = {"pike": "fail", "sag": "fail", "straight": "pass", "unknown": "unknown"}
+    held_chain = summarize([
+        (labels[r["label"]], r["held"]["verdict"], r["duration_seconds"], r["person"])
+        for r in public_chain["rows"]["mendeley"]
+    ])
+    archived = public_chain["tables"]["mendeley"]["held"]
+    if (public_chain["public_differences"]
+            or held_chain != {k: v for k, v in archived.items() if k != "interval"}
+            or archived != directional["tables"]["mendeley"]["retained"]["agreement"]):
+        raise ValueError("Public final events do not reproduce the held-person research result")
+    current["pushup_trunk_control"] = held_chain
     return {
         "target": TARGET,
         "current_six_item_summary": {
             "population": "Listed primary squat panels and all five held-person floor panels. The two floor items share 276 episodes from 20 participant groups.",
+            "floor_trunk_source": "floor_chain_public.json, held public 1.9.0. Candidate selected among registered comparisons on this development cohort.",
             "at_numeric_target": sum(v["macro_f1"] is not None and v["macro_f1"] >= TARGET for v in current.values()),
             "items": {
                 k: {
@@ -556,6 +578,45 @@ def build(base=BASE):
         ),
         "items": items,
         "supplementary": {
+            "released_floor_trunk_1_9": {
+                "source": "floor_chain_public.json and floor_directional_chain.json",
+                "public_held": archived,
+                "frame_and_boundary_closures": {
+                    "all_release_repetitions": len(released),
+                    "release_with_observable_closing_frame": sum(v["observable_closing_frame"] for v in released),
+                    "all_held_repetitions": len(held_rows),
+                    "held_with_observable_closing_frame": sum(r["held"]["observable_closing_frame"] for r in held_rows),
+                    "held_closing_requests": dict(Counter(
+                        cue for r in held_rows for cue in r["held"].get("closing_feedback", [])
+                    )),
+                    "held_normal_false_alarms_with_alignment_request": sum(
+                        r["label"] == "straight" and r["held"]["verdict"] == "fail"
+                        and "pushup_alignment_v1" in r["held"].get("closing_feedback", [])
+                        for r in held_rows
+                    ),
+                },
+                "external_release": {k: v["release"] for k, v in public_chain["tables"].items() if k != "mendeley"},
+                "registered_comparisons": directional["tables"]["mendeley"]["retained"],
+                "postfreeze_public_movies": read(e / "chain_new_public.json")["tables"],
+            },
+            "squat_symmetry_timing_and_neighbors": {
+                "source": ["knee_phase_progress.json", "knee_pose_neighbors.json", "squat_clock_confirmation.json",
+                           "knee_cached_tail.json", "knee_cached_optical_windows.json"],
+                "phase_normalized": knee_progress["tables"]["all"]["progress"],
+                "earlier_alarm_timing": knee_progress["timing"]["all"]["prior_cycle_limit"],
+                "other_person_pose_neighbors": knee_neighbors["tables"]["all"],
+                "non_knee_clock_lags_frames": dict(Counter(str(r["held_lag"]["lag_frames"]) for r in knee_clock["rows"])),
+                "clock_aligned_alarm_timing": knee_clock["summary"],
+                "cached_tail_optical_counts": knee_tail["optical_counts"],
+                "cached_tail_phone_cycles": knee_tail["tables"],
+                "optical_timed_diagnostic": {
+                    "tables": knee_windows["tables"],
+                    "paired_cycles": len({(r["person"], *r["optical_frames"]) for r in knee_windows["rows"]}),
+                    "paired_cycles_overlapping_primary_tail": len({
+                        (r["person"], *r["optical_frames"]) for r in knee_windows["rows"] if r["overlaps_primary"]
+                    }),
+                },
+            },
             "additional_source_budget": {
                 "limit_bytes": limit, "unique_source_bytes": sum(source_bytes.values()),
                 "remaining_bytes": limit - sum(source_bytes.values()), "breakdown": source_bytes,

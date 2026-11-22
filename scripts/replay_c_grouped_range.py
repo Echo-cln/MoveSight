@@ -1,61 +1,17 @@
 """Replay the full-fit grouped floor models through C's public API."""
 
 import argparse
-from dataclasses import replace
 from pathlib import Path
 
+from replay_c_native_floor import public_final
 from study_c_grouped_floor import predict, score, truth_binary, vector
 from study_c_side_pushups import ROOT, read, write_json
 from study_c_upper_arm import clips, floor
 
-from movesight.coaching._boundary import to_public
 from movesight.coaching._core.rules.floor_range import range_vector
 from movesight.coaching._core.rules.floor_trunk import trunk_vector
 from movesight.coaching._core.rules.side_view import _observe
-from movesight.coaching._core.runtime import FakeClock, SequentialIds
-from movesight.coaching.engine import RuleBasedCoachingEngine
 from movesight.coaching.registry import definitions
-from movesight.contracts import models as dto
-
-
-def public_final(ctx, pairs, close, cfg, check_id="pushup_range"):
-    ctx, close = to_public(ctx), to_public(close)
-    close = replace(
-        close,
-        start_frame_id=pairs[0][0].meta.frame_id,
-        end_frame_id=pairs[-1][0].meta.frame_id + 1,
-    )
-    start = replace(
-        close,
-        event_type="rep.started",
-        status="started",
-        end_ms=None,
-        end_frame_id=None,
-        completed_index=None,
-        meta=replace(
-            close.meta,
-            event_id=close.rep_id + "-start",
-            source_t_ms=close.start_ms,
-            emitted_mono_ns=close.start_ms * 1000000,
-        ),
-    )
-    clock = FakeClock()
-    engine = RuleBasedCoachingEngine(cfg, clock, SequentialIds(ctx.session_id))
-    engine.reset(ctx)
-    for i, (p, m) in enumerate(pairs):
-        pose, motion = to_public(p), to_public(m)
-        clock.set_ns(pose.meta.captured_mono_ns)
-        if pose.tracking_status == "no_person":
-            motion = replace(motion, can_count=False, reason_codes=("NO_PERSON",))
-        engine.process(pose, dto.MotionResult(motion, (start,) if i == 0 else ()), ctx)
-    clock.set_ns(close.meta.emitted_mono_ns)
-    boundary = dto.Boundary(
-        ctx.context_rev, ctx.set_id, close.end_ms, close.end_frame_id, "stop"
-    )
-    (final,) = engine.flush((close,), boundary, ctx).quality_events
-    if final.stage != "final" or engine.open_rep_ids:
-        raise ValueError("Missing closed-cycle result")
-    return next(c for c in final.checks if c.check_id == check_id)
 
 
 def run(features, fit_file, out, task="range"):

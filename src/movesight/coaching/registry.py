@@ -140,6 +140,18 @@ def definitions(config: CoachingConfig) -> dict[str, CheckDefinition]:
                     metric_definition=item.metric_definition+" For an unresolved downward hip offset, measure a same-side posture at the time midpoint of each phase. The median error probability can trigger a general alignment correction.",
                     unknown_conditions=item.unknown_conditions+("missing observable phase midpoint or insufficient correction probability",))
                 thresholds.update(trunk_phase_min_error_probability=.5)
+                if config.rules.pushup_trunk_chain_agreement:
+                    from ._core.rules.floor_chain import MODELS, MIN_PROBABILITY, SUPPORT_MS
+                    joints = tuple(sorted({*joints, 7, 8, 25, 26, 29, 30}))
+                    item = replace(item, check_version="1.9.0",
+                        metric_definition=item.metric_definition+" On a completed side-view floor push-up, compare image-plane and relative-depth posture, sustained signed hip offset, and same-frame agreement between shoulder-to-ankle and ear-to-heel estimates.",
+                        fail_semantics=item.fail_semantics+" A supported final posture correction emits its contributing metric and interval.",
+                        unknown_conditions=item.unknown_conditions+("native depth, coverage or continuity insufficient for an additional alignment cue",))
+                    pike, sag = MODELS["offset"]
+                    thresholds.update(trunk_chain_min_probability=MIN_PROBABILITY,
+                        trunk_chain_support_ms=float(SUPPORT_MS), trunk_depth_pike_limit=pike,
+                        trunk_depth_sag_limit=sag, trunk_chain_min_coverage=.75,
+                        trunk_whole_min_coverage=.60, trunk_chain_max_observed_gap_ms=200.)
         if key == "squat_knee_alignment" and config.rules.squat_knee_reference is not None:
             ref = config.rules.squat_knee_reference
             version = "1.4.0" if ref.fail_fraction == DEFAULT_KNEE_FAIL_FRACTION else "1.5.0"

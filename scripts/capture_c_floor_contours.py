@@ -28,12 +28,12 @@ MISSING_REASONS = {
 }
 
 
-def all_segments():
-    yield from inputs()
+def all_segments(*, with_closing=False):
+    yield from inputs(with_closing=with_closing)
     clips, tracks, owners = loaded(POSES)
     for k, c in sorted(clips.items()):
         for r in c["reps"]:
-            yield "uncounted", k, c, tracks[k][r["first"] : r["last"] + 1], owners[k]
+            yield "uncounted", k, c, tracks[k][r["first"] : r["last"] + 1 + with_closing], owners[k]
 
 
 def visible_edges(foreground, observed, seed):

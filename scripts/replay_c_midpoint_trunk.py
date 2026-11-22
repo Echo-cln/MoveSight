@@ -7,7 +7,7 @@ from statistics import median
 
 import numpy as np
 from prepare_c_floor_unused_windows import EVIDENCE, ROOT, inventory
-from replay_c_grouped_range import public_final
+from replay_c_native_floor import make_context, public_final
 from study_c_grouped_floor import score, truth_binary
 from study_c_trunk_frame_transfer import actual_floors, fit, fit_parameters, vector
 from study_c_upper_arm import clips, floor
@@ -38,20 +38,6 @@ def queries():
             key = picked["clip"]
             clip, _, frames = sources[key]
             yield "unused", key, picked["group"], clip, frames, r, 0
-
-
-def make_context(clip_id, cfg):
-    return floor.SetContext(
-        clip_id,
-        "set",
-        1,
-        "pushup",
-        "manual",
-        "pushup_side_v1",
-        floor.CHECKS,
-        cfg.digest(),
-        "offline",
-    )
 
 
 def compare_features(pairs, close, rules, full):

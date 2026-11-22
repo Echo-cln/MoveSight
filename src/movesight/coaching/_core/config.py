@@ -91,6 +91,7 @@ class RuleSettings:
     pushup_range_grouped_supplement: bool = False
     pushup_trunk_grouped_supplement: bool = False
     pushup_trunk_phase_correction: bool = False
+    pushup_trunk_chain_agreement: bool = False
 
     def __post_init__(self) -> None:
         _bool(self.experimental_rules_enabled, "experimental_rules_enabled")
@@ -108,6 +109,9 @@ class RuleSettings:
         _bool(self.pushup_range_grouped_supplement, "pushup_range_grouped_supplement")
         _bool(self.pushup_trunk_grouped_supplement, "pushup_trunk_grouped_supplement")
         _bool(self.pushup_trunk_phase_correction, "pushup_trunk_phase_correction")
+        _bool(self.pushup_trunk_chain_agreement, "pushup_trunk_chain_agreement")
+        if self.pushup_trunk_chain_agreement and not self.pushup_trunk_phase_correction:
+            raise ValueError("pushup_trunk_chain_agreement requires the floor phase correction")
         if self.pushup_trunk_phase_correction and not self.pushup_trunk_grouped_supplement:
             raise ValueError("pushup_trunk_phase_correction requires the grouped floor trunk rule")
         if self.pushup_trunk_grouped_supplement and self.pushup_trunk_sag_min_ratio is None:
@@ -235,6 +239,8 @@ class CoachingConfig:
             del data["rules"]["pushup_trunk_grouped_supplement"]
         if not self.rules.pushup_trunk_phase_correction:
             del data["rules"]["pushup_trunk_phase_correction"]
+        if not self.rules.pushup_trunk_chain_agreement:
+            del data["rules"]["pushup_trunk_chain_agreement"]
         # Archived schema-1 configs predate this optional measurement. Preserve
         # their exact wire snapshot and digest when it is not requested.
         if self.rules.pushup_trunk_max_shoulder_span_ratio is None:
