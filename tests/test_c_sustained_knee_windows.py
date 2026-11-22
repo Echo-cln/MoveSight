@@ -18,7 +18,9 @@ from study_c_knee_normal_window_loss import camera_windows, disposition, objecti
 
 
 class NormalWindowStudyTests(unittest.TestCase):
-    def test_standing_reference_preserves_mirror_and_requires_four_observed_standing_frames(self):
+    def test_standing_reference_preserves_mirror_and_requires_four_observed_standing_frames(
+        self,
+    ):
         x = np.ones((24, 50))
         x[5:19, 0] = 4
         x[5:19, -1] = 0.6

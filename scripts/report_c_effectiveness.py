@@ -147,6 +147,7 @@ def new_frontal_confirmation(e):
     tail = read(e / "capital_paired_full_tail.json")
     second = read(e / "capital_second_paired_tail.json")
     retrained = read(e / "knee_new_front_training.json")
+    cuts = read(e / "knee_standing_score_limits.json")
     amounts = {
         "sumedipose_first_optical": first["new_optical_bytes"],
         "sumedipose_additional_optical": phase["this_stage_bytes"],
@@ -179,6 +180,20 @@ def new_frontal_confirmation(e):
         "capital_06_tail": {"phone_paired": len(second["paired_rows"]["augmented"]), "tables": second["tables"]},
         "camera_motion_gate_original_panel": gate["tables"]["all"],
         "training_with_new_real_cameras": retrained["tables"],
+        "short_errors_added_to_training": {
+            variant: {
+                panel: rows["mixed_full_calibrated"]
+                for panel, rows in read(e / filename)["tables"].items()
+            }
+            for variant, filename in (
+                ("raw", "knee_short_front_training.json"),
+                ("standing", "knee_standing_front_training.json"),
+            )
+        },
+        "standing_alternative_cutoffs": {
+            "other_people_two_class_calibration": cuts["tables"],
+            "retrospective_common_cutoff_original_only": cuts["retrospective_common_limit_original_only"],
+        },
         "ui_kinect_vicon_external": read(e / "knee_opposite_sides.json")["tables"]["all"],
         "kinect_assisted_training_rgb_held": read(e / "knee_depth_sensor_training.json")["tables"]["all"],
     }
