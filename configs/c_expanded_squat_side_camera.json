@@ -1,0 +1,7 @@
+{
+  "people_seconds": {"06": 60, "08": 60, "16": 90, "15": 30},
+  "capital_archive_limit": 112000000,
+  "input": "Use the matching side phone of each newly paired frontal participant, in the listed order. Actual optical and frontal observations are fixed. Reuse the archive grid. Total for all Capital sources, including the four side prefixes, must fit in 112 MB. No video or full archive.",
+  "timing": "Fit a side-to-optical clock from gross hip and ankle height only, on the longest available segment for that person. Retain all previously paired front intervals, including those with missing side coverage or rejected clock. Use their existing optical reference intervals without resegmentation. Missing confirmation yields an unknown side decision, never replacement by a different repetition.",
+  "measurement": "Compare the existing projected side-camera knee-angle gap on all visible legs and with the existing separated-legs guard. Use the frozen camera confidence, 100 ms and reference thresholds. Side only is a diagnostic of whether this extra view recovers the real errors. It is unavailable to single-view rules. Report signed frame overlap, rejected and falsely alerted movements, by person and source phase."
+}
