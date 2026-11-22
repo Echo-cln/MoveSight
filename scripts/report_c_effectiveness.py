@@ -492,6 +492,7 @@ def build(base=BASE):
         if any(study["tables"][panel]["single"]["confusion"] != confusion
                for study in (matched_depth, penn_correction)):
             raise ValueError("A supplemental study changed the fixed single-side control")
+    new_optical_source = read(e / "sumedipose_pilot.json")
     source_bytes = {
         "earlier_tranche_evidence": read(ROOT / "configs/c_penn_posture_calibration.json")["baseline_added_source_bytes"],
         "penn_sparse_calibration": read(e / "penn_calibration_sources.json")["additional_unique_source_bytes"],
@@ -500,6 +501,7 @@ def build(base=BASE):
         "ucf_hip_groups_extra_blocks": read(e / "ucf_hip_group_sources.json")["additional_unique_source_bytes"],
         "kaggle_additional_movies_and_index": read(e / "kaggle_new_sources.json")["source_bytes"],
         "chain_postfreeze_public_movies": read(e / "chain_new_sources.json")["source_bytes"],
+        "sumedipose_s6_optical_prefix_including_zip_directory": new_optical_source["new_source_bytes"],
     }
     limit = read(ROOT / "configs/c_external_motion_confirmation.json")["authorized_additional_bytes"]
     if sum(source_bytes.values()) > limit:
@@ -544,6 +546,7 @@ def build(base=BASE):
     knee_windows = read(e / "knee_cached_optical_windows.json")
     matched_knee = read(e / "knee_matched_controls.json")
     prior_knee = read(e / "knee_prior_score_limits.json")
+    normal_window = read(e / "knee_normal_window_loss.json")
     clock_invariant = read(e / "knee_clock_invariant_control.json")
     capital_inventory = read(e / "capital_squat_reference_inventory.json")
     signed_reference_support = {}
@@ -648,6 +651,17 @@ def build(base=BASE):
                     "positive_people": capital_inventory["positive_people"],
                     "positive_people_without_prior_paired_positive": capital_inventory["positive_people_without_prior_paired_positive"],
                 },
+            },
+            "squat_symmetry_whole_normal_window_training": {
+                "source": "knee_normal_window_loss.json",
+                "held_people": normal_window["tables"]["all"],
+                "five_temporally_held_cases": normal_window["tables"]["cached_tail"],
+                "clock_invariant_control": normal_window["tables"]["clock_control"],
+            },
+            "external_sumedipose_optical_prefix": {
+                "source": "sumedipose_pilot.json",
+                **{k: new_optical_source[k] for k in ("member", "partial_frames", "complete_squats_scored",
+                    "rgb_observations", "signed_gap_degree_ranges", "whole_squat_reference")},
             },
             "additional_source_budget": {
                 "limit_bytes": limit, "unique_source_bytes": sum(source_bytes.values()),
