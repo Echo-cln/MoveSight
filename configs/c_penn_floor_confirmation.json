@@ -1,0 +1,9 @@
+{
+  "upstream": "https://dreamdragon.github.io/PennAction/",
+  "mirror": "kaushalbora18/penn-action-dataset",
+  "version": 1,
+  "max_bytes": 24000000,
+  "labels": "First identify the numerical push-up block by inspecting original MAT action labels at multiples of 50 from 1150 through 1800. If no push-up block is found, extend the same grid to the remaining numbers. Query the nearest non-push-up grid points surrounding hits, and inspect every fifth ID between those bounds. Include only original action push_ups. Record the source's own training flag, viewpoint field and sequence length. Do not use joint coordinates or quality predictions to choose cases.",
+  "sample": "Prefer the official test split and a reported left or right side view. For eligible IDs in ascending order take up to eight spaced evenly across the roster, retaining endpoints. With no side-identified test cases use up to eight equally spaced test push-up IDs and decide actual view from RGB. Retrieve original JPEGs in chronological order up to 120 frames per selected sequence. Keep incomplete acquisitions; do not give an incomplete cycle a form label. Keep the added data for this source below 24 MB. No whole archive.",
+  "reference": "Review distinct, complete, ordinary side-view ground cycles on RGB before inspecting joint coordinates or any model prediction. Log scene overlap, foot support, range and hip posture. After locking the review, use original human-marked 13-joint image coordinates to check relative shoulder, hip, ankle and elbow positions against our pose detector on the same display frame. An action tag or automatically calculated joint angle is not a form label. If the original acquisition frame rate cannot be verified report spatial diagnostics or assumption-specific timing sensitivity explicitly, separately from native-clock acceptance results."
+}
