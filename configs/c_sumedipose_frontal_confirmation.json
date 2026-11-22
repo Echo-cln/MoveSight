@@ -1,0 +1,20 @@
+{
+  "source": "SUMediPose v1.0, DOI 10.7910/DVN/GRRROM, CC BY-NC-SA 4.0. Authors Chris-Mari Schreuder, Oloff Bergh, Lizé Steyn, Rensu Theart.",
+  "catalog_sha256": "497bb09c76c1a87571e65fa5e2d11da6796cc94024947c0c2361334c87461043",
+  "new_public_data_allowance_bytes": 200000000,
+  "pilot_reuse_bytes": 53376,
+  "first_subjects": [
+    "S6",
+    "S28",
+    "S17",
+    "S16"
+  ],
+  "world_order": "Start with the four preselected normal-speed (A3D1) world recordings; reserve their labels and camera detections for confirmation. If the four do not supply at least two abnormal people and both directions plus a normal control, extend normal-speed screening in order of increasing archive size among subjects with actual C1 images. Stop at first complete acquisition stage providing this support, or when D1 participants or 32 MB optical allocation is exhausted. Further cameras and speeds require a separately registered analysis.",
+  "optical_first_four_max_bytes": 6000000,
+  "optical_max_bytes": 32000000,
+  "clock": "Use the authors' synchronized 60 Hz optical/image indices and actual images only (dup_num equals factor). Timestamp from aligned optical frame, reject gaps and record them. Never use projected 2D optical coordinates as camera input.",
+  "cycle": "Use existing 30 Hz vertical hip-to-ankle valley/standing algorithm on alternate optical samples. Report all 60 Hz samples inside each cycle. Reject implausible stomp cycles when either ankle exceeds its recording tenth-percentile height by over 60 mm; report exclusions. Independently screen knee angle on the published HJC/KJC/AJC and Bell and Harrington hips with measured knee/ankle midpoints. A confirmed fail requires all three to exceed 15 degrees in the same direction across >=100 ms. Pass only if all finite, all within 8 degrees throughout. Everything else unknown.",
+  "camera_order": "After any unequivocal optical error, collect true frontal C1 images, using every second aligned frame (30 Hz), throughout entire selected cycles, plus within-person controls when available. First take one earliest complete abnormal cycle per person and anatomical side, then one earliest complete unequivocal normal per chosen person, then one normal from any additional screened person if no normal controls are present. Then add complete remaining cycles in round-robin order by participant, subject to budget. Keep abstentions and missing original frames; never fill dropped images. Selection concerns confirmation, counts cannot measure prevalence.",
+  "frozen_models": "Refit original mixed and within-repetition matched 2D classifiers on all original Capital/REHAB24 people, threshold 0.60, plus existing RGB mixed thresholds cross-calibrated on other training people. Use actual MediaPipe Lite independently retrieved camera joints. Score only once on new people with independent reference. Separate optional auxiliary-depth training from designated per-item benchmark. Real observed fps, independent-people counts, per-class false passes, false correction, abstention and side/time required.",
+  "allowance_accounting": "Unique original archive byte intervals newly stored; include ZIP indexes, optical records, image alignment files, and original images. Existing pilot bytes are verified and reused. Do not exhaust allowance solely to increase the number of normal control frames."
+}
