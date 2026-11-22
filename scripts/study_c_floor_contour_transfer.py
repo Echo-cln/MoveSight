@@ -9,8 +9,8 @@ from capture_c_floor_contours import PLAN, TRACKS, all_segments, read_contours
 from study_c_external_floor_panels import LABEL, floor, prior_results
 from study_c_floor_evidence_frame_transfer import supported_cue
 from study_c_floor_support_chain import posture, report
-from study_c_floor_sustained_trunk import INDEX as GAP_INDEX
-from study_c_floor_sustained_trunk import REVIEW as GAP_REVIEW
+from study_c_floor_support_line_range import INDEX as GAP_INDEX
+from study_c_floor_support_line_range import REVIEW as GAP_REVIEW
 from study_c_trunk_frame_transfer import vector
 from study_c_uncounted_floor import SCORES
 from study_c_upper_arm import CONFIG
