@@ -1,0 +1,12 @@
+{
+  "question": "Does a short frontal leg trajectory have closer matches to the same signed optical state in other people than to the competing states?",
+  "panel": "All 171 prior front-camera/optical paired completions across Capital and REHAB24. Lock membership, source times, labels, sign and native duration.",
+  "primary": "For each other person and each available signed optical state, compare squared Euclidean distance to the three nearest supporting native feature vectors; take the square root of the average, then median over people available for that state. A sign needs distance <= 0.80 times the runner-up; use an uninterrupted 100 ms confirmed sign. Mark pass only when every observed frame supports normal. Same coverage and abstention conditions as the signed optical-state benchmark.",
+  "features": "Current normalized signed left-minus-right and invariant mean geometry plus within-cycle velocity and acceleration (50 fixed features). Reflect both ways for anatomical signs. Fit weighted standard deviations only on other-person training frames with equal class/person/rep/frame weights. No same-person retrieval. Record nearest-state distances at independently marked optical intervals.",
+  "comparisons": [
+    "nearest single person per state rather than median",
+    "no margin (closest state only)",
+    "normal if no sustained error when observed throughout, reported only as an explicit coverage sensitivity"
+  ],
+  "outcome": "Per-item counts for pass, fail and unknown, signed same-time sustained hits on the optical reference, and a breakdown by source. Thresholds are fixed prior to running."
+}
