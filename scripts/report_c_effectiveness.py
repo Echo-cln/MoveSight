@@ -471,6 +471,17 @@ def build(base=BASE):
     contours = read(e / "floor_contour_transfer.json")
     knee_states = read(e / "signed_knee_states.json")
     cue_limits = read(e / "held_cue_limits.json")
+    causal = read(e / "floor_causal_posture.json")["summary"]
+    relative_depth = read(e / "floor_relative_depth_results.json")["tables"]
+    if relative_depth["mendeley"]["held_18"]["confusion"] != current["pushup_trunk_control"]["confusion"]:
+        raise ValueError("Relative depth study changed a held-person baseline")
+    projected = read(e / "projected_knee_motion.json")["tables"]["source"]
+    camera_training = read(e / "expanded_camera_knees.json")["tables"]
+    frozen_transfer = {name:read(e / f"capital_{name}_pairs.json")["tables"]["clean/0.60"]
+                       for name in ("new", "late", "additional")}
+    side = read(e / "expanded_side_scores.json")["tables"]["all"]
+    if sum(t["native_reference_active_camera_frames"] for t in frozen_transfer.values()) != side["all"]["native_reference_active_camera_frames"]:
+        raise ValueError("Frontal and side phones were scored on different reference frames")
     contour_rows = [
         ({"straight": "pass", "pike": "fail", "sag": "fail", "unknown": "unknown"}[r["label"]],
          r["held_18"], r["duration_seconds"], r["person"])
@@ -511,10 +522,37 @@ def build(base=BASE):
         },
         "unit": "One completed repetition per item; panels have different populations. Rates per minute only use labeled normal movement intervals; not live feedback events.",
         "all_six_reach_target_in_listed_panels": all(
-            v["meets_numeric_target_in_this_panel"] for v in items.values()
+            v["macro_f1"] is not None and v["macro_f1"] >= TARGET for v in current.values()
         ),
         "items": items,
         "supplementary": {
+            "external_capital_camera_confirmation": {
+                "source": "capital_{new,late,additional}_{screen,pairs}.json, expanded_camera_knees.json, expanded_knee_window_support.json and expanded_side_scores.json",
+                "scope": "Frozen frontal transfer and held-person camera refitting remain separate. Side-only observations were assessed at the same optical intervals as the new frontal cases.",
+                "earlier_projected_transfer": {name:table["clean/0.60"] for name,table in projected.items()},
+                "frozen_frontal": frozen_transfer,
+                "expanded_training": {name:table["expanded/relative/0.60"] for name,table in camera_training["source"].items()},
+                "optical_window_support": read(e / "expanded_knee_window_support.json")["cohorts"],
+                "side_only": side,
+            },
+            "external_floor_movies": {
+                "source": "ucf_external_scores.json, hmdb_external_scores.json and qevd_floor_screen.json",
+                "scope": "Single model reader rated source video before pose inference. Source scenes can share people. The duplicated UCF scene is excluded from the separate HMDB scores.",
+                "ucf": read(e / "ucf_external_scores.json")["tables"],
+                "hmdb": read(e / "hmdb_external_scores.json")["scene_overlap"],
+                "qevd_eligible": read(e / "qevd_floor_screen.json")["scored_repetitions"],
+            },
+            "floor_trunk_relative_depth": {
+                "source": "floor_relative_depth_results.json",
+                "scope": "Frozen auxiliary posture classifier. Every Mendeley test person's recordings were excluded from fitting. External movies only received models trained on Mendeley. The comparison uses the public landmark depth estimated from the same camera.",
+                "primary": {name:table["xyz/add/0.80"] for name,table in relative_depth.items()},
+                "xy_control": {name:table["xy/add/0.80"] for name,table in relative_depth.items()},
+            },
+            "floor_trunk_repeated_posture": {
+                "source": "floor_causal_posture.json",
+                "eligible_history": causal["continuity"],
+                "primary": causal["policies"]["student/500/1"]["0.80"],
+            },
             "floor_trunk_contour_transfer": {
                 "source": "floor_contours.jsonl.gz, floor_contour_transfer.json and held_cue_limits.json",
                 "scope": "The held-person student observes only pose. The teacher also requires silhouette edges from the original video. Each pair of retrospective cutoffs uses the known labels to bound that specific supplemental decision.",

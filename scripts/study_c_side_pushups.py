@@ -108,7 +108,7 @@ def pose_output(path):
         os.link(partial, path)
 
 
-def capture(args, *, labels_path=LABELS, sources_path=SOURCES, clip_paths=None):
+def capture(args, *, labels_path=LABELS, sources_path=SOURCES, clip_paths=None, frame_reader=None):
     import mediapipe as mp
     import numpy as np
     if sha256(args.model) != MODEL_SHA:
@@ -116,6 +116,8 @@ def capture(args, *, labels_path=LABELS, sources_path=SOURCES, clip_paths=None):
     labels, sources = locked_inputs(labels_path, sources_path)
     if clip_paths is None:
         clip_paths = {k: v[0] for k, v in inventory().items()}
+    if frame_reader is None:
+        frame_reader = decoded_frames
     options = mp.tasks.vision.PoseLandmarkerOptions(
         base_options=mp.tasks.BaseOptions(model_asset_path=str(args.model)),
         running_mode=mp.tasks.vision.RunningMode.VIDEO, num_poses=1)
@@ -132,7 +134,7 @@ def capture(args, *, labels_path=LABELS, sources_path=SOURCES, clip_paths=None):
             x0, y0, x1, y1 = clip["roi"]
             last = max(rep["last"] for rep in clip["reps"]) + 1
             with mp.tasks.vision.PoseLandmarker.create_from_options(options) as model:
-                for i, pts, image in decoded_frames(source, 0, last):
+                for i, pts, image in frame_reader(source, 0, last):
                     w, h = image.size
                     if not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h):
                         raise ValueError("Crop outside source: " + key)

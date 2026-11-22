@@ -28,7 +28,8 @@ def catalog(segments=None):
 
 
 def capture_archived(
-    model_path, out, workers, movies, header, measure, fields, *, masks=False
+    model_path, out, workers, movies, header, measure, fields, *, masks=False,
+    paths=None, frame_reader=None
 ):
     import mediapipe as mp
     import numpy as np
@@ -37,11 +38,14 @@ def capture_archived(
         raise ValueError("Expected a new output path and at least one worker")
     if floor.sha256(model_path) != floor.MODEL_SHA:
         raise ValueError("MediaPipe Lite model differs from original extraction")
-    sources = floor.inventory()
+    if paths is None:
+        paths = {key: item[0] for key, item in floor.inventory().items()}
+    if frame_reader is None:
+        frame_reader = floor.decoded_frames
 
     def capture_movie(key):
         clip, expected = movies[key]
-        path = sources[key][0]
+        path = paths[key]
         if floor.sha256(path) != clip["source_sha256"]:
             raise ValueError("Movie contents changed: " + key)
         x0, y0, x1, y1 = clip["roi"]
@@ -53,7 +57,7 @@ def capture_archived(
             output_segmentation_masks=masks,
         )
         with mp.tasks.vision.PoseLandmarker.create_from_options(options) as tracker:
-            for i, t, image in floor.decoded_frames(path, 0, max(expected)):
+            for i, t, image in frame_reader(path, 0, max(expected)):
                 w, h = image.size
                 patch = np.ascontiguousarray(image.crop(clip["roi"]).convert("RGB"))
                 det = tracker.detect_for_video(

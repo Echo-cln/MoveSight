@@ -248,7 +248,11 @@ def prefix(lines, optical, seconds):
 def capital(directory, cache, out, archive, people, stage=None):
     plan = read(PLAN)
     optical = archive == OPTICAL
-    cap, seconds, output_root = plan["capital_max_bytes"], plan["capital_seconds"], cache
+    cap, seconds, output_root = (
+        plan["capital_max_bytes"],
+        plan["capital_seconds"],
+        cache,
+    )
     if stage:
         limits = read(EXTENSION)
         cap = limits["capital_max_bytes"] - (15_000_000 if optical else 0)
@@ -272,7 +276,9 @@ def capital(directory, cache, out, archive, people, stage=None):
         )
         where = output_root / name
         try:
-            data = prefix(compressed_lines(remote, *entries[name], name), optical, seconds)
+            data = prefix(
+                compressed_lines(remote, *entries[name], name), optical, seconds
+            )
         except ValueError as exc:
             if str(exc) != "Registered source budget exhausted" or not stage:
                 raise
@@ -281,7 +287,7 @@ def capital(directory, cache, out, archive, people, stage=None):
         publish(where, data)
         records[who] = {
             "member": where.relative_to(cache).as_posix(),
-            "archive_member": name,
+            **({"archive_member": name} if stage else {}),
             "sha256": sha256(where),
             "bytes": len(data),
             "source_header": data.splitlines()[2].decode("utf8", "replace")[:180]
@@ -295,11 +301,17 @@ def capital(directory, cache, out, archive, people, stage=None):
         {
             "source": plan["capital_source"],
             "plan_sha256": sha256(PLAN),
-            "stage_sha256": sha256(EXTENSION) if stage else None,
-            "stage": stage,
-            "seconds": seconds,
-            "budget_stopped_at": stopped,
-            "not_acquired": [p for p in people if p not in records],
+            **(
+                {
+                    "stage_sha256": sha256(EXTENSION),
+                    "stage": stage,
+                    "seconds": seconds,
+                    "budget_stopped_at": stopped,
+                    "not_acquired": [p for p in people if p not in records],
+                }
+                if stage
+                else {}
+            ),
             "members": records,
             "blocks": blocks,
             "unique_source_bytes": sum(x["bytes"] for x in blocks.values()),
@@ -313,7 +325,7 @@ if __name__ == "__main__":
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--directory-cache", type=Path)
     p.add_argument("--screen", type=Path)
-    p.add_argument("--stage", choices=("late","additional"))
+    p.add_argument("--stage", choices=("late", "additional"))
     p.add_argument("--groups", nargs=2, type=int, default=(1, 8))
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
@@ -325,12 +337,18 @@ if __name__ == "__main__":
             raise ValueError("Unexpected group")
         ucf(a.cache, a.out, range(first, last + 1))
     else:
-        people = read(EXTENSION)["stages"][a.stage]["people"] if a.stage else read(PLAN)["capital_people"]
+        people = (
+            read(EXTENSION)["stages"][a.stage]["people"]
+            if a.stage
+            else read(PLAN)["capital_people"]
+        )
         if a.task == "phones":
             screen = read(a.screen)
-            if screen["plan_sha256"] != sha256(PLAN) or not set(
-                screen["take_front"]
-            ) <= set(people) or screen.get("stage") != a.stage:
+            if (
+                screen["plan_sha256"] != sha256(PLAN)
+                or not set(screen["take_front"]) <= set(people)
+                or screen.get("stage") != a.stage
+            ):
                 raise ValueError("Unregistered optical selection")
             people = screen["take_front"]
         capital(
@@ -338,5 +356,6 @@ if __name__ == "__main__":
             a.cache,
             a.out,
             OPTICAL if a.task == "optical" else PHONE,
-            people, a.stage,
+            people,
+            a.stage,
         )
