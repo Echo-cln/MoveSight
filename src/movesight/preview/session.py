@@ -1,6 +1,7 @@
 """Serialize B and C on the same, unchanged A observation and clock domain."""
 from dataclasses import dataclass, replace
 from collections import deque
+from time import perf_counter_ns
 from uuid import uuid4
 
 from movesight.coaching import RuleBasedCoachingEngine
@@ -58,6 +59,7 @@ class PreviewSession:
         self.state = None
         self.last_quality = None
         self.last_closed = None
+        self.last_closed_ns = None
         self.feedback_events = deque(maxlen=16)
         self.completed = self.attempts = 0
         self.quality_counts = {key: 0 for key in ("pass", "fail", "unknown", "not_scored")}
@@ -71,6 +73,7 @@ class PreviewSession:
             self.attempts = max(self.attempts, rep.attempt_index)
             if rep.status != "started":
                 self.last_closed = rep
+                self.last_closed_ns = perf_counter_ns()
         for quality in result.quality_events:
             # Provisional 'unknown' must never replace a final verdict or count.
             if quality.stage == "final":
