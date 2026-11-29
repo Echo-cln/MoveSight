@@ -119,6 +119,7 @@ class Store:
         attempts.extend(dict(e,quality_event=None,audit_status="unclosed") for e in unclosed)
         attempts.sort(key=lambda e:e["start_ms"])
         data.update(reps=reps, attempts=attempts, source="live", events_count=len(events))
+        data["feedback_deliveries"]=[event for event in events if event.get("event_type")=="feedback.delivery"]
         data["summary"] = dict(completed=len(reps), attempts=len(attempts),
             open=len(unclosed),pending_quality=sum(e["status"]=="completed" and e["rep_id"] not in finals for e in closes),
             aborted=sum(e["status"]=="aborted" for e in closes), incomplete=sum(e["status"]=="incomplete" for e in closes),

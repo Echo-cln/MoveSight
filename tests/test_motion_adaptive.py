@@ -95,6 +95,59 @@ class AdaptiveCounterTests(unittest.TestCase):
         b,_=self.run_motion([170]*5+[145,135,90,90,95,98,100,102,105]*2)
         self.assertEqual(b.completed_reps,0)
 
+    def test_stable_near_top_separates_consecutive_squats(self):
+        cycle = [145, 135, 90, 70, 85, 125, 152]
+        b, events = self.run_motion([175]*5 + cycle + [159, 161, 160] + cycle + [160, 161, 162])
+        self.assertEqual(b.completed_reps, 2)
+        self.assertEqual([event.status for event in events], ['started', 'completed']*2)
+
+    def test_brief_or_low_rebound_is_not_a_return(self):
+        for rebound in ([160, 149], [151, 153, 152, 149]):
+            with self.subTest(rebound=rebound):
+                b, _ = self.run_motion([175]*5 + [145, 135, 90, 70, 85, 125] + rebound + [100, 90])
+                self.assertEqual(b.completed_reps, 0)
+
+    def run_multi_view_squat(self, yaw, view, *, lower_hips=True, one_leg=False, hip_leads=False):
+        context = demo_context("squat")
+        engine = BaselineMotionEngine(multi_view_squat=True)
+        engine.reset(context)
+        angles = [174]*5 + [159, 143, 125, 103, 97, 109, 129, 150, 168, 174] + [174]*5
+        for index, angle in enumerate(angles):
+            pose = synthetic_pose(174, index*100, index, context)
+            image = [None]*33
+            world = [None]*33
+            hip_y = .48 + ((174-angle)/450 if lower_hips else 0)
+            if hip_leads and 5 <= index < 9:
+                hip_y = .60
+            for offset, hip_x in enumerate((-.14, .14)):
+                image_x = .45 + offset*.1
+                image[11+offset] = Landmark(image_x, hip_y-.25, 0., .99, .99)
+                image[23+offset] = Landmark(image_x, hip_y, 0., .99, .99)
+                image[25+offset] = Landmark(image_x, hip_y+.2, 0., .99, .99)
+                straight = (one_leg and offset) or (hip_leads and 5 <= index < 8)
+                tilt = math.radians(180-(174 if straight else angle))
+                depth = .4*math.sin(tilt)
+                world[23+offset] = Landmark(hip_x*math.cos(yaw), 0., -hip_x*math.sin(yaw), .99, .99)
+                world[25+offset] = Landmark(hip_x*math.cos(yaw)+depth*math.sin(yaw), .4*math.cos(tilt),
+                                             -hip_x*math.sin(yaw)+depth*math.cos(yaw), .99, .99)
+            pose = replace(pose, landmarks=tuple(image), view=view)
+            result = engine.process(pose, context, world_landmarks=tuple(world))
+            validate_pair(pose, result, AnalysisContext(context.context_rev, context))
+        return engine.completed_reps
+
+    def test_multi_view_squat_counts_each_camera_direction_without_ankles(self):
+        for view, yaw in (("front", 0.), ("left_side", math.pi/2),
+                          ("unknown", math.pi), ("right_side", -math.pi/2)):
+            with self.subTest(view=view, yaw=yaw):
+                self.assertEqual(self.run_multi_view_squat(yaw, view), 1)
+
+    def test_multi_view_squat_rejects_knee_raise_or_missing_hip_descent(self):
+        self.assertEqual(self.run_multi_view_squat(0., "front", one_leg=True), 0)
+        self.assertEqual(self.run_multi_view_squat(0., "front", lower_hips=False), 0)
+
+    def test_front_squat_preserves_standing_reference_when_hip_drop_leads_angle(self):
+        self.assertEqual(self.run_multi_view_squat(0., "front", hip_leads=True), 1)
+
     def test_tiny_excursion_is_explicitly_incomplete_not_a_quality_verdict(self):
         b,events=self.run_motion([151]*5+[132,132,132,140,148,151,151])
         self.assertEqual(b.completed_reps,0)

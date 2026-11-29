@@ -38,3 +38,7 @@ class FeedbackPolicy:
         require_public(context,m.SetContext)
         validate(context)
         invoke(self._policy.cancel_context, to_core(context), reason)
+def voice_prompt(template_id):
+    """Return a fixed coaching prompt suitable for local playback."""
+    from ._core.feedback import _TEMPLATES
+    return next((text for _, key, text in _TEMPLATES.values() if key == template_id), None)

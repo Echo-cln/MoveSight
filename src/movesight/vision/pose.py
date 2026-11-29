@@ -1,7 +1,7 @@
 """MediaPipe Tasks inference and MoveSight's per-frame observation checks."""
 from dataclasses import dataclass
 from hashlib import sha256
-from math import exp, isfinite
+from math import exp, hypot, isfinite
 from pathlib import Path
 
 from movesight.contracts.models import FramePacket, Landmark, PoseFrame
@@ -10,6 +10,8 @@ from movesight.contracts.validation import validate
 VIEWS = ("front", "left_side", "right_side", "oblique", "unknown")
 # Shoulder, hip, knee and ankle for squat. Shoulder, elbow, wrist, hip and ankle for push-up.
 _JOINTS = {"squat": (11, 23, 25, 27), "pushup": (11, 13, 15, 23, 27)}
+_SIDE_DEPTH_FRACTION = 0.70
+_VIEW_HOLD_MS = 400
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,7 +55,7 @@ class MediaPipePoseEngine:
     def __init__(self, model: str | Path, settings: PoseSettings | None = None):
         self.settings = settings or PoseSettings()
         cfg = self.settings
-        if cfg.exercise not in _JOINTS or cfg.view not in VIEWS:
+        if cfg.exercise not in _JOINTS or cfg.view not in (*VIEWS, "auto"):
             raise ValueError("Invalid exercise or view")
         if not (
             0 <= cfg.min_visibility <= 1 and 0 <= cfg.min_presence <= 1
@@ -82,6 +84,10 @@ class MediaPipePoseEngine:
         self._mp = mp
         self._previous_meta = None
         self._filtered = [None] * 33
+        self._view_candidate = None
+        self._view_candidate_since = 0
+        self._locked_view = None
+        self.world_landmarks = ()
 
     def _visible(self, point: Landmark | None) -> bool:
         cfg = self.settings
@@ -90,7 +96,37 @@ class MediaPipePoseEngine:
             and (point.presence is None or point.presence >= cfg.min_presence)
         )
 
-    def _reason_codes(self, points: tuple[Landmark | None, ...], rgb) -> tuple[str, ...]:
+    def _estimated_view(self, world, t_ms, gap_ms):
+        # Shoulders and hips must agree on which side is closer to the camera.
+        depth_fractions = []
+        if len(world) == 33:
+            for left_id, right_id in ((11, 12), (23, 24)):
+                left, right = world[left_id], world[right_id]
+                if not self._visible(left) or not self._visible(right):
+                    break
+                dx, dz = right.x - left.x, right.z - left.z
+                span = hypot(dx, dz)
+                if span < 0.05:
+                    break
+                depth_fractions.append(dz / span)
+        candidate = None
+        if len(depth_fractions) == 2:
+            if min(depth_fractions) >= _SIDE_DEPTH_FRACTION:
+                candidate = "left_side"
+            elif max(depth_fractions) <= -_SIDE_DEPTH_FRACTION:
+                candidate = "right_side"
+        if candidate != self._view_candidate or gap_ms > self.settings.reset_gap_ms:
+            self._view_candidate = candidate
+            self._view_candidate_since = t_ms
+        if candidate is None or t_ms - self._view_candidate_since < _VIEW_HOLD_MS:
+            return "unknown", None
+        if self._locked_view is None or self.settings.exercise == "squat":
+            self._locked_view = candidate
+        if self._locked_view != candidate:
+            return "unknown", None
+        return candidate, min(map(abs, depth_fractions))
+
+    def _reason_codes(self, points: tuple[Landmark | None, ...], rgb, view) -> tuple[str, ...]:
         cfg = self.settings
         sampled = rgb[::16, ::16]
         brightness = sampled.mean(axis=(0, 1)) @ (0.2126, 0.7152, 0.0722)
@@ -101,11 +137,11 @@ class MediaPipePoseEngine:
         primary = _JOINTS[cfg.exercise]
         left = tuple(points[i] for i in primary)
         right = tuple(points[i + 1] for i in primary)
-        if cfg.view == "left_side":
+        if view == "left_side":
             groups = (left,)
-        elif cfg.view == "right_side":
+        elif view == "right_side":
             groups = (right,)
-        elif cfg.view == "front":
+        elif view == "front":
             groups = (left + right,)
         else:
             groups = (left, right)
@@ -177,22 +213,29 @@ class MediaPipePoseEngine:
         if candidates and len(candidates[0]) != 33:
             raise PoseError("POSE_INFERENCE_FAILED", "MediaPipe did not return 33 landmarks")
         points = tuple(map(_landmark, candidates[0])) if candidates else (None,) * 33
-        reasons = self._reason_codes(points, rgb)
+        view, confidence = self.settings.view, None
+        view_source = "unknown" if view == "unknown" else "manual"
+        if view == "auto":
+            world = result.pose_world_landmarks if candidates else ()
+            self.world_landmarks = tuple(map(_landmark, world[0])) if world and len(world[0]) == 33 else ()
+            view, confidence = self._estimated_view(self.world_landmarks, meta.t_ms, gap_ms)
+            view_source = "estimated" if confidence is not None else "unknown"
+        reasons = self._reason_codes(points, rgb, view)
         status = "low_quality" if reasons else "tracked"
         if not candidates:
             status = "no_person"
         elif "NO_PERSON" in reasons:
             reasons = ("LOW_VISIBILITY", *reasons[1:])
-        view = self.settings.view
         pose = PoseFrame(
             meta, self._filter(points, gap_ms), status, view,
-            "unknown" if view == "unknown" else "manual", None, reasons,
+            view_source, confidence, reasons,
         )
         validate(pose)
         self._previous_meta = meta
         return pose
 
     def close(self) -> None:
+        self.world_landmarks = ()
         if self._detector is not None:
             self._detector.close()
             self._detector = None

@@ -303,6 +303,12 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
         rows=[replace(r,angle=abs((r.angle-center+180)%360-180)) if r.angle is not None else r for r in rows]
         valid=[r for r in rows if r.angle is not None]
     if depth_rule:
+        prefix = "squat_depth" if check_id == "squat_depth" else "pushup_range"
+        pass_bound = getattr(settings, prefix + "_pass_max_deg")
+        fail_bound = getattr(settings, prefix + "_fail_min_deg")
+        if check_id == "squat_depth" and settings.squat_depth_mode == "personal_excursion":
+            pass_bound = settings.squat_depth_deficit_pass_max
+            fail_bound = settings.squat_depth_deficit_fail_min
         # Retain the bounds of every turning run, including missing joints and
         # dropped frames. A blind interval long enough to hide a stable good
         # window cannot establish that the target was never reached.
@@ -322,18 +328,21 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
                 boundaries=[run_start,*observed,run_end]
                 turning_blind_gap=max(turning_blind_gap,max(b-a for a,b in zip(boundaries,boundaries[1:])))
                 run=[]
-        rows = [row for row in rows if row.phase == "turning"]
-        if not rows:
-            return _unknown(check_id, start, end, "INSUFFICIENT_PHASE_EVIDENCE")
+        turning = [row for row in rows if row.phase == "turning"]
+        if turning:
+            rows = turning
+        else:
+            phases = {row.phase for row in valid}
+            if not {"lowering", "rising"} <= phases:
+                return _unknown(check_id, start, end, "INSUFFICIENT_PHASE_EVIDENCE")
+            # A fully observed shallow rep can reverse before B's turning threshold.
+            # Examine the full cycle; an unobserved bottom could hide adequate depth.
+            turning_blind_gap = max(valid_gaps)
+            if turning_blind_gap > settings.stable_window_ms:
+                return _unknown(check_id, start, end, "TURNING_WINDOW_UNOBSERVED", report_metrics(rows))
         valid = [row for row in rows if row.angle is not None]
         if len(valid) < settings.min_valid_samples or len(valid) / len(rows) < settings.min_valid_coverage:
             return _unknown(check_id, start, end, _reason(rows), report_metrics(rows))
-        prefix = "squat_depth" if check_id == "squat_depth" else "pushup_range"
-        pass_bound = getattr(settings, prefix + "_pass_max_deg")
-        fail_bound = getattr(settings, prefix + "_fail_min_deg")
-        if check_id == "squat_depth" and settings.squat_depth_mode == "personal_excursion":
-            pass_bound = settings.squat_depth_deficit_pass_max
-            fail_bound = settings.squat_depth_deficit_fail_min
         good = lambda value: value <= pass_bound
         bad = lambda value: value >= fail_bound
     elif check_id == "pushup_trunk_control":
@@ -358,7 +367,8 @@ def _evaluate(check_id: str, samples: Sequence[Sample], rep: RepEvent,
     # alignment flags a sustained deviation even if another part was straight.
     if depth_rule and good_window:
         verdict, window = "pass", good_window
-    elif bad_window and (not depth_rule or bad_fraction >= settings.min_valid_coverage):
+    elif bad_window and (not depth_rule or
+                         (bad_fraction >= settings.min_valid_coverage if turning else bad_fraction == 1)):
         if depth_rule and turning_blind_gap>settings.stable_window_ms:
             return _unknown(check_id,start,end,"TURNING_WINDOW_UNOBSERVED",report_metrics(rows)+(
                 Metric("maximum_turning_blind_gap",float(turning_blind_gap),"ms",()),))

@@ -10,9 +10,10 @@ from uuid import uuid4
 
 from .runtime import TrainingController
 from .storage import Store, dumps
+from .voice import cue_audio
 
 MAX_UPLOAD = 1024 * 1024 * 1024
-STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css",
+STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css", "/voice.js":"voice.js",
     "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js",
     "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
 
@@ -49,12 +50,14 @@ class Handler(BaseHTTPRequestHandler):
         if origin and origin not in {"http://"+host for host in hosts}:
             self._reject("Cross-origin requests are not allowed")
             return False
-        if mutation and not secrets.compare_digest(self.headers.get("X-MoveSight-Token", ""),self.server.token):
-            self._reject("Local control token required")
-            return False
+        if mutation:
+            token=self.headers.get("X-MoveSight-Token", "")
+            if not token.isascii() or not secrets.compare_digest(token,self.server.token):
+                self._reject("本地服务连接已过期，请刷新页面后重试。",code="CONTROL_TOKEN_EXPIRED")
+                return False
         return True
 
-    def _reject(self,message):
+    def _reject(self,message,code=None):
         # Drain only small, bounded bodies before closing. On Windows an unread
         # request body can reset the socket before the client receives the 403.
         try:
@@ -68,7 +71,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.connection.settimeout(previous)
         except (ValueError,OSError):
             pass
-        self.send_error(403,message)
+        if code:
+            self._json({"error":message,"code":code},403)
+        else:
+            self.send_error(403,message)
 
     def _headers(self,status,ctype,size):
         self.send_response(status)
@@ -101,9 +107,17 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(self.server.controller.snapshot())
             elif path=="/api/v1/capabilities":
                 self._json(dict(service="movesight-d",schema_version="2.0.0",live=True,recording=True,persistence=True,
-                    voice_delivery=False,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
+                    voice_delivery=True,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
             elif path=="/api/sessions":
                 self._json(self.server.store.records())
+            elif match:=re.fullmatch(r"/api/voice/([A-Za-z0-9_-]{1,64})\.wav",path):
+                audio=cue_audio(match[1])
+                if audio:
+                    self._headers(200,"audio/wav",len(audio))
+                    self.end_headers()
+                    self.wfile.write(audio)
+                else:
+                    self._json({"error":"本机中文语音不可用"},404)
             elif path.startswith("/api/sessions/"):
                 parts=path.split("/")
                 sid=parts[3]
@@ -203,6 +217,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(run_bc_diagnostic(DiagnosticRequest(**self._body())))
             elif re.fullmatch(r"/api/sessions/[^/]+/control",path):
                 self._json(self.server.controller.command(path.split("/")[3],self._body()),202)
+            elif re.fullmatch(r"/api/sessions/[^/]+/feedback",path):
+                self._json(self.server.controller.feedback_ack(path.split("/")[3],self._body()),202)
             else:
                 self._json({"error":"Not found"},404)
         except (ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
