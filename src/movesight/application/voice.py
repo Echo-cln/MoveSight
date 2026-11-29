@@ -7,16 +7,13 @@ import subprocess
 import sys
 
 from movesight.coaching.feedback import voice_prompt
+from .training_feedback import ATTEMPT_PROMPTS, FRAMING_PROMPTS
 
 
 _CUES = {
     "voice_test": "动见语音测试。请让全身完整入镜。",
-    "framing-NO_PERSON": "请进入画面，让摄像头看到你。",
-    "framing-OUT_OF_FRAME": "请后退一点，让全身完整入镜。",
-    "framing-LOW_LIGHT": "画面偏暗，请增加正面光线。",
-    "framing-SMALL_SUBJECT": "请靠近一些，保持全身入镜。",
-    "framing-LOW_VISIBILITY": "请让关节清晰入镜，移开遮挡。",
-    "framing-UNSUPPORTED_VIEW": "请侧身朝向镜头，以便检查动作。",
+    **{f"framing-{code}": text for code,text in FRAMING_PROMPTS.items()},
+    **{f"attempt-{code}": text for code,text in ATTEMPT_PROMPTS.items()},
 }
 
 _SYNTHESIZE = r"""
@@ -45,6 +42,10 @@ $stream.CopyTo($buffer)
 
 def cue_audio(cue_id):
     text = _CUES.get(cue_id) or voice_prompt(cue_id)
+    if not text and cue_id.startswith("correction-"):
+        correction = voice_prompt(cue_id.removeprefix("correction-"))
+        if correction:
+            text = "动作不规范。" + correction
     if not text or sys.platform != "win32":
         return None
     return _windows_audio(text)

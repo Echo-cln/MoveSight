@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 from threading import Thread
 from time import monotonic, monotonic_ns, sleep
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
@@ -14,6 +15,7 @@ from movesight.motion.synthetic import demo_context, demo_poses, synthetic_pose
 from movesight.application.runtime import TrainingRun, validate_start
 from movesight.application.storage import Store, dumps
 from movesight.application.server import LocalServer
+from movesight.application.training_feedback import framing_code
 
 
 def config(**kw):
@@ -128,6 +130,32 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual((record["summary"]["completed"],run.snapshot["total_qualified"]),(2,1))
         event=next(e for e in run.snapshot["feedback"] if e["template_id"]=="squat_depth_next_v1")
         self.assertEqual(event["channels"],("text",))  # Offline analysis never sends a voice request.
+
+    def test_observable_cycle_counts_when_one_rule_has_insufficient_evidence(self):
+        run,record,_=self.run_fixture(conf=config(quality_count=True,experimental=True))
+        self.assertEqual(record["status"],"completed")
+        self.assertEqual(record["reps"][0]["quality"],"unknown")
+        self.assertTrue(record["reps"][0]["credited"])
+        self.assertEqual((run.snapshot["total_qualified"],run.snapshot["total_credited"]),(0,1))
+        self.assertEqual(record["summary"]["credited"],1)
+
+        # Older reports keep the count policy that applied when they were recorded.
+        record.pop("count_policy")
+        self.store.save_session(run.sid,record)
+        self.assertEqual(self.store.record(run.sid)["summary"]["credited"],0)
+
+    def test_framing_prompt_uses_required_joint_visibility(self):
+        pose=synthetic_pose(170,0,0,demo_context())
+        pts=list(pose.landmarks)
+        pts[0]=Landmark(.5,-.1,0.,1.,1.)
+        trimmed=replace(pose,landmarks=tuple(pts),reason_codes=("OUT_OF_FRAME",))
+        valid=SimpleNamespace(can_count=True,reason_codes=(),exercise_id="squat")
+        self.assertIsNone(framing_code(trimmed,valid,"left_side"))
+        blocked=SimpleNamespace(can_count=False,reason_codes=("LOW_VISIBILITY",),exercise_id="squat")
+        self.assertEqual(framing_code(trimmed,blocked,"left_side"),"LOW_VISIBILITY")
+        pts[25]=replace(pts[25],y=1.04)
+        cropped=replace(trimmed,landmarks=tuple(pts))
+        self.assertEqual(framing_code(cropped,blocked,"left_side"),"OUT_OF_FRAME")
 
     def test_pause_resume_preserves_completed_count_and_aborts_only_open_attempt(self):
         fixture=Fixture(("squat","squat","squat"),delay=.012)

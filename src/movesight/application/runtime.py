@@ -18,6 +18,7 @@ from movesight.preview.session import Options, PreviewSession
 from movesight.vision import RGBFrameSource, MediaPipePoseEngine, PoseSettings
 from .recording import LocalRecording
 from .storage import dumps, utc_now
+from .training_feedback import COUNT_WITHOUT_CONFIRMED_FAILURE, attempt_prompt, framing_code
 
 
 def integer(value, low, high, name):
@@ -108,6 +109,8 @@ class TrainingRun:
             seconds=0, activeSeconds=0, pausedSeconds=0, restElapsed=0, contexts=[],
             completion="ended_early", configuration={"motion":asdict(MotionConfig()),"training":self.config})
         self.data["observation_reasons"]={}
+        if self.config["quality_count"]:
+            self.data["count_policy"]=COUNT_WITHOUT_CONFIRMED_FAILURE
         coaching=CoachingConfig()
         self.coaching_config=replace(coaching,
             rules=replace(coaching.rules,experimental_rules_enabled=self.config["experimental"]),
@@ -124,6 +127,7 @@ class TrainingRun:
         self.paused = False
         self.closed_completed = self.closed_attempts = 0
         self.closed_qualified = 0
+        self.closed_credited = 0
         self.last_meta = self.last_pose = None
         self.last_jpeg_at = self.last_save = -1
         self.last_pose_ms = -100
@@ -141,6 +145,9 @@ class TrainingRun:
             now=perf_counter_ns()  # Same clock as the coaching feedback policy.
             snapshot["feedback"]=[event for event in snapshot.get("feedback", [])
                 if now-event["meta"]["emitted_mono_ns"] < event["ttl_ms"]*1_000_000]
+            prompt=snapshot.pop("attempt_prompt",None)
+            if prompt and now-prompt.pop("created_ns") < 3_500_000_000:
+                snapshot["attempt_prompt"]=prompt
             return dict(snapshot,control_acks=deepcopy(list(self.command_results.values())[-8:]))
 
     def feedback_ack(self, data):
@@ -209,6 +216,14 @@ class TrainingRun:
             self.command_results[command_id]=result
             return dict(result)
 
+    def _credited(self):
+        if self.active is None:
+            return 0
+        count=self.active.completed
+        if self.config["quality_count"]:
+            count-=self.active.quality_counts["fail"]
+        return count
+
     def _publish(self, **extra):
         a = self.active
         p = self.config["plan"][self.pi]
@@ -219,6 +234,12 @@ class TrainingRun:
         quality = asdict(a.last_quality) if a and a.last_quality else None
         qualified = a.quality_counts["pass"] if a else 0
         complete = a.completed if a else 0
+        credited = self._credited()
+        prompt = None
+        if a and a.last_closed and a.last_closed.meta.context_rev==a.context.context_rev:
+            prompt=attempt_prompt(a.last_closed)
+            if prompt:
+                prompt["created_ns"]=a.last_closed_ns
         reasons = list(self.last_pose.reason_codes) if self.last_pose else []
         if motion:
             reasons.extend(motion["reason_codes"])
@@ -226,9 +247,10 @@ class TrainingRun:
             changes=dict(status="paused" if self.paused else {"active":"running","completed":"finishing"}.get(self.state,self.state),
                 context_rev=a.context.context_rev if a else self.rev,
                 plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=view,view_mode=p["view"],
-                set_count=qualified if self.config["quality_count"] else complete,
+                set_count=credited,total_credited=self.closed_credited+credited,
                 total_completed=self.closed_completed+complete,total_qualified=self.closed_qualified+qualified,
                 attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,last_quality=quality,
+                framing=framing_code(self.last_pose,a.state if motion else None,p["view"]),attempt_prompt=prompt,
                 feedback=[asdict(event) for event in a.feedback_events] if a else [],
                 reasons=list(dict.fromkeys(reasons)),rest_left=max(0,round(self.rest_left)),
                 elapsed=self.data["seconds"],completed_sets=self.data["completedSets"],group_outcomes=dict(self.data["groupOutcomes"]),
@@ -260,6 +282,7 @@ class TrainingRun:
                 self.data["groupOutcomes"][key]="partial" if self.active.attempts else "skipped"
             self.closed_completed+=self.active.completed
             self.closed_qualified+=self.active.quality_counts["pass"]
+            self.closed_credited+=self._credited()
             self.closed_attempts+=self.active.attempts
             self.rev=max(self.rev,self.active.context.context_rev)
             self.active=None
@@ -371,8 +394,7 @@ class TrainingRun:
                 if self.state=="active" and not self.paused:
                     self.active.process(pose, world_landmarks=getattr(self.pose_engine, "world_landmarks", ()))
                     p=self.config["plan"][self.pi]
-                    credited=self.active.quality_counts["pass"] if self.config["quality_count"] else self.active.completed
-                    if credited>=p["target"]:
+                    if self._credited()>=p["target"]:
                         self.data["groupOutcomes"][self.active.context.set_id]="completed"
                         self.data["completedSets"]+=1
                         self.active.pause()
@@ -418,7 +440,8 @@ class TrainingRun:
                 terminal,detail="error",f"结果未完整保存：{exc}"
             with self.lock:
                 self.snapshot.update(status=terminal,detail=detail,motion=None,
-                    total_completed=self.closed_completed,total_qualified=self.closed_qualified,attempts=self.closed_attempts,
+                    total_completed=self.closed_completed,total_qualified=self.closed_qualified,
+                    total_credited=self.closed_credited,attempts=self.closed_attempts,
                     recording_status=self.data["recording"]["status"])
 
 

@@ -6,6 +6,8 @@ from pathlib import Path
 import sqlite3
 from threading import RLock
 
+from .training_feedback import COUNT_WITHOUT_CONFIRMED_FAILURE
+
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
@@ -110,17 +112,20 @@ class Store:
             attempts.append(item)
             if event["status"] == "completed":
                 verdict = quality["overall"] if quality else "unknown"
+                credited = (not data.get("quality_count") or verdict == "pass"
+                            or (data.get("count_policy") == COUNT_WITHOUT_CONFIRMED_FAILURE and verdict == "unknown"))
                 reasons = list(dict.fromkeys(c["reason_code"] for c in quality["checks"] if c["reason_code"])) if quality else ["QUALITY_PENDING"]
                 reps.append(dict(exercise=event["exercise_id"], rep_id=event["rep_id"],
                     attempt_index=event["attempt_index"], completed_index=event["completed_index"],
-                    state="completed", quality=verdict, reason="；".join(reasons) or "本检查范围内未发现偏离",
+                    state="completed", quality=verdict, credited=credited,
+                    reason="；".join(reasons) or "本检查范围内未发现偏离",
                     start_ms=event["start_ms"], end_ms=event["end_ms"], set_id=event["meta"]["set_id"],
                     checks=quality["checks"] if quality else []))
         attempts.extend(dict(e,quality_event=None,audit_status="unclosed") for e in unclosed)
         attempts.sort(key=lambda e:e["start_ms"])
         data.update(reps=reps, attempts=attempts, source="live", events_count=len(events))
         data["feedback_deliveries"]=[event for event in events if event.get("event_type")=="feedback.delivery"]
-        data["summary"] = dict(completed=len(reps), attempts=len(attempts),
+        data["summary"] = dict(completed=len(reps), credited=sum(rep["credited"] for rep in reps), attempts=len(attempts),
             open=len(unclosed),pending_quality=sum(e["status"]=="completed" and e["rep_id"] not in finals for e in closes),
             aborted=sum(e["status"]=="aborted" for e in closes), incomplete=sum(e["status"]=="incomplete" for e in closes),
             **{v:sum(r["quality"]==v for r in reps) for v in ("pass","fail","unknown")})
