@@ -16,8 +16,14 @@ from movesight.contracts import (
     SCHEMA_VERSION, Boundary, ContractError, EventMeta, FrameMeta, MotionFrame,
     MotionResult, PoseFrame, RepEvent, SetContext, validate,
 )
-from .geometry import select_signal, signal_for_side, signal_issues
+from .geometry import select_signal, signal_for_side, signal_issues, world_squat_signal
 from .candidate import ActionCandidateDetector
+
+
+_SQUAT_MIN_HIP_DROP = .25
+_SQUAT_HIP_START = .15
+_SQUAT_HIP_RETURN = .20
+_SQUAT_RETURN_HOLD_MS = 100
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,8 +104,10 @@ class BaselineMotionEngine:
     Both manual and already-confirmed automatic selections execute the fixed
     SetContext exercise; this baseline does not manufacture classifier scores.
     """
-    def __init__(self, config: MotionConfig | None = None, *, clock_ns=None, id_factory=None):
+    def __init__(self, config: MotionConfig | None = None, *, clock_ns=None, id_factory=None,
+                 multi_view_squat=False):
         self.config = config or MotionConfig()
+        self._multi_view_squat = multi_view_squat
         self._clock_ns = clock_ns or time.monotonic_ns
         self._new_id = id_factory or (lambda: str(uuid4()))
         self._context: SetContext | None = None
@@ -127,6 +135,9 @@ class BaselineMotionEngine:
         self._ready_samples = deque()
         self._top_angle = None
         self._cycle_top = None
+        self._standing_hip = None
+        self._hip_drop = 0.0
+        self._squat_return_since = None
 
     def reset(self, context: SetContext) -> None:
         validate(context)
@@ -191,7 +202,17 @@ class BaselineMotionEngine:
         self._clear_cycle()
         return event
 
-    def process(self, pose: PoseFrame, context: SetContext) -> MotionResult:
+    def _observe_stable_top(self, t_ms, angle):
+        self._ready_samples.append((t_ms, angle))
+        # Keep the sample just before the hold boundary so sparse streams can qualify.
+        while len(self._ready_samples) >= 3 and t_ms - self._ready_samples[1][0] >= self.config.ready_hold_ms:
+            self._ready_samples.popleft()
+        return (len(self._ready_samples) >= 2
+                and t_ms - self._ready_samples[0][0] >= self.config.ready_hold_ms
+                and max(x[1] for x in self._ready_samples) - min(x[1] for x in self._ready_samples)
+                <= self.config.ready_spread_deg)
+
+    def process(self, pose: PoseFrame, context: SetContext, *, world_landmarks=()) -> MotionResult:
         self._check_context(context)
         _require(self._suspended is None, "CONTEXT_MISMATCH", "Engine is flushed; reset before processing")
         validate(pose)
@@ -202,7 +223,8 @@ class BaselineMotionEngine:
         if self._last_frame is not None:
             _require(frame.t_ms > self._last_frame.t_ms and frame.frame_id > self._last_frame.frame_id,
                      "TIMESTAMP_INVALID", "Source frame id and media time must increase")
-        if pose.view in self.config.supported_views:
+        multi_view = self._multi_view_squat and context.exercise_id == "squat"
+        if not multi_view and pose.view in self.config.supported_views:
             _require(self._confirmed_view in {None, pose.view}, "CONTEXT_MISMATCH",
                      "Changing the confirmed camera view requires a new set_id")
             self._confirmed_view = pose.view
@@ -232,17 +254,25 @@ class BaselineMotionEngine:
         elif pose.tracking_status == "low_quality" and (not pose.reason_codes or
                 not set(pose.reason_codes)<= {"LOW_VISIBILITY","OUT_OF_FRAME","SMALL_SUBJECT","LOW_LIGHT"}):
             reason = "LOW_VISIBILITY"
-        elif pose.view not in self.config.supported_views:
+        elif not multi_view and pose.view not in self.config.supported_views:
             reason = "UNSUPPORTED_VIEW"
-        signal = None if reason else select_signal(
-            pose, context.exercise_id, self.config.visibility_min,
-            self.config.presence_min, self._side if self._armed or self._active else None,
-            self.config.min_segment_ratio)
+        signal = None
+        squat_observation = None
+        locked_side = self._side if self._armed or self._active else None
+        if not reason:
+            if multi_view:
+                squat_observation = world_squat_signal(pose, world_landmarks, self.config.visibility_min,
+                                                       self.config.presence_min)
+                signal = squat_observation[:2] if squat_observation else None
+            else:
+                signal = select_signal(pose, context.exercise_id, self.config.visibility_min,
+                                       self.config.presence_min, locked_side, self.config.min_segment_ratio)
         if signal is None:
             reason = reason or "LOW_VISIBILITY"
             self._ready_at = self._pending = None
             self._ready_samples.clear()
-            if pose.view in self.config.supported_views:
+            self._squat_return_since = None
+            if not multi_view and pose.view in self.config.supported_views:
                 opposite = "right" if pose.view == "left_side" else "left"
                 selected = "left" if pose.view == "left_side" else "right"
                 self._diagnostic["required_joint_issues"] = signal_issues(pose,context.exercise_id,selected,
@@ -262,6 +292,10 @@ class BaselineMotionEngine:
             start_threshold = min(rule.start_deg, self._top_angle-self.config.start_excursion_deg)
             return_threshold = min(rule.return_deg,self._top_angle-self.config.return_tolerance_deg)
         self._diagnostic.update(start_threshold_deg=start_threshold,return_threshold_deg=return_threshold)
+        hip_drop = 0.0
+        if squat_observation and self._standing_hip:
+            top_y, torso_scale = self._standing_hip
+            hip_drop = (squat_observation[2]-top_y)/torso_scale
         if self._active is None:
             if not self._armed:
                 floor = (getattr(self.config,context.exercise_id+"_ready_floor_deg")
@@ -270,28 +304,24 @@ class BaselineMotionEngine:
                 if angle >= floor:
                     if self._ready_at is None:
                         self._ready_at = frame.t_ms
-                    self._ready_samples.append((frame.t_ms,angle))
-                    # Keep a suffix spanning the requested duration, including
-                    # its preceding endpoint. A fixed frame count or a 300 ms
-                    # buffer can never initialize a perfectly valid 4 FPS stream.
-                    while len(self._ready_samples)>=3 and frame.t_ms-self._ready_samples[1][0]>=self.config.ready_hold_ms:
-                        self._ready_samples.popleft()
-                    stable = not self.config.adaptive_range or (
-                        len(self._ready_samples)>=2 and
-                        frame.t_ms-self._ready_samples[0][0]>=self.config.ready_hold_ms and
-                        max(x[1] for x in self._ready_samples)-min(x[1] for x in self._ready_samples)<=self.config.ready_spread_deg)
+                    stable = self._observe_stable_top(frame.t_ms, angle) or not self.config.adaptive_range
                     if frame.t_ms - self._ready_at >= self.config.ready_hold_ms and stable:
                         self._armed = True
                         self._top_angle = median(x[1] for x in self._ready_samples)
+                        if squat_observation:
+                            self._standing_hip = squat_observation[2:]
                         self._phase_to("ready", frame.t_ms)
                 else:
                     self._ready_at = None
                     self._ready_samples.clear()
                 return self._result(pose, events, self._armed,
                                     () if self._armed else ("INITIAL_POSITION_REQUIRED",))
-            if angle < start_threshold:
+            hip_started = (multi_view and hip_drop >= _SQUAT_HIP_START and self._top_angle is not None
+                           and angle < self._top_angle-self.config.reversal_deg)
+            if angle < start_threshold or hip_started:
                 if self._pending is None:
                     self._pending, self._minimum = frame, angle
+                    self._hip_drop = 0.0
                 self._minimum = min(self._minimum, angle)
                 if frame.t_ms - self._pending.t_ms >= self.config.start_hold_ms:
                     self.attempt_count += 1
@@ -305,15 +335,17 @@ class BaselineMotionEngine:
                 # Learn only near the observed top; never adapt downward into a
                 # partial return or use a mid-rep low angle as a new standing pose.
                 if self.config.adaptive_range and angle >= return_threshold:
-                    self._ready_samples.append((frame.t_ms,angle))
-                    while len(self._ready_samples)>=3 and frame.t_ms-self._ready_samples[1][0]>=self.config.ready_hold_ms:
-                        self._ready_samples.popleft()
-                    if (len(self._ready_samples)>=2 and
-                            frame.t_ms-self._ready_samples[0][0]>=self.config.ready_hold_ms and
-                            max(x[1] for x in self._ready_samples)-min(x[1] for x in self._ready_samples)<=self.config.ready_spread_deg):
+                    if self._observe_stable_top(frame.t_ms, angle):
                         self._top_angle=max(self._top_angle,median(x[1] for x in self._ready_samples))
+                        if squat_observation and squat_observation[2] < self._standing_hip[0]:
+                            # A frontal estimate may look straight just after the hips descend.
+                            # Only refine the standing reference upward between attempts.
+                            self._standing_hip = squat_observation[2:]
                 else:
                     self._ready_samples.clear()
+        if multi_view and (self._pending or self._active):
+            self._hip_drop = max(self._hip_drop, hip_drop)
+            self._diagnostic["hip_drop_torso_ratio"] = self._hip_drop
         if self._active is not None:
             self._minimum = min(self._minimum, angle)
             if self._phase == "lowering":
@@ -324,18 +356,37 @@ class BaselineMotionEngine:
             elif self._phase == "turning" and angle > self._minimum + self.config.reversal_deg:
                 self._phase_to("rising", frame.t_ms)
             elapsed = frame.t_ms - self._active[2].t_ms
+            hips_returned = not multi_view or hip_drop <= _SQUAT_HIP_RETURN
+            returned = angle > return_threshold and hips_returned
+            if self.config.adaptive_range and self._phase == "rising" and not returned:
+                near_top = max(start_threshold, getattr(self.config, context.exercise_id + "_ready_floor_deg"),
+                               return_threshold - self.config.return_tolerance_deg)
+                if angle >= near_top and hips_returned:
+                    returned = self._observe_stable_top(frame.t_ms, angle)
+                else:
+                    self._ready_samples.clear()
+            if multi_view and self._phase == "rising":
+                if returned:
+                    if self._squat_return_since is None:
+                        self._squat_return_since = frame.t_ms
+                    returned = frame.t_ms - self._squat_return_since >= _SQUAT_RETURN_HOLD_MS
+                else:
+                    self._squat_return_since = None
             if elapsed >= self.config.max_cycle_ms:
                 events.append(self._close(frame, "incomplete", "CYCLE_TIMEOUT"))
-            elif self._phase == "rising" and angle > return_threshold:
+            elif self._phase == "rising" and returned:
                 minimum_ms = self.config.adaptive_min_cycle_ms if self.config.adaptive_range else self.config.min_cycle_ms
                 excursion = (self._cycle_top-self._minimum) if self._cycle_top is not None else 180-self._minimum
                 small = self.config.adaptive_range and excursion < self.config.min_excursion_deg
+                small = small or (multi_view and self._hip_drop < _SQUAT_MIN_HIP_DROP)
                 status = "completed" if elapsed >= minimum_ms and not small else "incomplete"
                 reason = "MOTION_RANGE_TOO_SMALL" if small else "TOO_SHORT" if status == "incomplete" else None
                 top=self._top_angle
                 events.append(self._close(frame, status, reason))
                 self._armed, self._side = True, signal[0]
                 self._top_angle=top
+                if squat_observation:
+                    self._standing_hip = squat_observation[2:]
                 self._last_good = frame
                 self._phase_to("ready", frame.t_ms)
         return self._result(pose, events, self._armed or self._active is not None,

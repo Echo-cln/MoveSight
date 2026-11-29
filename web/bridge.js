@@ -5,6 +5,9 @@
   const terminal = new Set(['completed','stopped','ended','error','interrupted']);
   const phases = {ready:'准备 / 顶端',lowering:'下降',turning:'底部转向',rising:'上升',unknown:'无法判断'};
   const checkNames = {squat_depth:'深蹲深度',squat_torso_control:'躯干控制',pushup_range:'俯卧撑幅度',pushup_trunk_control:'身体直线'};
+  const framingCues={NO_PERSON:'请进入画面，让摄像头看到你。',OUT_OF_FRAME:'请后退一点，让全身完整入镜。',
+    LOW_LIGHT:'画面偏暗，请增加正面光线。',SMALL_SUBJECT:'请靠近一些，保持全身入镜。',
+    LOW_VISIBILITY:'请让关节清晰入镜，移开遮挡。',UNSUPPORTED_VIEW:'请侧身朝向镜头，以便检查动作。'};
   const reasons = {RULE_NOT_VALIDATED:'规则尚未验证，保留判断',NO_PERSON:'未检测到人体',LOW_VISIBILITY:'关键点不清晰或被遮挡',LOW_PRESENCE:'关键点可信度不足',OUT_OF_FRAME:'请让全身进入画面',JOINT_OUT_OF_FRAME:'关节超出画面',SMALL_SUBJECT:'人体过小',LOW_LIGHT:'光线偏暗',UNSUPPORTED_VIEW:'正面或未确认机位暂不计数，请使用确认的身体侧面',INITIAL_POSITION_REQUIRED:'请先保持起始伸直姿势约半秒',TRACKING_GAP:'关键点中断，当前尝试中止',INSUFFICIENT_WINDOW:'有效观察不足',INSUFFICIENT_BASELINE:'缺少稳定的起始姿势',UNSTABLE_BASELINE:'起始姿势不稳定',INSUFFICIENT_PHASE_EVIDENCE:'缺少底部阶段证据',BORDERLINE_OR_UNSTABLE_EVIDENCE:'接近阈值或证据不稳定',PAUSED:'暂停时中止',SET_CHANGED:'切组时中止',STOPPED:'结束时中止',SOURCE_LOST:'输入画面中断',TOO_SHORT:'动作过快，未计为完成',CYCLE_TIMEOUT:'动作超时',QUALITY_PENDING:'最终质量结果尚未生成',CAMERA_OPEN_FAILED:'摄像头打开失败，请检查设备连接、编号或占用',MODEL_UNAVAILABLE:'姿态模型无法加载，请检查模型文件和依赖'};
   const escape = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const reason = code => reasons[code] || (code ? `证据不足（${code}）` : '');
@@ -13,22 +16,103 @@
   const quality = (verdict, experimental) => verdict==='not_scored'?'未评分（未完成）':verdict==='unknown'?'无法判断':!experimental?'无法判断（规则未验证）':verdict==='pass'?'实验性规范':'实验性不规范';
   let ui, token='', connected=false, syntheticService=false, activeSid=null, snapshot=null, polling=false, pending=null, uploadId=null, uploadFile=null;
   let replaySession=null, replayVideo=null, replayPlaying=false, replayFrame=null, poseRequest=0, lastPoseRequest=0, lost=0;
+  let voiceSession=null, speechKind=null, voiceError='', feedbackScope='', displayedFeedback=new Set(), ackQueue=Promise.resolve();
+  let framingCode=null, framingSince=0, framingLastSpoken=-Infinity;
   window.MoveSightLiveRecords=[];
 
-  async function api(path,options={}) {
-    const headers = {...(options.headers||{})};
-    if (options.method && options.method!=='GET') headers['X-MoveSight-Token']=token;
-    if (options.json!==undefined) {headers['Content-Type']='application/json';options.body=JSON.stringify(options.json);delete options.json;}
-    const response=await fetch(path,{...options,headers,cache:'no-store'});
-    const value=await response.json().catch(()=>({error:`本地服务返回 ${response.status}`}));
+  async function api(path,{json,headers:requestHeaders,...options}={}) {
+    const headers = {...requestHeaders};
+    const mutation=options.method && options.method!=='GET';
+    if (mutation) headers['X-MoveSight-Token']=token;
+    if (json!==undefined) {headers['Content-Type']='application/json';options.body=JSON.stringify(json);}
+    const send=()=>fetch(path,{...options,headers,cache:'no-store'});
+    const read=response=>response.json().catch(()=>({error:`本地服务返回 ${response.status}`}));
+    let response=await send();
+    let value=await read(response);
+    // The server rejects an expired token before it can apply the command.
+    if (mutation && response.status===403 && value.code==='CONTROL_TOKEN_EXPIRED') {
+      headers['X-MoveSight-Token']=(await refreshConnection()).token;
+      response=await send();
+      value=await read(response);
+    }
     if (!response.ok) throw Error(value.error||`本地请求失败（${response.status}）`);
     return value;
+  }
+  async function refreshConnection() {
+    const boot=await api('/api/bootstrap');
+    if (boot.service!=='MoveSightLocal' || typeof boot.token!=='string' || !boot.token) {
+      throw Error('本地服务版本不匹配');
+    }
+    token=boot.token;
+    return boot;
   }
   async function records() {
     const rows=await api('/api/sessions');
     window.MoveSightLiveRecords=rows;
     ui.recordsChanged();
     return rows;
+  }
+  function framingCodeFor(s,c) {
+    const codes=s.reasons||[];
+    const direct=['NO_PERSON','OUT_OF_FRAME','LOW_LIGHT','SMALL_SUBJECT','LOW_VISIBILITY','UNSUPPORTED_VIEW'];
+    const visibleIssue=direct.find(code=>codes.includes(code));
+    if(visibleIssue)return visibleIssue;
+    if(c.quality_count&&s.view_mode==='auto'&&s.view==='unknown'&&s.motion)return 'UNSUPPORTED_VIEW';
+    return null;
+  }
+  function stopCoachingVoice() {
+    window.MoveSightVoice.cancel();
+    speechKind=null;
+    framingCode=null;
+  }
+  function feedbackAck(s,event,channel,status,reasonCode) {
+    const json={feedback_id:event.feedback_id,channel,status,reason:reasonCode};
+    ackQueue=ackQueue.then(()=>api(`/api/sessions/${s.session_id}/feedback`,{method:'POST',json})).catch(()=>{});
+  }
+  function playLiveVoice(text,kind,s,event,cueId) {
+    speechKind=kind;
+    window.MoveSightVoice.play(text,{
+      start:()=>{voiceError='';if(event)feedbackAck(s,event,'voice','started');},
+      end:(status,reasonCode)=>{
+        if(event)feedbackAck(s,event,'voice',status,reasonCode);
+        if(status==='failed')voiceError='本机中文语音未能播放，仍显示文字提示。可在训练准备页试听。';
+        speechKind=null;
+      }
+    },event?.template_id||cueId);
+  }
+  function deliverFeedback(s,c) {
+    if(voiceSession!==s.session_id)return;
+    const scope=`${s.session_id}/${s.context_rev}`;
+    if(scope!==feedbackScope){
+      stopCoachingVoice();
+      feedbackScope=scope;
+      displayedFeedback=new Set();
+      framingLastSpoken=-Infinity;
+    }
+    if(ui.lastRoute!=='training'||!['running','between','rest'].includes(s.status)){
+      stopCoachingVoice();
+      return;
+    }
+    const event=(s.feedback||[]).find(item=>item.meta.context_rev===s.context_rev&&!displayedFeedback.has(item.feedback_id));
+    if(event){
+      displayedFeedback.add(event.feedback_id);
+      if(event.channels.includes('text'))feedbackAck(s,event,'text','displayed');
+      if(c.voice&&event.channels.includes('voice')){
+        stopCoachingVoice();
+        playLiveVoice(event.text,'correction',s,event);
+        return;
+      }
+    }
+    if(s.status!=='running'||!c.voice||c.input_kind!=='camera'||c.synthetic||voiceError)return;
+    const now=performance.now();
+    const code=framingCodeFor(s,c);
+    if(code!==framingCode){framingCode=code;framingSince=now;}
+    if(code&&now-framingSince>=900&&now-framingLastSpoken>=12000&&!window.MoveSightVoice.busy){
+      framingLastSpoken=now;
+      playLiveVoice(framingCues[code],'framing',s,null,`framing-${code}`);
+    }else if(!code&&speechKind==='framing'){
+      stopCoachingVoice();
+    }
   }
   function liveSelected(){return $('sessionInput').value==='live';}
   function realCurrent(){return ui.current?.source==='live';}
@@ -46,10 +130,14 @@
     $('prepVoice').disabled=live;
     $('view').disabled=live;
     document.querySelector('.camera-note').textContent=live?'仅本地处理，是否录像以下方开关为准；机位需自行确认。':'预览不录制；机位需自行确认。';
-    if(live)$('viewAdvice').textContent=$('liveView').value==='front'?'正面目前仅预览骨架，不计数。':'真实识别请在下方确认身体左侧面或右侧面；未确认时不计数。';
+    if(live){
+      const chosenView=$('liveView').value;
+      $('viewAdvice').textContent=chosenView==='auto'?'深蹲支持正面、背面和左右侧面计数，请让肩、髋、膝入镜。俯卧撑请使用侧面。':chosenView==='front'?'正面预览只显示骨架。正面深蹲计数请选择自动识别。':'请让所选侧的肩、髋、膝和踝保持入镜。';
+      $('liveViewHint').textContent=$('viewAdvice').textContent;
+    }
     $('modeAuto').textContent=live?'自动推进':'自动匹配';$('modeManual').textContent=live?'手动推进':'手动选择';
     document.querySelector('.demo-indicator').innerHTML=live?'<i></i> 真实识别 · 本地服务':'<i></i> 演示模式';
-    if(live){$('prepVoice').checked=false;$('modeDesc').textContent='动作由计划手动指定；阶段、计数和质量来自 A/B/C。自动方式仅推进组间流程。';}
+    if(live)$('modeDesc').textContent='规范计数只累加规则通过的动作。机位提醒和动作纠正可用本机中文语音。';
     $('cameraBtn').disabled=live;
     if(live)$('cameraBtn').textContent='开始训练后由本地服务采集';
     const locked=realCurrent();
@@ -79,16 +167,24 @@
     try{
       if(ui.plan.some(p=>!['squat','pushup'].includes(p.exercise)))throw Error('真实识别仅支持深蹲和俯卧撑。其他动作请选择手动记录。');
       if(!ui.plan.length)throw Error('请先设置训练计划');
+      const chosenView=$('liveView').value;
+      if(['left_side','right_side'].includes(chosenView)&&ui.plan.some(p=>p.view==='front'||p.view==='oblique')){
+        document.querySelector('#planRows select[data-plan="view"] option:checked:is([value="front"],[value="oblique"])')?.parentElement.focus();
+        throw Error('计划中有正面或斜侧机位。请将这些动作的机位改为「侧面」，才能开始计数。');
+      }
       const input=$('liveInput').value;
       if(input==='video'&&$('liveVideoFile').files[0]&&(!uploadId||uploadFile!==$('liveVideoFile').files[0]))await importVideo();
       const selectedUpload=$('liveUploaded').value||uploadId;
       if(input==='video'&&!selectedUpload)throw Error('请先选择并导入一个本地视频');
-      const chosenView=$('liveView').value;
-      const conf={plan:ui.plan.map(p=>({exercise:p.exercise,sets:+p.sets,target:+p.target,view:p.view==='front'?'front':p.view==='oblique'?'unknown':chosenView})),
+      const qualityCount=!syntheticService&&$('liveCountMode').value==='quality';
+      if(qualityCount&&chosenView==='front')throw Error('正面预览不计数。请选择自动识别；规范计数仍需要能观察动作的侧面。');
+      const conf={plan:ui.plan.map(p=>({exercise:p.exercise,sets:+p.sets,target:+p.target,view:chosenView})),
         input_kind:input,upload_id:selectedUpload,camera:+$('liveCamera').value,mode:ui.mode,
-        rest_seconds:+$('restSeconds').value,experimental:$('liveExperimental').checked,recording:$('liveRecording').checked};
+        rest_seconds:+$('restSeconds').value,experimental:!syntheticService,quality_count:qualityCount,
+        voice:$('liveVoice').checked,recording:$('liveRecording').checked};
       ui.stopCamera();
       snapshot=await api('/api/sessions/start',{method:'POST',json:conf});activeSid=snapshot.session_id;
+      voiceSession=activeSid;voiceError='';
       const rec=await api(`/api/sessions/${activeSid}`);
       ui.begin(makeCurrent(rec,snapshot));
       await poll();
@@ -97,6 +193,7 @@
   async function command(action,ask=false) {
     if(!realCurrent()||pending)return;
     if(ask&&!confirm(action==='stop'?'结束真实训练并保存实际结果？进行中的半次动作不会算作完成。':'继续将关闭当前尝试，并保留已完成次数。确认切换？'))return;
+    if(action!=='resume')stopCoachingVoice();
     const sid=activeSid,id=crypto.randomUUID();pending=id;
     try{
       const result=await api(`/api/sessions/${sid}/control`,{method:'POST',json:{action,command_id:id,expected_context_rev:snapshot.context_rev}});
@@ -118,6 +215,7 @@
       snapshot=s;
       if(pending){const ack=s.control_acks?.find(a=>a.command_id===pending&&a.result!=='pending');if(ack){pending=null;if(ack.result==='rejected')ui.toast(ack.reason);}}
       if(terminal.has(s.status)){
+        stopCoachingVoice();
         const sid=activeSid;
         const rec=await api(`/api/sessions/${sid}`);await records();
         rec.status=s.status;rec.detail=s.detail;activeSid=null;pending=null;ui.finish(rec);
@@ -132,11 +230,12 @@
           completedSets:s.completed_sets||0,groupOutcomes:s.group_outcomes||{},restLeft:s.rest_left||0,_snapshot:s});
         if(s.total_completed!==c.reps.length){const rec=await api(`/api/sessions/${activeSid}`);c.reps=rec.reps;}
         ui.renderTraining();
+        deliverFeedback(s,c);
       }
       $('liveRunningBar').hidden=ui.lastRoute==='training';
     }catch(e){
       lost++;
-      if(lost===3&&realCurrent()){ui.toast('本地连接中断；不再更新判断。15 秒无连接后服务会结束训练并释放设备。');afterTraining();}
+      if(lost===3&&realCurrent()){stopCoachingVoice();ui.toast('本地连接中断；不再更新判断。15 秒无连接后服务会结束训练并释放设备。');afterTraining();}
     }finally{polling=false;}
   }
   function afterTraining() {
@@ -148,18 +247,47 @@
     }
     const c=ui.current,s=c._snapshot||snapshot;
     const stateText={preparing:'加载模型中',running:'真实识别中',paused:'分析暂停',rest:'组间休息',between:'本组完成',waiting:'等待画面',finishing:'正在收尾'};
-    $('trainModeTag').textContent=`${c.synthetic?'合成验收（非真人）':'真实识别'} · ${c.input_kind==='video'?'本地视频':'摄像头'}${c.experimental?' · 实验规则':' · 安全默认'}`;
+    const multiView=s.view_mode==='auto'&&s.exercise==='squat';
+    const autoView=s.view_mode==='auto' ? (multiView?'多角度计数':({left_side:'自动 · 左侧面',right_side:'自动 · 右侧面'}[s.view]||'正在识别侧面')) : '';
+    $('trainModeTag').textContent=`${c.synthetic?'合成验收（非真人）':'真实识别'} · ${c.input_kind==='video'?'本地视频':'摄像头'}${autoView?' · '+autoView:''}${c.experimental?' · 实验规则':' · 安全默认'}`;
     $('trainModeTag').className='tag good';
     const phase=lost>=3?'连接中断，无法判断':s.status==='running'&&s.motion?phases[s.motion.phase]:stateText[s.status]||'无法判断';
     $('phaseLabel').textContent=phase;$('phaseDetail').textContent=phase;
     $('liveState').textContent=c.synthetic&&s.status==='running'?'合成联调运行中':stateText[s.status]||'无法判断';
-    $('totalRep').textContent=s.total_completed||0;
+    const credited=c.quality_count?(s.total_qualified||0):(s.total_completed||0);
+    $('repCount').textContent=s.set_count||0;
+    $('totalRep').textContent=c.quality_count?`${credited} 规范 / ${s.total_completed||0} 完整`:credited;
+    if(c.quality_count){
+      const target=c.plan.reduce((total,p)=>total+p.sets*p.target,0);
+      $('sessionProgress').textContent=`${credited} / ${target} 规范次数 · ${s.total_completed||0} 次完整动作`;
+      $('sessionProgressFill').style.width=Math.min(100,100*credited/target)+'%';
+    }
     const q=s.last_quality;
     $('qualityDetail').textContent=q?quality(q.overall,c.experimental):'尚无已结束动作结论';
-    $('feedbackTitle').textContent=s.status==='rest'?`休息 ${s.rest_left} 秒`:q?'最近一次尝试：'+quality(q.overall,c.experimental):'当前观察';
-    const codes=s.reasons||[];
+    const activeCue=(s.feedback||[]).findLast(event=>event.meta.context_rev===s.context_rev);
+    const failedCheck=q?.checks?.find(check=>check.verdict==='fail');
+    const framing=framingCodeFor(s,c);
+    const title=s.status==='rest'?`休息 ${s.rest_left} 秒`:activeCue?'动作纠正':framing?'机位提醒':failedCheck?'动作纠正':q?'最近一次尝试：'+quality(q.overall,c.experimental):'当前观察';
+    $('feedbackTitle').textContent=title;
+    const codes=(s.reasons||[]).filter(code=>!(multiView&&s.motion?.can_count&&['LOW_VISIBILITY','OUT_OF_FRAME'].includes(code)));
     const qReason=q?.checks?.map(x=>reason(x.reason_code)).filter(Boolean)||[];
-    $('feedbackText').textContent=lost>=3?'连接中断，显示的是最后收到的状态。':s.status==='running'?(codes.length?[...new Set(codes.map(reason))].join('；'):s.motion?.active_rep_id?'当前动作进行中；规范性为上次已结束尝试的结论。':qReason.length?'上次原因：'+[...new Set(qReason)].join('；'):'请保持全身入镜并缓慢完成动作。'):detailText(s.detail);
+    const observations=codes.map(code=>{
+      if(code==='LOW_VISIBILITY'&&multiView)return '请让肩、髋和膝清晰入镜，避免遮挡。';
+      if(code==='UNSUPPORTED_VIEW'&&autoView)return '请侧身朝向镜头，保持全身入镜，等待自动识别。';
+      return reason(code);
+    });
+    let message=detailText(s.detail);
+    if(lost>=3)message='连接中断，显示的是最后收到的状态。';
+    else if(activeCue)message=activeCue.text;
+    else if(s.status==='running'){
+      if(framing)message=framingCues[framing];
+      else if(failedCheck)message=`最近一次需要调整：${checkNames[failedCheck.check_id]||failedCheck.check_id}。`;
+      else if(observations.length)message=[...new Set(observations)].join('；');
+      else if(s.motion?.active_rep_id)message='动作进行中，完成后检查规范性。';
+      else if(q?.overall==='unknown'&&qReason.length)message='上次无法判定：'+[...new Set(qReason)].join('；');
+      else message='请保持全身入镜并完成动作。';
+    }
+    $('feedbackText').textContent=voiceError?`${message} ${voiceError}`:message;
     document.querySelector('.feedback-box').hidden=false;
     $('stageSource').textContent=`A/B/C 真实链路 · 尝试 ${s.attempts||0} 次 · ${s.recording_status==='recording'?'正在录制到本机':s.recording_status==='failed'?'录像失败，分析继续':'未开启录像'} · 不上传`;
     if(c.synthetic)$('stageSource').textContent='合成 A 输入 → 实际 B/C 逻辑 · 非真人效果';
@@ -189,7 +317,7 @@
     $('analysisSubtitle').textContent=`${r.date} · ${r.synthetic?'合成验收（非真人效果）':'真实识别'} · ${r.input_kind==='video'?'本地视频':'摄像头'} · ${r.status==='error'?'输入/分析失败':r.status==='interrupted'?'意外中断':'已保存'}`;
     document.querySelectorAll('#analysisContent .tag.demo').forEach(e=>e.textContent=r.synthetic?'合成验收':'真实检测');
     const disclosure=document.querySelector('.report-disclosure');
-    disclosure.textContent=(r.experimental?'实验规则尚未完成真人有效性验证；通过仅指本检查范围的二维投影代理。':'安全默认：未验证规则保留为无法判断。')+` 记录 ${r.summary.attempts} 次尝试，${r.summary.completed} 次完整完成，${r.summary.aborted} 次中止，${r.summary.incomplete} 次未完成。`;
+    disclosure.textContent=(r.experimental?'规范性结论只覆盖当前规则。':'该次训练未开启规范性规则。')+` 规范 ${r.summary.pass} 次，动作偏差 ${r.summary.fail} 次，无法判定 ${r.summary.unknown} 次。共 ${r.summary.completed} 次完整动作，${r.summary.aborted} 次中止，${r.summary.incomplete} 次未完成。`;
     document.querySelectorAll('#analysisContent .error-summary,#analysisContent .review-board').forEach(e=>e.hidden=true);
     const rate=document.querySelector('#analysisContent .result-quality p');if(rate)rate.textContent=r.experimental?'实验规则已判定通过率':'已判定通过率（未验证则不判断）';
     document.querySelectorAll('#analysisContent .sched-time').forEach(e=>e.title='原始媒体时间');
@@ -201,7 +329,7 @@
     if(observed.length){const p=document.createElement('p');p.className='live-disclosure';p.textContent='观察与计数门控：'+observed.map(([code,n])=>`${reason(code)}（${n} 帧）`).join('；');section.prepend(p);}
     $('liveWholeReplay').onclick=()=>ui.route('replay');
     $('liveDeleteRecord').onclick=async()=>{if(!confirm('永久删除这次本地训练记录、骨架和录像？原始导入视频不会删除。'))return;try{await api(`/api/sessions/${r.id}`,{method:'DELETE'});await records();ui.deletedRecord();ui.toast('本地训练记录已删除');}catch(e){ui.toast(e.message);}};
-    if(ui.reportFilter!=='all'){const view=r.plan[+ui.reportFilter]?.view;document.querySelectorAll('#analysisContent .report-summary-meta span').forEach(e=>{if(e.textContent.startsWith('机位：'))e.textContent='机位：'+({left_side:'身体左侧面',right_side:'身体右侧面',front:'正面',unknown:'未确认'}[view]||'未确认');});}
+    if(ui.reportFilter!=='all'){const view=r.plan[+ui.reportFilter]?.view;document.querySelectorAll('#analysisContent .report-summary-meta span').forEach(e=>{if(e.textContent.startsWith('机位：'))e.textContent='机位：'+({auto:'自动识别',left_side:'身体左侧面',right_side:'身体右侧面',front:'正面',unknown:'未确认'}[view]||'未确认');});}
   }
   function afterHistory() {
     const rows=$('historyRows');
@@ -292,13 +420,19 @@
     ui=apiUI;
     $('sessionInput').add(new Option('真实识别（A/B/C 本地服务）','live'),0);
     const panel=document.createElement('div');panel.id='liveBridge';panel.className='live-bridge';panel.hidden=true;
-    panel.innerHTML=`<h3>真实检测设置</h3><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">机位未确认（不计数）</option><option value="left_side">身体左侧面朝镜头</option><option value="right_side">身体右侧面朝镜头</option><option value="front">正面（暂不计数）</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="liveExperimental" type="checkbox">启用实验规范性规则（尚未完成真人验证）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像，用于真实逐次回放（默认关闭）</label><p>深蹲/俯卧撑使用确认的侧面机位。未确认或正面可以看骨架，但不计数。计划中的其他动作只支持手动记录。真实模式暂不投递语音反馈。</p>`;
+    panel.innerHTML=`<h3>真实检测设置</h3><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>机位<select id="liveView" aria-describedby="liveViewHint"><option value="auto">自动识别（推荐）</option><option value="left_side">身体左侧面朝镜头</option><option value="right_side">身体右侧面朝镜头</option><option value="front">正面预览（不计数）</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label>计数方式<select id="liveCountMode"><option value="quality">规范计数与纠正</option><option value="cycles">记录完整动作</option></select></label><label class="check-option"><input id="liveVoice" type="checkbox" checked>训练语音提醒</label><button type="button" id="liveVoiceTest" class="btn outline small">试听语音</button><p id="liveVoiceStatus" role="status"></p><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像，用于真实逐次回放（默认关闭）</label><p id="liveViewHint" aria-live="polite"></p>`;
     document.querySelector('.studio-camera').append(panel);
     const bar=document.createElement('div');bar.id='liveRunningBar';bar.className='live-running-bar';bar.hidden=true;
     bar.innerHTML='<span id="liveRunningText">真实训练进行中</span><button id="liveReturn">返回训练</button><button id="liveEnd">结束并保存</button>';document.body.append(bar);
     $('liveReturn').onclick=()=>ui.route('training');$('liveEnd').onclick=()=>command('stop',true);
     $('liveInput').onchange=()=>{$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';};
     $('liveView').onchange=modeChanged;
+    $('liveVoiceTest').onclick=()=>{
+      $('liveVoiceStatus').textContent='正在试听本机中文语音…';
+      window.MoveSightVoice.play('动见语音测试。请让全身完整入镜。',{
+        end:status=>{$('liveVoiceStatus').textContent=status==='completed'?'试听已播放。':status==='failed'?'无法播放本机中文语音，请检查系统语音和浏览器声音。':'试听已取消。';}
+      },'voice_test');
+    };
     $('liveVideoFile').onchange=()=>importVideo().catch(e=>ui.toast(e.message));
     $('liveUploaded').onchange=()=>{uploadId=$('liveUploaded').value;uploadFile=null;$('liveVideoFile').value='';};
     const oldInput=$('sessionInput').onchange;$('sessionInput').onchange=()=>{oldInput?.();modeChanged();};
@@ -308,12 +442,11 @@
       playReplay:()=>ui.activeRecord?.source==='live'?playReplay():false,trainingAdvice:()=>realCurrent()?showAdvice():false};
     for(const [id,handler] of Object.entries(handlers)){const old=$(id).onclick;$(id).onclick=e=>{const result=handler();if(result===false)old?.call($(id),e);};}
     $('filterSource').add(new Option('真实检测','live'));
-    window.addEventListener('pagehide',()=>{if(activeSid&&snapshot)fetch(`/api/sessions/${activeSid}/control`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MoveSight-Token':token},body:JSON.stringify({action:'stop',command_id:crypto.randomUUID(),expected_context_rev:snapshot.context_rev})}).catch(()=>{});});
+    window.addEventListener('pagehide',()=>{stopCoachingVoice();if(activeSid&&snapshot)fetch(`/api/sessions/${activeSid}/control`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-MoveSight-Token':token},body:JSON.stringify({action:'stop',command_id:crypto.randomUUID(),expected_context_rev:snapshot.context_rev})}).catch(()=>{});});
     try{
-      const boot=await api('/api/bootstrap');token=boot.token;connected=boot.service==='MoveSightLocal';
-      if(!connected)throw Error('本地服务版本不匹配');
+      const boot=await refreshConnection();connected=true;
       syntheticService=!!boot.synthetic_fixture;
-      if(syntheticService){$('liveInput').value='video';$('liveInput').onchange();}
+      if(syntheticService){$('liveInput').value='video';$('liveCountMode').value='cycles';$('liveInput').onchange();}
       boot.uploads.forEach(file=>$('liveUploaded').add(new Option(file.name,file.id)));
       $('sessionInput').value='live';modeChanged();await records();await poll();
       setInterval(poll,250);

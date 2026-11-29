@@ -9,8 +9,8 @@ from time import monotonic, monotonic_ns, sleep
 import unittest
 
 import numpy as np
-from movesight.contracts import FramePacket, ReadResult
-from movesight.motion.synthetic import demo_context, demo_poses
+from movesight.contracts import FramePacket, Landmark, ReadResult
+from movesight.motion.synthetic import demo_context, demo_poses, synthetic_pose
 from movesight.application.runtime import TrainingRun, validate_start
 from movesight.application.storage import Store, dumps
 from movesight.application.server import LocalServer
@@ -26,6 +26,8 @@ class Fixture:
         self.exercises,self.scenario,self.delay=exercises,scenario,delay
         self.poses={}
         self.closed=[]
+    def samples(self,context):
+        return demo_poses(context,self.scenario)
     def source(self):
         owner=self
         class Source:
@@ -33,7 +35,7 @@ class Fixture:
                 rows=[]
                 for k,ex in enumerate(owner.exercises):
                     context=replace(demo_context(ex),session_id=sid)
-                    for pose in demo_poses(context,owner.scenario):
+                    for pose in owner.samples(context):
                         rows.append(replace(pose,meta=replace(pose.meta,t_ms=pose.meta.t_ms+k*1500,
                             frame_id=pose.meta.frame_id+k*15,captured_mono_ns=monotonic_ns())))
                 self.rows=iter(rows)
@@ -58,6 +60,18 @@ class Fixture:
             def close(self):
                 owner.closed.append("pose")
         return Pose()
+
+
+class FormFixture(Fixture):
+    def samples(self, context):
+        shallow = [170]*7 + [147,143,140,138,137,136,137,138,143,150,160,170]
+        good = [170]*7 + [146,141,130,100,90,87,89,92,105,120,148,165,170]
+        for i, angle in enumerate(shallow + good):
+            pose = synthetic_pose(angle, i*100, i, context)
+            points = list(pose.landmarks)
+            for shoulder, hip in ((11,23), (12,24)):
+                points[shoulder] = Landmark(points[hip].x, .19, 0., 1., 1.)
+            yield replace(pose, landmarks=tuple(points))
 
 
 class ApplicationTests(unittest.TestCase):
@@ -106,6 +120,14 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual(record["summary"]["completed"],0)
         self.assertIn("UNSUPPORTED_VIEW",run.snapshot["reasons"])
         self.assertEqual(record["observation_reasons"]["UNSUPPORTED_VIEW"],14)
+
+    def test_quality_goal_waits_for_pass_and_shallow_cycle_requests_correction(self):
+        run,record,_=self.run_fixture(FormFixture(),config(quality_count=True,experimental=True))
+        self.assertEqual(record["status"],"completed")
+        self.assertEqual([rep["quality"] for rep in record["reps"]],["fail","pass"])
+        self.assertEqual((record["summary"]["completed"],run.snapshot["total_qualified"]),(2,1))
+        event=next(e for e in run.snapshot["feedback"] if e["template_id"]=="squat_depth_next_v1")
+        self.assertEqual(event["channels"],("text",))  # Offline analysis never sends a voice request.
 
     def test_pause_resume_preserves_completed_count_and_aborts_only_open_attempt(self):
         fixture=Fixture(("squat","squat","squat"),delay=.012)
@@ -278,6 +300,20 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request("/api/bootstrap",headers={"Origin":"https://example.com"})[0],403)
         self.assertEqual(self.request("/api/bootstrap",headers={"Host":"attacker.invalid"})[0],403)
         self.assertEqual(self.request("/api/sessions/start","POST","{}")[0],403)
+
+    def test_stale_control_token_is_rejected_before_start(self):
+        headers={"Content-Type":"application/json","X-MoveSight-Token":"previous-service-token"}
+        status,_,body=self.request("/api/sessions/start","POST",json.dumps(config()),headers)
+        self.assertEqual(status,403)
+        self.assertEqual(json.loads(body)["code"],"CONTROL_TOKEN_EXPIRED")
+        self.assertEqual(self.server.controller.snapshot()["status"],"idle")
+        self.assertEqual(self.store.records(),[])
+
+        headers["X-MoveSight-Token"]=json.loads(self.request("/api/bootstrap")[2])["token"]
+        headers["Origin"]="https://example.com"
+        self.assertEqual(self.request("/api/sessions/start","POST",json.dumps(config()),headers)[0],403)
+        self.assertEqual(self.store.records(),[])
+
     def test_not_found_and_traversal_never_serve_private_files(self):
         self.assertEqual(self.request("/../training.sqlite3")[0],404)
         self.assertEqual(self.request("/api/sessions/missing")[0],404)

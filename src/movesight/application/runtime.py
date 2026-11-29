@@ -5,12 +5,12 @@ from dataclasses import asdict
 from hashlib import sha256
 from io import BytesIO
 import base64
-from queue import Empty, Queue
+from queue import Empty, Full, Queue
 from threading import Event, RLock, Thread
-from time import monotonic, monotonic_ns
+from time import monotonic, monotonic_ns, perf_counter_ns
 from uuid import uuid4
 
-from movesight.contracts import SourceSpec
+from movesight.contracts import EventMeta, FeedbackAck, SCHEMA_VERSION, SourceSpec
 from movesight.motion.engine import MotionConfig
 from movesight.coaching.config import CoachingConfig
 from dataclasses import replace
@@ -37,16 +37,18 @@ def validate_start(data):
         if not isinstance(p, dict) or p.get("exercise") not in ("squat", "pushup"):
             raise ValueError("真实识别目前仅支持深蹲和俯卧撑；其他动作请选择手动记录")
         view = p.get("view", "unknown")
-        if view not in ("left_side", "right_side", "front", "unknown"):
-            raise ValueError("请选择身体左侧面、右侧面、正面或未确认机位")
+        if view not in ("auto", "left_side", "right_side", "front", "unknown"):
+            raise ValueError("请选择自动识别、身体左侧面、右侧面、正面或未确认机位")
         out.append(dict(exercise=p["exercise"], view=view,
                         sets=integer(p.get("sets"),1,10,"组数"), target=integer(p.get("target"),1,50,"目标次数")))
     source = data.get("input_kind", "camera")
     if source not in ("camera", "video"):
         raise ValueError("请选择摄像头或本地视频")
-    for key in ("experimental", "recording"):
+    for key in ("experimental", "recording", "quality_count", "voice"):
         if type(data.get(key, False)) is not bool:
             raise ValueError(f"{key} 必须为布尔值")
+    if data.get("quality_count") and not data.get("experimental"):
+        raise ValueError("规范计数需要启用动作规则")
     mode = data.get("mode", "manual")
     if mode not in ("manual", "auto"):
         raise ValueError("不支持的组间推进方式")
@@ -56,7 +58,8 @@ def validate_start(data):
     return dict(plan=out, input_kind=source, upload_id=upload,
                 camera=integer(data.get("camera",0),0,15,"摄像头编号"), mode=mode,
                 rest_seconds=integer(data.get("rest_seconds",15),0,300,"休息秒数"),
-                experimental=data.get("experimental",False), recording=data.get("recording",False))
+                experimental=data.get("experimental",False), recording=data.get("recording",False),
+                quality_count=data.get("quality_count",False), voice=data.get("voice",False))
 
 
 def frame_jpeg(frame, pose):
@@ -90,6 +93,8 @@ class TrainingRun:
         self.stop_event = Event()
         self.lock = RLock()
         self.commands = Queue(maxsize=16)
+        self.feedback_receipts = Queue(maxsize=64)
+        self.delivered_feedback = set()
         self.command_results = {}
         self.thread = Thread(target=self._run, name="MoveSight-training", daemon=True)
         self.snapshot = dict(session_id=self.sid,status="preparing",detail="正在加载模型",context_rev=0,
@@ -97,15 +102,18 @@ class TrainingRun:
         now = utc_now()
         self.data = dict(id=self.sid, created_at=now, date=datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d"), status="running",
             input_kind=self.config["input_kind"], synthetic=synthetic, exercise=self.config["plan"][0]["exercise"],
-            plan=self.config["plan"], experimental=self.config["experimental"], recording={"status":"preparing" if self.config["recording"] else "disabled"},
+            plan=self.config["plan"], experimental=self.config["experimental"], quality_count=self.config["quality_count"],
+            voice=self.config["voice"], recording={"status":"preparing" if self.config["recording"] else "disabled"},
             mode=self.config["mode"], restSeconds=self.config["rest_seconds"], completedSets=0, groupOutcomes={},
             seconds=0, activeSeconds=0, pausedSeconds=0, restElapsed=0, contexts=[],
             completion="ended_early", configuration={"motion":asdict(MotionConfig()),"training":self.config})
         self.data["observation_reasons"]={}
         coaching=CoachingConfig()
-        coaching=replace(coaching,rules=replace(coaching.rules,experimental_rules_enabled=self.config["experimental"]),
-                         feedback=replace(coaching.feedback,enabled=False,text_enabled=False,voice_enabled=False))
-        self.data["configuration"]["coaching"]=coaching.to_dict()
+        self.coaching_config=replace(coaching,
+            rules=replace(coaching.rules,experimental_rules_enabled=self.config["experimental"]),
+            feedback=replace(coaching.feedback,enabled=self.config["experimental"],
+                             text_enabled=self.config["experimental"],voice_enabled=self.config["voice"]))
+        self.data["configuration"]["coaching"]=self.coaching_config.to_dict()
         self.data["config_hash"] = sha256(dumps(self.data["configuration"]).encode()).hexdigest()
         self.store.save_session(self.sid,self.data)
         self.active = None
@@ -115,6 +123,7 @@ class TrainingRun:
         self.state = "active"
         self.paused = False
         self.closed_completed = self.closed_attempts = 0
+        self.closed_qualified = 0
         self.last_meta = self.last_pose = None
         self.last_jpeg_at = self.last_save = -1
         self.last_pose_ms = -100
@@ -128,7 +137,48 @@ class TrainingRun:
     def get_snapshot(self):
         with self.lock:
             self.last_client_seen=monotonic()
-            return dict(deepcopy(self.snapshot),control_acks=deepcopy(list(self.command_results.values())[-8:]))
+            snapshot=deepcopy(self.snapshot)
+            now=perf_counter_ns()  # Same clock as the coaching feedback policy.
+            snapshot["feedback"]=[event for event in snapshot.get("feedback", [])
+                if now-event["meta"]["emitted_mono_ns"] < event["ttl_ms"]*1_000_000]
+            return dict(snapshot,control_acks=deepcopy(list(self.command_results.values())[-8:]))
+
+    def feedback_ack(self, data):
+        feedback_id,channel,status,reason=(data.get(k) for k in ("feedback_id","channel","status","reason"))
+        allowed={"text":("displayed","cancelled","failed"),"voice":("started","completed","cancelled","failed")}
+        if (not isinstance(feedback_id,str) or not 1<=len(feedback_id)<=100 or not isinstance(channel,str)
+                or status not in allowed.get(channel, ()) or (status in ("cancelled","failed") and not reason)
+                or (reason is not None and (not isinstance(reason,str) or len(reason)>100))):
+            raise ValueError("无效的反馈回执")
+        if not self.thread.is_alive():
+            return {"result":"ended"}
+        try:
+            self.feedback_receipts.put_nowait((feedback_id,channel,status,reason,perf_counter_ns()))
+        except Full as exc:
+            raise ValueError("反馈请求过多，请稍后重试") from exc
+        return {"result":"queued"}
+
+    def _deliver_feedback_receipts(self):
+        while True:
+            try:
+                feedback_id,channel,status,reason,received=self.feedback_receipts.get_nowait()
+            except Empty:
+                return
+            if not self.active:
+                continue
+            event=next((e for e in self.active.feedback_events if e.feedback_id==feedback_id),None)
+            key=(feedback_id,channel,status)
+            if event is None or channel not in event.channels or key in self.delivered_feedback:
+                continue
+            meta=replace(event.meta,schema_version=SCHEMA_VERSION,event_id=str(uuid4()),
+                         emitted_mono_ns=perf_counter_ns(),producer="application")
+            ack=FeedbackAck(meta,feedback_id,channel,status,reason,received)
+            try:
+                self.active.coaching.on_feedback_ack(ack)
+            except ValueError:
+                continue  # Late or out-of-order playback receipts cannot change the verdict.
+            self.store.events(self.sid,(ack,))
+            self.delivered_feedback.add(key)
 
     def command(self, action, command_id, expected_rev):
         if action not in ("pause","resume","next_set","next_exercise","stop"):
@@ -163,16 +213,23 @@ class TrainingRun:
         a = self.active
         p = self.config["plan"][self.pi]
         motion = asdict(a.state) if a and a.state and self.state=="active" and not self.paused else None
+        view = p["view"]
+        if view == "auto":
+            view = self.last_pose.view if self.last_pose else "unknown"
         quality = asdict(a.last_quality) if a and a.last_quality else None
+        qualified = a.quality_counts["pass"] if a else 0
+        complete = a.completed if a else 0
         reasons = list(self.last_pose.reason_codes) if self.last_pose else []
         if motion:
             reasons.extend(motion["reason_codes"])
         with self.lock:
             changes=dict(status="paused" if self.paused else {"active":"running","completed":"finishing"}.get(self.state,self.state),
                 context_rev=a.context.context_rev if a else self.rev,
-                plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=p["view"],
-                set_count=a.completed if a else 0,total_completed=self.closed_completed+(a.completed if a else 0),
+                plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=view,view_mode=p["view"],
+                set_count=qualified if self.config["quality_count"] else complete,
+                total_completed=self.closed_completed+complete,total_qualified=self.closed_qualified+qualified,
                 attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,last_quality=quality,
+                feedback=[asdict(event) for event in a.feedback_events] if a else [],
                 reasons=list(dict.fromkeys(reasons)),rest_left=max(0,round(self.rest_left)),
                 elapsed=self.data["seconds"],completed_sets=self.data["completedSets"],group_outcomes=dict(self.data["groupOutcomes"]),
                 recording_status="failed" if self.recorder.error else "recording" if self.config["recording"] else "disabled")
@@ -185,12 +242,14 @@ class TrainingRun:
         self.active = PreviewSession(self.sid,Options(p["exercise"],p["view"],self.config["experimental"]),
             mode="offline" if self.source_path else "live",context_rev=self.rev,
             set_id=f"set-{self.pi}-{self.group}",config_hash=self.data["config_hash"],
-            event_sink=lambda events:self.store.events(self.sid,events))
+            event_sink=lambda events:self.store.events(self.sid,events),coaching_config=self.coaching_config)
+        self.delivered_feedback.clear()
         self.data["contexts"].append(asdict(self.active.context))
         if self.pose_engine:
             self.pose_engine.close()
             self.pose_engine=None
         self.pose_engine = self.pose_factory(self.model,PoseSettings(exercise=p["exercise"],view=p["view"]))
+        self.last_pose = None
         self.state,self.paused="active",False
 
     def _close_group(self, reason="switch_set"):
@@ -198,8 +257,9 @@ class TrainingRun:
             self.active.close(reason)
             key=self.active.context.set_id
             if key not in self.data["groupOutcomes"]:
-                self.data["groupOutcomes"][key]="partial" if self.active.completed else "skipped"
+                self.data["groupOutcomes"][key]="partial" if self.active.attempts else "skipped"
             self.closed_completed+=self.active.completed
+            self.closed_qualified+=self.active.quality_counts["pass"]
             self.closed_attempts+=self.active.attempts
             self.rev=max(self.rev,self.active.context.context_rev)
             self.active=None
@@ -222,6 +282,7 @@ class TrainingRun:
         self._new_group()
 
     def _controls(self):
+        self._deliver_feedback_receipts()
         while True:
             try:
                 action,cid,rev=self.commands.get_nowait()
@@ -308,9 +369,10 @@ class TrainingRun:
                 self.data["seconds"]=frame.meta.t_ms/1000
                 self.recorder.submit(frame)
                 if self.state=="active" and not self.paused:
-                    self.active.process(pose)
+                    self.active.process(pose, world_landmarks=getattr(self.pose_engine, "world_landmarks", ()))
                     p=self.config["plan"][self.pi]
-                    if self.active.completed>=p["target"]:
+                    credited=self.active.quality_counts["pass"] if self.config["quality_count"] else self.active.completed
+                    if credited>=p["target"]:
                         self.data["groupOutcomes"][self.active.context.set_id]="completed"
                         self.data["completedSets"]+=1
                         self.active.pause()
@@ -356,7 +418,7 @@ class TrainingRun:
                 terminal,detail="error",f"结果未完整保存：{exc}"
             with self.lock:
                 self.snapshot.update(status=terminal,detail=detail,motion=None,
-                    total_completed=self.closed_completed,attempts=self.closed_attempts,
+                    total_completed=self.closed_completed,total_qualified=self.closed_qualified,attempts=self.closed_attempts,
                     recording_status=self.data["recording"]["status"])
 
 
@@ -384,6 +446,12 @@ class TrainingController:
             if not self.current or self.current.sid!=sid:
                 raise ValueError("训练会话不存在或已更换")
             return self.current.command(data.get("action"),data.get("command_id"),data.get("expected_context_rev"))
+
+    def feedback_ack(self,sid,data):
+        with self.lock:
+            if not self.current or self.current.sid!=sid or not isinstance(data,dict):
+                raise ValueError("训练会话不存在或已更换")
+            return self.current.feedback_ack(data)
 
     def close(self):
         with self.lock:
