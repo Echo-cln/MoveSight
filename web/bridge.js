@@ -24,9 +24,9 @@
   function cancelFlow(){clearTimeout(flowTimer);flowGeneration++;if(flowUtterance&&window.speechSynthesis){blockVoice();window.speechSynthesis.cancel();}flowUtterance=null;}
   function flowVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^zh(?:-|_|$)/i.test(v.lang));}
   function flowStatus(text){const el=$('liveFlowStatus');if(el)el.textContent=text;}
-  function speakFlow(text){
-    if(voiceReply||correctionVoice)return; // C correction takes precedence over routine flow
-    if(!flowEnabled||!text||syntheticService||document.hidden)return;
+  function speakFlow(text, guidance=false){
+    if(voiceReply||correctionVoice||(guidance&&flowUtterance))return false; // C correction takes precedence over routine flow
+    if((guidance?!correctionEnabled:!flowEnabled)||!text||syntheticService||document.hidden)return false;
     const voice=flowVoice();
     if(!voice||!window.SpeechSynthesisUtterance){flowStatus('未找到本地中文语音，继续使用屏幕提示');return;}
     cancelFlow();const generation=flowGeneration;
@@ -36,7 +36,7 @@
     utterance.onend=()=>{if(generation===flowGeneration){clearTimeout(flowTimer);flowUtterance=null;blockVoice();flowStatus('流程语音已开启');}};
     utterance.onerror=()=>{if(generation===flowGeneration){clearTimeout(flowTimer);flowUtterance=null;blockVoice();flowStatus('语音不可用，继续使用屏幕提示');}};
     flowTimer=setTimeout(()=>{if(generation===flowGeneration){cancelFlow();flowStatus('播报超时，继续使用屏幕提示');}},15000);
-    try{window.speechSynthesis.speak(utterance);}catch(e){cancelFlow();flowStatus('语音不可用，继续使用屏幕提示');}
+    try{window.speechSynthesis.speak(utterance);return true;}catch(e){cancelFlow();flowStatus('语音不可用，继续使用屏幕提示');}
   }
   function speakVoiceReply(text,confirming=false){
     voiceMessage(text);
@@ -45,6 +45,28 @@
     const utterance=new SpeechSynthesisUtterance(text);utterance.voice=flowVoice();utterance.lang=utterance.voice.lang;voiceReply=utterance;
     const finish=()=>{if(voiceReply!==utterance)return;clearTimeout(voiceReplyTimer);voiceReply=null;blockVoice(true);if(saved&&voiceConfirm===saved){if(saved.key===window.MoveSightVoice.stateKey(snapshot))saved.until=performance.now()+12000;else voiceConfirm=null;}};
     utterance.onend=finish;utterance.onerror=finish;voiceReplyTimer=setTimeout(()=>{if(voiceReply===utterance){window.speechSynthesis?.cancel();finish();}},15000);try{window.speechSynthesis.speak(utterance);}catch{finish();}
+  }
+  function observationCue(s){
+    if(s.status!=='running')return '';
+    const codes=new Set(s.reasons||[]);
+    if(codes.has('NO_PERSON'))return '请回到画面中央。';
+    if(codes.has('OUT_OF_FRAME')||codes.has('JOINT_OUT_OF_FRAME'))return '请调整摄像头，让全身入镜。';
+    if(codes.has('SMALL_SUBJECT'))return '请稍微靠近，同时保持全身入镜。';
+    if(codes.has('LOW_LIGHT'))return '请增加照明，让身体轮廓更清楚。';
+    if(codes.has('UNSUPPORTED_VIEW'))return '请侧身，并确认靠近摄像头的一侧。';
+    if(['LOW_VISIBILITY','LOW_PRESENCE','TRACKING_GAP'].some(code=>codes.has(code)))
+      return s.exercise==='pushup'?'请让侧面的肩、肘、手腕和脚踝清楚入镜。':'请让侧面的髋、膝和脚踝清楚入镜。';
+    if(codes.has('INITIAL_POSITION_REQUIRED'))return s.exercise==='pushup'?'请先稳住俯卧撑起始姿势。':'请先站直，稍停一下再开始。';
+    return '';
+  }
+  let guidanceKey='', guidanceSince=0, lastGuidance=-Infinity, lastGuidanceKey='';
+  function observeGuidance(s){
+    const cue=ui.lastRoute==='training'&&correctionEnabled&&s.feedback_voice&&!s.synthetic?observationCue(s):'';
+    const key=cue?s.session_id+'|'+s.context_rev+'|'+cue:'';
+    const now=performance.now();
+    if(key!==guidanceKey){guidanceKey=key;guidanceSince=now;}
+    if(!key||now-guidanceSince<2500||now-lastGuidance<(key===lastGuidanceKey?25000:12000))return;
+    if(speakFlow(cue,true)){lastGuidance=now;lastGuidanceKey=key;}
   }
   function observeFlow(s){
     const previous=flowPrevious;flowPrevious=s;
@@ -234,7 +256,7 @@
     $('liveServiceStatus').hidden=connected;
     $('liveSampleNotice').hidden=!syntheticService;
     const cameraVoice=!syntheticService&&$('liveInput').value==='camera';
-    $('liveVoiceHelp').textContent=syntheticService?'示例训练不播报纠错。真人训练请打开摄像头训练入口。':!cameraVoice?'视频分析提供文字反馈。':!flowVoice()?'未检测到浏览器可用的本地中文语音。可在系统中安装中文语音后重开浏览器。':'检测到本地中文语音。开启幅度检查后，有可判定的偏差才会播报。';
+    $('liveVoiceHelp').textContent=syntheticService?'示例训练不播报纠错。真人训练请打开摄像头训练入口。':!cameraVoice?'视频分析提供文字反馈。':!flowVoice()?'未检测到浏览器可用的本地中文语音。可在系统中安装中文语音后重开浏览器。':'语音会提示持续的站位问题。开启幅度检查后，也会播报可判定的动作偏差。';
     $('liveVoiceTest').hidden=!cameraVoice||!flowVoice();
     $('startDemo').textContent=live&&syntheticService&&$('liveUploaded').value!=='synthetic'?'打开摄像头训练 →':live&&syntheticService?'开始示例 →':'开始训练 →';
     $('liveServiceStatus').textContent=connected?'':'识别服务未连接，请从动见启动器打开';
@@ -331,6 +353,7 @@
         if(s.total_completed!==c.reps.length){const rec=await api(`/api/sessions/${activeSid}`);c.reps=rec.reps;}
         ui.renderTraining();
         await deliverCorrection(s);
+        observeGuidance(s);
       }
       $('liveRunningBar').hidden=ui.lastRoute==='training';
     }catch(e){
@@ -363,13 +386,14 @@
     review.disabled=!!pending;
     review.onclick=()=>{if(confirm('根据现场观察或回看，确认最早一条待确认动作达到本组幅度目标？'))command('confirm_target',false,false,ids[0]);};
     $('liveTargetAvailability').textContent=s.count_mode==='standard'&&!s.target_available
-      ? '自动幅度判定未启用或机位不支持。完整周期仍会记录，可手动推进。' : '';
+      ? (!c.experimental?'本次未开启幅度检查。仍会记录完整周期。下次可选按完整动作计数，或开启幅度检查后按达标次数推进。':'当前机位不支持幅度判定，请用确认的侧面机位。') : '';
+    const cue=observationCue(s);
     const q=s.last_quality;
     $('qualityDetail').textContent=q?quality(q.overall,c.experimental):'尚无已结束动作结论';
-    $('feedbackTitle').textContent=s.status==='rest'?`休息 ${s.rest_left} 秒`:q?'最近一次尝试：'+quality(q.overall,c.experimental):'当前观察';
+    $('feedbackTitle').textContent=s.status==='rest'?`休息 ${s.rest_left} 秒`:cue?'调整站位':q?'最近一次尝试：'+quality(q.overall,c.experimental):'当前观察';
     const codes=s.reasons||[];
     const qReason=q?.checks?.map(x=>reason(x.reason_code)).filter(Boolean)||[];
-    $('feedbackText').textContent=lost>=3?'连接中断，显示的是最后收到的状态。':s.status==='running'?(codes.length?[...new Set(codes.map(reason))].join('；'):s.motion?.active_rep_id?'当前动作进行中；规范性为上次已结束尝试的结论。':qReason.length?'上次原因：'+[...new Set(qReason)].join('；'):'请保持全身入镜并缓慢完成动作。'):detailText(s.detail);
+    $('feedbackText').textContent=lost>=3?'连接中断，显示的是最后收到的状态。':s.status==='running'?(cue||(codes.length?[...new Set(codes.map(reason))].join('；'):s.motion?.active_rep_id?'当前动作进行中；规范性为上次已结束尝试的结论。':qReason.length?'上次原因：'+[...new Set(qReason)].join('；'):'请保持全身入镜并缓慢完成动作。')):detailText(s.detail);
     document.querySelector('.feedback-box').hidden=false;
     $('stageSource').textContent=`${s.recording_status==='recording'?'本地录像中':s.recording_status==='failed'?'录像失败，分析继续':'未录像'} · ${s.attempts||0} 次尝试`;
     if(c.synthetic)$('stageSource').textContent='示例画面 · 播放结束后自动生成示例报告';
