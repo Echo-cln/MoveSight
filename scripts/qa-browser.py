@@ -65,7 +65,7 @@ def main():
                 page.locator("#deviceSave").click()
                 expect(page.locator("#deviceVideo")).to_have_attribute("style",re.compile("none"))
                 page.locator("#deviceView").select_option("left_side")
-                page.locator("#deviceTrainingCamera").select_option("1")
+                page.locator("#deviceTrainingCamera").select_option("0")
                 page.locator("#deviceRecording").check()
                 page.locator("#deviceSave").click()
                 page.locator("#deviceMic").click()
@@ -82,13 +82,13 @@ def main():
                 page.locator("#deviceHelpClose").click()
                 page.locator(".nav button[data-route=prepare]").click()
                 assert page.locator("#liveView").input_value()=="left_side"
-                assert page.locator("#liveCamera").input_value()=="1"
+                assert page.locator("#liveCamera").input_value()=="0"
                 assert not page.locator("#livePrepMirror").is_checked()
                 assert page.locator("#liveRecording").is_checked()
                 # Reload confirms persistent preferences. Reset recording for the synthetic run.
                 page.reload()
                 expect(page.locator("#liveServiceStatus")).to_be_hidden(timeout=10000)
-                assert page.locator("#liveCamera").input_value()=="1"
+                assert page.locator("#liveCamera").input_value()=="0"
                 page.locator("#liveRecording").uncheck()
                 page.locator("#liveInput").select_option("video")
                 page.locator("#liveUploaded").select_option('synthetic')
