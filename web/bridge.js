@@ -232,6 +232,11 @@
     if(locked)document.querySelectorAll('#planRows input,#planRows select,#planRows button').forEach(e=>e.disabled=true);
     const capability=window.MoveSightDevices.capability($('liveView').value,ui.plan);$('liveViewCapability').textContent=capability.text;$('liveViewCapability').dataset.count=String(capability.count);
     $('liveServiceStatus').hidden=connected;
+    $('liveSampleNotice').hidden=!syntheticService;
+    const cameraVoice=!syntheticService&&$('liveInput').value==='camera';
+    $('liveVoiceHelp').textContent=syntheticService?'示例训练不播报纠错。真人训练请打开摄像头训练入口。':!cameraVoice?'视频分析提供文字反馈。':!flowVoice()?'未检测到浏览器可用的本地中文语音。可在系统中安装中文语音后重开浏览器。':'检测到本地中文语音。开启幅度检查后，有可判定的偏差才会播报。';
+    $('liveVoiceTest').hidden=!cameraVoice||!flowVoice();
+    $('startDemo').textContent=live&&syntheticService&&$('liveUploaded').value!=='synthetic'?'打开摄像头训练 →':live&&syntheticService?'开始示例 →':'开始训练 →';
     $('liveServiceStatus').textContent=connected?'':'识别服务未连接，请从动见启动器打开';
     document.querySelector('.plan-footer .small-print').hidden=true;document.querySelector('.plan-options .option-switch').hidden=live;document.querySelectorAll('.plan-options .option-switch').forEach(el=>el.hidden=live);
   }
@@ -255,6 +260,7 @@
     $('preflightSkip').disabled=!cap.count;
   }
   function preflight(){
+    if(!ui.current&&syntheticService&&($('liveInput').value!=='video'||$('liveUploaded').value!=='synthetic')){location.assign('http://127.0.0.1:8877/#prepare');return;}
     if(ui.current||!connected||syntheticService||$('liveInput').value==='video')return start();
     const cap=window.MoveSightDevices.capability($('liveView').value,ui.plan);
     if(cap.count&&window.MoveSightDevices.get().skipPreflight)return start();
@@ -269,6 +275,7 @@
       if(ui.plan.some(p=>!['squat','pushup'].includes(p.exercise)))throw Error('真实识别仅支持深蹲和俯卧撑。其他动作请选择手动记录。');
       if(!ui.plan.length)throw Error('请先设置训练计划');
       const input=$('liveInput').value;
+      if(syntheticService&&(input!=='video'||$('liveUploaded').value!=='synthetic'))throw Error('请从摄像头训练入口开始真人训练');
       if(input==='video'&&$('liveVideoFile').files[0]&&(!uploadId||uploadFile!==$('liveVideoFile').files[0]))await importVideo();
       const selectedUpload=$('liveUploaded').value||uploadId;
       if(input==='video'&&!selectedUpload)throw Error('请先选择并导入一个本地视频');
@@ -348,7 +355,7 @@
     $('trainModeTag').className='tag good';
     const phase=lost>=3?'连接中断，无法判断':s.status==='running'&&s.motion?phases[s.motion.phase]:stateText[s.status]||'无法判断';
     $('phaseLabel').textContent=phase;$('phaseDetail').textContent=phase;
-    $('liveState').textContent=c.synthetic&&s.status==='running'?'合成联调运行中':stateText[s.status]||'无法判断';
+    $('liveState').textContent=c.synthetic&&s.status==='running'?'正在播放示例':stateText[s.status]||'无法判断';
     $('totalRep').textContent=s.count_mode==='standard'
       ? `${s.total_targets||0} 达标 / ${s.total_completed||0} 完整` : s.total_completed||0;
     const review=$('liveTargetReview'), ids=s.reviewable_targets||[];
@@ -365,7 +372,7 @@
     $('feedbackText').textContent=lost>=3?'连接中断，显示的是最后收到的状态。':s.status==='running'?(codes.length?[...new Set(codes.map(reason))].join('；'):s.motion?.active_rep_id?'当前动作进行中；规范性为上次已结束尝试的结论。':qReason.length?'上次原因：'+[...new Set(qReason)].join('；'):'请保持全身入镜并缓慢完成动作。'):detailText(s.detail);
     document.querySelector('.feedback-box').hidden=false;
     $('stageSource').textContent=`${s.recording_status==='recording'?'本地录像中':s.recording_status==='failed'?'录像失败，分析继续':'未录像'} · ${s.attempts||0} 次尝试`;
-    if(c.synthetic)$('stageSource').textContent='合成 A 输入 → 实际 B/C 逻辑 · 非真人效果';
+    if(c.synthetic)$('stageSource').textContent='示例画面 · 播放结束后自动生成示例报告';
     $('manualTakeover').hidden=false;$('manualTakeover').textContent=(s.mode||c.mode)==='auto'?'切换手动推进':'恢复自动推进';$('manualTakeover').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);$('liveCoachControls').hidden=false;$('liveFlowToggle').disabled=!!c.synthetic;$('liveCorrectionVoice').disabled=!s.feedback_voice;$('liveMicToggle').disabled=!!c.synthetic||c.input_kind!=='camera';$('liveCorrectionVoice').checked=correctionEnabled;$('matchConsole').hidden=true;$('demoError').disabled=true;$('demoUnknown').disabled=true;
     $('trainCamera').disabled=true;$('trainCamera').textContent='输入由本地服务控制';$('trainDevice').disabled=true;
     $('pauseBtn').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);
@@ -528,10 +535,10 @@
   function afterReplay() {
     const r=ui.activeRecord;if(r?.source!=='live')return;
     $('replaySubtitle').textContent=`${r.date} · ${r.synthetic?'示例训练':'真实检测'} · ${r.recording.status==='ready'?'本地录像':'仅保存骨架（非录像）'}`;
-    const tag=document.querySelector('#page-replay .stage-top .tag');tag.textContent=r.recording.status==='ready'?(r.synthetic?'合成录制':'实际录像'):(r.synthetic?'合成骨架 · 约10Hz':'实际骨架 · 约10Hz');
+    const tag=document.querySelector('#page-replay .stage-top .tag');tag.textContent=r.recording.status==='ready'?(r.synthetic?'示例录像':'训练录像'):(r.synthetic?'合成骨架 · 约10Hz':'实际骨架 · 约10Hz');
     const rep=r.reps[ui.replayIndex];
     $('replayDetail').innerHTML=rep?`<span class="tag ${rep.quality==='fail'?'bad':rep.quality==='pass'?'good':'unknown'}">${escape(quality(rep.quality,r.experimental))}</span><h3>第 ${rep.completed_index} 次 · ${(rep.start_ms/1000).toFixed(2)}–${(rep.end_ms/1000).toFixed(2)} 秒</h3>${rep.checks.map(c=>checkHTML(c,r.experimental)).join('')}`:'<h3>无完整动作</h3><p>中止和未完成尝试请在报告中查看，不会伪造成完整回放片段。</p>';
-    const note=document.querySelector('#page-replay .panel .small-print');if(note)note.textContent=r.recording.status==='ready'?'实际录像 · 缺帧不补画':'实际骨架 · 非录像';
+    const note=document.querySelector('#page-replay .panel .small-print');if(note)note.textContent=r.synthetic?'示例回放':r.recording.status==='ready'?'训练录像':'骨架回放';
     updateReplay();
   }
   function playReplay() {
@@ -555,7 +562,7 @@
     ui=apiUI;
     $('sessionInput').add(new Option('动作识别','live'),0);
     const panel=document.createElement('div');panel.id='liveBridge';panel.className='live-bridge';panel.hidden=true;
-    panel.innerHTML=`<div class="section-line"><h3>识别与反馈</h3><button type="button" class="help-icon" data-help="modes" aria-label="识别模式说明">?</button></div><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">未确认 · 仅观察</option><option value="left_side">左侧面 · 自动计次</option><option value="right_side">右侧面 · 自动计次</option><option value="front">正面 · 可看骨架</option></select></label><label id="liveCameraLabel">摄像头<select id="liveCamera">${['默认摄像头'].map((label,i)=>`<option value="${i}">${label}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像画面</label><label>计数方式<select id="liveCountMode"><option value="standard">标准训练 · 按幅度达标计数</option><option value="cycles">周期练习 · 按完整动作计数</option></select></label><label class="check-option"><input id="liveExperimental" type="checkbox">幅度检查（试用）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存训练录像</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音</label><div class="device-capability" id="liveViewCapability" role="status"></div><div class="device-actions"><button type="button" class="help-link" data-help="voice">语音说明 ↗</button><button type="button" class="help-link" data-help="privacy">录像与隐私 ↗</button></div>`;
+    panel.innerHTML=`<div class="section-line"><h3>识别与反馈</h3><button type="button" class="help-icon" data-help="modes" aria-label="识别模式说明">?</button></div><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div id="liveSampleNotice" class="live-disclosure" hidden>当前是示例页。<a href="http://127.0.0.1:8877/#prepare">打开摄像头训练</a>，随你的动作实时计数。要看示例，请在视频下拉中选择示例片段。</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">未确认 · 仅观察</option><option value="left_side">左侧面 · 自动计次</option><option value="right_side">右侧面 · 自动计次</option><option value="front">正面 · 可看骨架</option></select></label><label id="liveCameraLabel">摄像头<select id="liveCamera">${['默认摄像头'].map((label,i)=>`<option value="${i}">${label}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像画面</label><label>计数方式<select id="liveCountMode"><option value="standard">标准训练 · 按幅度达标计数</option><option value="cycles">周期练习 · 按完整动作计数</option></select></label><label class="check-option"><input id="liveExperimental" type="checkbox">幅度检查（试用）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存训练录像</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音</label><p id="liveVoiceHelp" class="muted" role="status"></p><button type="button" id="liveVoiceTest" class="btn outline small" hidden>试听中文语音</button><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音</label><div class="device-capability" id="liveViewCapability" role="status"></div><div class="device-actions"><button type="button" class="help-link" data-help="voice">语音说明 ↗</button><button type="button" class="help-link" data-help="privacy">录像与隐私 ↗</button></div>`;
     document.querySelector('.studio-camera').append(panel);
     const mirror=document.createElement('button');mirror.id='liveMirror';mirror.className='btn outline small';mirror.hidden=true;mirror.type='button';mirror.textContent='镜像：开';$('trainCamera').after(mirror);mirror.onclick=()=>{$('mirrorView').checked=!$('mirrorView').checked;$('mirrorView').dispatchEvent(new Event('change'));afterTraining();};
     const targetControls=document.createElement('div');
@@ -588,6 +595,9 @@
     const bar=document.createElement('div');bar.id='liveRunningBar';bar.className='live-running-bar';bar.hidden=true;
     bar.innerHTML='<span id="liveRunningText">真实训练进行中</span><button id="liveReturn">返回训练</button><button id="liveEnd">结束并保存</button>';document.body.append(bar);
     $('liveReturn').onclick=()=>ui.route('training');$('liveEnd').onclick=()=>command('stop',true);
+    $('liveVoiceTest').onclick=()=>{const voice=flowVoice();if(!voice)return;try{const sample=new SpeechSynthesisUtterance('动见语音测试');sample.voice=voice;sample.lang=voice.lang;sample.onerror=()=>ui.toast('浏览器未能播放语音，请检查本地语音与音量');window.speechSynthesis.speak(sample);}catch{ui.toast('浏览器未能播放语音');}};
+    window.speechSynthesis?.addEventListener('voiceschanged',modeChanged);
+    $('liveUploaded').addEventListener('change',modeChanged);
     $('liveInput').onchange=()=>{if($('liveInput').value==='video'){stopExactPreview();ui.stopCamera();}$('liveCameraLabel').hidden=$('liveInput').value==='video';$('liveVideoLabel').hidden=$('liveInput').value!=='video';$('liveFeedbackVoice').disabled=$('liveInput').value==='video'||syntheticService;modeChanged();};
     $('liveView').onchange=()=>{window.MoveSightDevices.set({view:$('liveView').value});ui.devicePrefs();modeChanged();};
     $('liveCamera').onchange=()=>{window.MoveSightDevices.set({camera:+$('liveCamera').value});ui.devicePrefs();if(previewActive)exactPreview(true);};
