@@ -33,6 +33,34 @@ def integer(value, low, high, name):
     return value
 
 
+def amplitude_settings(data, plan):
+    options = data.get("amplitude", {})
+    if not isinstance(options, dict):
+        raise ValueError("幅度参数必须是对象")
+    mode = options.get("mode", "preset")
+    if mode == "preset":
+        return {"mode": mode}
+    if mode not in ("custom", "personal") or not data.get("experimental"):
+        raise ValueError("自定义或个人目标需要开启幅度检查")
+    if mode == "personal":
+        angle = integer(options.get("squat_pass"), 30, 155, "个人深蹲参考角度")
+        margin = integer(options.get("margin", 15), 5, 25, "个人临界区宽度")
+        view = options.get("view")
+        squat_views = {item["view"] for item in plan if item["exercise"] == "squat"}
+        if view not in ("left_side", "right_side") or squat_views != {view}:
+            raise ValueError("个人深蹲参考需使用与训练计划一致的侧面")
+        return dict(mode=mode, squat_pass=angle, squat_fail=angle + margin, margin=margin, view=view)
+
+    settings = {"mode": mode}
+    for move, defaults in (("squat", (115, 130)), ("pushup", (100, 120))):
+        passed = integer(options.get(move + "_pass", defaults[0]), 30, 165, "达标角度")
+        failed = integer(options.get(move + "_fail", defaults[1]), 35, 175, "不足角度")
+        if failed - passed < 5:
+            raise ValueError("不足角度必须至少高于达标角度 5°，用来保留未知区间")
+        settings.update({move + "_pass": passed, move + "_fail": failed})
+    return settings
+
+
 def validate_start(data):
     if not isinstance(data, dict):
         raise ValueError("训练配置必须是对象")
@@ -66,6 +94,8 @@ def validate_start(data):
     return dict(plan=out, input_kind=source, upload_id=upload,
                 camera=integer(data.get("camera",0),0,15,"摄像头编号"), mode=mode,
                 rest_seconds=integer(data.get("rest_seconds",15),0,300,"休息秒数"),
+                amplitude=amplitude_settings(data, out),
+                guidance_repeat_seconds=integer(data.get("guidance_repeat_seconds", 25), 10, 120, "相同语音提示间隔"),
                 count_mode=count_mode, experimental=data.get("experimental",False), recording=data.get("recording",False),
                 feedback_text=data.get("feedback_text",False), feedback_voice=data.get("feedback_voice",False))
 
@@ -116,7 +146,14 @@ class TrainingRun:
         self.data["observation_reasons"]={}
         self.observation_trace=ObservationTrace()
         coaching=CoachingConfig()
-        coaching=replace(coaching,rules=replace(coaching.rules,experimental_rules_enabled=self.config["experimental"]),
+        amplitude = self.config["amplitude"]
+        thresholds = {}
+        for exercise, rule in (("squat", "squat_depth"), ("pushup", "pushup_range")):
+            if exercise + "_pass" in amplitude:
+                thresholds[rule + "_pass_max_deg"] = amplitude[exercise + "_pass"]
+                thresholds[rule + "_fail_min_deg"] = amplitude[exercise + "_fail"]
+        coaching=replace(coaching,rules=replace(coaching.rules,
+                         experimental_rules_enabled=self.config["experimental"], **thresholds),
                          feedback=replace(coaching.feedback,enabled=self.config["feedback_text"] or self.config["feedback_voice"],
                             text_enabled=self.config["feedback_text"],
                             voice_enabled=self.config["feedback_voice"] and self.config["input_kind"]=="camera" and not synthetic))
@@ -241,6 +278,7 @@ class TrainingRun:
                 if decision["reviewable"] and rep_id not in self.data["target_overrides"]
             ]
             changes=dict(count_mode=self.config["count_mode"],
+                guidance_repeat_seconds=self.config["guidance_repeat_seconds"],
                 target_available=self.config["experimental"] and p["view"] in ("left_side", "right_side"),
                 set_cycles=len(self.decisions), set_targets=self._target_count(),
                 total_targets=self.closed_targets+self._target_count(),

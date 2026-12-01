@@ -65,7 +65,7 @@
     const key=cue?s.session_id+'|'+s.context_rev+'|'+cue:'';
     const now=performance.now();
     if(key!==guidanceKey){guidanceKey=key;guidanceSince=now;}
-    if(!key||now-guidanceSince<2500||now-lastGuidance<(key===lastGuidanceKey?25000:12000))return;
+    if(!key||now-guidanceSince<2500||now-lastGuidance<(key===lastGuidanceKey?(s.guidance_repeat_seconds??25)*1000:12000))return;
     if(speakFlow(cue,true)){lastGuidance=now;lastGuidanceKey=key;}
   }
   function observeFlow(s){
@@ -302,7 +302,12 @@
       const selectedUpload=$('liveUploaded').value||uploadId;
       if(input==='video'&&!selectedUpload)throw Error('请先选择并导入一个本地视频');
       const chosenView=$('liveView').value;
-      const conf={plan:ui.plan.map(p=>({exercise:p.exercise,sets:+p.sets,target:+p.target,view:p.view==='front'?'front':p.view==='oblique'?'unknown':chosenView})),
+      const profile=$('liveAmplitudeMode').value;
+      const angle=id=>$(id).valueAsNumber;
+      const amplitude=!$('liveExperimental').checked||profile==='preset'?{mode:'preset'}:
+        profile==='personal'?{mode:profile,squat_pass:angle('livePersonalAngle'),margin:angle('livePersonalMargin'),view:$('livePersonalView').value}:
+        {mode:profile,squat_pass:angle('liveSquatPass'),squat_fail:angle('liveSquatFail'),pushup_pass:angle('livePushupPass'),pushup_fail:angle('livePushupFail')};
+      const conf={amplitude,guidance_repeat_seconds:angle('liveGuidanceRepeat'),plan:ui.plan.map(p=>({exercise:p.exercise,sets:+p.sets,target:+p.target,view:p.view==='front'?'front':p.view==='oblique'?'unknown':chosenView})),
         input_kind:input,upload_id:selectedUpload,camera:+$('liveCamera').value,mode:ui.mode,
         rest_seconds:+$('restSeconds').value,count_mode:$('liveCountMode').value,experimental:$('liveExperimental').checked,recording:$('liveRecording').checked,feedback_text:$('liveFeedbackText').checked,feedback_voice:input==='camera'&&$('liveFeedbackVoice').checked};
       await stopExactPreview();ui.stopCamera();
@@ -449,6 +454,17 @@
     if(r.synthetic)section.querySelector('h2').textContent='合成尝试与检查证据（非真人）';
     const observed=Object.entries(r.observation_reasons||{});
     if(observed.length){const details=document.createElement('details');const title=document.createElement('summary');title.textContent='观察与计数诊断';details.append(title);const p=document.createElement('p');p.textContent=observed.map(([code,n])=>`${reason(code)}（${n} 帧）`).join('；');details.append(p);section.append(details);}
+    const training=r.configuration?.training;
+    if(training?.amplitude){
+      const settings=training.amplitude;
+      const summary=document.createElement('p');
+      summary.className='muted';
+      const ranges=settings.mode==='preset'?'预设幅度':
+        `深蹲 ≤ ${settings.squat_pass}° 达标，≥ ${settings.squat_fail}° 不足`+
+        (settings.mode==='personal'?'（个人参考）':`；俯卧撑 ≤ ${settings.pushup_pass}° 达标，≥ ${settings.pushup_fail}° 不足`);
+      summary.textContent=(training.experimental?ranges:'幅度检查关闭')+' · 相同站位提示间隔 '+training.guidance_repeat_seconds+' 秒';
+      section.querySelector('.live-disclosure').after(summary);
+    }
     $('liveWholeReplay').onclick=()=>ui.route('replay');
     $('liveDeleteRecord').onclick=async()=>{if(!confirm('永久删除这次本地训练记录、骨架和录像？原始导入视频不会删除。'))return;try{await api(`/api/sessions/${r.id}`,{method:'DELETE'});await records();ui.deletedRecord();ui.toast('本地训练记录已删除');}catch(e){ui.toast(e.message);}};
     if(ui.reportFilter!=='all'){const view=r.plan[+ui.reportFilter]?.view;document.querySelectorAll('#analysisContent .report-summary-meta span').forEach(e=>{if(e.textContent.startsWith('机位：'))e.textContent='机位：'+({left_side:'身体左侧面',right_side:'身体右侧面',front:'正面',unknown:'未确认'}[view]||'未确认');});}
@@ -586,7 +602,7 @@
     ui=apiUI;
     $('sessionInput').add(new Option('动作识别','live'),0);
     const panel=document.createElement('div');panel.id='liveBridge';panel.className='live-bridge';panel.hidden=true;
-    panel.innerHTML=`<div class="section-line"><h3>识别与反馈</h3><button type="button" class="help-icon" data-help="modes" aria-label="识别模式说明">?</button></div><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div id="liveSampleNotice" class="live-disclosure" hidden>当前是示例页。<a href="http://127.0.0.1:8877/#prepare">打开摄像头训练</a>，随你的动作实时计数。要看示例，请在视频下拉中选择示例片段。</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">未确认 · 仅观察</option><option value="left_side">左侧面 · 自动计次</option><option value="right_side">右侧面 · 自动计次</option><option value="front">正面 · 可看骨架</option></select></label><label id="liveCameraLabel">摄像头<select id="liveCamera">${['默认摄像头'].map((label,i)=>`<option value="${i}">${label}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像画面</label><label>计数方式<select id="liveCountMode"><option value="standard">标准训练 · 按幅度达标计数</option><option value="cycles">周期练习 · 按完整动作计数</option></select></label><label class="check-option"><input id="liveExperimental" type="checkbox">幅度检查（试用）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存训练录像</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音</label><p id="liveVoiceHelp" class="muted" role="status"></p><button type="button" id="liveVoiceTest" class="btn outline small" hidden>试听中文语音</button><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音</label><div class="device-capability" id="liveViewCapability" role="status"></div><div class="device-actions"><button type="button" class="help-link" data-help="voice">语音说明 ↗</button><button type="button" class="help-link" data-help="privacy">录像与隐私 ↗</button></div>`;
+    panel.innerHTML=`<div class="section-line"><h3>识别与反馈</h3><button type="button" class="help-icon" data-help="modes" aria-label="识别模式说明">?</button></div><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div id="liveSampleNotice" class="live-disclosure" hidden>当前是示例页。<a href="http://127.0.0.1:8877/#prepare">打开摄像头训练</a>，随你的动作实时计数。要看示例，请在视频下拉中选择示例片段。</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">未确认 · 仅观察</option><option value="left_side">左侧面 · 自动计次</option><option value="right_side">右侧面 · 自动计次</option><option value="front">正面 · 可看骨架</option></select></label><label id="liveCameraLabel">摄像头<select id="liveCamera">${['默认摄像头'].map((label,i)=>`<option value="${i}">${label}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像画面</label><label>计数方式<select id="liveCountMode"><option value="standard">标准训练 · 按幅度达标计数</option><option value="cycles">周期练习 · 按完整动作计数</option></select></label><label class="check-option"><input id="liveExperimental" type="checkbox">幅度检查（试用）</label><details id="liveExperiment"><summary>幅度试验台</summary><label>幅度目标<select id="liveAmplitudeMode"><option value="preset">预设</option><option value="custom">自定义试验</option><option value="personal">个人深蹲目标</option></select></label><div id="liveCustomRules" hidden class="live-live-rules"><label>深蹲达标 ≤（°）<input id="liveSquatPass" type="number" value="115" min="30" max="165"></label><label>深蹲不足 ≥（°）<input id="liveSquatFail" type="number" value="130" min="35" max="175"></label><label>俯卧撑达标 ≤（°）<input id="livePushupPass" type="number" value="100" min="30" max="165"></label><label>俯卧撑不足 ≥（°）<input id="livePushupFail" type="number" value="120" min="35" max="175"></label></div><div id="livePersonalRules" hidden><p>先用同一侧面机位录制一次舒适的完整深蹲，从报告查看底部二维膝角，确认后填写参考角。参考角加临界区宽度为不足线。</p><label>参考膝角（°）<input id="livePersonalAngle" type="number" min="30" max="155" placeholder="填写已复核的角度"></label><label>临界区宽度（°）<input id="livePersonalMargin" type="number" value="15" min="5" max="25"></label><label>参考机位<select id="livePersonalView"><option value="left_side">身体左侧</option><option value="right_side">身体右侧</option></select></label></div><p class="muted">两条角度线之间保留未知。下场训练生效，完整周期和观测要求仍适用。</p></details><label class="check-option"><input id="liveRecording" type="checkbox">保存训练录像</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音</label><label>相同站位提示间隔（秒）<input id="liveGuidanceRepeat" type="number" value="25" min="10" max="120"></label><p id="liveVoiceHelp" class="muted" role="status"></p><button type="button" id="liveVoiceTest" class="btn outline small" hidden>试听中文语音</button><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音</label><div class="device-capability" id="liveViewCapability" role="status"></div><div class="device-actions"><button type="button" class="help-link" data-help="voice">语音说明 ↗</button><button type="button" class="help-link" data-help="privacy">录像与隐私 ↗</button></div>`;
     document.querySelector('.studio-camera').append(panel);
     const mirror=document.createElement('button');mirror.id='liveMirror';mirror.className='btn outline small';mirror.hidden=true;mirror.type='button';mirror.textContent='镜像：开';$('trainCamera').after(mirror);mirror.onclick=()=>{$('mirrorView').checked=!$('mirrorView').checked;$('mirrorView').dispatchEvent(new Event('change'));afterTraining();};
     const targetControls=document.createElement('div');
@@ -619,6 +635,14 @@
     const bar=document.createElement('div');bar.id='liveRunningBar';bar.className='live-running-bar';bar.hidden=true;
     bar.innerHTML='<span id="liveRunningText">真实训练进行中</span><button id="liveReturn">返回训练</button><button id="liveEnd">结束并保存</button>';document.body.append(bar);
     $('liveReturn').onclick=()=>ui.route('training');$('liveEnd').onclick=()=>command('stop',true);
+    const experimentFields=['liveAmplitudeMode','liveSquatPass','liveSquatFail','livePushupPass','livePushupFail','livePersonalAngle','livePersonalMargin','livePersonalView','liveGuidanceRepeat'];
+    try{const saved=JSON.parse(localStorage.getItem('movesight-experiment-v1')||'{}');for(const id of experimentFields)if(typeof saved[id]==='string')$(id).value=saved[id];}catch{}
+    const renderExperiment=()=>{const mode=$('liveAmplitudeMode').value;$('liveCustomRules').hidden=mode!=='custom';$('livePersonalRules').hidden=mode!=='personal';};
+    for(const id of experimentFields)$(id).addEventListener('change',()=>{
+      renderExperiment();
+      try{localStorage.setItem('movesight-experiment-v1',JSON.stringify(Object.fromEntries(experimentFields.map(key=>[key,$(key).value]))));}catch{}
+    });
+    renderExperiment();
     $('liveVoiceTest').onclick=()=>{const voice=flowVoice();if(!voice)return;try{const sample=new SpeechSynthesisUtterance('动见语音测试');sample.voice=voice;sample.lang=voice.lang;sample.onerror=()=>ui.toast('浏览器未能播放语音，请检查本地语音与音量');window.speechSynthesis.speak(sample);}catch{ui.toast('浏览器未能播放语音');}};
     window.speechSynthesis?.addEventListener('voiceschanged',modeChanged);
     $('liveUploaded').addEventListener('change',modeChanged);
