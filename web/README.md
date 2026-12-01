@@ -39,3 +39,9 @@ python scripts/run-web.py --model D:\Models\pose_landmarker_lite.task
 幅度只读取 C 的最终深度或行程检查。临界或不稳定证据可以在当前组逐次人工确认，保留原始未知结论、原因和确认记录。观测缺失、未验证规则及明确失败无法通过此操作计入。报告和 JSON 导出包含幅度判定及人工确认来源。当前使用 C 的预设目标，个人校准入口尚未接入。
 
 自动组间至少保留 5 秒接管时间，设定休息较长时按设定执行。流程语音开启时会播报下一个动作。可切换手动推进，或在本地语音控制开启时说“动见，停在这个动作”。视频在组间等待期间暂停读取。
+
+### 动作库参考
+
+基础条目按热身、徒手、自由重量与固定器械整理，新增动作支持手动记录。动作名称与器械分类参考 [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) 及 [wger](https://github.com/wger-project/wger)，中文要领为本项目编写。
+
+[动见项目参考](https://www.kdocs.cn/l/clieca1AGwU2) 中的 [RepCount](https://svip-lab.github.io/dataset/RepCount_dataset)、[MM-Fit](https://mmfit.github.io/)、[Fitness-AQA](https://github.com/ParitoshParmar/Fitness-AQA) 和 [Fit3D](https://vision.imar.ro/fit3d/) 用于后续筛选计数、姿态和质量评测样本。固定器械需要独立检查机型、遮挡和拍摄视角再验证识别。

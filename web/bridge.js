@@ -231,7 +231,8 @@
     $('liveFeedbackVoice').disabled=locked||$('liveInput').value==='video'||syntheticService;
     if(locked)document.querySelectorAll('#planRows input,#planRows select,#planRows button').forEach(e=>e.disabled=true);
     const capability=window.MoveSightDevices.capability($('liveView').value,ui.plan);$('liveViewCapability').textContent=capability.text;$('liveViewCapability').dataset.count=String(capability.count);
-    $('liveServiceStatus').textContent=connected?(syntheticService?'仅合成联调服务（非真人效果）':'已连接本机 A/B/C 服务'):'尚未连接本地服务，请使用训练工作台启动入口';
+    $('liveServiceStatus').hidden=connected;
+    $('liveServiceStatus').textContent=connected?'':'识别服务未连接，请从动见启动器打开';
     document.querySelector('.plan-footer .small-print').hidden=true;document.querySelector('.plan-options .option-switch').hidden=live;document.querySelectorAll('.plan-options .option-switch').forEach(el=>el.hidden=live);
   }
   async function importVideo() {
@@ -343,7 +344,7 @@
     }
     const c=ui.current,s=c._snapshot||snapshot;
     const stateText={preparing:'加载模型中',running:'真实识别中',paused:'分析暂停',rest:'组间休息',between:'本组完成',waiting:'等待画面',finishing:'正在收尾'};
-    $('trainModeTag').textContent=`${c.synthetic?'合成验收（非真人）':'真实识别'} · ${c.input_kind==='video'?'本地视频':'摄像头'}${c.experimental?' · 实验规则':' · 安全默认'}`;
+    $('trainModeTag').textContent=`${c.synthetic?'示例训练':'真实识别'} · ${c.input_kind==='video'?'本地视频':'摄像头'}${c.experimental?' · 实验规则':' · 安全默认'}`;
     $('trainModeTag').className='tag good';
     const phase=lost>=3?'连接中断，无法判断':s.status==='running'&&s.motion?phases[s.motion.phase]:stateText[s.status]||'无法判断';
     $('phaseLabel').textContent=phase;$('phaseDetail').textContent=phase;
@@ -404,7 +405,7 @@
     $('analysisSubtitle').textContent=`${r.date} · ${r.synthetic?'合成验收（非真人效果）':'真实识别'} · ${r.input_kind==='video'?'本地视频':'摄像头'} · ${r.status==='error'?'输入/分析失败':r.status==='interrupted'?'意外中断':'已保存'}`;
     document.querySelectorAll('#analysisContent .tag.demo').forEach(e=>e.textContent=r.synthetic?'合成验收':'真实检测');
     const disclosure=document.querySelector('.report-disclosure');
-    disclosure.textContent=`${r.experimental?'实验规则 · 尚未真人验证':'安全默认 · 未验证规则不判断'} · ${r.summary.attempts} 次尝试${r.summary.targets===undefined?'':` · ${r.summary.completed} 次完整 · ${r.summary.targets} 次幅度达标（含人工确认）`}`;const explain=document.createElement('button');explain.className='help-link';explain.dataset.help='report';explain.textContent=' 统计与证据说明 ↗';disclosure.append(explain);
+    disclosure.textContent=`${r.experimental?'幅度检查（试用）':'幅度检查未启用'} · ${r.summary.attempts} 次尝试${r.summary.targets===undefined?'':` · ${r.summary.completed} 次完整 · ${r.summary.targets} 次幅度达标（含人工确认）`}`;const explain=document.createElement('button');explain.className='help-link';explain.dataset.help='report';explain.textContent=' 统计与证据说明 ↗';disclosure.append(explain);
     document.querySelectorAll('#analysisContent .error-summary,#analysisContent .review-board').forEach(e=>e.hidden=true);
     const rate=document.querySelector('#analysisContent .result-quality p');if(rate)rate.textContent=r.experimental?'实验规则已判定通过率':'已判定通过率（未验证则不判断）';
     document.querySelectorAll('#analysisContent .sched-time').forEach(e=>e.title='原始媒体时间');
@@ -526,7 +527,7 @@
   }
   function afterReplay() {
     const r=ui.activeRecord;if(r?.source!=='live')return;
-    $('replaySubtitle').textContent=`${r.date} · ${r.synthetic?'合成验收（非真人）':'真实检测'} · ${r.recording.status==='ready'?'本地录像':'仅保存骨架（非录像）'}`;
+    $('replaySubtitle').textContent=`${r.date} · ${r.synthetic?'示例训练':'真实检测'} · ${r.recording.status==='ready'?'本地录像':'仅保存骨架（非录像）'}`;
     const tag=document.querySelector('#page-replay .stage-top .tag');tag.textContent=r.recording.status==='ready'?(r.synthetic?'合成录制':'实际录像'):(r.synthetic?'合成骨架 · 约10Hz':'实际骨架 · 约10Hz');
     const rep=r.reps[ui.replayIndex];
     $('replayDetail').innerHTML=rep?`<span class="tag ${rep.quality==='fail'?'bad':rep.quality==='pass'?'good':'unknown'}">${escape(quality(rep.quality,r.experimental))}</span><h3>第 ${rep.completed_index} 次 · ${(rep.start_ms/1000).toFixed(2)}–${(rep.end_ms/1000).toFixed(2)} 秒</h3>${rep.checks.map(c=>checkHTML(c,r.experimental)).join('')}`:'<h3>无完整动作</h3><p>中止和未完成尝试请在报告中查看，不会伪造成完整回放片段。</p>';
@@ -554,7 +555,7 @@
     ui=apiUI;
     $('sessionInput').add(new Option('真实识别（A/B/C 本地服务）','live'),0);
     const panel=document.createElement('div');panel.id='liveBridge';panel.className='live-bridge';panel.hidden=true;
-    panel.innerHTML=`<div class="section-line"><h3>识别与反馈</h3><button type="button" class="help-icon" data-help="modes" aria-label="识别模式说明">?</button></div><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">未确认 · 仅观察</option><option value="left_side">左侧面 · 自动计次</option><option value="right_side">右侧面 · 自动计次</option><option value="front">正面 · 仅观察</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${[0,1,2,3].map(i=>`<option>${i}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像画面</label><label>计数方式<select id="liveCountMode"><option value="standard">标准训练 · 按幅度达标计数</option><option value="cycles">周期练习 · 按完整动作计数</option></select></label><label class="check-option"><input id="liveExperimental" type="checkbox">实验规范性规则 <span class="inline-status">尚未真人验证</span></label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音</label><div class="device-capability" id="liveViewCapability" role="status"></div><div class="device-actions"><button type="button" class="help-link" data-help="voice">语音说明 ↗</button><button type="button" class="help-link" data-help="privacy">录像与隐私 ↗</button></div>`;
+    panel.innerHTML=`<div class="section-line"><h3>识别与反馈</h3><button type="button" class="help-icon" data-help="modes" aria-label="识别模式说明">?</button></div><div class="live-bridge-status" id="liveServiceStatus">连接本机服务中…</div><div class="live-bridge-grid"><label>输入<select id="liveInput"><option value="camera">本机摄像头</option><option value="video">本地视频（无需摄像头）</option></select></label><label>身体朝向（人工确认）<select id="liveView"><option value="unknown">未确认 · 仅观察</option><option value="left_side">左侧面 · 自动计次</option><option value="right_side">右侧面 · 自动计次</option><option value="front">正面 · 可看骨架</option></select></label><label id="liveCameraLabel">摄像头编号<select id="liveCamera">${['默认摄像头','备用输入 1','备用输入 2','备用输入 3'].map((label,i)=>`<option value="${i}">${label}</option>`).join('')}</select></label><label id="liveVideoLabel" hidden>选择本地视频<input id="liveVideoFile" type="file" accept="video/*,.mkv,.avi"><select id="liveUploaded" aria-label="已导入本地视频"><option value="">选择已导入视频</option></select></label></div><p id="liveUploadHint"></p><label class="check-option"><input id="livePrepMirror" type="checkbox" checked>镜像画面</label><label>计数方式<select id="liveCountMode"><option value="standard">标准训练 · 按幅度达标计数</option><option value="cycles">周期练习 · 按完整动作计数</option></select></label><label class="check-option"><input id="liveExperimental" type="checkbox">幅度检查（试用）</label><label class="check-option"><input id="liveRecording" type="checkbox">保存本地录像</label><label class="check-option"><input id="liveFeedbackText" type="checkbox" checked>动作纠错文字</label><label class="check-option"><input id="liveFeedbackVoice" type="checkbox">动作纠错语音</label><label class="check-option"><input id="liveFlowVoice" type="checkbox">训练流程语音</label><div class="device-capability" id="liveViewCapability" role="status"></div><div class="device-actions"><button type="button" class="help-link" data-help="voice">语音说明 ↗</button><button type="button" class="help-link" data-help="privacy">录像与隐私 ↗</button></div>`;
     document.querySelector('.studio-camera').append(panel);
     const mirror=document.createElement('button');mirror.id='liveMirror';mirror.className='btn outline small';mirror.hidden=true;mirror.type='button';mirror.textContent='镜像：开';$('trainCamera').after(mirror);mirror.onclick=()=>{$('mirrorView').checked=!$('mirrorView').checked;$('mirrorView').dispatchEvent(new Event('change'));afterTraining();};
     const targetControls=document.createElement('div');
@@ -596,10 +597,10 @@
     $('liveVideoFile').onchange=()=>importVideo().catch(e=>ui.toast(e.message));
     $('liveUploaded').onchange=()=>{uploadId=$('liveUploaded').value;uploadFile=null;$('liveVideoFile').value='';};
     $('preflightClose').onclick=()=>$('preflightDialog').close();
-    $('preflightPreview').onclick=()=>exactPreview();
-    const originalCamera=$('cameraBtn').onclick;$('cameraBtn').onclick=()=>liveSelected()&&connected?exactPreview():originalCamera?.();
-    const originalDevice=$('devicePreview').onclick;$('devicePreview').onclick=()=>connected?exactPreview():originalDevice?.();
-    $('deviceTrainingCamera').addEventListener('change',()=>{if(previewActive)exactPreview(true)});
+    $('preflightPreview').onclick=()=>syntheticService?ui.previewCamera():exactPreview();
+    const originalCamera=$('cameraBtn').onclick;$('cameraBtn').onclick=()=>liveSelected()&&connected&&!syntheticService?exactPreview():originalCamera?.();
+    const originalDevice=$('devicePreview').onclick;$('devicePreview').onclick=()=>connected&&!syntheticService?exactPreview():originalDevice?.();
+    $('deviceSave').addEventListener('click',()=>{if(previewActive&&$('deviceSaved').textContent==='偏好已保存')exactPreview(true)});
     $('deviceMirror').addEventListener('change',paintPreview);$('deviceReset').addEventListener('click',()=>stopExactPreview());
     document.querySelectorAll('[data-settings-tab]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.settingsTab!=='camera')stopExactPreview()}));
     $('preflightView').onchange=()=>{$('liveView').value=$('preflightView').value;$('liveView').dispatchEvent(new Event('change'));updatePreflight();};
