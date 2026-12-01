@@ -6,6 +6,8 @@ from pathlib import Path
 import sqlite3
 from threading import RLock
 
+from .target_count import target_decision
+
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
@@ -122,11 +124,16 @@ class Store:
             if event["status"] == "completed":
                 verdict = quality["overall"] if quality else "unknown"
                 reasons = list(dict.fromkeys(c["reason_code"] for c in quality["checks"] if c["reason_code"])) if quality else ["QUALITY_PENDING"]
+                if "count_mode" in data:
+                    decision = target_decision(event["exercise_id"], data["experimental"], quality)
+                    override = data["target_overrides"].get(event["rep_id"])
+                    item["target_decision"] = dict(decision, override=override,
+                        credited=decision["verdict"] == "pass" or bool(override))
                 reps.append(dict(exercise=event["exercise_id"], rep_id=event["rep_id"],
                     attempt_index=event["attempt_index"], completed_index=event["completed_index"],
                     state="completed", quality=verdict, reason="；".join(reasons) or "本检查范围内未发现偏离",
                     start_ms=event["start_ms"], end_ms=event["end_ms"], set_id=event["meta"]["set_id"],
-                    checks=quality["checks"] if quality else []))
+                    target_decision=item.get("target_decision"), checks=quality["checks"] if quality else []))
         attempts.extend(dict(e,quality_event=None,audit_status="unclosed") for e in unclosed)
         attempts.sort(key=lambda e:e["start_ms"])
         feedback=[e for e in events if e.get("event_type")=="feedback.requested"]
@@ -137,6 +144,8 @@ class Store:
             open=len(unclosed),pending_quality=sum(e["status"]=="completed" and e["rep_id"] not in finals for e in closes),
             aborted=sum(e["status"]=="aborted" for e in closes), incomplete=sum(e["status"]=="incomplete" for e in closes),
             **{v:sum(r["quality"]==v for r in reps) for v in ("pass","fail","unknown")})
+        if "count_mode" in data:
+            data["summary"]["targets"] = sum(r["target_decision"]["credited"] for r in reps)
         return data
 
     def records(self):

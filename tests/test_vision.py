@@ -72,9 +72,64 @@ class CameraSourceTests(unittest.TestCase):
             self.assertEqual(source.read().reason_code, "SOURCE_LOST")
             capture.release.assert_called_once()
 
+    def test_camera_buffered_frames_in_one_millisecond_keep_capture_timestamps(self):
+        import cv2
+        import numpy as np
+
+        capture = Mock()
+        capture.read.return_value = (True, np.zeros((2, 2, 3), dtype=np.uint8))
+        observed = [1_020_100_000, 1_020_700_000, 1_053_000_000]
+        source = RGBFrameSource()
+        self.addCleanup(source.close)
+        with (
+            patch.object(cv2, "VideoCapture", return_value=capture),
+            patch("movesight.vision.source.monotonic_ns", side_effect=observed),
+        ):
+            source.open(SourceSpec("camera", device_index=0), "cam", 1_000_000_000)
+            frames = [source.read().frame.meta for _ in observed]
+        self.assertEqual([f.t_ms for f in frames], [20, 21, 53])
+        self.assertEqual([f.captured_mono_ns for f in frames], observed)
+
 
 @unittest.skipUnless(find_spec("numpy"), "Install NumPy")
 class PoseEngineTests(unittest.TestCase):
+    def test_auto_view_requires_stable_evidence_and_reacquires_squat_side(self):
+        import numpy as np
+
+        def landmarks(depth):
+            points = [SimpleNamespace(x=.5, y=.4, z=0., visibility=.99, presence=.99) for _ in range(33)]
+            for left, right in ((11, 12), (23, 24)):
+                points[left].x = .45
+                points[right].x = .55
+                points[right].z = depth
+            points[27].y = .85
+            return points
+
+        detector = Mock()
+        vision = SimpleNamespace(
+            PoseLandmarkerOptions=Mock(), RunningMode=SimpleNamespace(VIDEO=1),
+            PoseLandmarker=SimpleNamespace(create_from_options=Mock(return_value=detector)),
+        )
+        mp = SimpleNamespace(__version__="fake", tasks=SimpleNamespace(vision=vision, BaseOptions=Mock()),
+                             Image=Mock(), ImageFormat=SimpleNamespace(SRGB=1))
+        with TemporaryDirectory() as directory:
+            model = Path(directory) / "model.task"
+            model.write_bytes(b"fake model")
+            with patch.dict(sys.modules, {"mediapipe": mp}):
+                engine = MediaPipePoseEngine(model, PoseSettings(view="auto"))
+        self.addCleanup(engine.close)
+        rgb = np.full((120, 160, 3), 120, dtype=np.uint8)
+        actual = []
+        for i, depth in enumerate((0., 0., 0., -.3, .3, .3, .3, -.3, -.3, -.3, .3, .3, .3)):
+            detector.detect_for_video.return_value = SimpleNamespace(
+                pose_landmarks=[landmarks(0.)], pose_world_landmarks=[landmarks(depth)])
+            pose = engine.process(FramePacket(FrameMeta(SCHEMA_VERSION, "auto", i, i*200, 160, 120, i), rgb))
+            actual.append((pose.view, pose.view_source))
+        unknown = ("unknown", "unknown")
+        left = ("left_side", "estimated")
+        right = ("right_side", "estimated")
+        self.assertEqual(actual, [unknown]*6 + [left] + [unknown]*2 + [right] + [unknown]*2 + [left])
+
     def test_occluded_coordinate_is_not_replaced_and_recovery_resets_filter(self):
         import numpy as np
 

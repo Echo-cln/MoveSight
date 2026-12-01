@@ -76,13 +76,13 @@ class PreviewSession:
                 self.last_quality = quality
                 self.quality_counts[quality.overall] += 1
 
-    def process(self, pose):
+    def process(self, pose, *, world_landmarks=()):
         if self.closed:
             raise RuntimeError("Session is closed")
         self.last_meta = pose.meta
         if self.paused:
             return
-        result = self.motion.process(pose, self.context)
+        result = self.motion.process(pose, self.context, world_landmarks=world_landmarks)
         quality = self.coaching.process(pose, result, self.context)
         self.state = result.state
         self.completed = result.state.completed_reps

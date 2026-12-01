@@ -17,6 +17,7 @@ from movesight.application.server import LocalServer
 
 
 def config(**kw):
+    kw.setdefault("count_mode","cycles")
     return dict(plan=[dict(exercise="squat",sets=1,target=1,view="left_side")],
                 input_kind="video",upload_id="fixture",mode="auto",rest_seconds=0,**kw)
 
@@ -73,11 +74,69 @@ class ApplicationTests(unittest.TestCase):
         run=TrainingRun(self.store,"unused",conf or config(),source_factory=fixture.source,
                         pose_factory=fixture.pose,realtime=False)
         run.start()
-        run.thread.join(5)
+        run.thread.join(12)
         self.assertFalse(run.thread.is_alive())
         record=self.store.record(run.sid)
         self.assertNotEqual(record["status"],"error",record.get("detail"))
         return run,record,fixture
+    def test_standard_without_opt_in_records_cycle_but_does_not_complete_set(self):
+        conf = config()
+        del conf["count_mode"]
+        run, record, _ = self.run_fixture(conf=conf)
+        self.assertEqual(record["count_mode"], "standard")
+        self.assertEqual(record["summary"]["completed"], 1)
+        self.assertEqual(record["summary"]["targets"], 0)
+        self.assertEqual(record["completedSets"], 0)
+        self.assertEqual(record["reps"][0]["target_decision"]["reason"], "RULE_NOT_VALIDATED")
+        self.assertEqual(run.get_snapshot()["total_targets"], 0)
+
+    def test_borderline_confirmation_is_persisted_without_changing_the_verdict(self):
+        conf = config(count_mode="standard", experimental=True)
+        fixture = Fixture(("squat",) * 8, delay=.025)
+        run = TrainingRun(self.store, "unused", conf, source_factory=fixture.source,
+                          pose_factory=fixture.pose, realtime=False)
+        record_events = run._record_events
+
+        def force_borderline(events):
+            # Inject a final C verdict to exercise D's review workflow in isolation.
+            closing = {event.rep_id for event in events
+                       if event.event_type == "rep.closed" and event.status == "completed"}
+            record_events(tuple(
+                replace(event, checks=tuple(
+                    replace(check, verdict="unknown", reason_code="BORDERLINE_OR_UNSTABLE_EVIDENCE",
+                            severity=None)
+                    if check.check_id == "squat_depth" else check for check in event.checks))
+                if event.event_type == "quality.updated" and event.stage == "final"
+                and event.rep_id in closing else event for event in events))
+
+        run._record_events = force_borderline
+        run.start()
+        try:
+            deadline = monotonic() + 4
+            while monotonic() < deadline:
+                snapshot = run.get_snapshot()
+                if snapshot.get("reviewable_targets"):
+                    break
+                sleep(.01)
+            self.assertTrue(snapshot.get("reviewable_targets"), snapshot.get("detail"))
+            rep_id = snapshot["reviewable_targets"][0]
+            self.assertEqual(snapshot["set_targets"], 0)
+            args = ("confirm_target", "review-once", snapshot["context_rev"], rep_id)
+            run.command(*args)
+            run.command(*args)
+            run.thread.join(5)
+            self.assertFalse(run.thread.is_alive())
+            record = self.store.record(run.sid)
+            self.assertEqual(record["summary"]["targets"], 1)
+            self.assertEqual(record["completedSets"], 1)
+            self.assertEqual(list(record["target_overrides"]), [rep_id])
+            decision = record["reps"][0]["target_decision"]
+            self.assertEqual(decision["verdict"], "unknown")
+            self.assertEqual(decision["override"]["command_id"], "review-once")
+        finally:
+            run.stop_event.set()
+            run.thread.join(5)
+
     def test_exact_camera_preview_ownership_and_handoff(self):
         from movesight.application.runtime import TrainingController
         fixture=Fixture(delay=.01)

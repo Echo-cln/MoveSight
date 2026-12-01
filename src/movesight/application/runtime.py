@@ -21,6 +21,10 @@ from .feedback_delivery import FeedbackDelivery
 from .observation import ObservationTrace
 from .camera_preview import CameraPreview
 from .storage import dumps, utc_now
+from .target_count import target_decision
+
+
+MIN_TAKEOVER_SECONDS = 5
 
 
 def integer(value, low, high, name):
@@ -50,6 +54,9 @@ def validate_start(data):
     for key in ("experimental", "recording", "feedback_text", "feedback_voice"):
         if type(data.get(key, False)) is not bool:
             raise ValueError(f"{key} 必须为布尔值")
+    count_mode = data.get("count_mode", "standard")
+    if count_mode not in ("standard", "cycles"):
+        raise ValueError("不支持的计数方式")
     mode = data.get("mode", "manual")
     if mode not in ("manual", "auto"):
         raise ValueError("不支持的组间推进方式")
@@ -59,7 +66,7 @@ def validate_start(data):
     return dict(plan=out, input_kind=source, upload_id=upload,
                 camera=integer(data.get("camera",0),0,15,"摄像头编号"), mode=mode,
                 rest_seconds=integer(data.get("rest_seconds",15),0,300,"休息秒数"),
-                experimental=data.get("experimental",False), recording=data.get("recording",False),
+                count_mode=count_mode, experimental=data.get("experimental",False), recording=data.get("recording",False),
                 feedback_text=data.get("feedback_text",False), feedback_voice=data.get("feedback_voice",False))
 
 
@@ -102,7 +109,7 @@ class TrainingRun:
         self.motion_config=MotionConfig(suggest_actions=True)
         self.data = dict(id=self.sid, created_at=now, date=datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d"), status="running",
             input_kind=self.config["input_kind"], synthetic=synthetic, exercise=self.config["plan"][0]["exercise"],
-            plan=self.config["plan"], experimental=self.config["experimental"], recording={"status":"preparing" if self.config["recording"] else "disabled"},
+            plan=self.config["plan"], count_mode=self.config["count_mode"], target_overrides={}, experimental=self.config["experimental"], recording={"status":"preparing" if self.config["recording"] else "disabled"},
             mode=self.config["mode"], restSeconds=self.config["rest_seconds"], completedSets=0, groupOutcomes={},
             seconds=0, activeSeconds=0, pausedSeconds=0, restElapsed=0, contexts=[],
             completion="ended_early", configuration={"motion":asdict(self.motion_config),"training":self.config})
@@ -126,7 +133,8 @@ class TrainingRun:
         self.progression_mode = self.config["mode"]
         self.data["mode_history"] = []
         self.paused = False
-        self.closed_completed = self.closed_attempts = 0
+        self.closed_completed = self.closed_attempts = self.closed_targets = 0
+        self.decisions = {}
         self.last_meta = self.last_pose = None
         self.last_jpeg_at = self.last_save = -1
         self.last_pose_ms = -100
@@ -144,11 +152,13 @@ class TrainingRun:
                         feedback_offers=self.feedback.offers(), feedback_active=self.feedback.active_ids(), feedback_voice=self.coaching_config.feedback.voice_enabled,
                         feedback_text=self.coaching_config.feedback.text_enabled)
 
-    def command(self, action, command_id, expected_rev):
-        if action not in ("pause","resume","next_set","next_exercise","stop","manual_progression","auto_progression"):
+    def command(self, action, command_id, expected_rev, rep_id=None):
+        if action not in ("pause","resume","next_set","next_exercise","stop","manual_progression","auto_progression","confirm_target"):
             raise ValueError("不支持的训练控制")
         if not isinstance(command_id,str) or not 1<=len(command_id)<=100:
             raise ValueError("command_id 缺失")
+        if action == "confirm_target" and (not isinstance(rep_id, str) or not 1 <= len(rep_id) <= 100):
+            raise ValueError("缺少待确认的动作编号")
         with self.lock:
             if command_id in self.command_results:
                 return dict(self.command_results[command_id])
@@ -167,11 +177,45 @@ class TrainingRun:
             else:
                 from queue import Full
                 try:
-                    self.commands.put_nowait((action,command_id,expected_rev))
+                    self.commands.put_nowait((action,command_id,expected_rev,rep_id))
                 except Full as exc:
                     raise ValueError("控制请求过多，请稍后重试") from exc
             self.command_results[command_id]=result
             return dict(result)
+
+    def _record_events(self, events):
+        self.store.events(self.sid, events)
+        for event in events:
+            if event.event_type == "rep.closed" and event.status == "completed":
+                self.decisions.setdefault(event.rep_id, target_decision(
+                    event.exercise_id, self.config["experimental"], None))
+            elif event.event_type == "quality.updated" and event.stage == "final":
+                if event.rep_id in self.decisions:
+                    self.decisions[event.rep_id] = target_decision(
+                        self.config["plan"][self.pi]["exercise"],
+                        self.config["experimental"], asdict(event))
+
+    def _target_count(self):
+        overrides = self.data["target_overrides"]
+        return sum(decision["verdict"] == "pass" or rep_id in overrides
+                   for rep_id, decision in self.decisions.items())
+
+    def _progress_count(self):
+        if self.config["count_mode"] == "cycles":
+            return len(self.decisions)
+        return self._target_count()
+
+    def _check_set_target(self):
+        p = self.config["plan"][self.pi]
+        if self.state != "active" or self.paused or self._progress_count() < p["target"]:
+            return
+        self.data["groupOutcomes"][self.active.context.set_id] = "completed"
+        self.data["completedSets"] += 1
+        self.feedback.cancel("SET_COMPLETED")
+        self.active.pause()
+        last = self.pi == len(self.config["plan"])-1 and self.group == p["sets"]
+        self.state = "completed" if last else "rest" if self.progression_mode == "auto" else "between"
+        self.rest_left = max(MIN_TAKEOVER_SECONDS, self.config["rest_seconds"])
 
     def _publish(self, **extra):
         a = self.active
@@ -192,12 +236,23 @@ class TrainingRun:
                              presence=pose.landmarks[i].presence if pose.landmarks[i] else None) for i in joints]
                 if p['view'] in ('left_side','right_side') else [])
         with self.lock:
-            changes=dict(status="paused" if self.paused else {"active":"running","completed":"finishing"}.get(self.state,self.state),
+            pending_targets = [
+                rep_id for rep_id, decision in self.decisions.items()
+                if decision["reviewable"] and rep_id not in self.data["target_overrides"]
+            ]
+            changes=dict(count_mode=self.config["count_mode"],
+                target_available=self.config["experimental"] and p["view"] in ("left_side", "right_side"),
+                set_cycles=len(self.decisions), set_targets=self._target_count(),
+                total_targets=self.closed_targets+self._target_count(),
+                reviewable_targets=pending_targets if self.state == "active" else [],
+                status="paused" if self.paused else {"active":"running","completed":"finishing"}.get(self.state,self.state),
                 context_rev=a.context.context_rev if a else self.rev, mode=self.progression_mode,
                 plan_index=self.pi,set=self.group,target=p["target"],sets=p["sets"],exercise=p["exercise"],view=p["view"],
-                set_count=a.completed if a else 0,total_completed=self.closed_completed+(a.completed if a else 0),
+                set_count=self._progress_count(),total_completed=self.closed_completed+len(self.decisions),
                 attempts=self.closed_attempts+(a.attempts if a else 0),motion=motion,observation=observation,observation_trace=self.observation_trace.latest(),last_quality=quality,last_attempt=asdict(a.last_closed) if a and a.last_closed else None,
                 reasons=list(dict.fromkeys(reasons)),rest_left=max(0,round(self.rest_left)),
+                next_exercise=(p["exercise"] if self.group < p["sets"] else
+                    self.config["plan"][self.pi + 1]["exercise"] if self.pi + 1 < len(self.config["plan"]) else None),
                 elapsed=self.data["seconds"],completed_sets=self.data["completedSets"],group_outcomes=dict(self.data["groupOutcomes"]),
                 recording_status="failed" if self.recorder.error else "recording" if self.config["recording"] else "disabled")
             changes.update(extra)
@@ -209,7 +264,7 @@ class TrainingRun:
         self.active = PreviewSession(self.sid,Options(p["exercise"],p["view"],self.config["experimental"]),
             mode="offline" if self.source_path else "live",context_rev=self.rev,
             set_id=f"set-{self.pi}-{self.group}",config_hash=self.data["config_hash"],
-            event_sink=lambda events:self.store.events(self.sid,events),coaching_config=self.coaching_config,
+            event_sink=self._record_events,coaching_config=self.coaching_config,
             feedback_sink=self.feedback.add,motion_config=self.motion_config)
         self.feedback.open(self.active.context)
         self.data["contexts"].append(asdict(self.active.context))
@@ -225,8 +280,10 @@ class TrainingRun:
             self.active.close(reason)
             key=self.active.context.set_id
             if key not in self.data["groupOutcomes"]:
-                self.data["groupOutcomes"][key]="partial" if self.active.completed else "skipped"
-            self.closed_completed+=self.active.completed
+                self.data["groupOutcomes"][key]="partial" if self.decisions else "skipped"
+            self.closed_completed+=len(self.decisions)
+            self.closed_targets+=self._target_count()
+            self.decisions.clear()
             self.closed_attempts+=self.active.attempts
             self.rev=max(self.rev,self.active.context.context_rev)
             self.active=None
@@ -251,7 +308,7 @@ class TrainingRun:
     def _controls(self):
         while True:
             try:
-                action,cid,rev=self.commands.get_nowait()
+                action,cid,rev,rep_id=self.commands.get_nowait()
             except Empty:
                 return
             result=dict(command_id=cid,result="applied")
@@ -270,6 +327,18 @@ class TrainingRun:
                     self.rev=self.active.context.context_rev
                     self.data["contexts"].append(asdict(self.active.context))
                 self.paused=False
+                self._check_set_target()
+            elif action == "confirm_target":
+                decision = self.decisions.get(rep_id)
+                overrides = self.data["target_overrides"]
+                if (self.state != "active" or not decision or not decision["reviewable"]
+                        or rep_id in overrides):
+                    result.update(result="rejected", reason="该动作当前无法人工确认")
+                else:
+                    overrides[rep_id] = dict(command_id=cid, context_rev=current_rev,
+                        set_id=self.active.context.set_id, confirmed_at=utc_now())
+                    self.store.save_session(self.sid, self.data)
+                    self._check_set_target()
             elif action in ("manual_progression","auto_progression"):
                 new_mode = "manual" if action == "manual_progression" else "auto"
                 if new_mode != self.progression_mode:
@@ -280,7 +349,7 @@ class TrainingRun:
                     if new_mode == "manual" and self.state == "rest":
                         self.state, self.rest_left = "between", 0.
                     elif new_mode == "auto" and self.state == "between":
-                        self.state, self.rest_left = "rest", float(self.config["rest_seconds"])
+                        self.state, self.rest_left = "rest", max(MIN_TAKEOVER_SECONDS, self.config["rest_seconds"])
             elif action in ("next_set","next_exercise"):
                 self._advance(action=="next_exercise")
             self._publish()
@@ -322,10 +391,10 @@ class TrainingRun:
                         if self.state=="completed":
                             terminal="completed"
                             break
-                if self.source_path and self.paused:
+                if self.source_path and (self.paused or self.state in ("rest", "between")):
                     was_file_paused=True
                     self.stop_event.wait(.03)
-                    self._publish(detail="视频与分析已暂停")
+                    self._publish(detail="视频与分析已暂停" if self.paused else "视频已暂停，等待下一组")
                     continue
                 read=self.source.read()
                 if read.status=="waiting":
@@ -353,17 +422,9 @@ class TrainingRun:
                 observed_status="paused" if self.paused else self.state
                 if self.state=="active" and not self.paused:
                     self.feedback.open(self.active.context)
-                    self.active.process(pose)
+                    self.active.process(pose, world_landmarks=getattr(self.pose_engine, "world_landmarks", ()))
                     observed_motion=self.active.state
-                    p=self.config["plan"][self.pi]
-                    if self.active.completed>=p["target"]:
-                        self.data["groupOutcomes"][self.active.context.set_id]="completed"
-                        self.data["completedSets"]+=1
-                        self.feedback.cancel("SET_COMPLETED")
-                        self.active.pause()
-                        last=self.pi==len(self.config["plan"])-1 and self.group==p["sets"]
-                        self.state="completed" if last else "rest" if self.progression_mode=="auto" else "between"
-                        self.rest_left=float(self.config["rest_seconds"])
+                    self._check_set_target()
                 self.observation_trace.observe(pose,observed_motion,self.motion_config,
                     self.config["plan"][self.pi]["exercise"],self.active.context.context_rev if self.active else self.rev,observed_status)
                 codes=set(pose.reason_codes)
@@ -407,7 +468,7 @@ class TrainingRun:
                 terminal,detail="error",f"结果未完整保存：{exc}"
             with self.lock:
                 self.snapshot.update(status=terminal,detail=detail,motion=None,
-                    total_completed=self.closed_completed,attempts=self.closed_attempts,
+                    total_completed=self.closed_completed,total_targets=self.closed_targets,reviewable_targets=[],attempts=self.closed_attempts,
                     recording_status=self.data["recording"]["status"])
 
 
@@ -471,7 +532,7 @@ class TrainingController:
         with self.lock:
             if not self.current or self.current.sid!=sid:
                 raise ValueError("训练会话不存在或已更换")
-            return self.current.command(data.get("action"),data.get("command_id"),data.get("expected_context_rev"))
+            return self.current.command(data.get("action"),data.get("command_id"),data.get("expected_context_rev"), data.get("rep_id"))
 
     def feedback_action(self,sid,data):
         with self.lock:

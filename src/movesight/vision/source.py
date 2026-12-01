@@ -88,7 +88,9 @@ class RGBFrameSource:
                         return ReadResult("waiting", None)
                     return self._finish(ReadResult("failed", None, "SOURCE_LOST"))
                 self._camera_wait_since_ns = None
-                t_ms = (observed_ns - self._media_origin_ns) // 1_000_000
+                # The driver can deliver buffered frames inside one millisecond.
+                # Preserve their exact capture times and order the inference timestamps.
+                t_ms = max((observed_ns - self._media_origin_ns) // 1_000_000, self._last_t_ms + 1)
                 rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
             except cv2.error:
                 return self._finish(ReadResult("failed", None, "SOURCE_LOST"))

@@ -74,3 +74,60 @@ def select_signal(pose: PoseFrame, exercise: str, visibility_min: float,
     # Stable left-side tie break, not a frame-to-frame preference oscillation.
     best = max(candidates, key=lambda item: item[0])
     return best[1], best[2]
+
+
+def world_squat_signal(pose: PoseFrame, world: tuple[Landmark | None, ...],
+                       visibility_min: float, presence_min: float) -> tuple[Side, float, float, float] | None:
+    """Return side, thigh extension, image hip height and image torso scale."""
+    if len(world) != 33:
+        return None
+
+    def visible(point):
+        return (point is not None and point.visibility >= visibility_min
+                and (point.presence is None or point.presence >= presence_min))
+
+    candidates = []
+    aspect = pose.meta.width / pose.meta.height
+    for side, shoulder_id in (("left", 11), ("right", 12)):
+        hip_id, knee_id, _ = JOINTS["squat"][side]
+        shoulder, hip, knee = (pose.landmarks[i] for i in (shoulder_id, hip_id, knee_id))
+        upper, lower = world[hip_id], world[knee_id]
+        if not all(visible(p) for p in (shoulder, hip, knee, upper, lower)):
+            continue
+        if not all(0 <= p.x <= 1 and 0 <= p.y <= 1 for p in (shoulder, hip, knee)):
+            continue
+        thigh = (lower.x-upper.x, lower.y-upper.y, lower.z-upper.z)
+        length = math.hypot(*thigh)
+        torso = math.hypot((shoulder.x-hip.x)*aspect, shoulder.y-hip.y)
+        if length < .08 or torso < .06:
+            continue
+        # Extension relative to image vertical. Yaw does not change this measure.
+        angle = 180 - math.degrees(math.acos(max(-1., min(1., thigh[1]/length))))
+        candidates.append((side, angle, hip.y, torso))
+    if not candidates:
+        return None
+    # Where both legs are observed, the straighter leg prevents a single knee raise counting.
+    return max(candidates, key=lambda item: item[1])
+
+
+def signal_issues(pose: PoseFrame, exercise: str, side: Side,
+                  visibility_min=.5,presence_min=.5,min_segment_ratio=.02) -> list[dict]:
+    """Read-only reasons for a failed counting triplet, for A/D handoff.
+
+    This explains signal_for_side; it does not select another body side or
+    change A's observation status. No raw landmark coordinates are returned.
+    """
+    issues=[]
+    for i in JOINTS[exercise][side]:
+        p=pose.landmarks[i]
+        if p is None:
+            issues.append(dict(landmark_id=i,reason="MISSING_LANDMARK"))
+        elif not(0<=p.x<=1 and 0<=p.y<=1):
+            issues.append(dict(landmark_id=i,reason="JOINT_OUT_OF_FRAME"))
+        elif p.visibility<visibility_min:
+            issues.append(dict(landmark_id=i,reason="LOW_VISIBILITY",value=p.visibility,threshold=visibility_min))
+        elif p.presence is not None and p.presence<presence_min:
+            issues.append(dict(landmark_id=i,reason="LOW_PRESENCE",value=p.presence,threshold=presence_min))
+    if not issues and signal_for_side(pose,exercise,side,visibility_min,presence_min,min_segment_ratio) is None:
+        issues.append(dict(landmark_ids=list(JOINTS[exercise][side]),reason="DEGENERATE_PROJECTED_SEGMENT"))
+    return issues
