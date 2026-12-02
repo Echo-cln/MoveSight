@@ -8,6 +8,7 @@ import secrets
 from urllib.parse import parse_qs, unquote, urlsplit
 from uuid import uuid4
 
+from .browser_source import BrowserFrameSource
 from .runtime import TrainingController
 from .storage import Store, dumps
 from .voice import cue_audio
@@ -21,9 +22,12 @@ STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"brid
 class LocalServer(ThreadingHTTPServer):
     daemon_threads=True
     allow_reuse_address=True
-    def __init__(self, address, store, model, web_root, **runtime_options):
+    def __init__(self, address, store, model, web_root, *, public_host=None, **runtime_options):
         if address[0]!="127.0.0.1":
             raise ValueError("MoveSight must bind only to 127.0.0.1")
+        self.public_host=public_host
+        if public_host:
+            runtime_options["source_factory"]=BrowserFrameSource
         self.store=store
         self.controller=TrainingController(store,model,**runtime_options)
         self.web_root=Path(web_root).resolve()
@@ -43,11 +47,13 @@ class Handler(BaseHTTPRequestHandler):
     def _trusted(self, mutation=False):
         port=self.server.server_port
         hosts={f"127.0.0.1:{port}",f"localhost:{port}"}
+        if self.server.public_host:
+            hosts={self.server.public_host}
         if self.headers.get("Host") not in hosts:
             self._reject("Invalid local host")
             return False
         origin=self.headers.get("Origin")
-        if origin and origin not in {"http://"+host for host in hosts}:
+        if origin and origin not in {("https://" if self.server.public_host else "http://")+host for host in hosts}:
             self._reject("Cross-origin requests are not allowed")
             return False
         if mutation:
@@ -102,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(dict(service="MoveSightLocal",version="1.0",token=self.server.token,
                     active=self.server.controller.snapshot(),uploads=self.server.store.uploads(),
                     synthetic_fixture=self.server.controller.run_options.get("synthetic",False),
-                    supported_exercises=["squat","pushup"],recording_available=True))
+                    browser_camera=bool(self.server.public_host),supported_exercises=["squat","pushup"],recording_available=True))
             elif path=="/api/state":
                 self._json(self.server.controller.snapshot())
             elif path=="/api/v1/capabilities":
@@ -208,7 +214,23 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             path=urlsplit(self.path).path
-            if path=="/api/uploads":
+            if self.server.public_host and (match:=re.fullmatch(r"/api/sessions/([a-f0-9-]+)/frames",path)):
+                run=self.server.controller.current
+                source=getattr(run,"source",None)
+                if not run or run.sid!=match[1] or not isinstance(source,BrowserFrameSource):
+                    self._json({"error":"摄像头会话尚未就绪"},409)
+                    return
+                size=int(self.headers.get("Content-Length","0"))
+                timestamp=int(self.headers.get("X-Frame-Time","-1"))
+                if self.headers.get("Content-Type")!="image/jpeg" or not 0<size<=262144 or not 0<=timestamp<=86400000:
+                    raise ValueError("无效的摄像头帧")
+                self.connection.settimeout(5)
+                payload=self.rfile.read(size)
+                if len(payload)!=size:
+                    raise ValueError("摄像头帧传输不完整")
+                source.submit(match[1],timestamp,payload)
+                self._json({"accepted":True},202)
+            elif path=="/api/uploads":
                 self._upload()
             elif path=="/api/sessions/start":
                 self._json(self.server.controller.start(self._body()),201)
