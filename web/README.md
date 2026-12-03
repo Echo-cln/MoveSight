@@ -1,8 +1,8 @@
-# MoveSight 动见 Web V0.14.1
+# MoveSight 动见 Web V0.14.2
 
 ## 静态网页
 
-EdgeOne Pages 从 GitHub 导入时，选择 `feat/tencent-public-web` 分支。`edgeone.json` 已将输出目录设为 `web`，无需构建。直接上传 ZIP 时，`index.html` 与 `assets/`、`css/`、`js/`、`models/` 和 `vendor/` 位于压缩包根层。
+EdgeOne Pages 从 GitHub 导入时选择 `feat/tencent-public-web` 分支。`edgeone.json` 会生成 `dist/web`。也可以直接上传发布用 Web ZIP，`index.html` 位于压缩包根层。页脚版本号应显示 V0.14.2。
 
 本机可从仓库根目录运行 `python -m http.server 8080 --directory web`，再访问 `http://localhost:8080`。手机访问线上网页时使用 HTTPS 并授权摄像头。
 
@@ -13,7 +13,7 @@ EdgeOne Pages 从 GitHub 导入时，选择 `feat/tencent-public-web` 分支。`
 
 ## 姿态兼容识别
 
-默认使用 MediaPipe 33 点。当图形环境无法启动姿态模型，或持续没有检测到人体时，可自动启用纯 CPU 的 MoveNet 兼容识别。兼容模式识别 17 个关键点，自动计数建议使用侧面机位。
+默认使用 MediaPipe 33 点。若主引擎启动失败、五秒内未加载完成，或持续没有检测到人体，可自动切换到纯 CPU 的 MoveNet 兼容识别。发布包的首页内置兼容模型、运行代码、样式与语音。兼容模式识别 17 个关键点，自动计数请使用侧面机位。
 
 ## Python A/B/C 工作台
 

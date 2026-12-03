@@ -4,8 +4,9 @@
   const synth=window.speechSynthesis;
   const audio=new Audio();
   audio.preload='none';
-  const scriptUrl=new URL(document.currentScript.src);
+  const scriptUrl=new URL(document.currentScript.src || document.currentScript.dataset.source,document.baseURI);
   const voiceRoot=new URL('assets/voice/',scriptUrl);
+  const embeddedAudio=document.getElementById('embedded-audio');
   const serverCues=new Set(["framing-NO_PERSON", "framing-OUT_OF_FRAME", "framing-LOW_LIGHT", "framing-SMALL_SUBJECT", "framing-LOW_VISIBILITY", "framing-UNSUPPORTED_VIEW", "attempt-range-squat", "attempt-range-pushup", "attempt-too-fast", "attempt-timeout", "attempt-tracking-gap", "squat_depth_next_v1", "correction-squat_depth_next_v1", "pushup_range_next_v1", "correction-pushup_range_next_v1", "pushup_alignment_v1", "correction-pushup_alignment_v1", "squat_torso_v1", "correction-squat_torso_v1", "squat_knees_v1", "correction-squat_knees_v1", "squat_symmetry_v1", "correction-squat_symmetry_v1"]);
   let current=null;
 
@@ -79,7 +80,8 @@
     const source=new URL(encodeURIComponent(clip)+'.mp3',voiceRoot);
     const version=scriptUrl.searchParams.get('v');
     if(version)source.searchParams.set('v',version);
-    audio.src=source.href;
+    const embeddedClip=embeddedAudio?.content.querySelector('[data-clip="'+clip+'"]');
+    audio.src=embeddedClip?.getAttribute('href') ?? source.href;
     audio.play().catch(fallback);
   }
   synth?.getVoices();

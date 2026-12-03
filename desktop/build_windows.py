@@ -21,15 +21,11 @@ def digest(path):
 
 
 def build(web, output, runtime):
-    for name in (
-        "index.html", "js/pose-coach.mjs", "models/pose_landmarker_lite.task",
-        "js/pose-backup.mjs", "vendor/movenet/runtime.mjs", "vendor/movenet/model.json",
-        "vendor/movenet/group1-shard1of2.bin", "vendor/movenet/group1-shard2of2.bin",
-        "vendor/movenet/tfjs-backend-wasm.wasm", "vendor/movenet/tfjs-backend-wasm-simd.wasm",
-        "vendor/movenet/tfjs-backend-wasm-threaded-simd.wasm",
-    ):
+    for name in ("index.html", "models/pose_landmarker_lite.task"):
         if not (web / name).is_file():
             raise FileNotFoundError(f"Required web asset: {web / name}")
+    if b'id="embedded-pose"' not in (web / "index.html").read_bytes():
+        raise ValueError("Build the resilient Web entry before packaging (see desktop/README.md)")
     with TemporaryDirectory(prefix="movesight-desktop-") as directory:
         stage = Path(directory)
         if runtime is None:
@@ -78,7 +74,7 @@ def build(web, output, runtime):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--web", type=Path, default=DESKTOP.parent / "web")
+    parser.add_argument("--web", type=Path, default=DESKTOP.parent / "dist" / "web")
     parser.add_argument("--runtime", type=Path, help="Use a previously downloaded Electron archive")
     parser.add_argument("--output", type=Path, default=Path("dist/MoveSight-Desktop-Windows-x64.zip"))
     arguments = parser.parse_args()

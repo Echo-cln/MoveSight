@@ -1,7 +1,8 @@
 'use strict';
 
 const {app, BrowserWindow, Menu, net, protocol, session} = require('electron');
-const {existsSync} = require('node:fs');
+const {createHash} = require('node:crypto');
+const {existsSync, readFileSync} = require('node:fs');
 const {extname, isAbsolute, relative, resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
 
@@ -9,6 +10,9 @@ const scheme = 'movesight';
 const site = scheme + '://app';
 const embeddedWeb = resolve(__dirname, 'web');
 const webRoot = existsSync(embeddedWeb) ? embeddedWeb : resolve(__dirname, '../web');
+const entryHtml = readFileSync(resolve(webRoot, 'index.html'), 'utf8').replace(/\r\n?/g, '\n');
+const embeddedScripts = [...entryHtml.matchAll(/<script[^>]*\sdata-source="[^"]+"[^>]*>([\s\S]*?)<\/script>/g)]
+  .map(([, script]) => "'sha256-" + createHash('sha256').update(script).digest('base64') + "'");
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -24,10 +28,10 @@ const types = {
 };
 const policy = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'",
+  ["script-src 'self' 'wasm-unsafe-eval'", ...embeddedScripts].join(' '),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "media-src 'self' blob:",
+  "media-src 'self' blob: data:",
   "connect-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'none'",
