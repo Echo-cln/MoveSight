@@ -131,9 +131,10 @@ const browserExercises=new Set(['squat','pushup']);
 const browserIssues={
   camera:['等待摄像头','开启摄像头后，机器会从绿色关节开始分析动作。'],
   loading:['加载姿态模型','请让肩、髋、膝和脚保持在画面内。'],
-  unavailable:['关键点检测暂不可用','可以重开摄像头重试，或切换为手动计数。'],
+  unavailable:['姿态引擎启动失败','摄像头画面仍可使用。请重新开启摄像头重试。'],
   person:['未检测到人体','请退后几步，让全身进入镜头并增加光线。'],
   framing:['调整拍摄角度','请让全身入镜。侧身朝向摄像头，避免遮挡关节。'],
+  backup_side:['兼容模式需要侧面机位','请将训练机位设为侧面，或用手动计数。'],
   side:['俯卧撑需侧面拍摄','将镜头移到身体侧面，调整训练机位或使用手动计数。'],
   start:['等待起始姿势','先回到站立或手臂伸展的位置，再缓慢开始。'],
   ready:['可以开始','保持全身入镜，完整做完动作并回到起始姿势。'],
@@ -177,21 +178,22 @@ function browserSpeak(cue,force=false,done){
   if(!voice||!browserVoiceText[cue]||(!force&&(!settings.voice||voice.busy)))return;
   voice.play(browserVoiceText[cue],{end:done},'browser_'+cue);
 }
-function browserFrame({points,world,aspect,at,status,video}){
+function browserFrame({points,world,aspect,at,status,video,engine}){
   const c=current;
   if(!browserSession(c)||lastRoute!=='training'||video?.id!=='trainVideo'||
     c.paused||c.state!=='active'||$('adviceDialog').open||document.hidden||
     effectiveCount(c)!=='auto'||c.setCount>=c.target)return;
-  const context=[c.id,c.planIndex,c.set,c.exercise,c.view].join(':');
+  const context=[c.id,c.planIndex,c.set,c.exercise,c.view,engine].join(':');
   if(context!==browserContext){
     browserCoach=null;
     browserContext=context;
   }
   let state;
   if(status==='loading'||status==='unavailable')state={phase:browserIssues[status][0],cue:status};
+  else if(engine==='movenet'&&c.view==='front')state={phase:'请调整侧面机位',cue:'backup_side'};
   else if(!window.MoveSightPoseCoach)return;
   else{
-    browserCoach??=new window.MoveSightPoseCoach(c.exercise,c.view);
+    browserCoach??=new window.MoveSightPoseCoach(c.exercise,c.view,engine);
     state=browserCoach.update({points,world,aspect,at:at-c.sessionStart});
   }
   browserPhase=state.phase;

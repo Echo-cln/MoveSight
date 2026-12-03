@@ -23,11 +23,13 @@ function angle(a, b, c) {
   return Math.acos(Math.max(-1, Math.min(1, cosine))) * 180 / Math.PI;
 }
 
-function measure({points, world, aspect}, exercise, view, side) {
+function measure({points, world, aspect}, exercise, view, side, confidenceThreshold) {
   const required = exercise === 'squat'
     ? [side.shoulder, side.hip, side.knee, side.ankle]
     : [side.shoulder, side.elbow, side.wrist, side.hip, side.ankle];
-  if (!required.every(i => isVisible(points?.[i]))) return null;
+  if (!required.every(i => isVisible(points?.[i], confidenceThreshold))) return null;
+  const confidence = required.reduce((sum, i) => sum + points[i].visibility, 0);
+  if (confidence / required.length < 0.37) return null;
   const project = i => [points[i].x * aspect, points[i].y];
   const shoulder = project(side.shoulder), hip = project(side.hip), ankle = project(side.ankle);
   const length = Math.hypot(shoulder[0] - hip[0], shoulder[1] - hip[1]);
@@ -50,20 +52,21 @@ function measure({points, world, aspect}, exercise, view, side) {
   return Number.isFinite(bend) ? {
     bend, hipY: hip[1], length,
     sag: exercise === 'pushup' ? (hip[1] - heightAtHip) / span : 0,
-    confidence: required.reduce((sum, i) => sum + points[i].visibility, 0),
+    confidence,
   } : null;
 }
 
-function poseSample(points, at, aspect) {
-  return [Math.round(at), Math.round(aspect * 1000), points.map(p => isVisible(p)
+function poseSample(points, at, aspect, confidence) {
+  return [Math.round(at), Math.round(aspect * 1000), points.map(p => isVisible(p, confidence)
     ? String.fromCharCode(256 + Math.round(127 * p.x), 256 + Math.round(127 * p.y))
     : '  ').join('')];
 }
 
 export class PoseCoach {
-  constructor(exercise, view) {
+  constructor(exercise, view, engine) {
     this.exercise = exercise;
     this.view = view;
+    this.confidence = engine === 'movenet' ? 0.30 : 0.55;
     this.reset();
   }
 
@@ -83,7 +86,7 @@ export class PoseCoach {
     if (!rule) return {phase: '手动记录', cue: 'manual'};
     if (this.exercise === 'pushup' && this.view === 'front') return {phase: '调整机位', cue: 'side'};
     if (this.last !== null && (at - this.last > 500 || at <= this.last)) this.reset();
-    const observations = sides.map(side => measure(frame, this.exercise, this.view, side));
+    const observations = sides.map(side => measure(frame, this.exercise, this.view, side, this.confidence));
     const selected = this.side ?? Number((observations[1]?.confidence ?? 0) > (observations[0]?.confidence ?? 0));
     const observation = observations[selected];
     if (!observation) {
@@ -126,7 +129,7 @@ export class PoseCoach {
     if (value <= rule.turn && enoughDrop) cycle.turned = true;
     if (observation.sag > 0.075 && cycle.turned) cycle.sagFrames++;
     if (cycle.frames.length < 44 && (!cycle.frames.length || at - cycle.frames.at(-1)[0] >= 110)) {
-      cycle.frames.push(poseSample(points, at, aspect));
+      cycle.frames.push(poseSample(points, at, aspect, this.confidence));
     }
 
     if (value < Math.min(rule.returned, this.top.bend - 8)) {
@@ -149,7 +152,7 @@ export class PoseCoach {
       : cycle.bottomAt - cycle.descent < 380 ? this.exercise + '_tempo' : null;
     const frames = cycle.frames.filter((_, i, all) => i === 0 || i === all.length - 1 ||
       i % Math.max(1, Math.ceil(all.length / 12)) === 0);
-    frames.push(poseSample(points, at, aspect));
+    frames.push(poseSample(points, at, aspect, this.confidence));
     return {phase: '完成一次', cue: error || 'complete',
       rep: {start: cycle.start, end: at, error, frames}};
   }
