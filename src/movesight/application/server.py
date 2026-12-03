@@ -14,9 +14,20 @@ from .storage import Store, dumps
 from .voice import cue_audio
 
 MAX_UPLOAD = 1024 * 1024 * 1024
-STATIC_FILES = {"/":"index.html", "/index.html":"index.html", "/bridge.js":"bridge.js", "/bridge.css":"bridge.css", "/voice.js":"voice.js",
-    "/css/app.css":"css/app.css", "/js/app.js":"js/app.js", "/js/backend.js":"js/backend.js",
-    "/assets/hero.jpg":"assets/hero.jpg", "/assets/squat.png":"assets/squat.png", "/assets/pushup.png":"assets/pushup.png"}
+STATIC_FILES = {"/": "index.html"}
+STATIC_FILES.update({"/" + name: name for name in (
+    "index.html", "bridge.js", "bridge.css", "voice.js", "css/app.css", "js/app.js",
+    "js/backend.js", "js/camera.js", "js/pose-preview.js", "js/pose-coach.mjs",
+    "assets/hero.jpg", "assets/squat.png", "assets/pushup.png",
+    "models/pose_landmarker_lite.task",
+    "vendor/fflate/browser.mjs", "vendor/mediapipe/vision_bundle.mjs",
+    "vendor/mediapipe/wasm/vision_wasm_internal.js",
+    "vendor/mediapipe/wasm/vision_wasm_internal.wasm.bin",
+    "vendor/mediapipe/wasm/vision_wasm_module_internal.js",
+    "vendor/mediapipe/wasm/vision_wasm_module_internal.wasm.bin",
+)})
+VOICE_CLIP = re.compile(r"/assets/voice/[a-z0-9_-]+\.mp3")
+MODULE_TYPES = {".mjs": "text/javascript", ".task": "application/octet-stream", ".bin": "application/octet-stream"}
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -90,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("Referrer-Policy","no-referrer")
         self.send_header("Cross-Origin-Resource-Policy","same-origin")
-        self.send_header("Content-Security-Policy","default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy","default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; frame-ancestors 'none'")
 
     def _json(self,value,status=200):
         data=dumps(value).encode("utf-8")
@@ -147,8 +158,10 @@ class Handler(BaseHTTPRequestHandler):
                     self._file(self.server.store.safe_path(record["recording"]["video_relative_path"]),"video/mp4",ranges=True)
                 else:
                     self._json({"error":"此训练未生成可用录像"},404)
-            elif path in STATIC_FILES:
-                self._file(self.server.web_root/STATIC_FILES[path],mimetypes.guess_type(STATIC_FILES[path])[0] or "text/plain")
+            elif path in STATIC_FILES or VOICE_CLIP.fullmatch(path):
+                asset = self.server.web_root / STATIC_FILES.get(path, path.lstrip("/"))
+                content_type = MODULE_TYPES.get(asset.suffix) or mimetypes.guess_type(asset.name)[0]
+                self._file(asset, content_type or "application/octet-stream")
             elif path=="/favicon.ico":
                 self.send_response(204)
                 self.end_headers()

@@ -6,7 +6,7 @@ After=network.target
 User=movesight
 WorkingDirectory=/opt/movesight
 StateDirectory=movesight
-ExecStart=/opt/movesight/.venv/bin/python scripts/run-web.py --no-browser --public-host movesight.example.com --model /opt/movesight/models/pose_landmarker_lite.task --data-root /var/lib/movesight
+ExecStart=/opt/movesight/.venv/bin/python scripts/run-web.py --no-browser --public-host movesight.example.com --model /opt/movesight/web/models/pose_landmarker_lite.task --data-root /var/lib/movesight
 Restart=on-failure
 NoNewPrivileges=true
 
