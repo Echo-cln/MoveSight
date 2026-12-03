@@ -4,7 +4,8 @@
   const synth=window.speechSynthesis;
   const audio=new Audio();
   audio.preload='none';
-  const voiceRoot=new URL('assets/voice/',document.currentScript.src);
+  const scriptUrl=new URL(document.currentScript.src);
+  const voiceRoot=new URL('assets/voice/',scriptUrl);
   const serverCues=new Set(["framing-NO_PERSON", "framing-OUT_OF_FRAME", "framing-LOW_LIGHT", "framing-SMALL_SUBJECT", "framing-LOW_VISIBILITY", "framing-UNSUPPORTED_VIEW", "attempt-range-squat", "attempt-range-pushup", "attempt-too-fast", "attempt-timeout", "attempt-tracking-gap", "squat_depth_next_v1", "correction-squat_depth_next_v1", "pushup_range_next_v1", "correction-pushup_range_next_v1", "pushup_alignment_v1", "correction-pushup_alignment_v1", "squat_torso_v1", "correction-squat_torso_v1", "squat_knees_v1", "correction-squat_knees_v1", "squat_symmetry_v1", "correction-squat_symmetry_v1"]);
   let current=null;
 
@@ -45,7 +46,8 @@
     function speak(){
       if(current!==job)return;
       const voices=synth?.getVoices().filter(v=>v.localService&&/^zh(?:-|$)/i.test(v.lang))||[];
-      const voice=voices.find(v=>v.lang.toLowerCase()==='zh-cn')||voices[0];
+      const femaleMandarin=/xiaoxiao|xiaoyi|huihui|yaoyao|ting[ -]?ting|晓晓|晓伊|慧慧|瑶瑶|婷婷|female/i;
+      const voice=voices.find(v=>v.lang.toLowerCase()==='zh-cn'&&femaleMandarin.test(v.name));
       if(!voice||!window.SpeechSynthesisUtterance){
         finish(job,'failed','LOCAL_VOICE_UNAVAILABLE');
         return;
@@ -55,6 +57,7 @@
       job.stop=()=>synth.cancel();
       utterance.voice=voice;
       utterance.lang=voice.lang;
+      utterance.rate=1.14;
       utterance.onstart=()=>began(job);
       utterance.onend=ended;
       utterance.onerror=event=>finish(job,'failed',event.error||'PLAYBACK_FAILED');
@@ -73,7 +76,10 @@
     audio.onended=ended;
     audio.onerror=fallback;
     job.stop=clearAudio;
-    audio.src=new URL(encodeURIComponent(clip)+'.mp3',voiceRoot).href;
+    const source=new URL(encodeURIComponent(clip)+'.mp3',voiceRoot);
+    const version=scriptUrl.searchParams.get('v');
+    if(version)source.searchParams.set('v',version);
+    audio.src=source.href;
     audio.play().catch(fallback);
   }
   synth?.getVoices();

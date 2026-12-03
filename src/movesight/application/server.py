@@ -18,7 +18,7 @@ STATIC_FILES = {"/": "index.html"}
 STATIC_FILES.update({"/" + name: name for name in (
     "index.html", "bridge.js", "bridge.css", "voice.js", "css/app.css", "js/app.js",
     "js/backend.js", "js/camera.js", "js/pose-preview.js", "js/pose-coach.mjs",
-    "assets/hero.jpg", "assets/squat.png", "assets/pushup.png",
+    "assets/hero.jpg", "assets/squat.png", "assets/pushup.png", "assets/movesight-run.png",
     "models/pose_landmarker_lite.task",
     "vendor/fflate/browser.mjs", "vendor/mediapipe/vision_bundle.mjs",
     "vendor/mediapipe/wasm/vision_wasm_internal.js",
