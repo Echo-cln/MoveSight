@@ -366,8 +366,6 @@
     }
     $('feedbackText').textContent=voiceError?`${message} ${voiceError}`:message;
     document.querySelector('.feedback-box').hidden=false;
-    $('stageSource').textContent=`A/B/C 真实链路 · 尝试 ${s.attempts||0} 次 · ${s.recording_status==='recording'?'正在录制到本机':s.recording_status==='failed'?'录像失败，分析继续':'未开启录像'} · 不上传`;
-    if(c.synthetic)$('stageSource').textContent='合成 A 输入 → 实际 B/C 逻辑 · 非真人效果';
     $('manualTakeover').hidden=true;$('matchConsole').hidden=true;$('demoError').disabled=true;$('demoUnknown').disabled=true;
     $('trainCamera').disabled=true;$('trainCamera').textContent='输入由本地服务控制';$('trainDevice').disabled=true;$('trainFacing').disabled=true;
     $('pauseBtn').disabled=!!pending||!['running','paused','rest','between','waiting'].includes(s.status);

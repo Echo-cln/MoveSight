@@ -11,4 +11,4 @@
 
 ## 从源码构建
 
-在仓库根目录执行 `python desktop/build_windows.py`。构建脚本下载并校验对应的 Windows x64 Electron 运行时，把仓库的 `web/` 打入同一压缩包。构建时可用 `--runtime` 指定已下载的官方运行时归档，`--output` 可指定输出路径。
+在仓库根目录先运行 `npm ci --prefix desktop`，再运行 `python desktop/build_windows.py`。Node.js 只用于构建时写入 Windows 图标。构建脚本下载并校验对应的 Windows x64 Electron 运行时，把仓库的 `web/` 打入同一压缩包。构建时可用 `--runtime` 指定已下载的官方运行时归档，`--output` 可指定输出路径。

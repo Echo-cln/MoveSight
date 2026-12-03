@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from hashlib import file_digest
 from pathlib import Path
 from shutil import copy2, copytree
+from subprocess import run
 from tempfile import TemporaryDirectory
 from urllib.request import urlretrieve
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -33,7 +34,10 @@ def build(web, output, runtime):
         bundle = stage / "MoveSight"
         with ZipFile(runtime) as archive:
             archive.extractall(bundle)
-        (bundle / "electron.exe").rename(bundle / "MoveSight.exe")
+        executable = bundle / "MoveSight.exe"
+        run(["node", str(DESKTOP / "brand_exe.mjs"), str(bundle / "electron.exe"),
+             str(DESKTOP / "movesight.ico"), str(executable)], check=True)
+        (bundle / "electron.exe").unlink()
         resources = bundle / "resources"
         default_app = resources / "default_app.asar"
         default_app.unlink(missing_ok=True)

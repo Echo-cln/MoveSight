@@ -81,6 +81,7 @@ function createWindow() {
     minWidth: 700,
     minHeight: 540,
     backgroundColor: '#0a0a0a',
+    icon: resolve(webRoot, 'assets/movesight-run.png'),
     webPreferences: {contextIsolation: true, sandbox: true, nodeIntegration: false},
   });
   window.webContents.setWindowOpenHandler(() => ({action: 'deny'}));

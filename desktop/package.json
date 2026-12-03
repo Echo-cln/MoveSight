@@ -1,8 +1,12 @@
 {
   "name": "movesight-desktop",
   "productName": "MoveSight",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "MoveSight camera-based fitness training",
   "private": true,
-  "main": "main.cjs"
+  "main": "main.cjs",
+  "devDependencies": {
+    "pe-library": "1.0.1",
+    "resedit": "2.0.3"
+  }
 }
