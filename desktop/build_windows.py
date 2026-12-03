@@ -21,7 +21,13 @@ def digest(path):
 
 
 def build(web, output, runtime):
-    for name in ("index.html", "js/pose-coach.mjs", "models/pose_landmarker_lite.task"):
+    for name in (
+        "index.html", "js/pose-coach.mjs", "models/pose_landmarker_lite.task",
+        "js/pose-backup.mjs", "vendor/movenet/runtime.mjs", "vendor/movenet/model.json",
+        "vendor/movenet/group1-shard1of2.bin", "vendor/movenet/group1-shard2of2.bin",
+        "vendor/movenet/tfjs-backend-wasm.wasm", "vendor/movenet/tfjs-backend-wasm-simd.wasm",
+        "vendor/movenet/tfjs-backend-wasm-threaded-simd.wasm",
+    ):
         if not (web / name).is_file():
             raise FileNotFoundError(f"Required web asset: {web / name}")
     with TemporaryDirectory(prefix="movesight-desktop-") as directory:

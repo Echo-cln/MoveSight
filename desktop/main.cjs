@@ -18,6 +18,8 @@ const types = {
   '.png': 'image/png',
   '.mp3': 'audio/mpeg',
   '.bin': 'application/octet-stream',
+  '.json': 'application/json',
+  '.wasm': 'application/wasm',
   '.task': 'application/octet-stream',
 };
 const policy = [
