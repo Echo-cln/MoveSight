@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npx --yes esbuild@0.28.2 web/js/pose-preview.js --bundle --format=esm --platform=browser --minify --legal-comments=none --outfile=dist/pose-preview.js && node scripts/build-resilient-web.mjs dist/pose-preview.js",
+  "outputDirectory": "./dist/web"
+}

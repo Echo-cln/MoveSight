@@ -19,6 +19,7 @@ def main(argv=None):
     parser.add_argument("--data-root",type=Path,default=root.parent/"local-data")
     parser.add_argument("--web-root",type=Path,default=root/"web")
     parser.add_argument("--no-browser",action="store_true")
+    parser.add_argument("--public-host", help="HTTPS 域名，由带密码保护的反向代理转发")
     args=parser.parse_args(argv)
     if not 1<=args.port<=65535:
         parser.error("port must be 1–65535")
@@ -36,7 +37,7 @@ def main(argv=None):
         pass
     store=Store(args.data_root)
     try:
-        server=LocalServer(("127.0.0.1",args.port),store,args.model,args.web_root)
+        server=LocalServer(("127.0.0.1",args.port),store,args.model,args.web_root,public_host=args.public_host)
     except OSError as exc:
         store.close()
         raise SystemExit(f"本地端口被其他程序占用：{exc}") from exc
