@@ -66,7 +66,8 @@ export class PoseCoach {
   constructor(exercise, view, engine) {
     this.exercise = exercise;
     this.view = view;
-    this.confidence = engine === 'movenet' ? 0.30 : 0.55;
+    this.compatible = engine === 'movenet';
+    this.confidence = this.compatible ? 0.30 : 0.55;
     this.reset();
   }
 
@@ -87,7 +88,11 @@ export class PoseCoach {
     if (this.exercise === 'pushup' && this.view === 'front') return {phase: '调整机位', cue: 'side'};
     if (this.last !== null && (at - this.last > 500 || at <= this.last)) this.reset();
     const observations = sides.map(side => measure(frame, this.exercise, this.view, side, this.confidence));
-    const selected = this.side ?? Number((observations[1]?.confidence ?? 0) > (observations[0]?.confidence ?? 0));
+    let selected = this.side ?? Number((observations[1]?.confidence ?? 0) > (observations[0]?.confidence ?? 0));
+    if (this.compatible && !observations[selected] && this.last !== null && at - this.last <= 250) {
+      const alternate = observations[1 - selected];
+      if (alternate && Math.abs(alternate.bend - this.filtered) <= 30) selected = 1 - selected;
+    }
     const observation = observations[selected];
     if (!observation) {
       if (this.last === null || at - this.last > 250) this.reset();

@@ -17,12 +17,34 @@ function trackRegion(points, width, height) {
   return {x: (left + right - size) / 2, y: (top + bottom - size) / 2, size};
 }
 
-export async function createBackupDetector() {
-  setWasmPaths(root.href);
+function decode(value) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(value);
+  const decoded = atob(value);
+  return Uint8Array.from(decoded, char => char.charCodeAt(0));
+}
+
+async function openModel(embedded) {
+  const payload = embedded && JSON.parse(embedded.textContent);
+  const urls = payload && Object.fromEntries(Object.entries(payload.wasm).map(([name, value]) =>
+    [name, URL.createObjectURL(new Blob([decode(value)], {type: 'application/wasm'}))]));
+  setWasmPaths(urls ?? root.href);
   setThreadsCount(1);
-  if (!await setBackend('wasm')) throw new Error('The CPU pose runtime could not start');
-  await ready();
-  const graph = await loadGraphModel(new URL('model.json', root).href);
+  try {
+    if (!await setBackend('wasm')) throw new Error('The CPU pose runtime could not start');
+    await ready();
+  } finally {
+    for (const url of Object.values(urls ?? {})) URL.revokeObjectURL(url);
+  }
+  if (!payload) return loadGraphModel(new URL('model.json', root).href);
+  return loadGraphModel({load: async () => ({
+    ...payload.model,
+    weightSpecs: payload.model.weightsManifest.flatMap(group => group.weights),
+    weightData: decode(payload.weights).buffer,
+  })});
+}
+
+export async function createBackupDetector(embedded) {
+  const graph = await openModel(embedded);
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = inputSize;
   const ctx = canvas.getContext('2d', {willReadFrequently: true});

@@ -1,9 +1,11 @@
-import {PoseCoach, isVisible} from './pose-coach.mjs?v=0141';
+import {PoseCoach, isVisible} from './pose-coach.mjs?v=0142';
 
 window.MoveSightPoseCoach = PoseCoach;
 
-const wasmRoot = new URL('../vendor/mediapipe/wasm/', import.meta.url).href.replace(/\/$/, '');
-const modelPath = new URL('../models/pose_landmarker_lite.task', import.meta.url).href;
+const appRoot = new URL('.', document.baseURI);
+const wasmRoot = new URL('vendor/mediapipe/wasm/', appRoot).href.replace(/\/$/, '');
+const modelPath = new URL('models/pose_landmarker_lite.task', appRoot).href;
+const embedded = document.getElementById('embedded-pose');
 const backupLinks = [[0,2],[0,5],[2,7],[5,8],[11,12],[11,13],[13,15],[12,14],[14,16],
   [11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]].map(([start,end]) => ({start,end}));
 
@@ -75,27 +77,28 @@ function draw(overlay, points, engine) {
   }
 }
 
-async function createPrimaryDetector() {
+async function createPrimaryDetector(signal) {
   const probe = document.createElement('canvas');
   const gl = probe.getContext('webgl2') || probe.getContext('webgl');
   if (!gl) throw new Error('WebGL is unavailable');
   gl.getExtension('WEBGL_lose_context')?.loseContext();
 
-  const {FilesetResolver, PoseLandmarker} = await import('../vendor/mediapipe/vision_bundle.mjs');
+  const {FilesetResolver, PoseLandmarker} = await import(new URL('vendor/mediapipe/vision_bundle.mjs', appRoot).href);
   primaryLinks = PoseLandmarker.POSE_CONNECTIONS;
   const files = await FilesetResolver.forVisionTasks(wasmRoot);
-  const response = await fetch(files.wasmBinaryPath + '.bin');
+  const response = await fetch(files.wasmBinaryPath + '.bin', {signal});
   if (!response.ok) throw new Error('WASM download failed: ' + response.status);
   let bytes;
   if (typeof DecompressionStream === 'function' && response.body) {
     bytes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   } else {
-    const {gunzipSync} = await import('../vendor/fflate/browser.mjs');
+    const {gunzipSync} = await import(new URL('vendor/fflate/browser.mjs', appRoot).href);
     bytes = gunzipSync(new Uint8Array(await response.arrayBuffer()));
   }
   const binary = URL.createObjectURL(new Blob([bytes], {type: 'application/wasm'}));
   try {
-    return await PoseLandmarker.createFromOptions({...files, wasmBinaryPath: binary}, {
+    signal.throwIfAborted();
+    const detector = await PoseLandmarker.createFromOptions({...files, wasmBinaryPath: binary}, {
       baseOptions: {modelAssetPath: modelPath, delegate: 'CPU'},
       runningMode: 'VIDEO',
       numPoses: 1,
@@ -103,8 +106,30 @@ async function createPrimaryDetector() {
       minPosePresenceConfidence: 0.45,
       minTrackingConfidence: 0.5,
     });
+    if (signal.aborted) {
+      detector.close();
+      signal.throwIfAborted();
+    }
+    return detector;
   } finally {
     URL.revokeObjectURL(binary);
+  }
+}
+
+async function startPrimaryDetector() {
+  const controller = new AbortController();
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const reason = new Error('Primary pose model did not load within 5 seconds');
+      controller.abort(reason);
+      reject(reason);
+    }, 5000);
+  });
+  try {
+    return await Promise.race([createPrimaryDetector(controller.signal), timeout]);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -134,7 +159,7 @@ async function runPrimary(overlay, state, now) {
     if (!primaryPromise) {
       setStatus(overlay, '正在加载姿态模型…');
       publish(overlay, 'loading', null, 'mediapipe');
-      primaryPromise = createPrimaryDetector();
+      primaryPromise = startPrimaryDetector();
     }
     detector = await primaryPromise;
     if (!stillActive(overlay, state)) return;
@@ -154,7 +179,8 @@ async function runBackup(overlay, state) {
     if (!backupPromise) {
       setStatus(overlay, '正在启动兼容识别…');
       publish(overlay, 'loading', null, 'movenet');
-      backupPromise = import('./pose-backup.mjs').then(({createBackupDetector}) => createBackupDetector());
+      backupPromise = import('./pose-backup.mjs').then(({createBackupDetector}) =>
+        createBackupDetector(embedded));
     }
     detector = await backupPromise;
     if (!stillActive(overlay, state)) return;
@@ -226,7 +252,7 @@ async function tick() {
   active.status.dataset.poseEngine = engine;
 
   if (state.primaryFailed && state.backupFailed) {
-    setStatus(active, '画面已连接 · 姿态引擎启动失败。可关闭并重新开启摄像头重试');
+    setStatus(active, '画面已连接 · 姿态引擎加载失败。请重新开启摄像头重试');
     publish(active, 'unavailable', null, engine);
   } else if (visible) {
     setStatus(active, '实时关键点 · ' + visible + ' 点可见' + (engine === 'movenet' ? ' · 兼容识别' : ''));
