@@ -177,3 +177,18 @@ html[data-theme="light"] #page-training .training-facts>div span{color:#62615b!i
 
 /* D backend integration */
 .backend-result{margin:12px 0 20px;padding:16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+
+.library-example {
+  display: grid;
+  place-items: center;
+  min-height: 145px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+.library-example svg {
+  display: block;
+  width: min(100%, 280px);
+  height: 175px;
+}
