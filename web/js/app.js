@@ -218,190 +218,228 @@
   },
 };
 const icons={};let selected='squat',libExercise='squat',current=null,activeRecord=null,stream=null,timer=null,replayTimer=null,replayIndex=0,replayPos=0,lastRoute='home';let mode='auto',plan=[{exercise:'squat',sets:2,target:8,view:'side'},{exercise:'pushup',sets:2,target:6,view:'side'}];let settings={text:true,voice:false,theme:'dark'};try{settings={...settings,...JSON.parse(localStorage.getItem('movesight-settings')||'{}')}}catch{};let saved=[];try{saved=JSON.parse(localStorage.getItem('movesight-web-v1')||'[]');if(!Array.isArray(saved))saved=[]}catch{};let planStore=[];try{planStore=JSON.parse(localStorage.getItem('movesight-plans-v1')||'[]');if(!Array.isArray(planStore))planStore=[]}catch{};let calMonth=new Date(),calSelected=new Date(),schedKind='once',schedDays=[1,3,5],schedEdit=null,schedPlan=[{exercise:'squat',sets:3,target:10,view:'side'}],reportFilter='all',libFilter='all',heroPlaying=true,heroPhase=0,correctionUntil=0,forcedQuality=null;const copyPlan=p=>p.map(x=>({...x}));const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const typeLabel=t=>({bodyweight:'徒手',dumbbell:'哑铃',barbell:'杠铃',machine:'器械',cable:'绳索'}[t]||'徒手');function persistPlans(){try{localStorage.setItem('movesight-plans-v1',JSON.stringify(planStore));return true}catch{return false}}function validPlan(p){return p.length>0&&p.every(x=>EX[x.exercise]&&Number.isInteger(+x.sets)&&+x.sets>=1&&+x.sets<=10&&Number.isInteger(+x.target)&&+x.target>=1&&+x.target<=50&&['side','front','oblique'].includes(x.view)&&(x.weight===undefined||Number.isFinite(+x.weight)&&+x.weight>=0&&+x.weight<=500))}function planDesc(p){return p.map(x=>EX[x.exercise].name+' '+x.sets+'×'+x.target+(x.weight>0?' @ '+x.weight+'kg':'')).join(' · ')}function refreshImport(){let el=$('planImport');if(!el)return;let old=el.value;el.innerHTML='<option value="">选择已保存计划</option>'+'<option value="sample-hour-plan">60 分钟综合力量（示例）</option>'+planStore.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(old==='sample-hour-plan'||planStore.some(x=>x.id===old))el.value=old}function loadPlan(id){let x=id==='sample-hour-plan'?{name:'60 分钟综合力量（示例）',plan:hourPlan,rest:120,mode:'auto'}:planStore.find(p=>p.id===id);if(!x)return;plan=copyPlan(x.plan);mode=x.mode||'auto';$('restSeconds').value=String(x.rest??60);$('view').value=plan[0].view;route('prepare');toast('已导入 '+x.name)}function savePlanFromPrepare(){let name=$('savePlanName').value.trim();if(!name){toast('请填写计划名称');return}if(!validPlan(plan)){toast('请检查组数和次数');return}planStore.push({id:'plan-'+Date.now(),name,kind:'template',plan:copyPlan(plan),rest:+$('restSeconds').value,mode});let ok=persistPlans();refreshImport();$('savePlanName').value='';toast(ok?'已保存到我的计划':'已保存到本页；浏览器存储不可用')}function matchesDate(x,d){return x.kind==='once'?x.date===dateKey(d):x.kind==='weekly'&&x.days?.includes(d.getDay())&&(!x.date||dateKey(d)>=x.date)}function renderCalendar(){let y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7));$('calendarMonth').textContent=y+' 年 '+(m+1)+' 月';$('calendarGrid').innerHTML=['一','二','三','四','五','六','日'].map(x=>`<div class="cal-week">${x}</div>`).join('')+Array.from({length:42},(_,i)=>{let d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),n=planStore.filter(x=>matchesDate(x,d)).length;return `<button class="cal-day ${d.getMonth()!==m?'outside':''} ${dateKey(d)===dateKey(calSelected)?'chosen':''} ${dateKey(d)===dateKey(new Date())?'today':''}" data-cal="${dateKey(d)}" aria-label="${dateKey(d)}${n?' '+n+'项训练':''}">${d.getDate()}${n?`<span class="cal-dot"></span><small>${n} 项</small>`:''}</button>`}).join('');$('scheduleDate').textContent=calSelected.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});function item(x,full=false){return `<div class="schedule-item"><div><b>${esc(x.name)}</b><p>${x.time&&x.kind!=='template'?esc(x.time)+' · ':''}${esc(planDesc(x.plan))}</p>${full?`<p>${x.kind==='weekly'?'每周 '+x.days.map(d=>['日','一','二','三','四','五','六'][d]).join('、'):x.kind==='once'?x.date:'可随时导入'}</p>`:''}</div><div class="schedule-actions"><button class="mini-action" data-loadplan="${esc(x.id)}">开始</button><button class="mini-action" data-editplan="${esc(x.id)}">编辑</button>${full?`<button class="mini-action" data-deleteplan="${esc(x.id)}">删除</button>`:''}</div></div>`}$('dayPlans').innerHTML=planStore.filter(x=>matchesDate(x,calSelected)).map(x=>item(x)).join('')||'<p class="muted" style="padding:16px 0">当天没有安排训练。</p>';$('savedPlans').innerHTML=planStore.map(x=>item(x,true)).join('')||'<p class="muted" style="padding:16px 0">还没有保存的计划。</p>';refreshImport()}function renderSched(){['once','weekly','template'].forEach(k=>$('kind'+k[0].toUpperCase()+k.slice(1)).classList.toggle('active',schedKind===k));$('scheduleDateField').hidden=schedKind==='template';$('weekdayWrap').hidden=schedKind!=='weekly';$('weekdayRow').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="weekday-chip ${schedDays.includes(d)?'active':''}" data-weekday="${d}">周${['日','一','二','三','四','五','六'][d]}</button>`).join('');$('scheduleRows').innerHTML=schedPlan.map((x,i)=>`<div class="sched-row"><label>动作<select data-sched="exercise" data-i="${i}">${Object.entries(EX).map(([k,v])=>`<option value="${k}" ${x.exercise===k?'selected':''}>${v.name}</option>`).join('')}</select></label><label>组数<input type="number" min="1" max="10" data-sched="sets" data-i="${i}" value="${x.sets}"></label><label>次数<input type="number" min="1" max="50" data-sched="target" data-i="${i}" value="${x.target}"></label><label>机位<select data-sched="view" data-i="${i}">${[['side','侧面'],['front','正面'],['oblique','斜侧']].map(([k,v])=>`<option value="${k}" ${x.view===k?'selected':''}>${v}</option>`).join('')}</select></label><button data-schedremove="${i}" aria-label="删除动作" ${schedPlan.length===1?'disabled':''}>×</button>${EX[x.exercise].type!=='bodyweight'?`<label class="sched-weight">重量（kg，可选）<input type="number" min="0" max="500" step="0.5" data-sched="weight" data-i="${i}" value="${x.weight??0}"></label>`:''}</div>`).join('');$('editorTitle').textContent=schedEdit?'编辑训练计划':'新建训练计划'}function newSched(){schedEdit=null;schedKind='once';schedDays=[1,3,5];schedPlan=[{exercise:'squat',sets:3,target:10,view:'side'}];$('scheduleName').value='';$('scheduleInputDate').value=dateKey(calSelected);$('scheduleRest').value='60';$('scheduleMode').value='auto';$('scheduleTime').value='18:00';renderSched()}function editSched(id){let x=planStore.find(p=>p.id===id);if(!x)return;schedEdit=id;schedKind=x.kind;schedDays=[...(x.days||[1,3,5])];schedPlan=copyPlan(x.plan);$('scheduleName').value=x.name;$('scheduleInputDate').value=x.date||dateKey(calSelected);$('scheduleRest').value=String(x.rest??60);$('scheduleMode').value=x.mode||'auto';$('scheduleTime').value=x.time||'18:00';renderSched();$('editorTitle').scrollIntoView({behavior:'smooth',block:'center'})}function saveSched(){let name=$('scheduleName').value.trim(),date=$('scheduleInputDate').value;if(!name||!validPlan(schedPlan)||(schedKind!=='template'&&!date)||(schedKind==='weekly'&&!schedDays.length)){toast('请填写计划名称、日期和有效训练目标');return}let x={id:schedEdit||'plan-'+Date.now(),name,kind:schedKind,date,time:$('scheduleTime').value,days:[...schedDays],plan:copyPlan(schedPlan),rest:+$('scheduleRest').value,mode:$('scheduleMode').value};let i=planStore.findIndex(p=>p.id===x.id);if(i>=0)planStore[i]=x;else planStore.push(x);let ok=persistPlans();renderCalendar();newSched();toast(ok?'计划已保存':'已保存到本页；浏览器存储不可用')} const now=new Date();const dateStr=d=>`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;const duration=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-const exampleStanding = {
-  head:[123,29], shoulder:[124,57], hip:[121,108], knee:[122,146], ankle:[122,185],
-};
-const exampleSeated = {
-  head:[124,55], shoulder:[124,82], hip:[124,138],
-  knee:[169,138], ankle:[176,185],
-  farKnee:[157,137], farAnkle:[158,185],
-};
-const examplePressStart = {
-  leftShoulder:[111,83], leftElbow:[80,92], leftWrist:[79,58],
-  rightShoulder:[137,83], rightElbow:[168,92], rightWrist:[169,58],
-};
-const examplePressFrames = [
-  examplePressStart,
-  {leftElbow:[88,68], leftWrist:[95,37], rightElbow:[160,68], rightWrist:[153,37]},
-  {leftElbow:[105,53], leftWrist:[106,20], rightElbow:[143,53], rightWrist:[142,20]},
-];
-const exampleWristPose = {
-  head:[74,70], shoulder:[78,94], hip:[68,143], knee:[111,145], ankle:[117,185],
-  elbow:[101,120], wrist:[170,120], grip:[193,120],
-};
-const exampleCurlPose = {...exampleStanding, elbow:[131,97], wrist:[144,135]};
-const exerciseExamples = {
-  press: {pose:exampleSeated, frames:examplePressFrames, support:'backrest', load:'pair'},
-  lateralRaise: {
-    pose:{...exampleStanding, head:[140,29], shoulder:[140,57], hip:[140,107],
-      knee:[125,146], ankle:[119,185], farKnee:[155,146], farAnkle:[161,185],
-      leftShoulder:[123,59], rightShoulder:[157,59]},
-    frames:[
-      {leftElbow:[117,94], leftWrist:[112,125], rightElbow:[163,94], rightWrist:[168,125]},
-      {leftElbow:[94,80], leftWrist:[77,106], rightElbow:[186,80], rightWrist:[203,106]},
-      {leftElbow:[90,57], leftWrist:[59,64], rightElbow:[190,57], rightWrist:[221,64]},
-    ],
-    load:'pair',
-  },
-  row: {
-    pose:{head:[64,62], shoulder:[85,86], hip:[151,101], knee:[117,128], ankle:[168,127],
-      farKnee:[184,143], farAnkle:[193,185], supportElbow:[65,108], supportWrist:[53,132]},
-    frames:[
-      {elbow:[91,117], wrist:[99,150]},
-      {elbow:[109,108], wrist:[113,140]},
-      {elbow:[113,78], wrist:[128,109]},
-    ],
-    support:'bench',
-    load:'dumbbell',
-  },
-  hammerCurl: {
-    pose:exampleCurlPose,
-    frames:[{}, {wrist:[168,111]}, {wrist:[152,65]}],
-    load:'hammer',
-  },
-  wristCurl: {
-    pose:exampleWristPose,
-    frames:[{}, {grip:[191,130]}, {grip:[185,137]}],
-    support:'forearm',
-    load:'palmUp',
-  },
-  wristExtension: {
-    pose:exampleWristPose,
-    frames:[{}, {grip:[191,131]}, {grip:[180,141]}],
-    support:'forearm',
-    load:'palmDown',
-  },
-  overheadTricepsExtension: {
-    pose:{...exampleSeated, head:[130,73], shoulder:[132,98], hip:[127,140],
-      elbow:[133,64], wrist:[105,78], farElbow:[139,64], farWrist:[108,77]},
-    frames:[{}, {wrist:[103,52], farWrist:[107,50]}, {wrist:[132,32], farWrist:[138,32]}],
-    support:'stool',
-    load:'overhead',
-  },
-  machineShoulderPress: {
-    pose:exampleSeated, frames:examplePressFrames, support:'machine', load:'machineHandles',
-  },
-  cableTricepsPushdown: {
-    pose:{...exampleStanding, elbow:[133,101], wrist:[169,91]},
-    frames:[{}, {wrist:[168,114]}, {wrist:[150,136]}],
-    support:'highPulley',
-    load:'rope',
-  },
-  lowCableCurl: {
-    pose:exampleCurlPose,
-    frames:[{}, {wrist:[168,111]}, {wrist:[152,65]}],
-    support:'lowPulley',
-    load:'cableBar',
-  },
-};
+const exampleIds = new Set([
+  'pushup', 'press', 'lateralRaise', 'row', 'curl', 'hammerCurl', 'wristCurl',
+  'wristExtension', 'overheadTricepsExtension', 'machineShoulderPress',
+  'cableTricepsPushdown', 'lowCableCurl', 'squat', 'goblet',
+]);
+
+function pointAt([x, y], length, degrees) {
+  const radians = degrees * Math.PI / 180;
+  return [x + length * Math.cos(radians), y + length * Math.sin(radians)];
+}
+
+function exampleArm(shoulder, upperAngle, forearmAngle, options = {}) {
+  const {upper = 32, lower = 29, hand = 7, handAngle = forearmAngle} = options;
+  const elbow = pointAt(shoulder, upper, upperAngle);
+  const wrist = pointAt(elbow, lower, forearmAngle);
+  return {shoulder, elbow, wrist, grip: pointAt(wrist, hand, handAngle)};
+}
+
+// Keep the elbow and wrist connected when the hand is planted on a support.
+function supportedArm(shoulder, wrist, upper, lower, bend) {
+  const [dx, dy] = [wrist[0] - shoulder[0], wrist[1] - shoulder[1]];
+  const span = Math.hypot(dx, dy);
+  const along = (upper ** 2 - lower ** 2 + span ** 2) / (2 * span);
+  const across = Math.sqrt(Math.max(0, upper ** 2 - along ** 2)) * bend;
+  const elbow = [
+    shoulder[0] + (along * dx - across * dy) / span,
+    shoulder[1] + (along * dy + across * dx) / span,
+  ];
+  return {shoulder, elbow, wrist, grip: pointAt(wrist, 8, 0)};
+}
+
+function exerciseExamplePose(exercise, phase) {
+  const mix = (from,to) => from + (to - from) * phase;
+  const front = ['press', 'machineShoulderPress', 'lateralRaise'].includes(exercise);
+  const machine = exercise === 'machineShoulderPress';
+  const wristExercise = ['wristCurl','wristExtension'].includes(exercise);
+  const shoulder = [127,65];
+  const hip = [124,114];
+  const standing = {head:[126,40], shoulder, hip, legs:[[[123,150],[123,186]]]};
+  const seated = {head:[124,76], shoulder:[125,101], hip:[125,148], legs:[[[163,148],[166,186]]]};
+  const forearmStrength = {upper:32, lower:31};
+  const armAt = (start, upperFrom, upperTo, lowerFrom, lowerTo, lengths) =>
+    exampleArm(start, mix(upperFrom,upperTo), mix(lowerFrom,lowerTo), lengths);
+
+  if (front) {
+    const raisedToSides = exercise === 'lateralRaise';
+    const center = 140;
+    const rightShoulder = [155,raisedToSides ? 65 : 84];
+    const right = raisedToSides
+      ? armAt(rightShoulder, 79, 1, 85, 8, {hand:5})
+      : armAt(rightShoulder, 15, -82, -91, -93, {hand:5});
+    const left = Object.fromEntries(Object.entries(right).map(([joint,[x,y]]) => [joint,[2 * center - x,y]]));
+    return {
+      head:[center,raisedToSides ? 39 : 59],
+      shoulder:[center,rightShoulder[1]],
+      hip:[center,raisedToSides ? 114 : 143],
+      legs:raisedToSides ? [[[126,149],[122,186]],[[154,149],[158,186]]]
+        : [[[120,150],[120,186]],[[160,150],[160,186]]],
+      front, arms:[left,right], station:raisedToSides ? null : machine ? 'machine' : 'backrest',
+      load:machine ? 'machine' : 'frontDumbbell',
+    };
+  }
+
+  if (wristExercise) {
+    const palmUp = exercise === 'wristCurl';
+    return {
+      head:[97,80], shoulder:[104,106], hip:[95,149], legs:[[[133,150],[137,186]]],
+      arms:[exampleArm([104,106], 38, 0, {
+        upper:30, lower:31, hand:9, handAngle:mix(0,palmUp ? 38 : 46),
+      })],
+      station:'wristBench', load:palmUp ? 'palmUp' : 'palmDown',
+    };
+  }
+
+  if (exercise === 'overheadTricepsExtension') {
+    const workingShoulder = [132,107];
+    return {
+      ...seated, head:[120,86], shoulder:workingShoulder, station:'stool', load:'sideDumbbell',
+      arms:[exampleArm(workingShoulder,-68,mix(-178,-86),{upper:44,lower:29,hand:6})],
+    };
+  }
+
+  if (exercise === 'row') {
+    const rowShoulder = [87,99];
+    const palm = [63,144];
+    return {
+      head:[64,82], shoulder:rowShoulder, hip:[145,105],
+      legs:[[[111,144],[150,144]],[[170,147],[176,186]]], station:'rowBench', load:'sideDumbbell',
+      supportArm:supportedArm([83,103],palm,24,26,1),
+      arms:[armAt([92,111],88,0,84,42,{upper:29,lower:27,hand:6})],
+    };
+  }
+
+  if (exercise === 'squat' || exercise === 'goblet') {
+    const goblet = exercise === 'goblet';
+    const ankle = [152,186];
+    const knee = pointAt(ankle,39,mix(-93,-62));
+    const movingHip = pointAt(knee,43,mix(-96,-176));
+    const back = mix(-89,-66);
+    const movingShoulder = pointAt(movingHip,48,back);
+    return {
+      head:pointAt(movingShoulder,25,back + 3), shoulder:movingShoulder, hip:movingHip,
+      legs:[[knee,ankle]], load:goblet ? 'sideDumbbell' : null,
+      arms:[goblet ? armAt(movingShoulder,69,55,-70,-70,{upper:26,lower:29,hand:6})
+        : armAt(movingShoulder,83,-2,77,-8,{upper:31,lower:28,hand:6})],
+    };
+  }
+
+  if (exercise === 'pushup') {
+    const ankle = [48,179];
+    const bodyPitch = mix(-21,-8);
+    const knee = pointAt(ankle,41,bodyPitch);
+    const movingHip = pointAt(knee,44,bodyPitch);
+    const movingShoulder = pointAt(movingHip,53,bodyPitch);
+    const palm = [185,190];
+    return {
+      head:pointAt(movingShoulder,25,bodyPitch - 11), shoulder:movingShoulder, hip:movingHip,
+      legs:[[knee,ankle]], planted:true,
+      arms:[supportedArm(movingShoulder,palm,32,30,1)],
+    };
+  }
+
+  if (exercise === 'cableTricepsPushdown') {
+    return {
+      ...standing, station:'highPulley', load:'rope',
+      arms:[armAt(shoulder,85,85,-15,80,{...forearmStrength,hand:6})],
+    };
+  }
+
+  const cable = exercise === 'lowCableCurl';
+  const hammer = exercise === 'hammerCurl';
+  return {
+    ...standing, station:cable ? 'lowPulley' : null,
+    load:cable ? 'cableBar' : hammer ? 'hammerEnd' : 'sideDumbbell',
+    arms:[armAt(shoulder,84,84,82,-55,{...forearmStrength,hand:6})],
+  };
+}
 
 function renderExerciseExample(exercise, phase, compact) {
-  const {pose, frames, support, load} = exerciseExamples[exercise];
-  const progress = Math.max(0, Math.min(1, phase)) * (frames.length - 1);
-  const index = Math.min(Math.floor(progress), frames.length - 2);
-  const neutral = {...pose, ...frames[0]};
-  const start = {...neutral, ...frames[index]};
-  const end = {...neutral, ...frames[index + 1]};
-  const fraction = progress - index;
-  const points = Object.fromEntries(Object.entries(start).map(([joint, coords]) => [
-    joint, coords.map((value, axis) => value + (end[joint][axis] - value) * fraction),
-  ]));
-
+  const pose = exerciseExamplePose(exercise, Math.max(0,Math.min(1,phase)));
+  const {head,shoulder,hip,legs,arms,supportArm,front,station,load,planted} = pose;
   const light = document.documentElement.dataset.theme === 'light';
   const body = compact || light ? '#59635c' : '#abb5a8';
   const accent = compact || light ? '#648700' : '#BCF831';
   const hardware = '#A69DF9';
   const frame = '#7D8091';
-  const line = (a, b, width, color, opacity = 1) =>
+  const line = (a,b,width,color,opacity = 1) =>
     `<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" opacity="${opacity}"/>`;
   const pad = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${frame}"/>`;
   const circle = ([x,y],r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
-  const dumbbell = (center, angle = 0) =>
-    `<g transform="translate(${center.join(' ')}) rotate(${angle})" stroke="${hardware}" stroke-linecap="round">` +
-    '<path d="M-13 0H13" stroke-width="4"/><path d="M-12 -6V6M12 -6V6" stroke-width="6"/></g>';
-  const pulley = support === 'highPulley' ? [239,35] : [239,163];
-  let supports = '';
-  if (support === 'backrest' || support === 'machine') {
-    supports = pad(102,146,68,7) + pad(113,94,7,57) + pad(127,152,8,39);
-  }
-  if (support === 'machine') {
-    supports += line([52,186],[52,44],5,frame) + line([196,186],[196,44],5,frame) +
-      line([46,186],[209,186],4,frame) + pad(187,117,19,35);
-  }
-  if (support === 'bench') {
-    supports = pad(40,136,128,7) + pad(53,142,6,43) + pad(151,142,6,43);
-  }
-  if (support === 'forearm') {
-    supports = pad(89,128,80,7) + pad(151,135,7,50) + pad(49,152,50,6) + pad(66,158,6,28);
-  }
-  if (support === 'stool') {
-    supports = pad(104,148,61,7) + pad(117,154,7,32);
-  }
-  if (support === 'highPulley' || support === 'lowPulley') {
-    supports = line([251,186],[251,26],6,frame) + line([224,186],[264,186],4,frame) +
-      pad(244,87,14,46) + line(pulley,[251,pulley[1]],5,frame) + circle(pulley,5,hardware);
-  }
+  const limb = (from,to,width) => line(from,to,width,body) + line(from,to,1.5,accent);
+  const drawArm = arm => limb(arm.shoulder,arm.elbow,8) + limb(arm.elbow,arm.wrist,6) +
+    line(arm.wrist,arm.grip,5,body);
+  const frontDumbbell = ([x,y]) =>
+    line([x - 10,y],[x + 10,y],3,hardware) +
+    line([x - 9,y - 5],[x - 9,y + 5],5,hardware) +
+    line([x + 9,y - 5],[x + 9,y + 5],5,hardware);
+  const sideDumbbell = (grip, radius = 6.5) =>
+    circle(grip,radius,hardware) + circle(grip,2.1,'#D9D4FF');
 
-  const links = [
-    ['shoulder','hip',18], ['hip','knee',13], ['knee','ankle',10],
-    ['hip','farKnee',11], ['farKnee','farAnkle',9],
-    ['shoulder','elbow',10], ['elbow','wrist',8], ['wrist','grip',7],
-    ['shoulder','farElbow',8], ['farElbow','farWrist',7],
-    ['shoulder','supportElbow',9], ['supportElbow','supportWrist',7],
-    ['leftShoulder','rightShoulder',10],
-    ['leftShoulder','leftElbow',10], ['leftElbow','leftWrist',8],
-    ['rightShoulder','rightElbow',10], ['rightElbow','rightWrist',8],
-  ].filter(([from,to]) => points[from] && points[to]);
-  const limbs = links.map(([from,to,width]) => line(points[from],points[to],width,body)).join('');
-  const joints = links.map(([from,to]) => line(points[from],points[to],1.7,accent)).join('');
-  const feet = ['ankle','farAnkle'].filter(key => points[key]).map(key => {
-    const [x,y] = points[key];
-    return line([x,y],[x + (exercise === 'row' && key === 'ankle' ? 9 : 13), y + 2],6,body);
-  }).join('');
+  let supports = '';
+  const pulley = station === 'highPulley' ? [236,35] : [236,167];
+  if (station === 'backrest' || station === 'machine') {
+    supports = pad(122,91,36,64) + pad(105,152,70,7) + pad(136,159,8,28);
+  }
+  if (station === 'machine') {
+    supports += line([52,186],[52,50],5,frame) + line([228,186],[228,50],5,frame) +
+      line([47,186],[233,186],4,frame) + pad(219,117,18,37);
+  }
+  if (station === 'rowBench') {
+    supports = pad(50,149,108,7) + pad(56,156,6,30) + pad(146,156,6,30);
+  }
+  if (station === 'wristBench') {
+    supports = pad(122,128,36,7) + pad(149,135,7,51) + pad(75,156,49,6) + pad(91,162,6,24);
+  }
+  if (station === 'stool') {
+    supports = pad(104,155,59,7) + pad(120,162,7,24);
+  }
+  if (station === 'highPulley' || station === 'lowPulley') {
+    supports = line([248,187],[248,26],6,frame) + line([222,187],[263,187],4,frame) +
+      pad(241,88,14,45) + line(pulley,[248,pulley[1]],4,frame) + circle(pulley,4,hardware);
+  }
 
   let equipment = '';
-  if (load === 'pair') equipment = [points.leftWrist,points.rightWrist].map(point => dumbbell(point)).join('');
-  if (load === 'dumbbell') equipment = dumbbell(points.wrist);
-  if (load === 'hammer') equipment = dumbbell(points.wrist,90);
-  if (load === 'overhead') equipment = dumbbell(points.wrist,90);
+  if (load === 'frontDumbbell') equipment = arms.map(arm => frontDumbbell(arm.grip)).join('');
+  if (load === 'sideDumbbell') equipment = sideDumbbell(arms[0].grip);
+  if (load === 'hammerEnd') equipment = sideDumbbell(arms[0].grip,5.5);
   if (load === 'palmUp' || load === 'palmDown') {
+    const [x,y] = arms[0].grip;
     const direction = load === 'palmUp' ? -1 : 1;
-    const [x,y] = points.grip;
-    equipment = line([x - 7,y],[x,y + 5 * direction],4,body) + dumbbell([x + 2,y + 7 * direction]);
+    const center = [x,y + 4 * direction];
+    equipment = line([x,y],center,3,body) + sideDumbbell(center);
   }
-  if (load === 'machineHandles') {
-    equipment = [[52,44], [196,44]].map((pivot, i) => {
-      const hand = i === 0 ? points.leftWrist : points.rightWrist;
-      return line(pivot,hand,4,hardware) + line([hand[0]-6,hand[1]],[hand[0]+6,hand[1]],6,hardware);
-    }).join('');
+  if (load === 'machine') {
+    equipment = arms.map(({grip},i) =>
+      line([i ? 228 : 52,50],grip,3.5,hardware) +
+      line([grip[0]-5,grip[1]],[grip[0]+5,grip[1]],5,hardware)).join('');
   }
   if (load === 'rope' || load === 'cableBar') {
-    const [x,y] = points.wrist;
-    const handle = [x + 15, y + (load === 'rope' ? -12 : 4)];
-    equipment = line(pulley,handle,2,hardware);
-    equipment += load === 'rope'
-      ? line(handle,[x-4,y-5],3,hardware) + line(handle,[x+6,y+6],3,hardware)
-      : line([x-5,y-4],[x+7,y+5],5,hardware) + line([x+2,y],handle,2,hardware);
+    const [x,y] = arms[0].grip;
+    const handle = [x + 11,y + (load === 'rope' ? -10 : 5)];
+    equipment = line(pulley,handle,1.7,hardware) + (load === 'rope'
+      ? line(handle,[x-3,y-3],2.5,hardware) + line(handle,[x+3,y+4],2.5,hardware)
+      : line([x,y],handle,2,hardware) + circle([x,y],4.5,hardware));
   }
 
+  const feet = legs.map(([,ankle],i) => {
+    const offset = planted ? -10 : front && i === 0 ? -10 : 11;
+    return line(ankle,[ankle[0] + offset,ankle[1] + (planted ? 12 : 2)],5,body);
+  }).join('');
+  const lowerBody = legs.map(([knee,ankle]) => limb(hip,knee,12) + limb(knee,ankle,8)).join('');
+  const upperBody = limb(shoulder,hip,16) + (front ? limb(arms[0].shoulder,arms[1].shoulder,8) : '');
   return `<svg viewBox="0 0 280 215" role="img" aria-label="${EX[exercise].name}动作示意">
-    ${line([17,194],[263,194],1.4,accent,.45)}${supports}${limbs}${feet}${joints}
-    ${circle(points.head,12,body)}${equipment}
+    ${line([17,194],[263,194],1.4,accent,.45)}${supports}${supportArm ? drawArm(supportArm) : ''}
+    ${lowerBody}${feet}${upperBody}${circle(head,11,body)}
+    ${arms.map(drawArm).join('')}${equipment}
   </svg>`;
 }
+
 function poseSVG(ex,phase=0,compact=false){
-  if (Object.hasOwn(exerciseExamples, ex)) return renderExerciseExample(ex, phase, compact);
-let f=Math.max(0,Math.min(1,Number(phase)||0)),mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*f),p;const standing=[[140,28],[140,57],[140,105],[150,145],[150,183],[160,91],[165,115]],squat=[[155,43],[150,67],[111,116],[162,139],[150,183],[190,78],[222,83]],pushA=[[207,70],[184,99],[112,130],[66,151],[30,166],[182,142],[182,177]],pushB=[[207,123],[184,134],[112,145],[66,152],[30,166],[155,155],[182,177]];let a=standing,b=squat;if(['pushup'].includes(ex)){a=pushA;b=pushB}else if(ex==='lunge'){b=[[148,35],[144,65],[130,114],[158,145],[159,184],[166,96],[180,113]]}else if(ex==='bridge'){a=[[40,165],[67,159],[132,171],[178,119],[210,181],[80,174],[112,181]];b=[[40,165],[67,159],[132,125],[178,119],[210,181],[80,174],[112,181]]}else if(ex==='deadbug'){a=[[40,163],[67,162],[132,171],[156,117],[203,120],[85,112],[86,69]];b=[[40,163],[67,162],[132,171],[178,159],[235,163],[50,119],[15,94]]}else if(ex==='calf'){b=[[140,17],[140,46],[140,94],[140,134],[145,173],[160,80],[165,104]]}else if(ex==='curl'){b=[[140,28],[140,57],[140,105],[140,145],[140,183],[154,99],[182,62]]}else if(ex==='deadlift'){a=[[140,28],[140,57],[140,105],[140,145],[140,183],[160,91],[165,123]];b=[[194,64],[172,80],[105,118],[143,145],[150,183],[175,120],[178,161]]}else if(ex==='goblet'||ex==='barbellSquat'){a=[[140,28],[140,57],[140,105],[140,145],[140,183],[162,82],[167,61]];b=[[155,43],[150,67],[111,116],[162,139],[150,183],[176,90],[181,69]]}p=a.map((v,i)=>mix(v,b[i]));let [h,sh,hip,k,ank,el,hand]=p;let light=document.documentElement.dataset.theme==='light',c=compact||light?'#59635c':'#abb5a8',stroke=compact||light?'#648700':'#BCF831',line=(u,v,w,col)=>`<path d="M${u.join(' ')} L${v.join(' ')}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`,joint=q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${stroke}"/>`;let equipment=EX[ex].type==='dumbbell'?`<path d="M${hand[0]-13} ${hand[1]}h26" stroke="#A69DF9" stroke-width="5"/><rect x="${hand[0]-16}" y="${hand[1]-8}" width="6" height="16" rx="2" fill="#A69DF9"/><rect x="${hand[0]+10}" y="${hand[1]-8}" width="6" height="16" rx="2" fill="#A69DF9"/>`:EX[ex].type==='barbell'?`<path d="M${hand[0]-35} ${hand[1]}h70" stroke="#A69DF9" stroke-width="4"/><rect x="${hand[0]-39}" y="${hand[1]-13}" width="9" height="26" rx="3" fill="#A69DF9"/><rect x="${hand[0]+30}" y="${hand[1]-13}" width="9" height="26" rx="3" fill="#A69DF9"/>`:'';return `<svg viewBox="0 0 280 215" role="img" aria-label="${EX[ex].name}动作示意"><path d="M17 194H263" stroke="${stroke}" opacity=".45" stroke-width="1.4"/>${line(sh,hip,20,c)}${line(hip,k,14,c)}${line(k,ank,11,c)}${line(sh,el,11,c)}${line(el,hand,8,c)}<circle cx="${h[0]}" cy="${h[1]}" r="13" fill="${c}"/>${line(sh,hip,2,stroke)}${line(hip,k,2,stroke)}${line(k,ank,2,stroke)}${line(sh,el,2,stroke)}${line(el,hand,2,stroke)}${[sh,hip,k,ank,el,hand].map(joint).join('')}${line(ank,[ank[0]+15,ank[1]+3],7,c)}${equipment}</svg>`} function exerciseCards(target,library=false){if(library){renderLibraryCards();return}$(target).innerHTML=['squat','pushup'].map((id,i)=>{let x=EX[id];return `<button class="exercise exercise-${id}" data-exercise="${id}"><div class="ex-info"><div class="ex-number">0${i+1}</div><h3>${x.name}</h3><p>${x.desc}</p><span class="text-link">开始练习 <span class="ex-arrow">↗</span></span></div><div class="ex-art ${i?'dark':''}" role="img" aria-label="${x.name}运动主题创意素材"></div></button>`}).join('')}function renderLibraryCards(){let q=($('librarySearch')?.value||'').trim().toLowerCase();$('libraryExercises').innerHTML=Object.entries(EX).filter(([k,x])=>(libFilter==='all'||x.type===libFilter)&&(!q||([x.name,x.desc,x.en,x.category,typeLabel(x.type)].join(' ')).toLowerCase().includes(q))).map(([id,x])=>`<button class="library-tile ${id===libExercise?'selected':''}" data-lib="${id}"><div><div class="lib-type">${typeLabel(x.type)} · ${['squat','pushup'].includes(id)?'首期识别目标':'动作演示'}</div><h3>${x.name}</h3><p>${x.desc}</p></div>${poseSVG(id,.75,true)}</button>`).join('')||'<p class="muted">没有符合条件的动作。</p>'} function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),3000)};const CHECKS={squat:[{id:'squat_depth',name:'下蹲幅度不足',cue:'在舒适可控范围内增加下蹲幅度；不要强行追求深度。',basis:'侧面髋、膝、踝关键点与最低点阶段；与个人目标幅度比较。',views:['side','oblique']},{id:'squat_knee',name:'膝部轨迹偏离',cue:'保持足底稳定，让膝盖沿脚尖方向移动。',basis:'正面膝部与足部相对轨迹；仅正面且双腿可见时判断。',views:['front']},{id:'squat_tempo',name:'下降节奏过快',cue:'减慢下降阶段，控制下蹲后平稳起身。',basis:'动作下降阶段时长与计划节奏比较。',views:['side','front','oblique']}],pushup:[{id:'pushup_alignment',name:'髋部下沉',cue:'收紧核心与臀部，保持肩、髋、踝相对直线；必要时降低难度。',basis:'侧面肩、髋、踝排列与连续帧偏移。',views:['side','oblique']},{id:'pushup_depth',name:'屈肘幅度不足',cue:'在肩肘舒适范围内缓慢降低身体，再稳定推起。',basis:'侧面肘部角度与最低点动作阶段。',views:['side','oblique']},{id:'pushup_tempo',name:'下降节奏过快',cue:'控制下降，不依靠快速反弹完成下一次。',basis:'下降阶段时长与目标节奏比较。',views:['side','front','oblique']}]};function checks(ex){return CHECKS[ex]||[{id:ex+'_basic',name:EX[ex].error,cue:EX[ex].cue,basis:'该动作的教学提示；尚无已验证的识别规则。',views:['side','front','oblique']}]}function ruleFor(ex,id,reason){return checks(ex).find(x=>x.id===id||x.name===reason)||{id:ex+'_legacy',name:reason||EX[ex].error,cue:EX[ex].cue,basis:'旧版模拟记录未保存具体检查项。',views:[]}}function attachRule(rep,rule){rep.error_id=rule.id;rep.reason=rule.name;return rep}function ruleOf(rep,ex){return ruleFor(rep.exercise||ex,rep.error_id,rep.reason)}function simRule(ex,i,view='side'){let a=checks(ex).filter(x=>x.views.includes(view));return (a.length?a:checks(ex))[Math.floor(i/4)%(a.length||checks(ex).length)]}let forcedRule=null,lastAdviceRule=null;function adviceHTML(r){return `<div class="advice-item"><b>${esc(r.name)}</b><p>${esc(r.cue)}</p><small>观测依据：${esc(r.basis)}</small></div>`}function reportAdvice(rows,ex){let m=new Map();rows.filter(r=>r.quality==='fail').forEach(r=>{let q=ruleOf(r,ex),k=(r.exercise||ex)+'/'+q.id;if(!m.has(k))m.set(k,{q,ex:r.exercise||ex,n:0,first:r.globalIndex});m.get(k).n++});return `<section class="error-summary"><h2>训练建议</h2><p class="advice-source">基于本次已记录错误；模拟数据不代表实际动作诊断。</p>${[...m.values()].sort((a,b)=>b.n-a.n).map(x=>`<div class="advice-item"><div><b>${esc(EX[x.ex].name)} · ${esc(x.q.name)}</b><span class="advice-count">${x.n} 次</span><p>${esc(x.q.cue)}</p><small>观测依据：${esc(x.q.basis)}</small></div><button class="text-link" data-replay="${x.first}">查看对应动作 →</button></div>`).join('')||'<p class="muted">没有已确认的错误。无法判断的动作不生成纠错建议。</p>'}</section>`}function makeRep(i,ex,base=0,view="side"){let q=i%7===0?'unknown':i%4===0?'fail':'pass';let rep={exercise:ex,rep_id:'rep-'+i,attempt_index:i,completed_index:i,state:'completed',start_ms:base,end_ms:base+2500,quality:q,reason:q==='unknown'?'观测不足':'本检查范围通过'};return q==='fail'?attachRule(rep,simRule(ex,i,view)):rep};const samples=[{id:'sample-1',exercise:'squat',date:'2026/11/14',source:'sample',seconds:42,reps:Array.from({length:12},(_,i)=>makeRep(i+1,'squat',i*3500))},{id:'sample-2',exercise:'pushup',date:'2026/11/12',source:'sample',seconds:29,reps:Array.from({length:8},(_,i)=>makeRep(i+1,'pushup',i*3500))}];const hourPlan=[{exercise:'squat',sets:3,target:12,view:'side'},{exercise:'pushup',sets:3,target:10,view:'side'},{exercise:'lunge',sets:3,target:10,view:'front'},{exercise:'curl',sets:3,target:12,view:'side'},{exercise:'row',sets:3,target:10,view:'oblique'},{exercise:'deadlift',sets:3,target:8,view:'side'}];hourPlan[3].weight=6;hourPlan[4].weight=10;hourPlan[5].weight=30;const hourReps=[];let hourActive=0;hourPlan.forEach((p,pi)=>{for(let set=1;set<=p.sets;set++){let base=pi*600000+60000+(set-1)*180000;for(let j=0;j<p.target;j++){let r=makeRep(hourReps.length+1,p.exercise,base+j*5000,p.view);r.end_ms=r.start_ms+4000;r.set_id='set-'+pi+'-'+set;hourReps.push(r);hourActive+=4}}});samples.unshift({id:'sample-hour',exercise:'squat',date:dateStr(new Date()),source:'sample',seconds:3600,activeSeconds:hourActive,plan:hourPlan,reps:hourReps,completedSets:18,completion:'completed',restSeconds:120});function allRecords(){return [...saved,...samples]};function stats(rec){let a=rec.reps||[];let p=a.filter(r=>r.quality==='pass').length,f=a.filter(r=>r.quality==='fail').length,u=a.filter(r=>r.quality==='unknown').length;return {n:a.length,p,f,u,rate:p+f?Math.round(p/(p+f)*100):null}};function save(){try{localStorage.setItem('movesight-web-v1',JSON.stringify(saved));return true}catch{return false}};function updateHome(){let today=new Date();let todays=planStore.filter(x=>matchesDate(x,today));$('todayPlanEntry').hidden=!todays.length;$('todayPlanEntry').innerHTML=todays.length?`<div><h3>今日训练计划</h3><p>${esc(todays[0].name)} · ${esc(planDesc(todays[0].plan))}</p></div><button class="btn primary" data-loadplan="${esc(todays[0].id)}">导入训练 ↗</button>`:'';$('todayDate').textContent=today.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});let monday=new Date(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7)),end=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+7);let all=allRecords().filter(r=>{let d=new Date(r.date.replace(/\//g,'-')+'T00:00:00');return d>=monday&&d<end}),reps=all.reduce((n,r)=>n+stats(r).n,0),p=all.reduce((n,r)=>n+stats(r).p,0),f=all.reduce((n,r)=>n+stats(r).f,0);$('homeSessions').textContent=all.length;$('homeReps').textContent=reps;$('homeRate').textContent=p+f?Math.round(p/(p+f)*100)+'%':'—';let days=['一','二','三','四','五','六','日'],counts=Array(7).fill(0);all.forEach(r=>{let d=new Date(r.date.replace(/\//g,'-')+'T00:00:00');counts[(d.getDay()+6)%7]+=stats(r).n});let max=Math.max(1,...counts);$('weekBars').innerHTML=days.map((d,i)=>`<div class="day-bar ${i===((today.getDay()+6)%7)?'current':''}" title="周${d} · ${counts[i]} 次"><small>周${d}</small><div class="bar-track ${counts[i]?'has-activity':''}"><span>${counts[i]||'·'}</span></div></div>`).join('')};function planName(r){return r.plan?.length>1?[...new Set(r.plan.map(p=>EX[p.exercise].name))].join(' + '):EX[r.exercise].name}function setMode(m){mode=m;renderChoices();updateInputHint()}function renderChoices(){ $('modeAuto').classList.toggle('selected',mode==='auto');$('modeManual').classList.toggle('selected',mode==='manual');$('modeAuto').setAttribute('aria-pressed',String(mode==='auto'));$('modeManual').setAttribute('aria-pressed',String(mode==='manual'));$('modeDesc').textContent=mode==='auto'?'按计划自动推进，动作不确定时等待确认。':'完成每组后，由你决定何时继续。';$('planModeLabel').textContent=mode==='auto'?'自动推进':'手动推进';$('addExercise').hidden=plan.length>=12;$('planRows').innerHTML=plan.map((p,i)=>`<div class="plan-row"><span class="seq">${String(i+1).padStart(2,'0')}</span><div class="plan-main"><label>动作<select data-plan="exercise" data-i="${i}">${Object.entries(EX).map(([k,e])=>`<option value="${k}" ${p.exercise===k?'selected':''}>${e.name}${['squat','pushup'].includes(k)?'':' · 演示'}</option>`).join('')}</select></label><div class="plan-fields"><label>组数<div class="stepper"><button type="button" data-step="-1" data-key="sets" data-i="${i}" aria-label="减少组数">−</button><input type="number" min="1" max="10" data-plan="sets" data-i="${i}" value="${p.sets}" aria-label="组数"><button type="button" data-step="1" data-key="sets" data-i="${i}" aria-label="增加组数">+</button></div></label><label>每组次数<div class="stepper"><button type="button" data-step="-1" data-key="target" data-i="${i}" aria-label="减少次数">−</button><input type="number" min="1" max="50" data-plan="target" data-i="${i}" value="${p.target}" aria-label="每组次数"><button type="button" data-step="1" data-key="target" data-i="${i}" aria-label="增加次数">+</button></div></label><label>机位<select data-plan="view" data-i="${i}">${[['side','侧面'],['front','正面'],['oblique','斜侧']].map(([v,n])=>`<option value="${v}" ${p.view===v?'selected':''}>${n}</option>`).join('')}</select></label></div>${EX[p.exercise].type!=='bodyweight'?`<label class="plan-weight">重量（kg，可选）<input type="number" min="0" max="500" step="0.5" data-plan="weight" data-i="${i}" value="${p.weight??0}" aria-label="重量公斤"></label>`:''}</div><div class="plan-actions"><button type="button" data-move="-1" data-i="${i}" aria-label="上移第 ${i+1} 项" ${i===0?'disabled':''}>↑</button><button type="button" data-move="1" data-i="${i}" aria-label="下移第 ${i+1} 项" ${i===plan.length-1?'disabled':''}>↓</button><button type="button" data-remove="${i}" aria-label="删除第 ${i+1} 项" ${plan.length===1?'disabled':''}>×</button></div></div>`).join('');$('prepText').checked=settings.text;$('prepVoice').checked=settings.voice;updatePlanTotal();updateViewAdvice()}function updatePlanTotal(){let n=plan.reduce((a,p)=>a+(Number(p.sets)||0)*(Number(p.target)||0),0);$('planTotal').textContent=plan.length+' 项 · '+n+' 次目标'}function updateViewAdvice(){let v=$('view').value;$('viewAdvice').textContent=v==='front'?'正面适合观察左右对称；深度等检查可能无法判断。':v==='oblique'?'斜侧面可观察部分身体排列；具体检查能力待验证。':'侧面优先观察动作幅度与身体排列。'}function applyTheme(){document.documentElement.dataset.theme=settings.theme==='light'?'light':'dark';$('themeToggle').textContent=settings.theme==='light'?'☾':'☀';$('themeToggle').setAttribute('aria-label',settings.theme==='light'?'切换深色主题':'切换浅色主题');document.querySelector('meta[name=theme-color]').content=settings.theme==='light'?'#FFFFFF':'#050505'}function saveSettings(){try{localStorage.setItem('movesight-settings',JSON.stringify(settings))}catch{}};
+  if (exampleIds.has(ex)) return renderExerciseExample(ex, phase, compact);
+let f=Math.max(0,Math.min(1,Number(phase)||0)),mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*f),p;const standing=[[140,28],[140,57],[140,105],[150,145],[150,183],[160,91],[165,115]],squat=[[155,43],[150,67],[111,116],[162,139],[150,183],[190,78],[222,83]];let a=standing,b=squat;if(ex==='lunge'){b=[[148,35],[144,65],[130,114],[158,145],[159,184],[166,96],[180,113]]}else if(ex==='bridge'){a=[[40,165],[67,159],[132,171],[178,119],[210,181],[80,174],[112,181]];b=[[40,165],[67,159],[132,125],[178,119],[210,181],[80,174],[112,181]]}else if(ex==='deadbug'){a=[[40,163],[67,162],[132,171],[156,117],[203,120],[85,112],[86,69]];b=[[40,163],[67,162],[132,171],[178,159],[235,163],[50,119],[15,94]]}else if(ex==='calf'){b=[[140,17],[140,46],[140,94],[140,134],[145,173],[160,80],[165,104]]}else if(ex==='deadlift'){a=[[140,28],[140,57],[140,105],[140,145],[140,183],[160,91],[165,123]];b=[[194,64],[172,80],[105,118],[143,145],[150,183],[175,120],[178,161]]}else if(ex==='barbellSquat'){a=[[140,28],[140,57],[140,105],[140,145],[140,183],[162,82],[167,61]];b=[[155,43],[150,67],[111,116],[162,139],[150,183],[176,90],[181,69]]}p=a.map((v,i)=>mix(v,b[i]));let [h,sh,hip,k,ank,el,hand]=p;let light=document.documentElement.dataset.theme==='light',c=compact||light?'#59635c':'#abb5a8',stroke=compact||light?'#648700':'#BCF831',line=(u,v,w,col)=>`<path d="M${u.join(' ')} L${v.join(' ')}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`,joint=q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${stroke}"/>`;let equipment=EX[ex].type==='dumbbell'?`<path d="M${hand[0]-13} ${hand[1]}h26" stroke="#A69DF9" stroke-width="5"/><rect x="${hand[0]-16}" y="${hand[1]-8}" width="6" height="16" rx="2" fill="#A69DF9"/><rect x="${hand[0]+10}" y="${hand[1]-8}" width="6" height="16" rx="2" fill="#A69DF9"/>`:EX[ex].type==='barbell'?`<path d="M${hand[0]-35} ${hand[1]}h70" stroke="#A69DF9" stroke-width="4"/><rect x="${hand[0]-39}" y="${hand[1]-13}" width="9" height="26" rx="3" fill="#A69DF9"/><rect x="${hand[0]+30}" y="${hand[1]-13}" width="9" height="26" rx="3" fill="#A69DF9"/>`:'';return `<svg viewBox="0 0 280 215" role="img" aria-label="${EX[ex].name}动作示意"><path d="M17 194H263" stroke="${stroke}" opacity=".45" stroke-width="1.4"/>${line(sh,hip,20,c)}${line(hip,k,14,c)}${line(k,ank,11,c)}${line(sh,el,11,c)}${line(el,hand,8,c)}<circle cx="${h[0]}" cy="${h[1]}" r="13" fill="${c}"/>${line(sh,hip,2,stroke)}${line(hip,k,2,stroke)}${line(k,ank,2,stroke)}${line(sh,el,2,stroke)}${line(el,hand,2,stroke)}${[sh,hip,k,ank,el,hand].map(joint).join('')}${line(ank,[ank[0]+15,ank[1]+3],7,c)}${equipment}</svg>`} function exerciseCards(target,library=false){if(library){renderLibraryCards();return}$(target).innerHTML=['squat','pushup'].map((id,i)=>{let x=EX[id];return `<button class="exercise exercise-${id}" data-exercise="${id}"><div class="ex-info"><div class="ex-number">0${i+1}</div><h3>${x.name}</h3><p>${x.desc}</p><span class="text-link">开始练习 <span class="ex-arrow">↗</span></span></div><div class="ex-art ${i?'dark':''}" role="img" aria-label="${x.name}运动主题创意素材"></div></button>`}).join('')}function renderLibraryCards(){let q=($('librarySearch')?.value||'').trim().toLowerCase();$('libraryExercises').innerHTML=Object.entries(EX).filter(([k,x])=>(libFilter==='all'||x.type===libFilter)&&(!q||([x.name,x.desc,x.en,x.category,typeLabel(x.type)].join(' ')).toLowerCase().includes(q))).map(([id,x])=>`<button class="library-tile ${id===libExercise?'selected':''}" data-lib="${id}"><div><div class="lib-type">${typeLabel(x.type)} · ${['squat','pushup'].includes(id)?'首期识别目标':'动作演示'}</div><h3>${x.name}</h3><p>${x.desc}</p></div>${poseSVG(id,.75,true)}</button>`).join('')||'<p class="muted">没有符合条件的动作。</p>'} function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),3000)};const CHECKS={squat:[{id:'squat_depth',name:'下蹲幅度不足',cue:'在舒适可控范围内增加下蹲幅度；不要强行追求深度。',basis:'侧面髋、膝、踝关键点与最低点阶段；与个人目标幅度比较。',views:['side','oblique']},{id:'squat_knee',name:'膝部轨迹偏离',cue:'保持足底稳定，让膝盖沿脚尖方向移动。',basis:'正面膝部与足部相对轨迹；仅正面且双腿可见时判断。',views:['front']},{id:'squat_tempo',name:'下降节奏过快',cue:'减慢下降阶段，控制下蹲后平稳起身。',basis:'动作下降阶段时长与计划节奏比较。',views:['side','front','oblique']}],pushup:[{id:'pushup_alignment',name:'髋部下沉',cue:'收紧核心与臀部，保持肩、髋、踝相对直线；必要时降低难度。',basis:'侧面肩、髋、踝排列与连续帧偏移。',views:['side','oblique']},{id:'pushup_depth',name:'屈肘幅度不足',cue:'在肩肘舒适范围内缓慢降低身体，再稳定推起。',basis:'侧面肘部角度与最低点动作阶段。',views:['side','oblique']},{id:'pushup_tempo',name:'下降节奏过快',cue:'控制下降，不依靠快速反弹完成下一次。',basis:'下降阶段时长与目标节奏比较。',views:['side','front','oblique']}]};function checks(ex){return CHECKS[ex]||[{id:ex+'_basic',name:EX[ex].error,cue:EX[ex].cue,basis:'该动作的教学提示；尚无已验证的识别规则。',views:['side','front','oblique']}]}function ruleFor(ex,id,reason){return checks(ex).find(x=>x.id===id||x.name===reason)||{id:ex+'_legacy',name:reason||EX[ex].error,cue:EX[ex].cue,basis:'旧版模拟记录未保存具体检查项。',views:[]}}function attachRule(rep,rule){rep.error_id=rule.id;rep.reason=rule.name;return rep}function ruleOf(rep,ex){return ruleFor(rep.exercise||ex,rep.error_id,rep.reason)}function simRule(ex,i,view='side'){let a=checks(ex).filter(x=>x.views.includes(view));return (a.length?a:checks(ex))[Math.floor(i/4)%(a.length||checks(ex).length)]}let forcedRule=null,lastAdviceRule=null;function adviceHTML(r){return `<div class="advice-item"><b>${esc(r.name)}</b><p>${esc(r.cue)}</p><small>观测依据：${esc(r.basis)}</small></div>`}function reportAdvice(rows,ex){let m=new Map();rows.filter(r=>r.quality==='fail').forEach(r=>{let q=ruleOf(r,ex),k=(r.exercise||ex)+'/'+q.id;if(!m.has(k))m.set(k,{q,ex:r.exercise||ex,n:0,first:r.globalIndex});m.get(k).n++});return `<section class="error-summary"><h2>训练建议</h2><p class="advice-source">基于本次已记录错误；模拟数据不代表实际动作诊断。</p>${[...m.values()].sort((a,b)=>b.n-a.n).map(x=>`<div class="advice-item"><div><b>${esc(EX[x.ex].name)} · ${esc(x.q.name)}</b><span class="advice-count">${x.n} 次</span><p>${esc(x.q.cue)}</p><small>观测依据：${esc(x.q.basis)}</small></div><button class="text-link" data-replay="${x.first}">查看对应动作 →</button></div>`).join('')||'<p class="muted">没有已确认的错误。无法判断的动作不生成纠错建议。</p>'}</section>`}function makeRep(i,ex,base=0,view="side"){let q=i%7===0?'unknown':i%4===0?'fail':'pass';let rep={exercise:ex,rep_id:'rep-'+i,attempt_index:i,completed_index:i,state:'completed',start_ms:base,end_ms:base+2500,quality:q,reason:q==='unknown'?'观测不足':'本检查范围通过'};return q==='fail'?attachRule(rep,simRule(ex,i,view)):rep};const samples=[{id:'sample-1',exercise:'squat',date:'2026/11/14',source:'sample',seconds:42,reps:Array.from({length:12},(_,i)=>makeRep(i+1,'squat',i*3500))},{id:'sample-2',exercise:'pushup',date:'2026/11/12',source:'sample',seconds:29,reps:Array.from({length:8},(_,i)=>makeRep(i+1,'pushup',i*3500))}];const hourPlan=[{exercise:'squat',sets:3,target:12,view:'side'},{exercise:'pushup',sets:3,target:10,view:'side'},{exercise:'lunge',sets:3,target:10,view:'front'},{exercise:'curl',sets:3,target:12,view:'side'},{exercise:'row',sets:3,target:10,view:'oblique'},{exercise:'deadlift',sets:3,target:8,view:'side'}];hourPlan[3].weight=6;hourPlan[4].weight=10;hourPlan[5].weight=30;const hourReps=[];let hourActive=0;hourPlan.forEach((p,pi)=>{for(let set=1;set<=p.sets;set++){let base=pi*600000+60000+(set-1)*180000;for(let j=0;j<p.target;j++){let r=makeRep(hourReps.length+1,p.exercise,base+j*5000,p.view);r.end_ms=r.start_ms+4000;r.set_id='set-'+pi+'-'+set;hourReps.push(r);hourActive+=4}}});samples.unshift({id:'sample-hour',exercise:'squat',date:dateStr(new Date()),source:'sample',seconds:3600,activeSeconds:hourActive,plan:hourPlan,reps:hourReps,completedSets:18,completion:'completed',restSeconds:120});function allRecords(){return [...saved,...samples]};function stats(rec){let a=rec.reps||[];let p=a.filter(r=>r.quality==='pass').length,f=a.filter(r=>r.quality==='fail').length,u=a.filter(r=>r.quality==='unknown').length;return {n:a.length,p,f,u,rate:p+f?Math.round(p/(p+f)*100):null}};function save(){try{localStorage.setItem('movesight-web-v1',JSON.stringify(saved));return true}catch{return false}};function updateHome(){let today=new Date();let todays=planStore.filter(x=>matchesDate(x,today));$('todayPlanEntry').hidden=!todays.length;$('todayPlanEntry').innerHTML=todays.length?`<div><h3>今日训练计划</h3><p>${esc(todays[0].name)} · ${esc(planDesc(todays[0].plan))}</p></div><button class="btn primary" data-loadplan="${esc(todays[0].id)}">导入训练 ↗</button>`:'';$('todayDate').textContent=today.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});let monday=new Date(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7)),end=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+7);let all=allRecords().filter(r=>{let d=new Date(r.date.replace(/\//g,'-')+'T00:00:00');return d>=monday&&d<end}),reps=all.reduce((n,r)=>n+stats(r).n,0),p=all.reduce((n,r)=>n+stats(r).p,0),f=all.reduce((n,r)=>n+stats(r).f,0);$('homeSessions').textContent=all.length;$('homeReps').textContent=reps;$('homeRate').textContent=p+f?Math.round(p/(p+f)*100)+'%':'—';let days=['一','二','三','四','五','六','日'],counts=Array(7).fill(0);all.forEach(r=>{let d=new Date(r.date.replace(/\//g,'-')+'T00:00:00');counts[(d.getDay()+6)%7]+=stats(r).n});let max=Math.max(1,...counts);$('weekBars').innerHTML=days.map((d,i)=>`<div class="day-bar ${i===((today.getDay()+6)%7)?'current':''}" title="周${d} · ${counts[i]} 次"><small>周${d}</small><div class="bar-track ${counts[i]?'has-activity':''}"><span>${counts[i]||'·'}</span></div></div>`).join('')};function planName(r){return r.plan?.length>1?[...new Set(r.plan.map(p=>EX[p.exercise].name))].join(' + '):EX[r.exercise].name}function setMode(m){mode=m;renderChoices();updateInputHint()}function renderChoices(){ $('modeAuto').classList.toggle('selected',mode==='auto');$('modeManual').classList.toggle('selected',mode==='manual');$('modeAuto').setAttribute('aria-pressed',String(mode==='auto'));$('modeManual').setAttribute('aria-pressed',String(mode==='manual'));$('modeDesc').textContent=mode==='auto'?'按计划自动推进，动作不确定时等待确认。':'完成每组后，由你决定何时继续。';$('planModeLabel').textContent=mode==='auto'?'自动推进':'手动推进';$('addExercise').hidden=plan.length>=12;$('planRows').innerHTML=plan.map((p,i)=>`<div class="plan-row"><span class="seq">${String(i+1).padStart(2,'0')}</span><div class="plan-main"><label>动作<select data-plan="exercise" data-i="${i}">${Object.entries(EX).map(([k,e])=>`<option value="${k}" ${p.exercise===k?'selected':''}>${e.name}${['squat','pushup'].includes(k)?'':' · 演示'}</option>`).join('')}</select></label><div class="plan-fields"><label>组数<div class="stepper"><button type="button" data-step="-1" data-key="sets" data-i="${i}" aria-label="减少组数">−</button><input type="number" min="1" max="10" data-plan="sets" data-i="${i}" value="${p.sets}" aria-label="组数"><button type="button" data-step="1" data-key="sets" data-i="${i}" aria-label="增加组数">+</button></div></label><label>每组次数<div class="stepper"><button type="button" data-step="-1" data-key="target" data-i="${i}" aria-label="减少次数">−</button><input type="number" min="1" max="50" data-plan="target" data-i="${i}" value="${p.target}" aria-label="每组次数"><button type="button" data-step="1" data-key="target" data-i="${i}" aria-label="增加次数">+</button></div></label><label>机位<select data-plan="view" data-i="${i}">${[['side','侧面'],['front','正面'],['oblique','斜侧']].map(([v,n])=>`<option value="${v}" ${p.view===v?'selected':''}>${n}</option>`).join('')}</select></label></div>${EX[p.exercise].type!=='bodyweight'?`<label class="plan-weight">重量（kg，可选）<input type="number" min="0" max="500" step="0.5" data-plan="weight" data-i="${i}" value="${p.weight??0}" aria-label="重量公斤"></label>`:''}</div><div class="plan-actions"><button type="button" data-move="-1" data-i="${i}" aria-label="上移第 ${i+1} 项" ${i===0?'disabled':''}>↑</button><button type="button" data-move="1" data-i="${i}" aria-label="下移第 ${i+1} 项" ${i===plan.length-1?'disabled':''}>↓</button><button type="button" data-remove="${i}" aria-label="删除第 ${i+1} 项" ${plan.length===1?'disabled':''}>×</button></div></div>`).join('');$('prepText').checked=settings.text;$('prepVoice').checked=settings.voice;updatePlanTotal();updateViewAdvice()}function updatePlanTotal(){let n=plan.reduce((a,p)=>a+(Number(p.sets)||0)*(Number(p.target)||0),0);$('planTotal').textContent=plan.length+' 项 · '+n+' 次目标'}function updateViewAdvice(){let v=$('view').value;$('viewAdvice').textContent=v==='front'?'正面适合观察左右对称；深度等检查可能无法判断。':v==='oblique'?'斜侧面可观察部分身体排列；具体检查能力待验证。':'侧面优先观察动作幅度与身体排列。'}function applyTheme(){document.documentElement.dataset.theme=settings.theme==='light'?'light':'dark';$('themeToggle').textContent=settings.theme==='light'?'☾':'☀';$('themeToggle').setAttribute('aria-label',settings.theme==='light'?'切换深色主题':'切换浅色主题');document.querySelector('meta[name=theme-color]').content=settings.theme==='light'?'#FFFFFF':'#050505'}function saveSettings(){try{localStorage.setItem('movesight-settings',JSON.stringify(settings))}catch{}};
 let cameraRequest=0,viewMode='demo',demoSpeed=1,demoPlaying=true,demoPhase=0,demoLast=0;
 function syncCamera(){let on=!!stream;for(let id of ['cameraVideo','trainVideo']){let v=$(id);v.srcObject=stream||null;v.hidden=!on;if(on)v.play().catch(()=>{})}$('camPlaceholder').hidden=on;$('selfPlaceholder').hidden=on;$('cameraBtn').textContent=on?'关闭摄像头预览':'开启摄像头预览';$('camStatus').textContent=on?'已连接':'未连接';$('camStatus').className=on?'tag good':'tag';$('trainCamera').textContent=on?'关闭摄像头':'开启摄像头';$('trainVideo').style.transform=$('mirrorView').checked?'scaleX(-1)':'none'}
 function stopCamera(){cameraRequest++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}syncCamera()}
