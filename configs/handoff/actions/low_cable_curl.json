@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "action_id": "low_cable_curl",
+  "name_zh": "低位绳索弯举",
+  "category": "上肢",
+  "excel_row": 13,
+  "variant_id": "low_cable_curl_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，左肩肘腕髋可见；画面保留低位滑轮方向和双手短杆。",
+    "secondary": "斜前补双腕对齐和反握；不要把弹力带或哑铃的参考混入低位绳索版。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23
+  ],
+  "regions": [
+    "left_forearm",
+    "left_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "extended_start",
+      "name_zh": "接近伸肘起点",
+      "description": "面向低位滑轮站稳，短杆反握。"
+    },
+    {
+      "id": "curl",
+      "name_zh": "屈肘拉杆",
+      "description": "腕靠近胸前，肘角减少。"
+    },
+    {
+      "id": "top",
+      "name_zh": "胸前终点",
+      "description": "短杆接近所选参考位置，上臂相对稳定。"
+    },
+    {
+      "id": "return",
+      "name_zh": "受控伸肘",
+      "description": "手柄向低位滑轮方向回落，肘角增大。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "回到起点",
+      "description": "接近伸肘并停稳。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "elbow",
+      "label_zh": "左肘屈伸",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.5,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "肘角偏小；在起点时核对是否未伸回。",
+        "higher": "肘角偏大；在顶端时核对是否拉到参考幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "和哑铃弯举共用角度算子，但必须使用本绳索版阶段/参考。"
+    },
+    {
+      "id": "upperarm",
+      "label_zh": "近侧上臂位置",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "上臂与参考方向不同；核对站位。",
+        "higher": "上臂相对躯干抬起更多；检查肘是否前摆。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "将上臂变化与屈肘变化分开，避免只看手柄是否到胸前。"
+    },
+    {
+      "id": "trunk_shift",
+      "label_zh": "躯干水平偏移",
+      "kind": "horizontal_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.025,
+      "bad_delta": 0.2,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左肩相对左髋的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左肩相对左髋的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "方向解释依赖相同镜头 facing；不直接代表腰椎角度。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "short_bar_wrist",
+      "description": "核验双手反握短杆及双腕对齐。",
+      "required_evidence": "手部关键点和杆体检测；一只腕点无法表示握向或折腕。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/low_cable_curl.py"
+    },
+    {
+      "id": "pulley_setup",
+      "description": "确认低位滑轮位置与拉力方向一致。",
+      "required_evidence": "滑轮/绳索端点或人工设备元数据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/low_cable_curl.py"
+    },
+    {
+      "id": "bilateral_timing",
+      "description": "比较双手前臂时序与躯干借力。",
+      "required_evidence": "斜前双侧点和原始时间事件，配合侧面躯干角速度。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/low_cable_curl.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只减少顶端屈肘幅度，肘指标下降并指向 top。",
+    "合成：腕到同一位置但肘前抬，上臂指标应区分。",
+    "边界：改变 facing 或缺少 top 阶段应拒绝完整评分。",
+    "真实待采：反握短杆与其他握柄相同几何时，当前核心应仍保留版本未核验提示。",
+    "真实待采：稳定弯举、后仰借力、肘前摆独立标注并验证扩展。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 13,
+    "observation": "侧面看屈肘、上臂前摆和躯干后仰，斜前看双腕对齐。",
+    "reference": "面向低位滑轮站稳，双手反握短杆。从接近伸肘开始，屈肘将短杆拉近胸前，上臂相对稳定，再缓慢还原。"
+  },
+  "judging_notes": "低位绳索弯举和哑铃弯举虽能复用角度计算，但阻力方向、起点和器械轨迹不同。只依据 wrist 到肩距离不能判断短杆握法正确。"
+}

@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "action_id": "lat_pulldown",
+  "name_zh": "坐姿高位下拉",
+  "category": "躯干 · 背部",
+  "excel_row": 39,
+  "variant_id": "lat_pulldown_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "胸前斜前固定机位，双手双肘和横杆全程入镜，双肩髋可见；上方留足伸臂空间。",
+    "secondary": "左侧侧拍核对躯干后仰及横杆在胸前而非颈后。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_forearm",
+    "right_forearm",
+    "left_upper_arm",
+    "right_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "双臂在头顶上方接近伸直，坐姿稳。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "双肘向下带动横杆下降。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到本版上胸前落点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "受控伸臂把横杆放回。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到头顶伸臂起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_elbow",
+      "label_zh": "左肘下拉屈曲",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘更屈，核对下拉终点和握宽。",
+        "higher": "目标端左肘仍较伸，左侧拉下幅度较少。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较左侧下拉屈肘与还原伸肘。"
+    },
+    {
+      "id": "right_elbow",
+      "label_zh": "右肘下拉屈曲",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘更屈，核对右侧终点。",
+        "higher": "目标端右肘较伸，右侧下拉幅度较少。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧单独评估。"
+    },
+    {
+      "id": "left_wrist_height",
+      "label_zh": "左腕相对肩高度",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        11
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对肩更低，查看下拉是否超过目标落点。",
+        "higher": "目标端左腕仍更高，检查下拉范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "腕高于肩的归一高度，与本版杆落点相关但不等于杆至胸距离。"
+    },
+    {
+      "id": "right_wrist_height",
+      "label_zh": "右腕相对肩高度",
+      "kind": "vertical_offset",
+      "points": [
+        16,
+        12
+      ],
+      "region": "right_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右腕相对肩更低，核对目标落点。",
+        "higher": "右腕相对肩更高，查看右侧下拉范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右腕高度独立于左侧。"
+    },
+    {
+      "id": "elbow_asymmetry",
+      "label_zh": "双肘角度差",
+      "kind": "angle_difference",
+      "points": [
+        11,
+        13,
+        15,
+        12,
+        14,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘相对右肘更屈，注意两侧动作一致。",
+        "higher": "左肘相对右肘更伸，查看左侧是否落后。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左肘角减右肘角，逐阶段追踪不对称。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "bar_front_or_back",
+      "description": "横杆是否在胸前及具体触达位置",
+      "required_evidence": "横杆检测、头胸轮廓或同步侧视；单张斜前骨架不能判前后深度。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/lat_pulldown.py"
+    },
+    {
+      "id": "trunk_lean",
+      "description": "躯干明显后仰借力",
+      "required_evidence": "可靠侧面躯干相对大腿角/速度，或可验证3D；当前主视图不将斜前角度当真实后仰。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/lat_pulldown.py"
+    },
+    {
+      "id": "seat_thigh_pad",
+      "description": "坐姿、大腿垫固定和握宽/握法",
+      "required_evidence": "座椅与垫子物体点、手部近景、机器元数据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/lat_pulldown.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。胸前/颈后的分界涉及深度和横杆位置；不能凭单目肩肘腕角度强行下结论。"
+  },
+  "validation_cases": [
+    {
+      "id": "left_limited",
+      "input_change": "左腕目标端偏高，左肘更伸",
+      "expected": "左侧幅度下降并说明目标端手腕/肘差异。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "unequal",
+      "input_change": "双侧幅度一侧大一侧小",
+      "expected": "左右指标与差值显示方向，不相互抵消。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "neck_back",
+      "input_change": "横杆走颈后但骨架投影近似",
+      "expected": "必须由 bar_front_or_back 补证，现有分数不能证明胸前版本正确。",
+      "evidence_type": "real_required"
+    },
+    {
+      "id": "top_cutoff",
+      "input_change": "顶部手腕出画",
+      "expected": "关键范围未知，建议增大上方拍摄空间。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 39,
+    "observation": "斜前看横杆和双肘，侧面补拍躯干。\n大幅后仰借力、横杆拉至颈后或快速弹回。",
+    "reference": "胸前下拉，坐姿，正握。坐稳，大腿垫固定，双手正握，双臂向上接近伸直。肘向下带动横杆拉至上胸前，再受控放回头顶上方。横杆到达胸前参考位置，再还原，躯干保持所选参考角度。\n宽度与握法先按同版参考。"
+  }
+}

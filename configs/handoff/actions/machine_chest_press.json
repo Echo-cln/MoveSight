@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "action_id": "machine_chest_press",
+  "name_zh": "坐姿器械推胸",
+  "category": "躯干 · 胸部",
+  "excel_row": 31,
+  "variant_id": "machine_chest_press_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "斜前固定拍摄，双肩双肘双腕和骨盆清楚可见，尽量包含把手与靠背；两段视频同侧同角度。",
+    "secondary": "左侧正侧补肩背靠垫接触与身体前冲。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_forearm",
+    "right_forearm",
+    "left_upper_arm",
+    "right_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "屈肘坐靠，把手在本版胸前起点。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "两臂向前推开。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到参考近伸肘终点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "受控屈肘返回。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到同一把手起点并保持坐稳。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_elbow",
+      "label_zh": "左肘推伸范围",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘在推伸终点仍更弯，左侧幅度小于参考。",
+        "higher": "左肘更伸，核对本版终点而非继续顶伸。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左肘角跟踪推伸与回位，target 应对齐同一机器的参考终点。"
+    },
+    {
+      "id": "right_elbow",
+      "label_zh": "右肘推伸范围",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘在终点仍更弯，右侧推伸范围较少。",
+        "higher": "右肘更伸，核对参考终点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧独立评价。"
+    },
+    {
+      "id": "left_reach",
+      "label_zh": "左腕相对肩距离",
+      "kind": "distance",
+      "points": [
+        11,
+        15
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对肩距离较小，检查前推范围。",
+        "higher": "左腕相对肩距离较大，核对机器/机位与身体是否前移。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左肩腕距离/L 是前推伸展的投影代理，不是器械行程。"
+    },
+    {
+      "id": "right_reach",
+      "label_zh": "右腕相对肩距离",
+      "kind": "distance",
+      "points": [
+        12,
+        16
+      ],
+      "region": "right_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右腕相对肩距离较小，查看右侧前推。",
+        "higher": "右腕相对肩距离较大，核对右侧终点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧肩腕距离与左侧分别保留。"
+    },
+    {
+      "id": "elbow_difference",
+      "label_zh": "双侧肘角差",
+      "kind": "angle_difference",
+      "points": [
+        11,
+        13,
+        15,
+        12,
+        14,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘比右肘相对更屈，查看左侧是否落后。",
+        "higher": "左肘比右肘相对更伸，查看右侧是否落后。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "两侧推伸角度差的有符号比较，用于解释不对称。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "back_seat_contact",
+      "description": "肩背/臀部是否持续靠住支撑",
+      "required_evidence": "靠背座面分割、身体轮廓与侧视视频。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_press.py"
+    },
+    {
+      "id": "handle_path",
+      "description": "双把手实际行程、起点和机械终点",
+      "required_evidence": "器械/把手关键点与座椅设置，腕只能作持握位置代理。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_press.py"
+    },
+    {
+      "id": "timing_and_rebound",
+      "description": "同时起推和回位撞击",
+      "required_evidence": "双侧原始事件时间与器械/声音证据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_press.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。两段斜前视频的透视差异会影响肩腕距离；该项权重较小且需老师依据真人样本调整。"
+  },
+  "validation_cases": [
+    {
+      "id": "left_stop",
+      "input_change": "左肘target仍明显弯曲",
+      "expected": "左侧及左右差值下降，不能只输出笼统“手臂不好”。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "unequal_return",
+      "input_change": "右侧提前返回",
+      "expected": "return 中右肘与差值产生证据；同步毫秒检测仍未实现。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "wrong_machine",
+      "input_change": "换机器轨迹/座高",
+      "expected": "需独立 variant_id 与参考，避免硬套相同门槛。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "back_leave",
+      "input_change": "骨架投影近似而背部离靠垫",
+      "expected": "不得声称靠背接触正常，扩展项待检查。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 31,
+    "observation": "斜前看双侧手柄和肘的路径，侧面看肩背与臀部是否保持支撑。",
+    "reference": "调整座椅，使手柄起点接近胸部中段。由屈肘位向前推至手臂接近伸直，再受控回位。"
+  }
+}

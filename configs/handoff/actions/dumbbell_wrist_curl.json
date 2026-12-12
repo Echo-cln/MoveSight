@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dumbbell_wrist_curl",
+  "name_zh": "哑铃腕屈举",
+  "category": "上肢",
+  "excel_row": 8,
+  "variant_id": "dumbbell_wrist_curl_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧腕侧面拍摄，掌心向上；高分辨率画面需看清左肘、腕、食指点，还保留肩髋用于尺度。只有手部特写而无躯干时，本版归一化指标不完整。",
+    "secondary": "斜上近景确认掌向和手指握持；要实现可靠腕专项，后续接入手部关键点和局部尺度，不必强迫全身入镜。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    19,
+    23
+  ],
+  "regions": [
+    "left_forearm",
+    "left_upper_arm"
+  ],
+  "phases": [
+    {
+      "id": "neutral_start",
+      "name_zh": "腕中立起点",
+      "description": "前臂稳定撑凳，掌心向上；手伸出凳沿，腕位中立。"
+    },
+    {
+      "id": "lower",
+      "name_zh": "向低点下放",
+      "description": "缓慢向手背方向下放，不要用肘带动整条前臂。"
+    },
+    {
+      "id": "bottom",
+      "name_zh": "低点转折",
+      "description": "按照参考腕部活动终点标帧；不是让哑铃达到固定地面高度。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回到中立",
+      "description": "以腕屈带动手/手背返回；不是继续抬到未定义的极端角度。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "腕回起点",
+      "description": "回到与初始相同的腕中立位，前臂仍有支撑。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "wrist_proxy",
+      "label_zh": "前臂—手部投影角代理",
+      "kind": "angle",
+      "points": [
+        13,
+        15,
+        19
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.5,
+      "tolerance": 5,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "前臂与手部夹角小于参考；结合掌向和所处阶段确认偏差方向。",
+        "higher": "前臂与手部夹角大于参考；结合掌向和阶段核对是否只动前臂。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "∠肘—腕—食指是粗略手腕弯曲代理，只有一个远端点；0..180 的无符号角不能独立区分掌屈/背伸。"
+    },
+    {
+      "id": "elbow_angle",
+      "label_zh": "肘角稳定关系",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "肘角比参考更小；检查是否用屈肘参与动作。",
+        "higher": "肘角比参考更大；检查前臂是否离开原支撑位置。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "腕练习里肘角应接近所选参考轨迹；它不证明接触面仍承重。"
+    },
+    {
+      "id": "forearm_height",
+      "label_zh": "前臂两端相对高度",
+      "kind": "vertical_offset",
+      "points": [
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.02,
+      "bad_delta": 0.2,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肘相对腕更低；核对前臂倾斜和拍摄方向。",
+        "higher": "肘相对腕更高；核对是否抬肘改变前臂位置。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较肘腕竖直差/躯干尺度；前臂整体平移可能不改变这个量。"
+    },
+    {
+      "id": "elbow_stability",
+      "label_zh": "肘部垂直稳定性",
+      "kind": "stability",
+      "points": [
+        13,
+        23
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "lower",
+        "return"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.01,
+      "bad_delta": 0.1,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "本阶段肘部相对髋的垂直波动小于参考；仅说明代理更稳定。",
+        "higher": "肘部相对髋的垂直波动大于参考；请固定前臂后完成腕部动作。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "阶段内肘髋归一高度差的标准差；必须多个原始帧，不能用单帧假装稳定性。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "signed_wrist_flexion",
+      "description": "可靠区分腕屈与腕伸方向，并使用局部前臂/手掌尺度。",
+      "required_evidence": "至少肘、腕、多个掌指关键点、掌面法向/侧面朝向；手部近景与置信度校验。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_wrist_curl.py"
+    },
+    {
+      "id": "palm_orientation",
+      "description": "核验掌心向上，排除相反握向动作。",
+      "required_evidence": "手掌/手背可视证据与人工标注，普通全身点不够。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_wrist_curl.py"
+    },
+    {
+      "id": "support_and_grip",
+      "description": "确认前臂贴凳、手指未松开导致哑铃滚动。",
+      "required_evidence": "凳面和前臂分割/接触线、手指关节及哑铃跟踪；握力大小还需力传感。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_wrist_curl.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：保持前臂不动，只改变腕—食指方向，wrist_proxy 应变化，肘角指标保持。",
+    "合成：只抬动前臂，elbow_angle/forearm_height/elbow_stability 至少对应发生变化；不能把整臂移动算作完整腕动作。",
+    "边界：食指点不可见、手过小或帧里无肩髋，不能输出完整演示分。",
+    "真实待采：掌心向上与向下、腕屈与腕伸的成对近景；验证无符号角歧义与 hand 扩展。",
+    "真实待采：前臂离凳、手指松铃各有独立标签；当前核心必须标未判断。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 8,
+    "observation": "侧面近景，完整拍到前臂、腕及手。\n抬起前臂、用肘参与摆动、手指松开导致哑铃滚动。",
+    "reference": "前臂撑凳，掌心向上。前臂稳定支撑，双手伸出凳面，手腕中立。腕缓慢向手背方向下放，再以腕屈带回中立。哑铃经手腕活动回到起始位置，前臂仍贴住支撑面。\n"
+  },
+  "judging_notes": "Excel 本版要求掌心向上、前臂撑凳；缓慢向手背方向下放后以腕屈回到腕中立，并非任意腕部摆动。当前腕角是 33 点可提供的粗代理，可用于接通框架；可靠的掌屈/背伸分类需要 hand 扩展。不能凭无符号角给出“方向正确”的结论。"
+}

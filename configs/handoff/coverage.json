@@ -1,0 +1,2518 @@
+[
+  {
+    "index": 1,
+    "excel_row": 2,
+    "action_id": "standard_push_up",
+    "name_zh": "标准俯卧撑",
+    "status": "prototype",
+    "config": "configs/handoff/actions/standard_push_up.json",
+    "implementation_entry": "src/movesight/handoff/actions/standard_push_up.py",
+    "document": "docs/comparison/actions/01_standard_push_up.md",
+    "implemented_metric_ids": [
+      "elbow_flexion",
+      "body_line",
+      "shoulder_wrist_span",
+      "shoulder_hip_height"
+    ],
+    "pending_check_ids": [
+      "chest_ground_depth",
+      "bilateral_elbow_flare",
+      "signed_sag_and_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action standard_push_up",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow_flexion"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "hip_sag_peak_bottom",
+          "label_zh": "低点髋相对肩踝线的有符号峰值",
+          "phase_id": "bottom"
+        },
+        {
+          "id": "shoulder_y_hip_y_lag25_push",
+          "label_zh": "肩与髋完成四分之一上升行程的时差",
+          "phase_id": "push"
+        },
+        {
+          "id": "elbow_flexion_change_bottom",
+          "label_zh": "从支撑到低点的屈肘变化",
+          "phase_id": "bottom"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action standard_push_up --out outputs/templates/standard_push_up",
+    "compatibility": {
+      "m08_id": "pushup",
+      "desktop_id": "pushup",
+      "notes_zh": "复核地面双手、脚尖支撑。高位支撑需单独选动作。",
+      "live_id": "pushup",
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 2,
+    "excel_row": 3,
+    "action_id": "dumbbell_shoulder_press",
+    "name_zh": "哑铃肩推",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_shoulder_press.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_shoulder_press.py",
+    "document": "docs/comparison/actions/02_dumbbell_shoulder_press.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "left_upperarm",
+      "right_upperarm",
+      "hand_height_balance"
+    ],
+    "pending_check_ids": [
+      "back_lean_and_seat",
+      "dumbbell_wrist_alignment",
+      "bilateral_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_shoulder_press",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 4,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_wrist_y_right_wrist_y_lag25_press",
+          "label_zh": "左右腕推举四分之一行程时差",
+          "phase_id": "press"
+        },
+        {
+          "id": "left_wrist_y_right_wrist_y_lag75_press",
+          "label_zh": "左右腕推举四分之三行程时差",
+          "phase_id": "press"
+        },
+        {
+          "id": "left_wrist_y_right_wrist_y_lag25_return",
+          "label_zh": "左右腕下放四分之一行程时差",
+          "phase_id": "return"
+        },
+        {
+          "id": "left_elbow_right_elbow_gap_top",
+          "label_zh": "顶部左右肘角差峰值",
+          "phase_id": "top"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_shoulder_press --out outputs/templates/dumbbell_shoulder_press",
+    "compatibility": {
+      "m08_id": "press",
+      "desktop_id": null,
+      "notes_zh": "M08 为靠背坐姿双哑铃，桌面 press 明确为站姿。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": "press",
+      "m08_example": true
+    }
+  },
+  {
+    "index": 3,
+    "excel_row": 4,
+    "action_id": "dumbbell_lateral_raise",
+    "name_zh": "哑铃侧平举",
+    "status": "prototype",
+    "config": "configs/handoff/actions/dumbbell_lateral_raise.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_lateral_raise.py",
+    "document": "docs/comparison/actions/03_dumbbell_lateral_raise.md",
+    "implemented_metric_ids": [
+      "left_arm_elevation",
+      "right_arm_elevation",
+      "elbow_height_balance",
+      "wrist_height_balance",
+      "left_elbow_hold",
+      "right_elbow_hold"
+    ],
+    "pending_check_ids": [
+      "raise_direction",
+      "shrug",
+      "swing_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_lateral_raise",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_arm_elevation",
+        "right_arm_elevation"
+      ],
+      "special_check_count": 4,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_arm_elevation_right_arm_elevation_gap_top",
+          "label_zh": "顶端左右抬臂角差峰值",
+          "phase_id": "top"
+        },
+        {
+          "id": "left_arm_elevation_right_arm_elevation_lag25_raise",
+          "label_zh": "左右臂抬起四分之一行程时差",
+          "phase_id": "raise"
+        },
+        {
+          "id": "right_arm_elevation_speed_lower",
+          "label_zh": "右臂下放平均角速率",
+          "phase_id": "lower"
+        },
+        {
+          "id": "left_arm_elevation_speed_lower",
+          "label_zh": "左臂下放平均角速率",
+          "phase_id": "lower"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_lateral_raise --out outputs/templates/dumbbell_lateral_raise",
+    "compatibility": {
+      "m08_id": "lateralRaise",
+      "desktop_id": null,
+      "notes_zh": "站姿双哑铃，按选定参考高度比较。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 4,
+    "excel_row": 5,
+    "action_id": "single_arm_dumbbell_row",
+    "name_zh": "单臂哑铃划船",
+    "status": "configured",
+    "config": "configs/handoff/actions/single_arm_dumbbell_row.json",
+    "implementation_entry": "src/movesight/handoff/actions/single_arm_dumbbell_row.py",
+    "document": "docs/comparison/actions/04_single_arm_dumbbell_row.md",
+    "implemented_metric_ids": [
+      "working_elbow",
+      "working_upperarm",
+      "hip_posture",
+      "torso_vertical"
+    ],
+    "pending_check_ids": [
+      "trunk_rotation",
+      "dumbbell_path",
+      "support_contact"
+    ],
+    "verify": "python run_handoff.py catalog --action single_arm_dumbbell_row",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "working_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": true,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "hip_posture_range_pull",
+          "label_zh": "后拉时髋角波动范围",
+          "phase_id": "pull"
+        },
+        {
+          "id": "working_elbow_speed_lower",
+          "label_zh": "工作臂下放伸肘平均角速率",
+          "phase_id": "lower"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action single_arm_dumbbell_row --out outputs/templates/single_arm_dumbbell_row",
+    "compatibility": {
+      "m08_id": "row",
+      "desktop_id": null,
+      "notes_zh": "M08 为同侧手膝撑凳、对侧持铃。桌面 row 未说明支撑及训练侧。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": "row",
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 5,
+    "excel_row": 6,
+    "action_id": "dumbbell_curl",
+    "name_zh": "哑铃弯举",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_curl.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_curl.py",
+    "document": "docs/comparison/actions/05_dumbbell_curl.md",
+    "implemented_metric_ids": [
+      "elbow",
+      "upperarm",
+      "trunk_offset"
+    ],
+    "pending_check_ids": [
+      "supinated_grip",
+      "wrist_bend",
+      "body_momentum"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_curl",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "upperarm_range_curl",
+          "label_zh": "屈肘中上臂相对躯干摆幅",
+          "phase_id": "curl"
+        },
+        {
+          "id": "trunk_offset_range_curl",
+          "label_zh": "躯干横向偏移范围",
+          "phase_id": "curl"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_curl --out outputs/templates/dumbbell_curl",
+    "compatibility": {
+      "m08_id": "curl",
+      "desktop_id": null,
+      "notes_zh": "M08 为站姿掌心向前。桌面 curl 未注明握向。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": "curl",
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 6,
+    "excel_row": 7,
+    "action_id": "dumbbell_hammer_curl",
+    "name_zh": "哑铃锤式弯举",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_hammer_curl.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_hammer_curl.py",
+    "document": "docs/comparison/actions/06_dumbbell_hammer_curl.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "elbow_balance",
+      "left_upperarm"
+    ],
+    "pending_check_ids": [
+      "neutral_grip_verification",
+      "bilateral_upperarm_and_swing"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_hammer_curl",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_upperarm_right_upperarm_proxy_gap_curl",
+          "label_zh": "左右上臂投影角差峰值",
+          "phase_id": "curl"
+        },
+        {
+          "id": "left_elbow_right_elbow_lag25_curl",
+          "label_zh": "双肘弯举四分之一行程时差",
+          "phase_id": "curl"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_hammer_curl --out outputs/templates/dumbbell_hammer_curl",
+    "compatibility": {
+      "m08_id": "hammerCurl",
+      "desktop_id": null,
+      "notes_zh": "双手中立握，勿套用普通弯举。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 7,
+    "excel_row": 8,
+    "action_id": "dumbbell_wrist_curl",
+    "name_zh": "哑铃腕屈举",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_wrist_curl.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_wrist_curl.py",
+    "document": "docs/comparison/actions/07_dumbbell_wrist_curl.md",
+    "implemented_metric_ids": [
+      "wrist_proxy",
+      "elbow_angle",
+      "forearm_height",
+      "elbow_stability"
+    ],
+    "pending_check_ids": [
+      "signed_wrist_flexion",
+      "palm_orientation",
+      "support_and_grip"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_wrist_curl",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "wrist_proxy"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "wrist_turn_change_bottom",
+          "label_zh": "掌心向上版本的手腕投影转角变化",
+          "phase_id": "bottom"
+        },
+        {
+          "id": "elbow_angle_range_lower",
+          "label_zh": "下放时肘角波动范围",
+          "phase_id": "lower"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_wrist_curl --out outputs/templates/dumbbell_wrist_curl",
+    "compatibility": {
+      "m08_id": "wristCurl",
+      "desktop_id": null,
+      "notes_zh": "掌心向上，前臂撑凳。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 8,
+    "excel_row": 9,
+    "action_id": "dumbbell_wrist_extension",
+    "name_zh": "哑铃腕伸举",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_wrist_extension.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_wrist_extension.py",
+    "document": "docs/comparison/actions/08_dumbbell_wrist_extension.md",
+    "implemented_metric_ids": [
+      "wrist_proxy",
+      "elbow_angle",
+      "forearm_height",
+      "elbow_stability"
+    ],
+    "pending_check_ids": [
+      "signed_wrist_flexion",
+      "palm_orientation",
+      "support_and_grip"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_wrist_extension",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "wrist_proxy"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "wrist_turn_change_bottom",
+          "label_zh": "掌心向下版本的手腕投影转角变化",
+          "phase_id": "bottom"
+        },
+        {
+          "id": "forearm_height_range_lower",
+          "label_zh": "前臂竖向高度差波动范围",
+          "phase_id": "lower"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_wrist_extension --out outputs/templates/dumbbell_wrist_extension",
+    "compatibility": {
+      "m08_id": "wristExtension",
+      "desktop_id": null,
+      "notes_zh": "掌心向下，前臂撑凳。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 9,
+    "excel_row": 10,
+    "action_id": "dumbbell_overhead_triceps_extension",
+    "name_zh": "哑铃过头臂屈伸",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_overhead_triceps_extension.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_overhead_triceps_extension.py",
+    "document": "docs/comparison/actions/09_dumbbell_overhead_triceps_extension.md",
+    "implemented_metric_ids": [
+      "elbow",
+      "upperarm",
+      "trunk_shift"
+    ],
+    "pending_check_ids": [
+      "elbow_flare",
+      "lumbar_extension",
+      "single_dumbbell"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_overhead_triceps_extension",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "upperarm_range_extend",
+          "label_zh": "伸肘阶段上臂相对躯干角幅度",
+          "phase_id": "extend"
+        },
+        {
+          "id": "trunk_shift_range_extend",
+          "label_zh": "伸肘阶段肩髋横向变化范围",
+          "phase_id": "extend"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_overhead_triceps_extension --out outputs/templates/dumbbell_overhead_triceps_extension",
+    "compatibility": {
+      "m08_id": "overheadTricepsExtension",
+      "desktop_id": null,
+      "notes_zh": "坐姿双手持一只哑铃。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 10,
+    "excel_row": 11,
+    "action_id": "machine_shoulder_press",
+    "name_zh": "坐姿器械肩推",
+    "status": "configured",
+    "config": "configs/handoff/actions/machine_shoulder_press.json",
+    "implementation_entry": "src/movesight/handoff/actions/machine_shoulder_press.py",
+    "document": "docs/comparison/actions/10_machine_shoulder_press.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "wrist_balance",
+      "torso_stability"
+    ],
+    "pending_check_ids": [
+      "machine_setup",
+      "seat_contact",
+      "handle_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action machine_shoulder_press",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_elbow_right_elbow_lag25_press",
+          "label_zh": "左右肘伸展四分之一行程时差",
+          "phase_id": "press"
+        },
+        {
+          "id": "wrist_balance_peak_top",
+          "label_zh": "推举顶部双腕高度差峰值",
+          "phase_id": "top"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action machine_shoulder_press --out outputs/templates/machine_shoulder_press",
+    "compatibility": {
+      "m08_id": "machineShoulderPress",
+      "desktop_id": null,
+      "notes_zh": "核对器械、握把与座椅档位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 11,
+    "excel_row": 12,
+    "action_id": "cable_triceps_pushdown",
+    "name_zh": "绳索肱三头肌下压",
+    "status": "configured",
+    "config": "configs/handoff/actions/cable_triceps_pushdown.json",
+    "implementation_entry": "src/movesight/handoff/actions/cable_triceps_pushdown.py",
+    "document": "docs/comparison/actions/11_cable_triceps_pushdown.md",
+    "implemented_metric_ids": [
+      "elbow",
+      "upperarm",
+      "trunk_shift"
+    ],
+    "pending_check_ids": [
+      "body_downward_drive",
+      "rope_and_grip",
+      "tempo"
+    ],
+    "verify": "python run_handoff.py catalog --action cable_triceps_pushdown",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "upperarm_range_press",
+          "label_zh": "下压阶段上臂摆幅",
+          "phase_id": "press"
+        },
+        {
+          "id": "elbow_speed_return",
+          "label_zh": "屈肘回程平均角速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action cable_triceps_pushdown --out outputs/templates/cable_triceps_pushdown",
+    "compatibility": {
+      "m08_id": "cableTricepsPushdown",
+      "desktop_id": null,
+      "notes_zh": "站姿面向高位滑轮，双手握绳。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 12,
+    "excel_row": 13,
+    "action_id": "low_cable_curl",
+    "name_zh": "低位绳索弯举",
+    "status": "configured",
+    "config": "configs/handoff/actions/low_cable_curl.json",
+    "implementation_entry": "src/movesight/handoff/actions/low_cable_curl.py",
+    "document": "docs/comparison/actions/12_low_cable_curl.md",
+    "implemented_metric_ids": [
+      "elbow",
+      "upperarm",
+      "trunk_shift"
+    ],
+    "pending_check_ids": [
+      "short_bar_wrist",
+      "pulley_setup",
+      "bilateral_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action low_cable_curl",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "trunk_shift_range_curl",
+          "label_zh": "向上拉动时肩髋横向差范围",
+          "phase_id": "curl"
+        },
+        {
+          "id": "upperarm_range_curl",
+          "label_zh": "拉杆阶段上臂摆动范围",
+          "phase_id": "curl"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action low_cable_curl --out outputs/templates/low_cable_curl",
+    "compatibility": {
+      "m08_id": "lowCableCurl",
+      "desktop_id": null,
+      "notes_zh": "面向低位滑轮，反握短杆。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 13,
+    "excel_row": 14,
+    "action_id": "bodyweight_squat",
+    "name_zh": "徒手深蹲",
+    "status": "prototype",
+    "config": "configs/handoff/actions/bodyweight_squat.json",
+    "implementation_entry": "src/movesight/handoff/actions/bodyweight_squat.py",
+    "document": "docs/comparison/actions/13_bodyweight_squat.md",
+    "implemented_metric_ids": [
+      "knee",
+      "hip",
+      "thigh_height",
+      "heel_forefoot"
+    ],
+    "pending_check_ids": [
+      "front_knee_tracking",
+      "ground_contact",
+      "depth_target"
+    ],
+    "verify": "python run_handoff.py catalog --action bodyweight_squat",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "knee_change_bottom",
+          "label_zh": "起始到最低阶段的膝角变化",
+          "phase_id": "bottom"
+        },
+        {
+          "id": "heel_forefoot_range_descend",
+          "label_zh": "下蹲时脚跟相对前足高度波动",
+          "phase_id": "descend"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action bodyweight_squat --out outputs/templates/bodyweight_squat",
+    "compatibility": {
+      "m08_id": "squat",
+      "desktop_id": "squat",
+      "notes_zh": "复核徒手练法及目标深度。负重、半程需另选参考。",
+      "live_id": "squat",
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 14,
+    "excel_row": 15,
+    "action_id": "goblet_squat",
+    "name_zh": "高脚杯深蹲",
+    "status": "configured",
+    "config": "configs/handoff/actions/goblet_squat.json",
+    "implementation_entry": "src/movesight/handoff/actions/goblet_squat.py",
+    "document": "docs/comparison/actions/14_goblet_squat.md",
+    "implemented_metric_ids": [
+      "knee",
+      "hip",
+      "thigh_height",
+      "heel_forefoot",
+      "hand_shoulder_distance"
+    ],
+    "pending_check_ids": [
+      "front_knee_tracking",
+      "ground_contact",
+      "depth_target",
+      "goblet_load"
+    ],
+    "verify": "python run_handoff.py catalog --action goblet_squat",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "knee_change_bottom",
+          "label_zh": "起始到最低阶段的膝角变化",
+          "phase_id": "bottom"
+        },
+        {
+          "id": "hand_shoulder_distance_range_descend",
+          "label_zh": "下蹲时腕肩距离的波动范围",
+          "phase_id": "descend"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action goblet_squat --out outputs/templates/goblet_squat",
+    "compatibility": {
+      "m08_id": "goblet",
+      "desktop_id": "goblet",
+      "notes_zh": "胸前持哑铃，另核对目标深度。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": true
+    }
+  },
+  {
+    "index": 15,
+    "excel_row": 16,
+    "action_id": "barbell_back_squat",
+    "name_zh": "杠铃背蹲",
+    "status": "configured",
+    "config": "configs/handoff/actions/barbell_back_squat.json",
+    "implementation_entry": "src/movesight/handoff/actions/barbell_back_squat.py",
+    "document": "docs/comparison/actions/15_barbell_back_squat.md",
+    "implemented_metric_ids": [
+      "knee",
+      "hip",
+      "thigh_height",
+      "heel_forefoot"
+    ],
+    "pending_check_ids": [
+      "front_knee_tracking",
+      "ground_contact",
+      "depth_target",
+      "bar_path",
+      "lumbar_shape"
+    ],
+    "verify": "python run_handoff.py catalog --action barbell_back_squat",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "knee_change_bottom",
+          "label_zh": "起始到最低阶段的膝角变化",
+          "phase_id": "bottom"
+        },
+        {
+          "id": "hip_knee_lag25_ascend",
+          "label_zh": "髋膝伸展四分之一行程时差",
+          "phase_id": "ascend"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action barbell_back_squat --out outputs/templates/barbell_back_squat",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "杠铃深蹲未明确杠位。本动作要求上背负杠，记录高杠或低杠。",
+      "live_id": null,
+      "m08_candidate_id": "barbellSquat",
+      "desktop_candidate_id": "barbellSquat",
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 16,
+    "excel_row": 17,
+    "action_id": "reverse_lunge",
+    "name_zh": "反向弓步",
+    "status": "configured",
+    "config": "configs/handoff/actions/reverse_lunge.json",
+    "implementation_entry": "src/movesight/handoff/actions/reverse_lunge.py",
+    "document": "docs/comparison/actions/16_reverse_lunge.md",
+    "implemented_metric_ids": [
+      "left_knee",
+      "right_knee",
+      "stance_span",
+      "left_knee_ankle",
+      "right_knee_ankle"
+    ],
+    "pending_check_ids": [
+      "front_foot_contact",
+      "knee_tracking",
+      "alternation_and_balance"
+    ],
+    "verify": "python run_handoff.py catalog --action reverse_lunge",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "alternating",
+      "signal_ids": [
+        "left_knee",
+        "right_knee",
+        "stance_span"
+      ],
+      "special_check_count": 4,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "right_knee_change_left_bottom",
+          "label_zh": "左腿后撤时右前腿膝角变化",
+          "phase_id": "left_bottom"
+        },
+        {
+          "id": "left_knee_change_right_bottom",
+          "label_zh": "右腿后撤时左前腿膝角变化",
+          "phase_id": "right_bottom"
+        },
+        {
+          "id": "stance_span_range_left_back",
+          "label_zh": "左后撤双踝距离范围",
+          "phase_id": "left_back"
+        },
+        {
+          "id": "stance_span_range_right_back",
+          "label_zh": "右后撤双踝距离范围",
+          "phase_id": "right_back"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action reverse_lunge --out outputs/templates/reverse_lunge",
+    "compatibility": {
+      "m08_id": "lunge",
+      "desktop_id": "lunge",
+      "notes_zh": "徒手交替后撤，复核先后侧及斜拍机位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 17,
+    "excel_row": 18,
+    "action_id": "barbell_deadlift",
+    "name_zh": "杠铃硬拉",
+    "status": "configured",
+    "config": "configs/handoff/actions/barbell_deadlift.json",
+    "implementation_entry": "src/movesight/handoff/actions/barbell_deadlift.py",
+    "document": "docs/comparison/actions/17_barbell_deadlift.md",
+    "implemented_metric_ids": [
+      "knee",
+      "hip",
+      "top_line",
+      "hand_shin_proxy"
+    ],
+    "pending_check_ids": [
+      "barbell_tracking",
+      "spine_shape",
+      "hip_shoulder_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action barbell_deadlift",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "hip",
+        "knee"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "shoulder_y_hip_y_lag25_pull",
+          "label_zh": "肩髋起拉四分之一行程时差",
+          "phase_id": "pull"
+        },
+        {
+          "id": "hand_shin_proxy_peak_lower",
+          "label_zh": "回落时腕与小腿轴最大间距",
+          "phase_id": "lower"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action barbell_deadlift --out outputs/templates/barbell_deadlift",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "目录未明确起拉高度和站距。本动作要求传统站距、从地面起拉。",
+      "live_id": null,
+      "m08_candidate_id": "deadlift",
+      "desktop_candidate_id": "deadlift",
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 18,
+    "excel_row": 19,
+    "action_id": "dumbbell_romanian_deadlift",
+    "name_zh": "哑铃罗马尼亚硬拉",
+    "status": "configured",
+    "config": "configs/handoff/actions/dumbbell_romanian_deadlift.json",
+    "implementation_entry": "src/movesight/handoff/actions/dumbbell_romanian_deadlift.py",
+    "document": "docs/comparison/actions/18_dumbbell_romanian_deadlift.md",
+    "implemented_metric_ids": [
+      "hip",
+      "knee",
+      "hand_shin_proxy",
+      "knee_ankle_shift"
+    ],
+    "pending_check_ids": [
+      "dumbbell_path",
+      "personal_range",
+      "lumbar_and_lockout"
+    ],
+    "verify": "python run_handoff.py catalog --action dumbbell_romanian_deadlift",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "hip"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "knee_range_hinge",
+          "label_zh": "俯身时膝角波动范围",
+          "phase_id": "hinge"
+        },
+        {
+          "id": "hip_change_bottom",
+          "label_zh": "站立至俯身终点髋角变化",
+          "phase_id": "bottom"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dumbbell_romanian_deadlift --out outputs/templates/dumbbell_romanian_deadlift",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "哑铃站姿起始，不能借用杠铃硬拉。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 19,
+    "excel_row": 20,
+    "action_id": "glute_bridge",
+    "name_zh": "臀桥",
+    "status": "configured",
+    "config": "configs/handoff/actions/glute_bridge.json",
+    "implementation_entry": "src/movesight/handoff/actions/glute_bridge.py",
+    "document": "docs/comparison/actions/19_glute_bridge.md",
+    "implemented_metric_ids": [
+      "hip_extension",
+      "hip_shoulder_height",
+      "knee"
+    ],
+    "pending_check_ids": [
+      "pelvis_symmetry",
+      "lumbar_arch",
+      "floor_contact_tempo"
+    ],
+    "verify": "python run_handoff.py catalog --action glute_bridge",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "hip_extension"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "hip_extension_change_top",
+          "label_zh": "从仰卧到抬髋顶端的髋角变化",
+          "phase_id": "top"
+        },
+        {
+          "id": "hip_shoulder_height_speed_lower",
+          "label_zh": "回落时髋肩相对高度平均速率",
+          "phase_id": "lower"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action glute_bridge --out outputs/templates/glute_bridge",
+    "compatibility": {
+      "m08_id": "bridge",
+      "desktop_id": "bridge",
+      "notes_zh": "自重、仰卧双脚踩地，排除单腿和负重版本。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 20,
+    "excel_row": 21,
+    "action_id": "seated_leg_curl",
+    "name_zh": "坐姿器械腿弯举",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_leg_curl.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_leg_curl.py",
+    "document": "docs/comparison/actions/20_seated_leg_curl.md",
+    "implemented_metric_ids": [
+      "knee",
+      "hip",
+      "torso_stability"
+    ],
+    "pending_check_ids": [
+      "machine_axis_pad",
+      "seat_contact",
+      "weight_stack_impact"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_leg_curl",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "hip_range_curl",
+          "label_zh": "屈膝阶段髋角波动范围",
+          "phase_id": "curl"
+        },
+        {
+          "id": "knee_speed_return",
+          "label_zh": "膝部伸展回程平均角速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_leg_curl --out outputs/templates/seated_leg_curl",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿器械腿弯举，核对座位和垫位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 21,
+    "excel_row": 22,
+    "action_id": "standing_calf_raise",
+    "name_zh": "双脚站姿提踵",
+    "status": "configured",
+    "config": "configs/handoff/actions/standing_calf_raise.json",
+    "implementation_entry": "src/movesight/handoff/actions/standing_calf_raise.py",
+    "document": "docs/comparison/actions/21_standing_calf_raise.md",
+    "implemented_metric_ids": [
+      "heel_lift",
+      "knee",
+      "ankle_proxy",
+      "trunk_sway"
+    ],
+    "pending_check_ids": [
+      "bilateral_heel_timing",
+      "foot_contact",
+      "support_and_load"
+    ],
+    "verify": "python run_handoff.py catalog --action standing_calf_raise",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "heel_lift"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "heel_lift_change_top",
+          "label_zh": "平脚至顶端脚跟相对前足高度变化",
+          "phase_id": "top"
+        },
+        {
+          "id": "knee_range_rise",
+          "label_zh": "抬跟阶段膝角波动范围",
+          "phase_id": "rise"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action standing_calf_raise --out outputs/templates/standing_calf_raise",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "目录写明双脚，未明确平地或台阶。本动作要求平地。",
+      "live_id": null,
+      "m08_candidate_id": "calf",
+      "desktop_candidate_id": "calf",
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 22,
+    "excel_row": 23,
+    "action_id": "single_leg_calf_raise",
+    "name_zh": "单脚站姿提踵",
+    "status": "configured",
+    "config": "configs/handoff/actions/single_leg_calf_raise.json",
+    "implementation_entry": "src/movesight/handoff/actions/single_leg_calf_raise.py",
+    "document": "docs/comparison/actions/22_single_leg_calf_raise.md",
+    "implemented_metric_ids": [
+      "heel_lift",
+      "ankle_shape",
+      "support_knee",
+      "body_alignment"
+    ],
+    "pending_check_ids": [
+      "other_foot_contact",
+      "support_and_platform",
+      "frontal_sway"
+    ],
+    "verify": "python run_handoff.py catalog --action single_leg_calf_raise",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "heel_lift"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": true,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "heel_lift_change_target",
+          "label_zh": "支撑侧抬跟相对高度变化",
+          "phase_id": "target"
+        },
+        {
+          "id": "support_knee_range_outbound",
+          "label_zh": "支撑侧膝角波动范围",
+          "phase_id": "outbound"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action single_leg_calf_raise --out outputs/templates/single_leg_calf_raise",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "单脚支撑，不能借用双脚 calf。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 23,
+    "excel_row": 24,
+    "action_id": "seated_calf_raise",
+    "name_zh": "坐姿提踵",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_calf_raise.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_calf_raise.py",
+    "document": "docs/comparison/actions/23_seated_calf_raise.md",
+    "implemented_metric_ids": [
+      "heel_lift",
+      "knee_angle",
+      "ankle_angle",
+      "thigh_height"
+    ],
+    "pending_check_ids": [
+      "seat_and_toe_contact",
+      "rebound",
+      "bilateral_sync"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_calf_raise",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "heel_lift"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "heel_lift_change_target",
+          "label_zh": "坐姿提踵相对高度变化",
+          "phase_id": "target"
+        },
+        {
+          "id": "heel_lift_turnback_return",
+          "label_zh": "脚跟回落反向行程",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_calf_raise --out outputs/templates/seated_calf_raise",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿，不能借用站姿 calf。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 24,
+    "excel_row": 25,
+    "action_id": "seated_leg_press",
+    "name_zh": "坐姿器械腿举",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_leg_press.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_leg_press.py",
+    "document": "docs/comparison/actions/24_seated_leg_press.md",
+    "implemented_metric_ids": [
+      "knee_flexion",
+      "hip_flexion",
+      "ankle_position"
+    ],
+    "pending_check_ids": [
+      "pelvis_pad_contact",
+      "heel_plate_contact",
+      "machine_setup",
+      "knee_tracking"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_leg_press",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee_flexion"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "knee_flexion_change_target",
+          "label_zh": "双腿回收时近侧膝角变化",
+          "phase_id": "target"
+        },
+        {
+          "id": "hip_flexion_change_target",
+          "label_zh": "双腿回收时近侧髋角变化",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_leg_press --out outputs/templates/seated_leg_press",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿器械腿举，核对踏板和座位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 25,
+    "excel_row": 26,
+    "action_id": "seated_leg_extension",
+    "name_zh": "坐姿器械腿屈伸",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_leg_extension.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_leg_extension.py",
+    "document": "docs/comparison/actions/25_seated_leg_extension.md",
+    "implemented_metric_ids": [
+      "knee_extension",
+      "hip_position",
+      "thigh_height"
+    ],
+    "pending_check_ids": [
+      "axis_and_pad",
+      "seat_contact",
+      "bilateral_and_speed"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_leg_extension",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee_extension"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "thigh_height_range_outbound",
+          "label_zh": "伸膝时大腿两端高度差波动范围",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "knee_extension_speed_return",
+          "label_zh": "腿屈伸回程平均膝角速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_leg_extension --out outputs/templates/seated_leg_extension",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿器械腿屈伸，核对轴位与垫位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 26,
+    "excel_row": 27,
+    "action_id": "seated_hip_abduction",
+    "name_zh": "坐姿器械髋外展",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_hip_abduction.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_hip_abduction.py",
+    "document": "docs/comparison/actions/26_seated_hip_abduction.md",
+    "implemented_metric_ids": [
+      "knee_spread",
+      "left_open",
+      "right_open",
+      "pelvis_level"
+    ],
+    "pending_check_ids": [
+      "bilateral_onset",
+      "seat_and_pads",
+      "trunk_compensation",
+      "true_hip_abduction_angle"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_hip_abduction",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee_spread"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_open_right_open_lag25_outbound",
+          "label_zh": "双膝外开四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "left_open_right_open_lag75_outbound",
+          "label_zh": "双膝外开四分之三行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "knee_spread_change_target",
+          "label_zh": "起始到目标端的双膝距离变化",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_hip_abduction --out outputs/templates/seated_hip_abduction",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "双膝向外打开。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 27,
+    "excel_row": 28,
+    "action_id": "seated_hip_adduction",
+    "name_zh": "坐姿器械髋内收",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_hip_adduction.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_hip_adduction.py",
+    "document": "docs/comparison/actions/27_seated_hip_adduction.md",
+    "implemented_metric_ids": [
+      "knee_gap",
+      "left_adduction",
+      "right_adduction",
+      "pelvis_level"
+    ],
+    "pending_check_ids": [
+      "return_rebound",
+      "seat_pad_contact",
+      "onset_symmetry",
+      "true_hip_abduction_angle"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_hip_adduction",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "knee_gap"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_adduction_right_adduction_lag25_outbound",
+          "label_zh": "双膝内收四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "knee_gap_turnback_return",
+          "label_zh": "双膝回程反向行程",
+          "phase_id": "return"
+        },
+        {
+          "id": "knee_gap_change_target",
+          "label_zh": "起始到目标端的双膝距离变化",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_hip_adduction --out outputs/templates/seated_hip_adduction",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "双膝向内合拢。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 28,
+    "excel_row": 29,
+    "action_id": "flat_dumbbell_bench_press",
+    "name_zh": "平板哑铃卧推",
+    "status": "configured",
+    "config": "configs/handoff/actions/flat_dumbbell_bench_press.json",
+    "implementation_entry": "src/movesight/handoff/actions/flat_dumbbell_bench_press.py",
+    "document": "docs/comparison/actions/28_flat_dumbbell_bench_press.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "elbow_asymmetry",
+      "wrist_height_gap"
+    ],
+    "pending_check_ids": [
+      "dumbbell_and_wrist",
+      "bench_contact",
+      "bilateral_timing"
+    ],
+    "verify": "python run_handoff.py catalog --action flat_dumbbell_bench_press",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_elbow_right_elbow_lag75_outbound",
+          "label_zh": "双肘下放四分之三行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "left_elbow_right_elbow_lag25_return",
+          "label_zh": "双肘起推四分之一行程时差",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action flat_dumbbell_bench_press --out outputs/templates/flat_dumbbell_bench_press",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "平板哑铃卧推，不能借用肩推 press。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 29,
+    "excel_row": 30,
+    "action_id": "incline_push_up",
+    "name_zh": "手撑高位俯卧撑",
+    "status": "configured",
+    "config": "configs/handoff/actions/incline_push_up.json",
+    "implementation_entry": "src/movesight/handoff/actions/incline_push_up.py",
+    "document": "docs/comparison/actions/29_incline_push_up.md",
+    "implemented_metric_ids": [
+      "elbow_depth",
+      "body_line",
+      "hip_height",
+      "shoulder_hand"
+    ],
+    "pending_check_ids": [
+      "platform_height",
+      "chest_clearance",
+      "shoulder_hip_sync"
+    ],
+    "verify": "python run_handoff.py catalog --action incline_push_up",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow_depth"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "shoulder_y_hip_y_lag25_outbound",
+          "label_zh": "下放阶段肩髋四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "shoulder_y_hip_y_lag25_return",
+          "label_zh": "推起阶段肩髋四分之一行程时差",
+          "phase_id": "return"
+        },
+        {
+          "id": "hip_sag_peak_target",
+          "label_zh": "低点髋部有符号偏移峰值",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action incline_push_up --out outputs/templates/incline_push_up",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "手撑高位，不能借用地面 pushup。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 30,
+    "excel_row": 31,
+    "action_id": "machine_chest_press",
+    "name_zh": "坐姿器械推胸",
+    "status": "configured",
+    "config": "configs/handoff/actions/machine_chest_press.json",
+    "implementation_entry": "src/movesight/handoff/actions/machine_chest_press.py",
+    "document": "docs/comparison/actions/30_machine_chest_press.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "left_reach",
+      "right_reach",
+      "elbow_difference"
+    ],
+    "pending_check_ids": [
+      "back_seat_contact",
+      "handle_path",
+      "timing_and_rebound"
+    ],
+    "verify": "python run_handoff.py catalog --action machine_chest_press",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_reach_right_reach_lag25_outbound",
+          "label_zh": "双腕相对肩伸出四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "left_reach_turnback_return",
+          "label_zh": "左腕与肩距离回程反向行程",
+          "phase_id": "return"
+        },
+        {
+          "id": "right_reach_turnback_return",
+          "label_zh": "右腕与肩距离回程反向行程",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action machine_chest_press --out outputs/templates/machine_chest_press",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿器械推胸，核对起始把位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 31,
+    "excel_row": 32,
+    "action_id": "machine_chest_fly",
+    "name_zh": "坐姿器械夹胸",
+    "status": "configured",
+    "config": "configs/handoff/actions/machine_chest_fly.json",
+    "implementation_entry": "src/movesight/handoff/actions/machine_chest_fly.py",
+    "document": "docs/comparison/actions/31_machine_chest_fly.md",
+    "implemented_metric_ids": [
+      "hand_gap",
+      "left_elbow_hold",
+      "right_elbow_hold",
+      "height_difference"
+    ],
+    "pending_check_ids": [
+      "trunk_lunge",
+      "horizontal_adduction",
+      "bilateral_timing",
+      "true_elbow_hold"
+    ],
+    "verify": "python run_handoff.py catalog --action machine_chest_fly",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "hand_gap"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_hand_reach_right_hand_reach_lag25_outbound",
+          "label_zh": "左右腕相对肩合拢四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "left_hand_reach_right_hand_reach_lag25_return",
+          "label_zh": "左右腕相对肩张开四分之一行程时差",
+          "phase_id": "return"
+        },
+        {
+          "id": "left_elbow_hold_right_elbow_hold_gap_target",
+          "label_zh": "合拢端左右肘角差峰值",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action machine_chest_fly --out outputs/templates/machine_chest_fly",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿器械夹胸，单独核对行程。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 32,
+    "excel_row": 33,
+    "action_id": "supine_crunch",
+    "name_zh": "仰卧卷腹",
+    "status": "configured",
+    "config": "configs/handoff/actions/supine_crunch.json",
+    "implementation_entry": "src/movesight/handoff/actions/supine_crunch.py",
+    "document": "docs/comparison/actions/32_supine_crunch.md",
+    "implemented_metric_ids": [
+      "shoulder_rise",
+      "trunk_thigh",
+      "knee_hold",
+      "head_trunk"
+    ],
+    "pending_check_ids": [
+      "scapula_contact",
+      "head_pull_force",
+      "momentum_control"
+    ],
+    "verify": "python run_handoff.py catalog --action supine_crunch",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "shoulder_rise"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "head_trunk_range_outbound",
+          "label_zh": "卷起时头肩髋角波动范围",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "shoulder_rise_speed_return",
+          "label_zh": "回落时肩髋相对高度平均速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action supine_crunch --out outputs/templates/supine_crunch",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "仰卧卷腹，复核躯干抬起段。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 33,
+    "excel_row": 34,
+    "action_id": "reverse_crunch",
+    "name_zh": "反向卷腹",
+    "status": "configured",
+    "config": "configs/handoff/actions/reverse_crunch.json",
+    "implementation_entry": "src/movesight/handoff/actions/reverse_crunch.py",
+    "document": "docs/comparison/actions/33_reverse_crunch.md",
+    "implemented_metric_ids": [
+      "hip_rise",
+      "hip_thigh",
+      "knee_hold"
+    ],
+    "pending_check_ids": [
+      "pelvis_curl_event",
+      "leg_swing_momentum",
+      "lumbar_contact"
+    ],
+    "verify": "python run_handoff.py catalog --action reverse_crunch",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "hip_rise"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "knee_hold_range_outbound",
+          "label_zh": "臀部卷起时膝角波动范围",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "hip_thigh_speed_return",
+          "label_zh": "回程髋角平均速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action reverse_crunch --out outputs/templates/reverse_crunch",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "反向卷腹，复核骨盆运动段。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 34,
+    "excel_row": 35,
+    "action_id": "forearm_plank",
+    "name_zh": "前臂平板支撑",
+    "status": "prototype",
+    "config": "configs/handoff/actions/forearm_plank.json",
+    "implementation_entry": "src/movesight/handoff/actions/forearm_plank.py",
+    "document": "docs/comparison/actions/34_forearm_plank.md",
+    "implemented_metric_ids": [
+      "body_line",
+      "hip_height",
+      "shoulder_elbow",
+      "hip_stability"
+    ],
+    "pending_check_ids": [
+      "valid_hold_duration",
+      "ground_contact",
+      "pelvis_rotation"
+    ],
+    "verify": "python run_handoff.py catalog --action forearm_plank",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "hold",
+      "signal_ids": [
+        "body_line",
+        "hip_height",
+        "shoulder_elbow"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "hip_sag_peak_hold",
+          "label_zh": "保持段髋部有符号偏移峰值",
+          "phase_id": "hold"
+        },
+        {
+          "id": "hip_height_range_hold",
+          "label_zh": "保持段髋肩相对高度波动范围",
+          "phase_id": "hold"
+        },
+        {
+          "id": "shoulder_elbow_range_hold",
+          "label_zh": "保持段肩肘水平间距波动范围",
+          "phase_id": "hold"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action forearm_plank --out outputs/templates/forearm_plank",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "前臂支撑，保持时长与动态计次分开。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 35,
+    "excel_row": 36,
+    "action_id": "dead_bug",
+    "name_zh": "死虫式",
+    "status": "configured",
+    "config": "configs/handoff/actions/dead_bug.json",
+    "implementation_entry": "src/movesight/handoff/actions/dead_bug.py",
+    "document": "docs/comparison/actions/35_dead_bug.md",
+    "implemented_metric_ids": [
+      "left_arm",
+      "right_arm",
+      "left_knee",
+      "right_knee",
+      "pelvis_level",
+      "torso_stability"
+    ],
+    "pending_check_ids": [
+      "contralateral_sequence",
+      "lumbar_arch",
+      "limb_reach"
+    ],
+    "verify": "python run_handoff.py catalog --action dead_bug",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "alternating",
+      "signal_ids": [
+        "left_arm",
+        "right_arm",
+        "left_knee",
+        "right_knee"
+      ],
+      "special_check_count": 4,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_arm_right_knee_lag25_extend_lr",
+          "label_zh": "左上臂与右膝伸展四分之一行程时差",
+          "phase_id": "extend_lr"
+        },
+        {
+          "id": "right_arm_left_knee_lag25_extend_rl",
+          "label_zh": "右上臂与左膝伸展四分之一行程时差",
+          "phase_id": "extend_rl"
+        },
+        {
+          "id": "right_knee_left_knee_gap_target_lr",
+          "label_zh": "左臂伸出终点右膝角减左膝角",
+          "phase_id": "target_lr"
+        },
+        {
+          "id": "left_knee_right_knee_gap_target_rl",
+          "label_zh": "右臂伸出终点左膝角减右膝角",
+          "phase_id": "target_rl"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action dead_bug --out outputs/templates/dead_bug",
+    "compatibility": {
+      "m08_id": "deadbug",
+      "desktop_id": "deadbug",
+      "notes_zh": "对侧手脚交替伸展，核对完整左右顺序与斜拍机位。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 36,
+    "excel_row": 37,
+    "action_id": "machine_crunch",
+    "name_zh": "坐姿器械卷腹",
+    "status": "configured",
+    "config": "configs/handoff/actions/machine_crunch.json",
+    "implementation_entry": "src/movesight/handoff/actions/machine_crunch.py",
+    "document": "docs/comparison/actions/36_machine_crunch.md",
+    "implemented_metric_ids": [
+      "trunk_thigh",
+      "shoulder_knee_height",
+      "elbow_motion"
+    ],
+    "pending_check_ids": [
+      "thorax_pelvis_curl",
+      "machine_contact",
+      "effort_and_control"
+    ],
+    "verify": "python run_handoff.py catalog --action machine_crunch",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "trunk_thigh"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "elbow_motion_range_outbound",
+          "label_zh": "卷腹去程肘角波动范围",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "trunk_thigh_speed_return",
+          "label_zh": "躯干大腿夹角回程平均速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action machine_crunch --out outputs/templates/machine_crunch",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿器械卷腹，核对器械设置。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 37,
+    "excel_row": 38,
+    "action_id": "seated_cable_row",
+    "name_zh": "坐姿绳索划船",
+    "status": "configured",
+    "config": "configs/handoff/actions/seated_cable_row.json",
+    "implementation_entry": "src/movesight/handoff/actions/seated_cable_row.py",
+    "document": "docs/comparison/actions/37_seated_cable_row.md",
+    "implemented_metric_ids": [
+      "elbow_row",
+      "hand_hip",
+      "trunk_angle",
+      "elbow_path"
+    ],
+    "pending_check_ids": [
+      "handle_target",
+      "scapula_shrug",
+      "eccentric_control"
+    ],
+    "verify": "python run_handoff.py catalog --action seated_cable_row",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "elbow_row"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": true,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "trunk_angle_range_outbound",
+          "label_zh": "后拉时躯干大腿夹角变化范围",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "elbow_row_speed_return",
+          "label_zh": "划船回程肘角平均速率",
+          "phase_id": "return"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action seated_cable_row --out outputs/templates/seated_cable_row",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿绳索划船，不能借用哑铃 row。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 38,
+    "excel_row": 39,
+    "action_id": "lat_pulldown",
+    "name_zh": "坐姿高位下拉",
+    "status": "configured",
+    "config": "configs/handoff/actions/lat_pulldown.json",
+    "implementation_entry": "src/movesight/handoff/actions/lat_pulldown.py",
+    "document": "docs/comparison/actions/38_lat_pulldown.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "left_wrist_height",
+      "right_wrist_height",
+      "elbow_asymmetry"
+    ],
+    "pending_check_ids": [
+      "bar_front_or_back",
+      "trunk_lean",
+      "seat_thigh_pad"
+    ],
+    "verify": "python run_handoff.py catalog --action lat_pulldown",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_wrist_height_right_wrist_height_lag25_outbound",
+          "label_zh": "双腕相对肩部下拉四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "left_elbow_right_elbow_gap_target",
+          "label_zh": "下拉终点左右肘角差峰值",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action lat_pulldown --out outputs/templates/lat_pulldown",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "坐姿高位下拉，核对握把和器械。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 39,
+    "excel_row": 40,
+    "action_id": "assisted_pull_up",
+    "name_zh": "器械辅助引体向上",
+    "status": "configured",
+    "config": "configs/handoff/actions/assisted_pull_up.json",
+    "implementation_entry": "src/movesight/handoff/actions/assisted_pull_up.py",
+    "document": "docs/comparison/actions/39_assisted_pull_up.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "shoulder_wrist_height",
+      "elbow_difference"
+    ],
+    "pending_check_ids": [
+      "chin_bar",
+      "platform_assistance",
+      "body_swing"
+    ],
+    "verify": "python run_handoff.py catalog --action assisted_pull_up",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_elbow_right_elbow_lag25_outbound",
+          "label_zh": "引体时左右肘四分之一行程时差",
+          "phase_id": "outbound"
+        },
+        {
+          "id": "shoulder_wrist_height_change_target",
+          "label_zh": "肩部与腕部相对高度变化",
+          "phase_id": "target"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action assisted_pull_up --out outputs/templates/assisted_pull_up",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "器械辅助引体向上，记录助力设置。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 40,
+    "excel_row": 41,
+    "action_id": "cable_face_pull",
+    "name_zh": "绳索面拉",
+    "status": "configured",
+    "config": "configs/handoff/actions/cable_face_pull.json",
+    "implementation_entry": "src/movesight/handoff/actions/cable_face_pull.py",
+    "document": "docs/comparison/actions/40_cable_face_pull.md",
+    "implemented_metric_ids": [
+      "left_elbow",
+      "right_elbow",
+      "left_face_reach",
+      "right_face_reach",
+      "wrist_height_gap"
+    ],
+    "pending_check_ids": [
+      "rope_and_face",
+      "shoulder_rotation",
+      "lean_and_swing"
+    ],
+    "verify": "python run_handoff.py catalog --action cable_face_pull",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "excursion",
+      "signal_ids": [
+        "left_elbow",
+        "right_elbow"
+      ],
+      "special_check_count": 2,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_face_reach_right_face_reach_gap_target",
+          "label_zh": "面拉终点双腕与鼻尖投影距离差峰值",
+          "phase_id": "target"
+        },
+        {
+          "id": "left_elbow_right_elbow_lag25_outbound",
+          "label_zh": "面拉时双肘四分之一行程时差",
+          "phase_id": "outbound"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action cable_face_pull --out outputs/templates/cable_face_pull",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "绳索面拉，核对滑轮高度与绳端。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 41,
+    "excel_row": 42,
+    "action_id": "jumping_jack",
+    "name_zh": "开合跳",
+    "status": "prototype",
+    "config": "configs/handoff/actions/jumping_jack.json",
+    "implementation_entry": "src/movesight/handoff/actions/jumping_jack.py",
+    "document": "docs/comparison/actions/41_jumping_jack.md",
+    "implemented_metric_ids": [
+      "left_arm_height",
+      "right_arm_height",
+      "foot_spread",
+      "hand_height_difference",
+      "hand_foot_peak_lag"
+    ],
+    "pending_check_ids": [
+      "onset_and_closing_sync",
+      "jump_and_landing",
+      "repetition_state_machine"
+    ],
+    "verify": "python run_handoff.py catalog --action jumping_jack",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "jack",
+      "signal_ids": [
+        "left_arm_height",
+        "right_arm_height",
+        "foot_spread"
+      ],
+      "special_check_count": 3,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "wrist_elevation_ankle_separation_lag25_open_cycle",
+          "label_zh": "张开时手脚四分之一行程时差",
+          "phase_id": "open_cycle"
+        },
+        {
+          "id": "wrist_elevation_ankle_separation_lag75_return",
+          "label_zh": "合拢时手脚四分之三行程时差",
+          "phase_id": "return"
+        },
+        {
+          "id": "hand_height_difference_peak_open_cycle",
+          "label_zh": "张开时双腕高度差峰值",
+          "phase_id": "open_cycle"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action jumping_jack --out outputs/templates/jumping_jack",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "完整张开再合拢为一次候选周期。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  },
+  {
+    "index": 42,
+    "excel_row": 43,
+    "action_id": "mountain_climber",
+    "name_zh": "登山跑",
+    "status": "configured",
+    "config": "configs/handoff/actions/mountain_climber.json",
+    "implementation_entry": "src/movesight/handoff/actions/mountain_climber.py",
+    "document": "docs/comparison/actions/42_mountain_climber.md",
+    "implemented_metric_ids": [
+      "left_knee_chest",
+      "right_knee_chest",
+      "left_knee_angle",
+      "right_knee_angle",
+      "support_trunk",
+      "pelvis_level"
+    ],
+    "pending_check_ids": [
+      "alternation_state_machine",
+      "crossbody_detection",
+      "support_and_rotation",
+      "cadence"
+    ],
+    "verify": "python run_handoff.py catalog --action mountain_climber",
+    "capabilities": {
+      "auto_phases": true,
+      "cycle_family": "alternating",
+      "signal_ids": [
+        "left_knee_chest",
+        "right_knee_chest",
+        "left_knee_angle",
+        "right_knee_angle"
+      ],
+      "special_check_count": 4,
+      "special_score_weight": 0,
+      "same_right_side_mapping": false,
+      "requires_working_side_on_right": false,
+      "calibration": "pending_teacher_confirmation",
+      "special_checks": [
+        {
+          "id": "left_knee_chest_right_knee_chest_gap_left_target",
+          "label_zh": "左驱膝时左膝肩距减右膝肩距",
+          "phase_id": "left_target"
+        },
+        {
+          "id": "right_knee_chest_left_knee_chest_gap_right_target",
+          "label_zh": "右驱膝时右膝肩距减左膝肩距",
+          "phase_id": "right_target"
+        },
+        {
+          "id": "left_knee_chest_speed_left_drive",
+          "label_zh": "左驱膝时膝肩距离平均变化速率",
+          "phase_id": "left_drive"
+        },
+        {
+          "id": "right_knee_chest_speed_right_drive",
+          "label_zh": "右驱膝时膝肩距离平均变化速率",
+          "phase_id": "right_drive"
+        }
+      ]
+    },
+    "template_command": "python run_handoff.py template --action mountain_climber --out outputs/templates/mountain_climber",
+    "compatibility": {
+      "m08_id": null,
+      "desktop_id": null,
+      "notes_zh": "交替提膝，核对左右和时间顺序。",
+      "live_id": null,
+      "m08_candidate_id": null,
+      "desktop_candidate_id": null,
+      "desktop_conflict_id": null,
+      "m08_example": false
+    }
+  }
+]

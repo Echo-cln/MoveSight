@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "action_id": "jumping_jack",
+  "name_zh": "开合跳",
+  "category": "全身协调",
+  "excel_row": 42,
+  "variant_id": "jumping_jack_excel_v1",
+  "implementation_status": "prototype",
+  "camera": {
+    "primary": "front",
+    "allowed": [
+      "front"
+    ],
+    "instructions": "正面全身，头顶抬手与脚两侧留出足够空间，地面可见；固定镜头、不跟随人物缩放。",
+    "secondary": "侧面或高帧率脚部近景用于验证离地/落地，基础版当前按正面比较。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    15,
+    16,
+    23,
+    24,
+    27,
+    28
+  ],
+  "regions": [
+    "left_upper_arm",
+    "right_upper_arm",
+    "pelvis",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "closed",
+      "name_zh": "并拢起点",
+      "description": "双脚并立、双臂体侧；先人工确认完整起点。"
+    },
+    {
+      "id": "open_cycle",
+      "name_zh": "张开至顶点",
+      "description": "从双臂/双脚开始张开，到两路都达到各自峰值之后；必须完整包含手最高与脚最宽的两个事件。"
+    },
+    {
+      "id": "return",
+      "name_zh": "合拢回程",
+      "description": "手臂下落、双脚合拢直到回到参考起点前。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "并拢完成",
+      "description": "回到双脚并立、手臂体侧并稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_arm_height",
+      "label_zh": "左腕相对肩高度",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        11
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左手抬起高度少于参考，查看张开阶段左侧终点。",
+        "higher": "左手相对肩更高，核对本版目标高度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "h左=(y11-y15)/L，逐阶段比较单侧抬臂高度；不只看左右平均。"
+    },
+    {
+      "id": "right_arm_height",
+      "label_zh": "右腕相对肩高度",
+      "kind": "vertical_offset",
+      "points": [
+        16,
+        12
+      ],
+      "region": "right_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右手抬起高度少于参考，查看右侧终点。",
+        "higher": "右手相对肩更高，核对本版目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "h右=(y12-y16)/L，保留右侧独立证据。"
+    },
+    {
+      "id": "foot_spread",
+      "label_zh": "双脚张开距离",
+      "kind": "distance",
+      "points": [
+        27,
+        28
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "张开时双脚距离小于参考，检查开脚幅度。",
+        "higher": "双脚距离大于参考，匹配本版开度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "双踝距离/L表征脚位开合幅度，不能从距离判断是否跳离地面。"
+    },
+    {
+      "id": "hand_height_difference",
+      "label_zh": "左右手高度差",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左手相对右手更低，注意两臂同高。",
+        "higher": "左手相对右手更高，检查右臂抬起程度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左右腕高度差与参考比，避免两臂一高一低的平均值被掩盖。"
+    },
+    {
+      "id": "hand_foot_peak_lag",
+      "label_zh": "张开阶段手脚峰值时间差",
+      "kind": "sync_peak",
+      "points": [
+        15,
+        16,
+        27,
+        28
+      ],
+      "region": "torso",
+      "phases": [
+        "open_cycle"
+      ],
+      "weight": 3,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "phase_fraction",
+      "feedback": {
+        "lower": "手脚到达张开峰值的间隔比参考更短；仍按同版节奏比较。",
+        "higher": "手臂最高点与双脚最宽点相隔更久，练习张手与开脚同时到位。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "在未做DTW的 open_cycle 原始时间轴计算：a(t)=双腕相对双肩平均高度/L，f(t)=|x27−x28|/L（双踝横向开度，非欧氏距离），lag=|argmax(a)−argmax(f)|/阶段时长；与参考 lag 比较。foot_spread 另用双踝欧氏距离，二者不要混淆。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "onset_and_closing_sync",
+      "description": "检测张开起动、合拢完成和左右肢体是否同步",
+      "required_evidence": "分别提取双臂/双脚起动与结束事件，原始时间差；现有 sync_peak 只覆盖张开峰值，不覆盖所有同步含义。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/jumping_jack.py"
+    },
+    {
+      "id": "jump_and_landing",
+      "description": "确认双脚起跳、离地、落地和左右落地时间",
+      "required_evidence": "地面标定、足底/脚跟轨迹、较高帧率视频或接触传感器；脚距不能区分跳跃与迈步。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/jumping_jack.py"
+    },
+    {
+      "id": "repetition_state_machine",
+      "description": "连续视频自动识别开合周期与不完整次数",
+      "required_evidence": "闭合→张开→闭合状态机、迟滞/最短时长及真人标注。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/jumping_jack.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。sync_peak 是明确、可运行的“张开峰值是否同到”指标；手脚同时启动、同时合拢、离地和落地是另外四类证据，不能把一个峰值指标宣传为全部同步能力。"
+  },
+  "validation_cases": [
+    {
+      "id": "arms_delayed",
+      "input_change": "保留所有姿态峰值，仅将双臂最高时间比脚最宽延后0.2个open_cycle",
+      "expected": "hand_foot_peak_lag 明显下降；DTW 不得把该差异消除。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "left_low",
+      "input_change": "只降低左腕张开峰值",
+      "expected": "left_arm_height 与 hand_height_difference 变化，右臂高度指标保持。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "feet_narrow",
+      "input_change": "只减少张开时双踝间距",
+      "expected": "foot_spread 给出脚位幅度差异。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "step_not_jump",
+      "input_change": "以迈步达到同样开合脚距",
+      "expected": "现有骨架几何可相近；jump_and_landing 未实现，不能认定已完成跳跃版。",
+      "evidence_type": "real_required"
+    },
+    {
+      "id": "wrong_phase_cut",
+      "input_change": "open_cycle 在手或脚到峰值之前结束",
+      "expected": "应重新人工分段；若仍输入错误范围，峰值同步结果无效，不能作为真实同步结论。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 42,
+    "observation": "正面全身，给双手头顶和脚两侧留出空间。\n手臂和脚明显不同步，脚位或手臂幅度明显不足。",
+    "reference": "基础双脚跳跃式。双脚并立，双臂在身体两侧。跳开双脚时双臂向侧上方抬起，再同步跳回并脚与手臂下落。依次完成开与合，回到稳定起始位算一遍。\n迈步式开合单列为低冲击变式。"
+  }
+}

@@ -1,0 +1,65 @@
+name: 42-action reference comparison
+
+on:
+  push:
+    paths:
+      - 'src/movesight/handoff/**'
+      - 'src/movesight/application/**'
+      - 'src/movesight/contracts/**'
+      - 'src/movesight/vision/**'
+      - 'src/movesight/coaching/**'
+      - 'src/movesight/motion/**'
+      - 'configs/handoff/**'
+      - 'tests/handoff/**'
+      - 'tests/test_comparison*.py'
+      - 'docs/comparison/**'
+      - 'examples/handoff/**'
+      - 'run_handoff.py'
+      - 'scripts/verify_42.py'
+      - 'scripts/prepare_comparison_model.py'
+      - 'pyproject.toml'
+      - '.github/workflows/comparison.yml'
+  pull_request:
+    paths:
+      - 'src/movesight/handoff/**'
+      - 'src/movesight/application/**'
+      - 'src/movesight/contracts/**'
+      - 'src/movesight/vision/**'
+      - 'src/movesight/coaching/**'
+      - 'src/movesight/motion/**'
+      - 'configs/handoff/**'
+      - 'tests/handoff/**'
+      - 'tests/test_comparison*.py'
+      - 'docs/comparison/**'
+      - 'examples/handoff/**'
+      - 'run_handoff.py'
+      - 'scripts/verify_42.py'
+      - 'scripts/prepare_comparison_model.py'
+      - 'pyproject.toml'
+      - '.github/workflows/comparison.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pose33:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python run_handoff.py validate
+      - run: python -m unittest discover -s tests/handoff -v
+      - run: python scripts/verify_42.py --auto --out outputs/check.json
+      - run: python scripts/prepare_comparison_model.py --help
+      - run: python -m pip install 'numpy>=1.26,<3' 'Pillow>=11,<14'
+      - run: python -m unittest discover -s tests -p 'test_comparison*.py' -v

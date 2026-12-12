@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "action_id": "forearm_plank",
+  "name_zh": "前臂平板支撑",
+  "category": "躯干 · 腹部",
+  "excel_row": 35,
+  "variant_id": "forearm_plank_excel_v1",
+  "implementation_status": "prototype",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "左侧正侧全身，肩、肘、腕、髋、膝、踝和脚尖完整入镜；地面可见且相机固定。",
+    "secondary": "斜前补左右支撑与骨盆旋转；侧面报告不能推断正面旋转。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    23,
+    27
+  ],
+  "regions": [
+    "torso",
+    "pelvis",
+    "left_upper_arm"
+  ],
+  "phases": [
+    {
+      "id": "enter",
+      "name_zh": "进入",
+      "description": "从准备姿势进入前臂支撑；人工标至稳定姿势之前，不计稳定评分。"
+    },
+    {
+      "id": "hold",
+      "name_zh": "稳定保持",
+      "description": "人工选择稳定开始到姿态结束的连续窗口；所有当前数值指标仅在此阶段比较。"
+    },
+    {
+      "id": "exit",
+      "name_zh": "退出",
+      "description": "受控退出；用于完整记录，不与保持段混算。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "body_line",
+      "label_zh": "髋到肩踝连线偏离",
+      "kind": "line_offset",
+      "points": [
+        11,
+        23,
+        27
+      ],
+      "region": "torso",
+      "phases": [
+        "hold"
+      ],
+      "weight": 4,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋偏离参考基准线更少，继续保持与所选参考一致的姿态。",
+        "higher": "保持段髋偏离肩踝线更大，查看该帧是否下沉或抬高。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "保持段每帧的髋到肩踝线垂距/L；平均偏差外必须保留最差帧，不能只看首帧。"
+    },
+    {
+      "id": "hip_height",
+      "label_zh": "髋相对肩高度",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        11
+      ],
+      "region": "pelvis",
+      "phases": [
+        "hold"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋相对肩比参考更低，尝试恢复参考身体排列。",
+        "higher": "髋相对肩比参考更高，核对是否抬臀。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "结合 body_line 区分可见髋高低，保留有符号差值。"
+    },
+    {
+      "id": "shoulder_elbow",
+      "label_zh": "肩肘水平对位",
+      "kind": "horizontal_offset",
+      "points": [
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "hold"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩相对肘的水平位置偏向图像左侧，核对支撑点。",
+        "higher": "肩相对肘的水平位置偏向图像右侧，核对支撑点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肩和肘的水平偏差/L，与相同图像朝向的参考比较；不能自动解释为前/后，需看朝向。"
+    },
+    {
+      "id": "hip_stability",
+      "label_zh": "保持段髋高波动",
+      "kind": "stability",
+      "points": [
+        23,
+        11
+      ],
+      "region": "pelvis",
+      "phases": [
+        "hold"
+      ],
+      "weight": 2,
+      "tolerance": 0.015,
+      "bad_delta": 0.15,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "保持段髋高波动较小，继续稳定保持；不据此增加额外奖励。",
+        "higher": "保持段髋高波动较大，先稳定支撑再延长时间。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "计算整个 hold 段髋相对肩高度的标准差，与参考波动比较；独立于逐帧时间对齐。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "valid_hold_duration",
+      "description": "从连续视频自动识别有效保持起止、失稳中断与秒数",
+      "required_evidence": "自动稳定窗已返回起止与时长。仍需老师标注中断、重入和失稳边界以标定有效保持判据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/forearm_plank.py"
+    },
+    {
+      "id": "ground_contact",
+      "description": "确认前臂和脚尖真实接触、膝未落地",
+      "required_evidence": "地面/身体轮廓与接触事件，必要时压力证据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/forearm_plank.py"
+    },
+    {
+      "id": "pelvis_rotation",
+      "description": "识别正面骨盆旋转及左右支撑不均",
+      "required_evidence": "斜前/正面同步视频，不能由单侧直线得出。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/forearm_plank.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。禁止输出“完成几次平板”；当前报告解释保持窗口的姿态相似度，有效持续时长自动判定仍需实现。"
+  },
+  "validation_cases": [
+    {
+      "id": "sag_midway",
+      "input_change": "只在 hold 中间部分降低髋23",
+      "expected": "body_line/hip_height 下降并保留中段最差帧，不能因首尾标准而漏报。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "sway",
+      "input_change": "髋高周期波动但平均位置相同",
+      "expected": "hip_stability 明显下降。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "short_hold",
+      "input_change": "同一姿态保持2秒对比10秒",
+      "expected": "姿态相似度可能一致；不得声称有效时长同样达标，时长单独报告。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "no_hold",
+      "input_change": "只有 enter 和 exit 无 hold",
+      "expected": "关键阶段缺失，拒绝发出保持分。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 35,
+    "observation": "正侧面全身，双肩、髋、脚踝和地面可见。\n髋持续下沉或抬高，或支撑姿态失稳。",
+    "reference": "俯卧位，前臂与脚尖支撑。双肘大致位于双肩下方，以前臂与脚尖支撑。进入肩—髋—踝大致成线的姿势并保持。任务结束后受控退出。有效保持从姿态稳定开始记录。\n属于保持动作，以稳定时段为记录单位。"
+  }
+}

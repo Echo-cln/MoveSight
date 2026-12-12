@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "action_id": "machine_crunch",
+  "name_zh": "坐姿器械卷腹",
+  "category": "躯干 · 腹部",
+  "excel_row": 37,
+  "variant_id": "machine_crunch_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "左侧正侧拍肩、肘、腕、髋和膝，机器衬垫/把手同时入镜；躯干被器械挡住时不硬给分。",
+    "secondary": "斜前补骨盆偏移；胸廓近景或额外标记用于区分脊柱卷曲与髋铰链。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23,
+    25
+  ],
+  "regions": [
+    "torso",
+    "left_forearm"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "坐姿稳定，躯干处于本版起始伸展位。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "胸廓向骨盆方向卷起。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到参考卷起终点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "慢慢展开回位。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到同一稳定起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "trunk_thigh",
+      "label_zh": "肩髋膝夹角代理",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 5,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "躯干大腿夹角比参考小，核对卷起范围及是否过度折髋。",
+        "higher": "夹角比参考大，整体卷起范围较少。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肩–髋–膝角反映整体弯曲，但不能区分腰椎卷曲与髋屈。"
+    },
+    {
+      "id": "shoulder_knee_height",
+      "label_zh": "肩相对膝高度",
+      "kind": "vertical_offset",
+      "points": [
+        11,
+        25
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩相对膝更低，检查本版卷起终点。",
+        "higher": "肩相对膝更高，查看胸肩区域是否真正卷起。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "观察肩区域向膝/骨盆方向靠近的投影变化，避免仅凭手柄移动判断。"
+    },
+    {
+      "id": "elbow_motion",
+      "label_zh": "肘部动作对照",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "肘比参考更屈，查看是否主要靠拉把手完成动作。",
+        "higher": "肘比参考更伸，核对机器握持姿势。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "若仅手臂屈伸而躯干指标不变，肘轨迹可提供异常线索；不直接证明手臂在发力。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "thorax_pelvis_curl",
+      "description": "区分胸廓卷向骨盆、髋部前折与单靠手臂拉",
+      "required_evidence": "新增胸骨、肋缘、腰背/骨盆标注，或人工标签/可验证多视角；肩髋两点不足。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_crunch.py"
+    },
+    {
+      "id": "machine_contact",
+      "description": "衬垫接触与器械设定正确性",
+      "required_evidence": "器械把手/衬垫检测和座椅设置表。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_crunch.py"
+    },
+    {
+      "id": "effort_and_control",
+      "description": "发力来源、呼吸和回程控制",
+      "required_evidence": "骨架无法直接测肌肉发力，需人工视频复核、真实时间速度；必要时肌电/力传感。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_crunch.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。本动作必须把“整体投影相似”与“胸廓卷曲正确”分开；后者是 Codex 需要补证据的关键任务。"
+  },
+  "validation_cases": [
+    {
+      "id": "arms_only",
+      "input_change": "只改变肘角，肩髋膝保持初始",
+      "expected": "主体两项不能被手臂运动抵消；报告躯干幅度不足。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "small_curl",
+      "input_change": "减少目标端躯干角变化",
+      "expected": "trunk_thigh 与肩高代理出现差异。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "hip_hinge",
+      "input_change": "髋前折但脊柱几乎不卷",
+      "expected": "当前代理可能误判相似，thorax_pelvis_curl 明确未实现。",
+      "evidence_type": "real_required"
+    },
+    {
+      "id": "torso_hidden",
+      "input_change": "胸肩被机器挡住",
+      "expected": "相关关键点未知，拒发完整相似分。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 37,
+    "observation": "侧面看胸廓相对骨盆是否卷起，区分躯干屈曲和单靠手臂拉动。",
+    "reference": "按器械说明调整坐姿和衬垫，从躯干稳定的位置开始。胸廓向骨盆方向卷起，再慢慢回到起点。"
+  }
+}

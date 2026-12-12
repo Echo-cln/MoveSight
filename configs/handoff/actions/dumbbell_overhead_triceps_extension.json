@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dumbbell_overhead_triceps_extension",
+  "name_zh": "哑铃过头臂屈伸",
+  "category": "上肢",
+  "excel_row": 10,
+  "variant_id": "dumbbell_overhead_triceps_extension_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，坐姿双手持一只哑铃；头后、上臂、肘、腕与髋完整入镜，不能让头遮住左肘。",
+    "secondary": "斜前补拍两肘外张及双手共握；站姿和单手版本分别建立参考。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23
+  ],
+  "regions": [
+    "left_forearm",
+    "left_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "bent_start",
+      "name_zh": "头后屈肘起点",
+      "description": "坐稳，上臂大体朝上，哑铃在头后上方。"
+    },
+    {
+      "id": "extend",
+      "name_zh": "伸肘举起",
+      "description": "肘角增大，腕上移；上臂保持相对原方向。"
+    },
+    {
+      "id": "top",
+      "name_zh": "参考伸肘终点",
+      "description": "到达参考头顶上方的位置。"
+    },
+    {
+      "id": "return",
+      "name_zh": "屈肘回头后",
+      "description": "肘角减小，腕受控回落。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "回到屈肘位",
+      "description": "回到同一起始位置，躯干稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "elbow",
+      "label_zh": "左肘屈伸角",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.45,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "肘角比参考小；顶端时核对是否达到伸展终点。",
+        "higher": "肘角比参考大；回程时核对是否回到头后屈肘位。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "主要活动发生于肘，分别比较伸出与还原。"
+    },
+    {
+      "id": "upperarm",
+      "label_zh": "上臂相对躯干方向",
+      "kind": "angle",
+      "points": [
+        13,
+        11,
+        23
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.35,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "上臂方向较参考偏移；检查是否向前落下。",
+        "higher": "上臂方向较参考偏移；检查是否后摆借力。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "只有方向角差，正负解释还依赖头朝向；最终提示应附原帧。"
+    },
+    {
+      "id": "trunk_shift",
+      "label_zh": "肩髋水平偏移",
+      "kind": "horizontal_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.025,
+      "bad_delta": 0.2,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左肩相对左髋的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左肩相对左髋的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "在同一 facing 下比较躯干投影，不声称检测局部腰椎过伸。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "elbow_flare",
+      "description": "检查双肘明显向外散开。",
+      "required_evidence": "斜前双肩肘可见、上臂运动平面标注。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_overhead_triceps_extension.py"
+    },
+    {
+      "id": "lumbar_extension",
+      "description": "识别局部腰背过伸与座面支撑。",
+      "required_evidence": "侧面躯干轮廓/更密集脊柱点、座面位置；肩髋两点不能测腰椎曲率。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_overhead_triceps_extension.py"
+    },
+    {
+      "id": "single_dumbbell",
+      "description": "核验双手握一只哑铃且不碰头。",
+      "required_evidence": "手部及哑铃/头部近景，物体分割或人工核验。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_overhead_triceps_extension.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只在 top 缩小肘角，肘指标下降并提示顶端伸展差。",
+    "合成：肘角不变但上臂随之大幅摆动，upperarm 应下降。",
+    "边界：头遮住近侧肘，不能以腕高度替代肘角给满分。",
+    "真实待采：双肘外散与正常轨迹用斜前标注验证扩展。",
+    "版本：站姿/单手视频需不同参考，不应冒充坐姿双手版。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 10,
+    "observation": "正侧面优先，斜前补拍两肘。\n腰背明显过伸、上臂大幅前后摆动或肘明显向外散开。",
+    "reference": "坐姿，双手持一只哑铃。坐稳，哑铃在头后上方，上臂大体向上，肘已屈曲。伸肘将哑铃举至头顶，再受控屈肘回到头后。到达参考伸肘终点后回到起始屈肘位置，上臂保持相对稳定。\n参考采用坐姿双手版，拍摄时尽量看清上臂。站姿和单手版另标。"
+  },
+  "judging_notes": "起点是头后屈肘，不能套用从伸肘开始的完整循环而把首尾颠倒。双手一铃与单手版本的遮挡/握法不同，必须记录参考版本。"
+}

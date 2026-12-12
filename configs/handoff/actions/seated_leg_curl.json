@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "action_id": "seated_leg_curl",
+  "name_zh": "坐姿器械腿弯举",
+  "category": "下肢",
+  "excel_row": 21,
+  "variant_id": "seated_leg_curl_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，完整看到膝、滚垫与座面，尽量避开器械遮挡；记录器械设置和转轴位置。",
+    "secondary": "斜前补双侧对称，确保左右腿可分别观测。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    23,
+    25,
+    27
+  ],
+  "regions": [
+    "left_shin",
+    "pelvis",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "extended_start",
+      "name_zh": "接近伸膝起点",
+      "description": "坐稳，大腿固定，腿垫在小腿下端。"
+    },
+    {
+      "id": "curl",
+      "name_zh": "屈膝带动滚垫",
+      "description": "膝角减小，脚向下和向后移动。"
+    },
+    {
+      "id": "terminal",
+      "name_zh": "机器设定终点",
+      "description": "到该器械允许且参考给出的屈膝终点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "受控伸膝还原",
+      "description": "膝角增大，不能任配重片快速撞击。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "回到起点",
+      "description": "回到接近伸膝的位置。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "knee",
+      "label_zh": "近侧膝屈曲角",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.55,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "膝角更小；本阶段屈曲更多，核对机器终点。",
+        "higher": "膝角更大；屈曲终点可能未到参考幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "机器轨道中的主要可观测运动为膝屈伸，需同一设置的参考。"
+    },
+    {
+      "id": "hip",
+      "label_zh": "坐姿肩髋膝角",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.25,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "髋角变小；检查是否身体前倾或座姿改变。",
+        "higher": "髋角变大；检查是否后仰/抬身借力。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "坐姿整体几何代理，不直接判断臀部接触。"
+    },
+    {
+      "id": "torso_stability",
+      "label_zh": "坐姿躯干稳定性",
+      "kind": "stability",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "curl",
+        "return"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.01,
+      "bad_delta": 0.12,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩髋相对高度波动少于参考。",
+        "higher": "肩髋相对高度波动较大；查看是否借躯干带动器械。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "在 curl 与 return 阶段测高度差标准差，不能仅用单帧或少于稳定窗口的片段。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "machine_axis_pad",
+      "description": "核验膝与转轴、滚垫位于小腿下端和大腿固定。",
+      "required_evidence": "器械轴点/滚垫/座面检测，或人工标定位置与设置。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_curl.py"
+    },
+    {
+      "id": "seat_contact",
+      "description": "检测臀部离座、抬大腿借力。",
+      "required_evidence": "座面与臀/大腿轮廓及相对位置，不能由髋点一个像素判断。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_curl.py"
+    },
+    {
+      "id": "weight_stack_impact",
+      "description": "检测配重片撞击与快速回弹。",
+      "required_evidence": "配重片视频/声音、原始时间轨迹；人体骨架不包含配重片。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_curl.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只在 terminal 保持更大膝角，应报告屈膝终点幅度差。",
+    "合成：膝角相同但躯干摇摆，hip/torso_stability 应变化。",
+    "边界：器械遮住膝点时，不能用滚垫位置伪造膝坐标。",
+    "真实待采：臀部离座、正常稳定、配重片撞击，分别验证对应扩展。",
+    "版本：机器转轴/座椅设置变化需要新参考元数据；腿屈伸不可混入。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 21,
+    "observation": "正侧面看膝、滚垫和座面，避免器械挡住膝。\n臀部离座、躯干借力或配重片快速撞击。",
+    "reference": "坐姿腿弯举机。坐稳，膝与器械转轴对齐，大腿固定，腿垫在小腿下端。屈膝把滚垫向下和向后带，随后受控还原至接近伸膝。到达机器设定的屈膝终点，再完整返回起始位。\n滑垫腿弯举放在居家参考变式。"
+  },
+  "judging_notes": "这是坐姿腿弯举机，不是腿屈伸机，也不是居家滑垫腿弯举。大腿固定与转轴对齐属于器械设置证据，人体骨架相似不能替代这一检查。"
+}
