@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "action_id": "machine_chest_fly",
+  "name_zh": "坐姿器械夹胸",
+  "category": "躯干 · 胸部",
+  "excel_row": 32,
+  "variant_id": "machine_chest_fly_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "front",
+    "allowed": [
+      "front"
+    ],
+    "instructions": "正面拍双肩双肘双腕、双髋，尽量将展开终点双手留在画面内；避免只拍上半身而丢失尺度点。",
+    "secondary": "侧面补躯干前冲、肘角和手握式器械轨迹。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "torso",
+    "left_forearm",
+    "right_forearm"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "双臂在机器设定的展开起点，坐靠稳定。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "两侧向胸前合拢。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到本版胸前合拢终点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "受控回到展开方向。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "恢复同一展开起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hand_gap",
+      "label_zh": "双腕合拢距离",
+      "kind": "distance",
+      "points": [
+        15,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 4,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "双腕间距小于参考，核对合拢终点。",
+        "higher": "合拢端双腕仍较分开，幅度少于参考。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "双腕距离/L描述合拢程度；不得把手柄接触与腕点接近混淆。"
+    },
+    {
+      "id": "left_elbow_hold",
+      "label_zh": "左肘二维投影夹角",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘的二维投影夹角小于参考；先核对机位和手臂向前深度，不据此直接要求屈肘。",
+        "higher": "左肘的二维投影夹角大于参考；先核对机位和前伸方向，不据此直接要求伸肘。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "仅比较同机位、同阶段肩肘腕二维投影形态。手臂水平内收导致透视缩短，即使真实肘角固定，投影角也可能改变；不能用此项确认真实肘微屈保持。"
+    },
+    {
+      "id": "right_elbow_hold",
+      "label_zh": "右肘二维投影夹角",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘的二维投影夹角小于参考；先核对机位和手臂向前深度，不据此直接要求屈肘。",
+        "higher": "右肘的二维投影夹角大于参考；先核对机位和前伸方向，不据此直接要求伸肘。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "仅比较同机位、同阶段肩肘腕二维投影形态。手臂水平内收导致透视缩短，即使真实肘角固定，投影角也可能改变；不能用此项确认真实肘微屈保持。"
+    },
+    {
+      "id": "height_difference",
+      "label_zh": "双腕高度差",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对右腕更低，检查左侧路径。",
+        "higher": "左腕相对右腕更高，调整两侧合拢高度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同正面机位下检查双侧路径的高低；与参考差值比较。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "trunk_lunge",
+      "description": "躯干前冲及背部离开靠垫",
+      "required_evidence": "正侧视频、靠垫平面/身体分割；正面肩髋可见不等于靠住。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_fly.py"
+    },
+    {
+      "id": "horizontal_adduction",
+      "description": "真实肩水平内收与手柄运动平面",
+      "required_evidence": "多视角或可验证3D数据、器械结构；正面腕距不是肩三维角。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_fly.py"
+    },
+    {
+      "id": "bilateral_timing",
+      "description": "两侧同时合拢和回位",
+      "required_evidence": "左右事件时间检测，不在 DTW 后评估同步。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_fly.py"
+    },
+    {
+      "id": "true_elbow_hold",
+      "description": "核验肘是否在水平内收中保持真实微屈角",
+      "required_evidence": "同步侧面/多视角或可验证3D数据；正面2D肘角受透视缩短影响，不可当真实关节角。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/machine_chest_fly.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。只凭骨架不能区分手柄式与肘垫式器械；入口由动作选择和参考元数据约束。 正面水平内收的透视缩短较明显；二维肘角分只作投影比较，真实肘微屈保持须补侧面或多视角证据。"
+  },
+  "validation_cases": [
+    {
+      "id": "wide_finish",
+      "input_change": "目标端腕距更大",
+      "expected": "hand_gap 指出合拢范围少。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "elbow_flex",
+      "input_change": "保持腕距但将左肘大幅屈曲",
+      "expected": "left_elbow_hold 降低，不能只靠腕距获得满分。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "one_wrist_high",
+      "input_change": "左腕全过程偏高",
+      "expected": "height_difference 给出左侧高低证据。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "out_of_frame",
+      "input_change": "展开端一个手腕出画",
+      "expected": "关键指标未知；应重新拍更宽画面。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "projection_change",
+      "input_change": "保持真实3D肘角固定，仅改变手臂向前深度或机位",
+      "expected": "二维肘角可能变化，应报告投影差和需复核机位；不得生成要求屈伸肘的确定纠正。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 32,
+    "observation": "正面看两臂合拢是否对称，侧面看肘角是否明显变化及躯干是否前冲。",
+    "reference": "坐靠稳定，采用手握式夹胸机。双臂从设定的展开位置合向胸前，肘保持微屈，再受控回到展开位。"
+  }
+}

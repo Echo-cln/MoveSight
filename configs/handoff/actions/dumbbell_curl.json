@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dumbbell_curl",
+  "name_zh": "哑铃弯举",
+  "category": "上肢",
+  "excel_row": 6,
+  "variant_id": "dumbbell_curl_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，左肩、肘、腕、髋全程可见；站姿双哑铃，参考与用户的镜头朝向保持一致。",
+    "secondary": "斜前或近景确认掌心向前及双手是否同版本；本侧面核心主要比较近侧，远侧对称尚需扩展。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23
+  ],
+  "regions": [
+    "left_forearm",
+    "left_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "extended",
+      "name_zh": "接近伸肘起点",
+      "description": "上臂在身体两侧，掌心向前由人工确认。"
+    },
+    {
+      "id": "curl",
+      "name_zh": "屈肘举起",
+      "description": "肘角减小，腕向肩靠近。"
+    },
+    {
+      "id": "top",
+      "name_zh": "屈肘终点",
+      "description": "到达同版参考上端，上臂不应靠前甩追加行程。"
+    },
+    {
+      "id": "lower",
+      "name_zh": "受控下放",
+      "description": "肘角逐渐增大。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "返回起点",
+      "description": "回到接近伸肘位置。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "elbow",
+      "label_zh": "左肘屈伸",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.5,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "肘角小于参考；若在起点，可能未充分下放；若在上端，仅说明屈肘更多。",
+        "higher": "肘角大于参考；上端可能屈肘幅度不足。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "相同阶段比较角度，起点和终点方向的解释必须不同。"
+    },
+    {
+      "id": "upperarm",
+      "label_zh": "上臂相对躯干",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "上臂相对躯干角偏小；核对上臂是否保持参考位置。",
+        "higher": "上臂相对躯干角偏大；检查肘是否前甩。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "髋肩肘夹角用于上臂离开躯干方向的投影代理。"
+    },
+    {
+      "id": "trunk_offset",
+      "label_zh": "肩髋水平关系",
+      "kind": "horizontal_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.025,
+      "bad_delta": 0.2,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左肩相对左髋的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左肩相对左髋的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "有符号水平差依赖镜头朝向；只在相同 facing 下解释，不能硬编码正值等于后仰。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "supinated_grip",
+      "description": "确认掌心向前，排除锤式与旋转握法版本。",
+      "required_evidence": "手部关键点、手掌朝向和哑铃近景；全身 33 点不能可靠确认前臂旋前/旋后。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_curl.py"
+    },
+    {
+      "id": "wrist_bend",
+      "description": "判断握铃时明显折腕。",
+      "required_evidence": "手腕、掌指关节和哑铃轴线可见的近景。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_curl.py"
+    },
+    {
+      "id": "body_momentum",
+      "description": "区分上臂前甩与身体摆髋借力。",
+      "required_evidence": "原始时间上的躯干/上臂速度、参考事件和教师标签，不能由速度配准后的曲线直接判断。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_curl.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只在 top 增大肘角，应报告上端幅度差；只在 extended 减小肘角应报告起点没回到同版参考。",
+    "合成：上臂随屈肘向前移而肘角不变，upperarm 仍应检测到差异。",
+    "边界：左右 facing 不同应拒绝直接比较，避免水平差反号。",
+    "真实待采：掌向前/锤式同样肘角可得相同几何分，必须在版本未核验提示中明确。",
+    "真实待采：稳定、摆髋、折腕分开标注，不将当前几何相似度当成完整技术评价。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 6,
+    "observation": "侧面看肘与躯干，斜前看握法。\n身体后仰或摆髋借力，上臂明显前甩，手腕明显折弯。",
+    "reference": "站姿，双哑铃，掌向前。站稳，上臂自然垂在身体两侧，手腕与前臂对齐。屈肘将哑铃抬近肩部，上臂尽量留在起始位置，再下放。到参考屈肘终点并受控回到接近伸肘的起始位。\n旋转握法与掌向内的锤式版单独标记。"
+  },
+  "judging_notes": "这套参考是站姿、双手掌向前弯举。当前角度核心不具备握法分类能力；用户选择 action_id 只声明动作版本，不证明版本视觉核验已完成。"
+}

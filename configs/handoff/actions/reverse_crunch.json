@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "action_id": "reverse_crunch",
+  "name_zh": "反向卷腹",
+  "category": "躯干 · 腹部",
+  "excel_row": 34,
+  "variant_id": "reverse_crunch_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "左侧正侧拍肩、髋、双膝与垫面，髋部不能被衣物或手臂完全遮住；固定机位观察骨盆抬起。",
+    "secondary": "补近景/另一侧确认骨盆外形离垫，避免把腿摆动当卷起。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    23,
+    25,
+    27
+  ],
+  "regions": [
+    "pelvis",
+    "left_thigh",
+    "left_shin"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "髋膝屈曲、腿抬起，骨盆在起始垫面。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "骨盆卷向胸侧，髋区域开始离垫。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到参考卷起高点，膝角基本维持。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "骨盆缓慢放回，避免甩腿。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "骨盆回到初始位置，腿回到预设起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hip_rise",
+      "label_zh": "髋相对肩的抬高代理",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        11
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 5,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋相对肩抬高较少，查看是否只有腿在摆动。",
+        "higher": "髋相对肩抬高更多，核对本版卷起终点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "(y11-y23)/L；关注髋相对肩抬高，单独移动膝而髋不动不会改善此项。"
+    },
+    {
+      "id": "hip_thigh",
+      "label_zh": "肩髋膝投影夹角",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "大腿更靠近躯干，核对是否超出本版范围。",
+        "higher": "大腿距躯干更远，检查卷起范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "与髋高联合判断腿与躯干相对变化，但不能恢复骨盆的真实倾角。"
+    },
+    {
+      "id": "knee_hold",
+      "label_zh": "左膝角稳定",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左膝弯曲更多，先保持参考膝角。",
+        "higher": "左膝伸直更多，注意不要把动作变成伸腿摆动。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "维持屈膝版本的膝角，不将伸膝举腿混入同一参考。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "pelvis_curl_event",
+      "description": "分清骨盆真实卷起与髋点跟踪漂移",
+      "required_evidence": "垫面、骨盆轮廓/骶骨辅助点、人工目标事件；双髋点不能确定矢状面骨盆旋转。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/reverse_crunch.py"
+    },
+    {
+      "id": "leg_swing_momentum",
+      "description": "判断腿部惯性导致的摆动",
+      "required_evidence": "原始时间轨迹、速度与相位先后，需人工标签标定。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/reverse_crunch.py"
+    },
+    {
+      "id": "lumbar_contact",
+      "description": "腰部与垫面的接触和回落控制",
+      "required_evidence": "侧面轮廓、额外腰部点/接触测量。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/reverse_crunch.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。这是当前骨架证据较弱的动作：数值是髋高和腿姿的可见相似度，不能替代骨盆卷起是否正确的完整判断。"
+  },
+  "validation_cases": [
+    {
+      "id": "legs_only",
+      "input_change": "只使膝靠近胸而髋23不抬高",
+      "expected": "hip_rise 不应显示已达到参考卷起；报告仅有腿位置变化。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "hip_lift",
+      "input_change": "提高髋23而膝角维持",
+      "expected": "髋高度差应按方向变化，膝稳定项保持。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "knee_extend",
+      "input_change": "回程明显伸直膝",
+      "expected": "knee_hold 在 return 给出差异。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "hip_drift",
+      "input_change": "髋点因遮挡突然上跳",
+      "expected": "低质量时应为未知；高置信漂移仍需 pelvis_curl_event 复核，不能直接判完成。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 34,
+    "observation": "正侧面，髋部、双膝与垫面同时入镜。\n只甩腿而骨盆几乎不动，或快速落下。",
+    "reference": "仰卧屈髋屈膝，自重。仰卧，双腿屈髋屈膝抬起，双手稳定支撑。通过骨盆卷起让髋部离垫，再慢慢放回；膝角变化较小。出现可见的骨盆卷起和还原，腿回到预设起始位。\n参考区分骨盆运动和单独抬腿。"
+  }
+}

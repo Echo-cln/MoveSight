@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dead_bug",
+  "name_zh": "死虫式",
+  "category": "躯干 · 腹部",
+  "excel_row": 36,
+  "variant_id": "dead_bug_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "仰卧斜侧略抬高机位，双手双脚和双髋都能区分，防止远侧肢体被近侧完全挡住；左右点按练习者解剖侧。",
+    "secondary": "正侧面补腰部轮廓与垫面，单独核查是否拱腰。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "regions": [
+    "left_upper_arm",
+    "right_upper_arm",
+    "left_shin",
+    "right_shin",
+    "pelvis",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "双臂向上、双髋膝屈曲抬起，人工确认左右。"
+    },
+    {
+      "id": "extend_lr",
+      "name_zh": "左臂右腿伸出",
+      "description": "左臂向头侧伸展，右腿伸远；右臂左腿保留起始姿势。"
+    },
+    {
+      "id": "target_lr",
+      "name_zh": "左臂右腿终点",
+      "description": "对侧组合达到本版范围，躯干稳定。"
+    },
+    {
+      "id": "reset",
+      "name_zh": "回中",
+      "description": "左臂右腿回到起始，准备换侧。"
+    },
+    {
+      "id": "extend_rl",
+      "name_zh": "右臂左腿伸出",
+      "description": "右臂与左腿伸远，另外一对留在起点。"
+    },
+    {
+      "id": "target_rl",
+      "name_zh": "右臂左腿终点",
+      "description": "第二个对侧组合达到本版范围。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "还原",
+      "description": "右臂左腿受控返回，双侧循环完成。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_arm",
+      "label_zh": "左上臂相对躯干角",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左臂与参考角度较小，核对是否该在这一阶段伸出左臂。",
+        "higher": "左臂与参考角度较大，检查伸展方向和幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同名阶段比较左上臂轨迹，extend_lr 应变化、extend_rl 应较稳定；不把左右自动互换。"
+    },
+    {
+      "id": "right_arm",
+      "label_zh": "右上臂相对躯干角",
+      "kind": "angle",
+      "points": [
+        24,
+        12,
+        14
+      ],
+      "region": "right_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右臂角度小于参考，检查本阶段的伸展侧。",
+        "higher": "右臂角度大于参考，核对右侧伸展范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧与 extend_rl/target_rl 对应；时序标签不能替代实际轨迹。"
+    },
+    {
+      "id": "left_knee",
+      "label_zh": "左腿伸展代理",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左膝比参考更屈，查看是否应伸出左腿。",
+        "higher": "左膝比参考更伸，检查是否在不该伸腿的阶段伸出了左腿。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左腿在右臂动作阶段伸展，左膝角随伸腿改变；屈膝版本仍以参考为准。"
+    },
+    {
+      "id": "right_knee",
+      "label_zh": "右腿伸展代理",
+      "kind": "angle",
+      "points": [
+        24,
+        26,
+        28
+      ],
+      "region": "right_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右膝比参考更屈，查看左臂伸出时右腿的范围。",
+        "higher": "右膝比参考更伸，检查是否伸错侧或超出范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右腿与左臂组合，分别保留阶段证据。"
+    },
+    {
+      "id": "pelvis_level",
+      "label_zh": "左右髋投影高度差",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        24
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左髋相对右髋更低，检查伸展时骨盆是否偏移。",
+        "higher": "左髋相对右髋更高，先缩小伸展范围并稳定姿态。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "髋点高度差作为整体晃动/旋转的有限代理，不能证明腰背贴垫。"
+    },
+    {
+      "id": "torso_stability",
+      "label_zh": "阶段内肩髋相对高度波动",
+      "kind": "stability",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "extend_lr",
+        "extend_rl"
+      ],
+      "weight": 1,
+      "tolerance": 0.02,
+      "bad_delta": 0.18,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩髋高度波动较小，保持当前控制。",
+        "higher": "肩髋相对高度波动较大，检查是否伴随身体摇晃。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "每个手腿伸展段检查肩髋相对高度的波动；因尺度归一只描述投影变化。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "contralateral_sequence",
+      "description": "自动判定“左臂右腿→回中→右臂左腿”的顺序及同侧错误",
+      "required_evidence": "已按对侧角度轨迹寻找交替周期。仍需标注腕踝事件并验证同侧错误、遮挡和顺序误判。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dead_bug.py"
+    },
+    {
+      "id": "lumbar_arch",
+      "description": "判断腰部拱起及背部贴垫",
+      "required_evidence": "侧面腰背轮廓、垫面和额外腰部点；33点没有腰椎曲线。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dead_bug.py"
+    },
+    {
+      "id": "limb_reach",
+      "description": "真正的全臂/全腿伸展范围与离地间隙",
+      "required_evidence": "清晰手腕脚踝、地面标定和多视角；当前上臂/膝角只覆盖部分伸展特征。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dead_bug.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。当前“分阶段逐侧比较”可运行，自动左右配对、节奏与脊柱贴垫判断尚未实现。"
+  },
+  "validation_cases": [
+    {
+      "id": "same_side",
+      "input_change": "extend_lr 中改成左臂+左腿，其他标签保持",
+      "expected": "左/右膝指标与参考不符；不能把阶段名当作已正确配对的证明。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "swap_order",
+      "input_change": "先右臂左腿却沿用现有阶段名",
+      "expected": "对应侧轨迹下降；不允许自动镜像换侧凑分。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "pelvis_shift",
+      "input_change": "只改变伸出阶段双髋高度差",
+      "expected": "pelvis_level 定位该伸展阶段。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "arch_without_joint_change",
+      "input_change": "腰部拱起但肩髋点接近",
+      "expected": "当前可能同分，lumbar_arch 必须写为无法由现有证据确认。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 36,
+    "observation": "斜侧能见双手双脚，侧面辅助观察躯干。\n做成同侧手腿，伸展时骨盆明显旋转或腰部明显拱起。",
+    "reference": "仰卧，对侧手腿交替伸展。仰卧，双臂向上，双侧髋膝屈曲抬起，躯干稳定。一侧手臂与对侧腿向外伸展，到参考范围后还原并换侧。对侧手腿伸出且稳定返回。完整双侧示范各做一遍。\n伸展范围以能维持躯干稳定的参考为准。"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "action_id": "assisted_pull_up",
+  "name_zh": "器械辅助引体向上",
+  "category": "躯干 · 背部",
+  "excel_row": 40,
+  "variant_id": "assisted_pull_up_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "front",
+    "allowed": [
+      "front"
+    ],
+    "instructions": "正面拍握杆、双手双肘、头肩髋以及辅助平台，顶部不切掉头，底部不切掉手臂伸展。",
+    "secondary": "侧面补身体摆动、头颈伸展和下巴相对横杆高度。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_forearm",
+    "right_forearm",
+    "left_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "在器械支撑下处于伸臂低点。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "屈肘上拉身体，左右同步。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到本版下巴接近或超过横杆的目标。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "受控下降伸臂。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到参考低点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_elbow",
+      "label_zh": "左肘上拉幅度",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘更屈，核对上拉范围。",
+        "higher": "目标端左肘更伸，上拉范围小于参考。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左肘角说明上拉到何种屈肘形态，不能独立证明下巴越杆。"
+    },
+    {
+      "id": "right_elbow",
+      "label_zh": "右肘上拉幅度",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘更屈，核对右侧范围。",
+        "higher": "目标端右肘较伸，查看右侧上拉程度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右肘独立比较。"
+    },
+    {
+      "id": "shoulder_wrist_height",
+      "label_zh": "左肩相对握持腕高度",
+      "kind": "vertical_offset",
+      "points": [
+        11,
+        15
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩相对腕更低，上拉身体高度少于参考。",
+        "higher": "肩相对腕更高，核对本版上拉终点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肩相对固定握持腕的高度变化是身体升高代理，不是下巴高度。"
+    },
+    {
+      "id": "elbow_difference",
+      "label_zh": "双肘角差",
+      "kind": "angle_difference",
+      "points": [
+        11,
+        13,
+        15,
+        12,
+        14,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘相对右肘更屈，检查是否一侧先拉起。",
+        "higher": "左肘相对右肘更伸，查看左侧是否落后。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较左右上拉/下放的形态差异。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "chin_bar",
+      "description": "确认下巴接近或越过横杆，排除伸颈凑高度",
+      "required_evidence": "Face/下巴点、横杆关键点、侧面颈部姿态；Pose33无下巴。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/assisted_pull_up.py"
+    },
+    {
+      "id": "platform_assistance",
+      "description": "辅助平台位置、膝托/脚踏方式和辅助量",
+      "required_evidence": "机器元数据、平台检测；无法由骨架推算实际辅助力。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/assisted_pull_up.py"
+    },
+    {
+      "id": "body_swing",
+      "description": "前后摆动与借摆上拉",
+      "required_evidence": "侧面髋/肩真实时间轨迹，机位固定与摆幅阈值标定。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/assisted_pull_up.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。这套入口比较动作姿态与范围，不比较力量水平或辅助负荷的训练难度。"
+  },
+  "validation_cases": [
+    {
+      "id": "half_range",
+      "input_change": "目标端双肘更伸、肩更低",
+      "expected": "上拉幅度指标下降，定位目标端。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "one_arm_early",
+      "input_change": "左侧先屈肘而右侧未跟随",
+      "expected": "角差给出左侧先行的形态证据；精确起动时间仍需扩展。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "neck_reach",
+      "input_change": "只伸脖子让下巴靠杆",
+      "expected": "肩腕和肘角不应因伸颈获得额外分；chin_bar 仍需补证。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "assist_weight",
+      "input_change": "辅助重量不同但姿态一样",
+      "expected": "姿态相似分可相同，绝不能据此说力量相同。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 40,
+    "observation": "正面看左右是否同步，侧面看身体摆动及顶部位置。画面保留握杆和辅助平台。",
+    "reference": "双手正握，按器械使用膝托或脚踏。从伸臂位拉起至下巴接近或越过横杆，避免靠伸颈补高度，再受控回到伸臂位。"
+  }
+}

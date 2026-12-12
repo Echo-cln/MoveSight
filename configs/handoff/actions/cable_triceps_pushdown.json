@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "action_id": "cable_triceps_pushdown",
+  "name_zh": "绳索肱三头肌下压",
+  "category": "上肢",
+  "excel_row": 12,
+  "variant_id": "cable_triceps_pushdown_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，看到肩肘腕和髋，画面包含高位绳索和手柄；保持站姿与参考一致。",
+    "secondary": "斜前补拍握法和双手分绳情况；侧面核心只测近侧上臂/前臂。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23
+  ],
+  "regions": [
+    "left_forearm",
+    "left_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "flexed_start",
+      "name_zh": "屈肘起点",
+      "description": "站稳，上臂在躯干侧。"
+    },
+    {
+      "id": "press",
+      "name_zh": "向下伸肘",
+      "description": "腕下移，肘角增加。"
+    },
+    {
+      "id": "bottom",
+      "name_zh": "下压终点",
+      "description": "到参考近伸肘位置；不是靠整个人下蹲压低绳索。"
+    },
+    {
+      "id": "return",
+      "name_zh": "屈肘回程",
+      "description": "肘角减少，上臂仍在参考位置附近。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "回到屈肘位",
+      "description": "回到同一起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "elbow",
+      "label_zh": "下压肘角",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.5,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "本阶段肘角偏小；下压终点核对是否伸到参考位置。",
+        "higher": "本阶段肘角偏大；回程核对是否回到参考屈肘位。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "伸肘轨迹是主指标，底端与回程分别解释。"
+    },
+    {
+      "id": "upperarm",
+      "label_zh": "上臂相对躯干",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "上臂角小于参考；核对起始姿势是否不同。",
+        "higher": "上臂角大于参考；检查上臂是否随下压大幅摆动。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "反映肘关节位置相对肩髋方向变化；不把所有小幅移动绝对判错。"
+    },
+    {
+      "id": "trunk_shift",
+      "label_zh": "躯干水平偏移",
+      "kind": "horizontal_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.025,
+      "bad_delta": 0.2,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左肩相对左髋的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左肩相对左髋的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同一 facing 下比较，固定幅度的合理前倾需由对应参考定义。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "body_downward_drive",
+      "description": "检测屈膝下沉和身体重量带动绳索。",
+      "required_evidence": "完整髋膝踝轨迹、原始时序与绳索运动，单纯肩髋差不足以分辨整体下移。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/cable_triceps_pushdown.py"
+    },
+    {
+      "id": "rope_and_grip",
+      "description": "核验高位绳索、握法及手腕折弯。",
+      "required_evidence": "绳索/握柄跟踪和手部近景。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/cable_triceps_pushdown.py"
+    },
+    {
+      "id": "tempo",
+      "description": "识别回弹失控与正常受控回程。",
+      "required_evidence": "原始帧时间的绳索/腕速度、停顿和人工标签。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/cable_triceps_pushdown.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：下压终点肘更屈，肘指标下降。",
+    "合成：肘伸展相同但肩肘位置前后变化，上臂指标下降。",
+    "边界：整体肩髋一起平移不应被归一几何误当额外伸肘；借力需时序扩展验证。",
+    "真实待采：受控返回与快速回弹标原始时间，检验速度扩展。",
+    "真实待采：双膝下沉借身体下压必须采到全身，避免只拍上肢导致漏判。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 12,
+    "observation": "侧面看上臂是否前后摆动、肘角变化，以及是否靠身体下压。",
+    "reference": "站稳并握高位绳索，上臂靠近身体。从屈肘位下压至肘接近伸直，再受控屈肘回到起点。"
+  },
+  "judging_notes": "本版目标是肘屈伸，上臂贴近身体并相对稳定。整体下蹲会同时移动肩髋，当前肩髋差可能不变，因此“借身体下压”不能只靠这个代理排除。"
+}

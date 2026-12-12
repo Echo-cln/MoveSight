@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "action_id": "flat_dumbbell_bench_press",
+  "name_zh": "平板哑铃卧推",
+  "category": "躯干 · 胸部",
+  "excel_row": 29,
+  "variant_id": "flat_dumbbell_bench_press_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "从脚端斜前侧拍平凳，双肩双肘双腕、髋和凳面都要可见；与参考保持相同俯仰角，避免头顶单视角。",
+    "secondary": "正侧面用于下降深度、腕部折弯与臀部离凳核查；手腕近景单独补证。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_forearm",
+    "right_forearm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "双哑铃在胸上方，两臂处于参考伸展位。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "两侧屈肘受控下降至胸侧。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到老师认可的胸侧深度，两侧均清楚可见。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "两侧向上推起。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到胸上方参考终点并稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_elbow",
+      "label_zh": "左肘屈伸与底部深度代理",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘角小于参考，当前阶段弯曲更多；核对底部深度。",
+        "higher": "底部左肘更伸，左侧下降可能少于所选参考。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肘角表征伸展与屈曲；实际哑铃至胸距离还需器械与胸部证据。"
+    },
+    {
+      "id": "right_elbow",
+      "label_zh": "右肘屈伸与底部深度代理",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘角小于参考，当前阶段弯曲更多。",
+        "higher": "底部右肘更伸，核对右侧下降范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右肘独立比较，避免平均两侧抵消不对称。"
+    },
+    {
+      "id": "elbow_asymmetry",
+      "label_zh": "左右肘角差",
+      "kind": "angle_difference",
+      "points": [
+        11,
+        13,
+        15,
+        12,
+        14,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘相对右肘比参考更屈，注意两侧同步控制。",
+        "higher": "左肘相对右肘比参考更伸，查看是否左侧先推起。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "δe=θ左−θ右，逐阶段比较双侧差值；保留左、右方向。"
+    },
+    {
+      "id": "wrist_height_gap",
+      "label_zh": "左右腕高度差",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对右腕较低，检查两侧起落是否一致。",
+        "higher": "左腕相对右腕较高，检查两侧推起终点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同机位下以腕作持铃位置代理，腕高度差不等于哑铃实际高度差。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "dumbbell_and_wrist",
+      "description": "哑铃真位置、握持和腕背伸",
+      "required_evidence": "哑铃检测、手部细点与近景；Pose33的腕/食指代表点不足以可靠评估负重腕姿。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/flat_dumbbell_bench_press.py"
+    },
+    {
+      "id": "bench_contact",
+      "description": "臀部离凳、肩背支撑和足部着地",
+      "required_evidence": "凳面/地面分割、身体接触轮廓及辅助侧视视频。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/flat_dumbbell_bench_press.py"
+    },
+    {
+      "id": "bilateral_timing",
+      "description": "双侧起推、到底真实时间差",
+      "required_evidence": "原始时间轴的左右肘/腕事件，在时序对齐前计算。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/flat_dumbbell_bench_press.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。近端哑铃透视放大和身体比例会影响2D比较；应先固定机位与凳角，个体阈值由老师样本标定。"
+  },
+  "validation_cases": [
+    {
+      "id": "left_shallow",
+      "input_change": "仅左底部肘角更大",
+      "expected": "left_elbow 与 elbow_asymmetry 定位左侧底部。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "right_lag",
+      "input_change": "右侧起推延迟，终点不变",
+      "expected": "双侧曲线/差值应出现阶段差异；精确毫秒同步仍待扩展。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "wrists_occluded",
+      "input_change": "一个腕被哑铃遮挡",
+      "expected": "对应角度和腕高差未知，不输出完整分。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "butt_off",
+      "input_change": "骨架近似但臀部离凳",
+      "expected": "不能给 bench_contact 通过结论；需侧面接触证据。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 29,
+    "observation": "斜前侧看两臂、手腕和凳面，补侧面看下降深度。\n臀部离凳、手腕明显折弯、两侧速度或深度明显不同。",
+    "reference": "平凳仰卧，双哑铃。肩背与臀部由平凳支撑，双脚稳，双哑铃在胸上方。受控屈肘把哑铃下降至胸侧参考深度，再向上推起。双哑铃回到胸上方，两侧受控，手肘接近伸直。\n平凳版本。底部深度按老师审核的示范。"
+  }
+}
