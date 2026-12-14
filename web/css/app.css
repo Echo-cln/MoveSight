@@ -192,3 +192,12 @@ html[data-theme="light"] #page-training .training-facts>div span{color:#62615b!i
   width: min(100%, 280px);
   height: 175px;
 }
+
+.library-example-views:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.library-example-views button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
