@@ -399,13 +399,13 @@ function exerciseExamplePose(exercise, phase, view = 'side') {
     const movingHip = pointAt(knee,43,mix(-96,-176));
     const back = mix(-89,-66);
     const movingShoulder = pointAt(movingHip,48,back);
-    const bar = [movingShoulder[0]-8,movingShoulder[1]+2];
-    const arms = [barbell ? supportedArm(movingShoulder,[bar[0]-6,bar[1]],29,27,1,0)
+    const bar = [movingShoulder[0]-13,movingShoulder[1]+1];
+    const arms = [barbell ? supportedArm(movingShoulder,[bar[0]-7,bar[1]+5],29,27,-1,-36)
       : goblet ? armAt(movingShoulder,69,55,-70,-70,{upper:26,lower:29,hand:6})
         : armAt(movingShoulder,83,-2,77,-8,{upper:31,lower:28,hand:6})];
     return {
       head:pointAt(movingShoulder,25,back + 3), shoulder:movingShoulder, hip:movingHip,
-      legs:[[knee,ankle]], arms, bar, plateRadius:12,
+      legs:[[knee,ankle]], arms, bar, plateRadius:7,
       load:barbell ? 'barbell' : goblet ? 'sideDumbbell' : null,
     };
   }
@@ -453,14 +453,13 @@ function renderExerciseExample(exercise, phase, compact, view) {
   const pad = (x,y,w,h,fill = frame) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}"/>`;
   const circle = ([x,y],r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
   const limb = (from,to,width) => line(from,to,width,body) + line(from,to,1.5,accent);
-  const palmColor = compact || light ? '#A16023' : '#FFD095';
-  const distinctHands = load === 'palmUp' || load === 'palmDown';
+  const showWristJoint = load === 'palmUp' || load === 'palmDown';
   const drawArm = ({shoulder,elbow,wrist,grip}) => {
-    const arm = limb(shoulder,elbow,8) + limb(elbow,wrist,6);
-    const palm = pointAt(wrist,2.2,Math.atan2(grip[1]-wrist[1],grip[0]-wrist[0]) * 180 / Math.PI);
-    return arm + (distinctHands
-      ? line(palm,grip,5.2,palmColor) + circle(wrist,2.5,body)
-      : line(wrist,grip,5.5,compact || light ? '#414C45' : '#E0E7DA') + circle(wrist,2.2,body));
+    const arm = limb(shoulder,elbow,8) + limb(elbow,wrist,6) + line(wrist,grip,5,body);
+    const joint = showWristJoint
+      ? circle(wrist,4.8,body) + circle(wrist,2.4,accent)
+      : circle(wrist,2.2,body);
+    return arm + joint;
   };
   const frontDumbbell = ([x,y]) =>
     line([x - 10,y],[x + 10,y],3,hardware) +
@@ -508,7 +507,7 @@ function renderExerciseExample(exercise, phase, compact, view) {
     const [x,y] = arms[0].grip;
     const direction = load === 'palmUp' ? -1 : 1;
     const center = [x+3,y + 7 * direction];
-    equipment = line([x,y],center,2.5,palmColor) + sideDumbbell(center,5.4);
+    equipment = line([x,y],center,2.5,body) + sideDumbbell(center,5.4);
   }
   if (load === 'machine') {
     equipment = arms.map(({grip},i) =>
@@ -524,8 +523,14 @@ function renderExerciseExample(exercise, phase, compact, view) {
   }
 
   const lowerBody = legs.map(([knee,ankle],i) => {
-    const offset = planted ? -10 : front && i === 0 ? -10 : 11;
-    const ground = ankle[1] >= 186 ? 192 : ankle[1] + 2;
+    const [x,y] = ankle;
+    if (front) {
+      // Feet pointing toward the viewer have centered toe caps in the front projection.
+      const toe = `<ellipse cx="${x}" cy="191" rx="5.6" ry="3" fill="${body}"/>`;
+      return limb(hip,knee,12) + limb(knee,ankle,8) + line([x,y],[x,191],6,body) + toe;
+    }
+    const offset = planted ? -10 : 11;
+    const ground = y >= 186 ? 192 : y + 2;
     const [heel,toe] = footprints?.[i] ?? (planted
       ? [ankle,[ankle[0]+offset,192]]
       : [[ankle[0]-3,ground],[ankle[0]+offset,ground]]);
@@ -567,19 +572,11 @@ function stop(){if(!current)return;if(current.setCount>0)closeGroup(current);sto
 let libraryExampleFrame = 0;
 let libraryExampleView = 'side';
 let libraryExampleExercise = null;
+let libraryExamplePhase = 0;
 const libraryExampleViews = $('libraryExampleViews');
-const libraryExamplePosition = $('libraryExamplePosition');
 
-function showLibraryExample(position) {
-  const outward = position <= 50;
-  const phase = 1 - Math.abs(1 - position / 50);
-  libraryExamplePosition.value = position;
-  let stage = position === 0 || position === 100 ? '起始姿势' : outward ? '动作过程' : '控制回位';
-  if (libExercise === 'lunge' && position > 0 && position < 100) {
-    stage = outward ? (phase < .48 ? '后脚后撤' : '后膝下沉')
-      : (phase > .48 ? '前脚支撑起身' : '后脚收回');
-  }
-  $('libraryExampleStage').textContent = stage;
+function showLibraryExample(phase) {
+  libraryExamplePhase = phase;
   $('libraryExample').innerHTML = poseSVG(libExercise, phase, false, libraryExampleView);
 }
 
@@ -599,7 +596,6 @@ function resetLibraryExample() {
   libraryExampleViews.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.value === libraryExampleView));
   });
-  $('libraryPalmKey').hidden = libExercise !== 'wristCurl' && libExercise !== 'wristExtension';
   showLibraryExample(0);
 }
 
@@ -611,13 +607,9 @@ libraryExampleViews.addEventListener('click', event => {
     libraryExampleViews.querySelectorAll('button').forEach(tab => {
       tab.setAttribute('aria-pressed', String(tab === button));
     });
-    showLibraryExample(Number(libraryExamplePosition.value));
+    showLibraryExample(libraryExamplePhase);
   }
 });
-libraryExamplePosition.oninput = () => {
-  stopLibraryExample();
-  showLibraryExample(Number(libraryExamplePosition.value));
-};
 $('libraryExamplePlay').onclick = () => {
   if (libraryExampleFrame) {
     stopLibraryExample();
@@ -634,12 +626,12 @@ $('libraryExamplePlay').onclick = () => {
       return;
     }
     if (elapsed >= duration) {
-      showLibraryExample(100);
+      showLibraryExample(0);
       stopLibraryExample();
       return;
     }
     if (now - painted >= 32) {
-      showLibraryExample(Math.round(100 * elapsed / duration));
+      showLibraryExample(1 - Math.abs(1 - 2 * elapsed / duration));
       painted = now;
     }
     libraryExampleFrame = requestAnimationFrame(draw);

@@ -202,31 +202,3 @@ html[data-theme="light"] #page-training .training-facts>div span{color:#62615b!i
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
-.library-example-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-.library-example-controls label {
-  display: inline-flex;
-  gap: 8px;
-  font-size: .85rem;
-}
-.library-example-controls input {
-  width: min(100%, 160px);
-  accent-color: var(--accent);
-}
-#libraryExampleStage {
-  color: var(--muted);
-}
-.library-palm-key span {
-  display: inline-block;
-  width: 12px;
-  height: 6px;
-  border-radius: 4px;
-  background: #FFD095;
-}
-html[data-theme="light"] .library-palm-key span {
-  background: #A16023;
-}
