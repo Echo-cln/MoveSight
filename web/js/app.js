@@ -256,12 +256,13 @@ function supportedArm(shoulder, wrist, upper, lower, bend, handAngle = 0) {
 }
 
 function reverseLungeExample(phase) {
-  const step = Math.min(1,phase / .48);
+  const stepTime = Math.min(1,phase / .48);
+  const step = stepTime * stepTime * (3 - 2 * stepTime);
   const descent = Math.max(0,(phase - .48) / .52);
-  const hip = [155 - 16 * step - 3 * descent,106 + 18 * step + 22 * descent];
+  const hip = [155 - 16 * step - 3 * descent,106 + 12 * step + 28 * descent];
   const shoulder = pointAt(hip,48,-86);
   const frontAnkle = [166,188];
-  const clearance = 10 * Math.sin(Math.PI * step);
+  const clearance = 15 * Math.sin(Math.PI * step);
   const rearAnkle = [155 - 73 * step,188 - 10 * step - clearance];
   const frontKnee = exampleJoint(hip,frontAnkle,43,42,-1);
   const rearKnee = exampleJoint(hip,rearAnkle,43,42,-1);
@@ -322,9 +323,9 @@ function exerciseExamplePose(exercise, phase, view = 'side') {
   if (exercise === 'overheadTricepsExtension') {
     const workingShoulder = [129,106];
     return {
-      ...seated, head:[129,81], shoulder:workingShoulder, hip:[128,148],
+      ...seated, head:[129,81], shoulder:workingShoulder, hip:[129,148],
       uprightHead:true, station:'stool', load:'sideDumbbell',
-      arms:[exampleArm(workingShoulder,-83,mix(-220,-88),{upper:43,lower:29,hand:7})],
+      arms:[exampleArm(workingShoulder,-88,mix(-228,-88),{upper:43,lower:30,hand:7})],
     };
   }
 
@@ -452,10 +453,15 @@ function renderExerciseExample(exercise, phase, compact, view) {
   const pad = (x,y,w,h,fill = frame) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}"/>`;
   const circle = ([x,y],r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
   const limb = (from,to,width) => line(from,to,width,body) + line(from,to,1.5,accent);
-  const palmColor = compact || light ? '#414C45' : '#E0E7DA';
-  const drawArm = ({shoulder,elbow,wrist,grip}) =>
-    limb(shoulder,elbow,8) + limb(elbow,wrist,6) +
-    line(wrist,grip,5.5,palmColor) + circle(wrist,2.2,body);
+  const palmColor = compact || light ? '#A16023' : '#FFD095';
+  const distinctHands = load === 'palmUp' || load === 'palmDown';
+  const drawArm = ({shoulder,elbow,wrist,grip}) => {
+    const arm = limb(shoulder,elbow,8) + limb(elbow,wrist,6);
+    const palm = pointAt(wrist,2.2,Math.atan2(grip[1]-wrist[1],grip[0]-wrist[0]) * 180 / Math.PI);
+    return arm + (distinctHands
+      ? line(palm,grip,5.2,palmColor) + circle(wrist,2.5,body)
+      : line(wrist,grip,5.5,compact || light ? '#414C45' : '#E0E7DA') + circle(wrist,2.2,body));
+  };
   const frontDumbbell = ([x,y]) =>
     line([x - 10,y],[x + 10,y],3,hardware) +
     line([x - 9,y - 5],[x - 9,y + 5],5,hardware) +
@@ -501,8 +507,8 @@ function renderExerciseExample(exercise, phase, compact, view) {
   if (load === 'palmUp' || load === 'palmDown') {
     const [x,y] = arms[0].grip;
     const direction = load === 'palmUp' ? -1 : 1;
-    const center = [x+2,y + 6.5 * direction];
-    equipment = line([x,y],center,3,palmColor) + sideDumbbell(center,5.5);
+    const center = [x+3,y + 7 * direction];
+    equipment = line([x,y],center,2.5,palmColor) + sideDumbbell(center,5.4);
   }
   if (load === 'machine') {
     equipment = arms.map(({grip},i) =>
@@ -525,7 +531,15 @@ function renderExerciseExample(exercise, phase, compact, view) {
       : [[ankle[0]-3,ground],[ankle[0]+offset,ground]]);
     const leg = limb(hip,knee,12) + limb(knee,ankle,8) +
       line(ankle,heel,5,body) + line(heel,toe,4,body);
-    return exercise === 'lunge' && i === 0 ? `<g opacity=".65">${leg}</g>` : leg;
+    if (exercise === 'lunge') {
+      if (i === 0) {
+        return `<g opacity=".75">${limb(hip,knee,11)}${line(knee,ankle,8,body)}
+          ${line(hip,knee,1.8,hardware)}${line(knee,ankle,1.8,hardware)}
+          ${line(ankle,heel,4,body)}${line(heel,toe,4,body)}</g>`;
+      }
+      return leg + line([heel[0],194],[toe[0],194],2.3,accent);
+    }
+    return leg;
   }).join('');
   const upperBody = limb(shoulder,hip,16) + (front ? limb(arms[0].shoulder,arms[1].shoulder,8) : '');
   const headShape = uprightHead
@@ -554,50 +568,83 @@ let libraryExampleFrame = 0;
 let libraryExampleView = 'side';
 let libraryExampleExercise = null;
 const libraryExampleViews = $('libraryExampleViews');
-function resetLibraryExample() {
+const libraryExamplePosition = $('libraryExamplePosition');
+
+function showLibraryExample(position) {
+  const outward = position <= 50;
+  const phase = 1 - Math.abs(1 - position / 50);
+  libraryExamplePosition.value = position;
+  let stage = position === 0 || position === 100 ? '起始姿势' : outward ? '动作过程' : '控制回位';
+  if (libExercise === 'lunge' && position > 0 && position < 100) {
+    stage = outward ? (phase < .48 ? '后脚后撤' : '后膝下沉')
+      : (phase > .48 ? '前脚支撑起身' : '后脚收回');
+  }
+  $('libraryExampleStage').textContent = stage;
+  $('libraryExample').innerHTML = poseSVG(libExercise, phase, false, libraryExampleView);
+}
+
+function stopLibraryExample() {
   cancelAnimationFrame(libraryExampleFrame);
   libraryExampleFrame = 0;
+  $('libraryExamplePlay').textContent = '播放动作示例';
+}
+
+function resetLibraryExample() {
+  stopLibraryExample();
   if (libraryExampleExercise !== libExercise) {
     libraryExampleExercise = libExercise;
     libraryExampleView = 'side';
   }
-  const canChangeView = barbellExampleIds.has(libExercise);
-  libraryExampleViews.hidden = !canChangeView;
+  libraryExampleViews.hidden = !barbellExampleIds.has(libExercise);
   libraryExampleViews.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.value === libraryExampleView));
   });
-  $('libraryExample').innerHTML = poseSVG(libExercise, 0, false, libraryExampleView);
-  $('libraryExamplePlay').textContent = '播放动作示例';
+  $('libraryPalmKey').hidden = libExercise !== 'wristCurl' && libExercise !== 'wristExtension';
+  showLibraryExample(0);
 }
+
 libraryExampleViews.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button && barbellExampleIds.has(libExercise)) {
+    stopLibraryExample();
     libraryExampleView = button.value;
-    resetLibraryExample();
+    libraryExampleViews.querySelectorAll('button').forEach(tab => {
+      tab.setAttribute('aria-pressed', String(tab === button));
+    });
+    showLibraryExample(Number(libraryExamplePosition.value));
   }
 });
+libraryExamplePosition.oninput = () => {
+  stopLibraryExample();
+  showLibraryExample(Number(libraryExamplePosition.value));
+};
 $('libraryExamplePlay').onclick = () => {
   if (libraryExampleFrame) {
-    resetLibraryExample();
+    stopLibraryExample();
     return;
   }
-  const id = libExercise;
   const started = performance.now();
-  const duration = 3200;
+  const duration = 4000;
   let painted = started;
   $('libraryExamplePlay').textContent = '停止播放';
   function draw(now) {
     const elapsed = now - started;
-    if (lastRoute !== 'library' || elapsed >= duration) {
-      resetLibraryExample();
+    if (lastRoute !== 'library') {
+      stopLibraryExample();
+      return;
+    }
+    if (elapsed >= duration) {
+      showLibraryExample(100);
+      stopLibraryExample();
       return;
     }
     if (now - painted >= 32) {
-      $('libraryExample').innerHTML = poseSVG(id, 1 - Math.abs(1 - 2 * elapsed / duration), false, libraryExampleView);
+      showLibraryExample(Math.round(100 * elapsed / duration));
       painted = now;
     }
     libraryExampleFrame = requestAnimationFrame(draw);
   }
+  showLibraryExample(0);
   libraryExampleFrame = requestAnimationFrame(draw);
 };
 function renderLibrary(){resetLibraryExample();let x=EX[libExercise];$('libraryTitle').textContent=x.name+' · '+x.en;$('libraryType').textContent=typeLabel(x.type)+' · '+(['squat','pushup'].includes(libExercise)?'首期识别目标':'动作演示');$('libraryTips').innerHTML=x.tips.map(t=>`<li><span class="dot"></span>${esc(t)}</li>`).join('');$('libraryView').textContent=x.view;$('libraryLogicIntro').textContent='';$('libraryLogicList').innerHTML=checks(libExercise).map(r=>`<li><b>${esc(r.name)}</b>${esc(r.cue)}</li>`).join('');$('libraryLogicNote').textContent='仅在相应机位与关键点可见时判断。'};document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.route){let r=b.dataset.route;if(r==='prepare'&&current)r='training';route(r)}if(b.dataset.exercise){selected=b.dataset.exercise;mode='manual';plan=[{exercise:selected,sets:3,target:10,view:'side'}];route('prepare')}if(b.dataset.select){selected=b.dataset.select;renderChoices()}if(b.dataset.lib){libExercise=b.dataset.lib;renderLibrary();$('exerciseDetail').scrollIntoView({behavior:'smooth',block:'start'})}if(b.dataset.record){chooseRecord(b.dataset.record)}if(b.dataset.replay!==undefined){stopReplay();replayIndex=Number(b.dataset.replay);if(lastRoute==='replay'){let y=window.scrollY;renderReplay();window.scrollTo({top:y,behavior:'instant'})}else{route('replay')}}if(b.dataset.setting){let k=b.dataset.setting;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);b.setAttribute('aria-checked',String(settings[k]));try{localStorage.setItem('movesight-settings',JSON.stringify(settings))}catch{};toast('偏好已更新')}});$('themeToggle').onclick=()=>{settings.theme=settings.theme==='light'?'dark':'light';applyTheme();saveSettings();if(lastRoute==='replay')updateReplay();if(lastRoute==='training')renderTraining()};$('modeAuto').onclick=()=>setMode('auto');$('modeManual').onclick=()=>setMode('manual');$('addExercise').onclick=()=>{if(plan.length<12){plan.push({exercise:plan.at(-1).exercise==='squat'?'pushup':'squat',sets:2,target:6,view:'side'});renderChoices()}};$('planRows').addEventListener('input',e=>{let k=e.target.dataset.plan;if(k){let p=plan[+e.target.dataset.i];p[k]=['exercise','view'].includes(k)?e.target.value:e.target.valueAsNumber;if(k==='exercise'){delete p.weight;if(mode==='manual')selected=p.exercise;renderChoices()}else updatePlanTotal()}});$('prepText').onchange=()=>{settings.text=$('prepText').checked;saveSettings()};$('prepVoice').onchange=()=>{settings.voice=$('prepVoice').checked;saveSettings()};$('planRows').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let i=+b.dataset.i;if(b.dataset.step){let k=b.dataset.key,p=plan[i];p[k]=Math.max(1,Math.min(k==='sets'?10:50,(Number(p[k])||1)+Number(b.dataset.step)));renderChoices();return}if(b.dataset.move){let j=i+Number(b.dataset.move);if(j>=0&&j<plan.length){[plan[i],plan[j]]=[plan[j],plan[i]];renderChoices()}return}if(b.dataset.remove!==undefined&&plan.length>1){plan.splice(+b.dataset.remove,1);renderChoices()}});$('view').onchange=updateViewAdvice;$('matchActions').onclick=e=>{if(!current)return;let id=e.target.id;if(id==='confirmView'&&current.state==='viewcheck'){current.state=current.mode==='auto'&&current.source!=='self'?'matching':'active';current.matchLeft=3;current.cycleTick=0}else if(id==='simulateConflict'&&current.state==='matching'){current.state='uncertain'}else if(id==='confirmMatch'&&current.state==='uncertain'){current.state='active';current.cycleTick=0}else if(id==='manualMatch'&&current.state==='uncertain'){current.mode='manual';current.state='active';current.cycleTick=0}renderTraining()};$('manualTakeover').onclick=()=>{let c=current;if(!c||c.state==='finished')return;c.mode='manual';if(c.state==='rest'){c.state='between';c.paused=false}else if(['matching','uncertain'].includes(c.state)){c.state='active';c.cycleTick=0;c.paused=false}renderTraining()};$('cameraBtn').onclick=()=>camera();$('sessionInput').onchange=updateInputHint;$('startDemo').onclick=start;$('pauseBtn').onclick=()=>{if(!current)return;current.paused=!current.paused;if(current.paused&&current.state==='active'){forcedQuality=null;correctionUntil=0;$('correctionAlert').hidden=true;current.cycleTick=0;current.phase=0}renderTraining()};function closeGroup(c){let k='set-'+c.planIndex+'-'+c.set;if(!c.groupOutcomes[k])c.groupOutcomes[k]=c.setCount?'partial':'skipped'}
