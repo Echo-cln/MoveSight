@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "action_id": "incline_push_up",
+  "name_zh": "手撑高位俯卧撑",
+  "category": "躯干 · 胸部",
+  "excel_row": 30,
+  "variant_id": "incline_push_up_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "左侧正侧全身拍摄，肩肘腕髋膝踝与高台接触边缘均入镜；高台高度和相机俯仰要与参考记录一致。",
+    "secondary": "斜前观察双肘和双手支撑；不从侧面推断肘外张角。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23,
+    27
+  ],
+  "regions": [
+    "left_forearm",
+    "torso",
+    "pelvis",
+    "left_upper_arm"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "伸臂斜支撑，身体形成参考肩髋踝排列。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "屈肘下降，胸和髋作为整体向台面边缘靠近。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到本版胸部靠近高台的低点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "伸肘推回，肩与髋相对同步。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到稳定的伸臂斜支撑。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "elbow_depth",
+      "label_zh": "左肘屈伸幅度",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 4,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘比参考更屈，核对目标低点。",
+        "higher": "低点左肘仍较伸，下降范围小于本版参考。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较肘角的下降、最低点和推起轨迹；低头无法代替肘角变化。"
+    },
+    {
+      "id": "body_line",
+      "label_zh": "肩髋踝对线",
+      "kind": "line_offset",
+      "points": [
+        11,
+        23,
+        27
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋到身体基准线的偏离更小，核对同一台面版本。",
+        "higher": "髋明显偏离肩踝连线，查看是下沉还是先抬臀。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "髋到肩–踝直线的垂距/L，描述塌腰/抬臀的几何偏离大小；单凭绝对值不分方向。"
+    },
+    {
+      "id": "hip_height",
+      "label_zh": "髋相对肩的高度",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        11
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋相对肩更低，注意下降时身体整体保持。",
+        "higher": "髋相对肩更高，查看是否髋先上抬。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "与 body_line 联合解释髋高低；不是骨盆前后倾测量。"
+    },
+    {
+      "id": "shoulder_hand",
+      "label_zh": "肩与支撑腕相对距离",
+      "kind": "distance",
+      "points": [
+        11,
+        15
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩与腕比参考更近，核对低点。",
+        "higher": "低点肩距腕更远，查看胸肩是否整体下降。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肩到腕的归一距离用于整体下降代理；腕不动时低头不会改善此项。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "platform_height",
+      "description": "读取台面高度并核对参考版本",
+      "required_evidence": "高台/地面检测、尺寸记录或标尺；variant_id 仍靠人工正确填写。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/incline_push_up.py"
+    },
+    {
+      "id": "chest_clearance",
+      "description": "胸部相对台沿的实际间隙",
+      "required_evidence": "胸廓轮廓/额外胸部点、高台边缘分割；Pose33无胸骨点。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/incline_push_up.py"
+    },
+    {
+      "id": "shoulder_hip_sync",
+      "description": "肩髋同时起落的事件时间差",
+      "required_evidence": "肩/髋原始速度和起动变点，不能用 DTW 对齐后的轨迹代替真实同步。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/incline_push_up.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 都是待标定的工程参数。只评价配置中可见的几何投影。支持手工标注与自动候选周期，仍需人工确认台面高度。"
+  },
+  "validation_cases": [
+    {
+      "id": "head_only",
+      "input_change": "只低头，肩肘髋不动",
+      "expected": "肘角和肩腕距离不应把它计为完整下降。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "hip_first",
+      "input_change": "推起初期仅抬髋23",
+      "expected": "body_line/hip_height 在 return 指出骨盆区域差异。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "height_mismatch",
+      "input_change": "用户高台1米而参考40厘米",
+      "expected": "更换 variant_id 后应拒绝混比；不自动把差异解释成技术错误。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "wrist_hidden",
+      "input_change": "台沿挡住支撑腕",
+      "expected": "肘角未知并说明遮挡，不能补造满分。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 30,
+    "observation": "侧面看身体排列及高台接触面。\n塌腰、臀部先抬，或只低头而胸部未整体下降。",
+    "reference": "双手撑固定高台，脚在地面。双手支撑高台，脚尖着地，肩髋踝大致成线。屈肘将胸靠近支撑面边缘，再推回伸臂斜支撑。达到参考低点并回到斜支撑，肩与髋一同移动。\n记录支撑面高度，使同一版本可比。"
+  }
+}

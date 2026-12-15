@@ -1,5 +1,7 @@
 # MoveSight｜动见
 
+**训练后动作对比**　[8877 接口与复盘接入](docs/comparison/README.md) · [42 项动作目录](docs/comparison/ACTION_INDEX.md) · [本地验收记录](docs/comparison/ACCEPTANCE.md)。沿用原实时训练入口和计次规则，复盘结果独立保存。
+
 > **基于普通 RGB 摄像头的智能健身动作监测、计数、纠错与逐次训练复盘桌面系统。**
 
 **当前状态：A 视觉、B 动作时序、C 质量判断已接入 D 的本地 Web 训练工作台，支持结果保存、可选录像和实际回放；公共接口 V1.0.1（schema 2.0.0）。真人准确率、语音投递、安装包及跨机器验收仍待完成。**

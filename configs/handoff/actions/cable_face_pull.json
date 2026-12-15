@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "action_id": "cable_face_pull",
+  "name_zh": "绳索面拉",
+  "category": "躯干 · 背部",
+  "excel_row": 41,
+  "variant_id": "cable_face_pull_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "斜前拍脸部、双肩双肘双腕、双髋和绳索，手的终点不被脸遮住；相机位置与参考相同。",
+    "secondary": "正侧面补身体后仰与手相对脸的前后位置；近景看握法和绳端。"
+  },
+  "required_landmarks": [
+    0,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_forearm",
+    "right_forearm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "双臂向前伸出并握绳，站稳。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "屈肘将绳索拉近脸部两侧。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "双手到达本版脸侧终点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "受控伸臂向前还原。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到原前伸位置。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_elbow",
+      "label_zh": "左肘屈曲路径",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘比参考更屈，核对脸侧终点。",
+        "higher": "左肘更伸，检查左侧是否未拉到目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左肘角比较拉向脸部的屈曲形态。"
+    },
+    {
+      "id": "right_elbow",
+      "label_zh": "右肘屈曲路径",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘更屈，核对右侧终点。",
+        "higher": "右肘更伸，查看右侧拉回幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右肘独立比较。"
+    },
+    {
+      "id": "left_face_reach",
+      "label_zh": "左腕距鼻部代理",
+      "kind": "distance",
+      "points": [
+        15,
+        0
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕到脸部代表点更近，核对目标终点，不为追分继续贴近脸。",
+        "higher": "左腕距脸更远，查看是否尚未拉近本版位置。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "腕至鼻/L衡量手接近脸的投影；鼻不是脸侧目标，也不能证明绳索距眼睛的三维距离。"
+    },
+    {
+      "id": "right_face_reach",
+      "label_zh": "右腕距鼻部代理",
+      "kind": "distance",
+      "points": [
+        16,
+        0
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右腕更近脸部代表点，核对参考位置。",
+        "higher": "右腕距脸更远，查看右侧终点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左右手分别与鼻部代表点比较，不能用合并腕中心抵消不对称。"
+    },
+    {
+      "id": "wrist_height_gap",
+      "label_zh": "左右腕高度差",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对右腕更低，调整脸两侧终点一致性。",
+        "higher": "左腕相对右腕更高，核对双手路径。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同一斜前视角比较双腕高低差；不把它当肩外旋角。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "rope_and_face",
+      "description": "绳端真实终点、滑轮高度与脸部前后间隙",
+      "required_evidence": "绳索/滑轮检测、手部/面部细点和侧视证据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/cable_face_pull.py"
+    },
+    {
+      "id": "shoulder_rotation",
+      "description": "肩外旋、肩胛运动是否符合参考",
+      "required_evidence": "可靠3D或多视角/额外解剖点，单目肩肘腕2D不足以确定旋转轴。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/cable_face_pull.py"
+    },
+    {
+      "id": "lean_and_swing",
+      "description": "身体后仰或前后摆动借力",
+      "required_evidence": "正侧面肩髋角度与真实时间轨迹；本配置斜前主视图不直接量后仰。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/cable_face_pull.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。提示使用“手与脸侧参考位置的差异”，不把投影相近解释成肩关节旋转动作已经正确。"
+  },
+  "validation_cases": [
+    {
+      "id": "one_hand_short",
+      "input_change": "左腕距脸增大但右侧正常",
+      "expected": "left_face_reach 指明左侧终点不足。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "uneven_hands",
+      "input_change": "左腕高、右腕低",
+      "expected": "wrist_height_gap 下降并保留方向。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "nose_hidden",
+      "input_change": "脸被手遮挡导致鼻点低置信",
+      "expected": "手脸距离未知，不把缺失鼻点当原点。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "wrong_rotation",
+      "input_change": "手终点相近但肩旋转方式不同",
+      "expected": "现有2D指标可能相同，shoulder_rotation 必须保留无法判断。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 41,
+    "observation": "斜前看绳索、手和肘的终点，侧面看有无身体后仰或前后摆动。",
+    "reference": "滑轮调至面部附近，双臂从前方伸出。屈肘将绳索拉向脸部两侧，再缓慢回到起点。"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dumbbell_shoulder_press",
+  "name_zh": "哑铃肩推",
+  "category": "上肢",
+  "excel_row": 3,
+  "variant_id": "dumbbell_shoulder_press_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "左斜前拍摄坐姿双哑铃肩推，双肩、肘、腕和头顶完整入镜；保持同样的椅子朝向、机位与参考版本。",
+    "secondary": "正侧面补拍躯干后仰；双臂在主视角重叠时，应调整角度或把相应指标记为未知。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_forearm",
+    "right_forearm",
+    "left_upper_arm",
+    "right_upper_arm",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "rack",
+      "name_zh": "肩侧起点",
+      "description": "坐稳且哑铃在肩侧；上臂与肘清楚可见。"
+    },
+    {
+      "id": "press",
+      "name_zh": "向上推举",
+      "description": "双侧肘角增大、腕上移。"
+    },
+    {
+      "id": "top",
+      "name_zh": "顶端伸展",
+      "description": "到达参考的头部两侧近伸臂位，不用耸肩或伸颈强行增加高度。"
+    },
+    {
+      "id": "return",
+      "name_zh": "受控下放",
+      "description": "腕下降、双肘屈曲回肩侧。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "返回肩侧",
+      "description": "两手回到同一起点并稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_elbow",
+      "label_zh": "左肘伸展",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.25,
+      "tolerance": 5,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘比参考更屈；顶端时核对是否到达参考伸展位置。",
+        "higher": "左肘比参考更伸；下放阶段核对是否还未回到肩侧起点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较左侧肘角在推、顶、回程中的轨迹。"
+    },
+    {
+      "id": "right_elbow",
+      "label_zh": "右肘伸展",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.25,
+      "tolerance": 5,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘比参考更屈；顶端时核对参考终点。",
+        "higher": "右肘比参考更伸；回程时核对是否充分返回。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧独立比较，不能以左侧良好覆盖右侧缺测。"
+    },
+    {
+      "id": "left_upperarm",
+      "label_zh": "左上臂相对躯干角度",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 5,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左上臂抬起角度小于参考；核对肘是否留在较低位置。",
+        "higher": "左上臂抬起角度大于参考；检查是否改变了原参考运动平面。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "髋—肩—肘夹角表示投影上臂举起程度，不据此断言肩关节旋转。"
+    },
+    {
+      "id": "right_upperarm",
+      "label_zh": "右上臂相对躯干角度",
+      "kind": "angle",
+      "points": [
+        24,
+        12,
+        14
+      ],
+      "region": "right_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 5,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右上臂抬起角度小于参考。",
+        "higher": "右上臂抬起角度大于参考；请核对运动平面。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧上臂投影角与同相位参考比较。"
+    },
+    {
+      "id": "hand_height_balance",
+      "label_zh": "左右腕高度差",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        16
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对右腕偏低；两手按参考一起到达顶端。",
+        "higher": "左腕相对右腕偏高；查看右手是否落后或幅度偏小。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较有符号左右腕高度差；这表示同帧高度关系，节奏时差需额外事件检测。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "back_lean_and_seat",
+      "description": "识别推举时躯干明显后仰、臀部离座。",
+      "required_evidence": "侧面肩髋轨迹、靠背/座面位置，必要时躯干或人体分割。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_shoulder_press.py"
+    },
+    {
+      "id": "dumbbell_wrist_alignment",
+      "description": "核对哑铃、手腕与前臂的对应关系。",
+      "required_evidence": "手部关键点和哑铃检测，近景保留手腕；仅 wrist 不可判定折腕。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_shoulder_press.py"
+    },
+    {
+      "id": "bilateral_timing",
+      "description": "比较两手启动、到顶和回程时差。",
+      "required_evidence": "原始时间序列上的左右事件检测与平稳窗口，独立于 DTW。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_shoulder_press.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：复制参考应为 100；仅降低左腕/左肘，左侧及高度差指标变化，右侧指标可保持。",
+    "合成：顶端只让右肘保持更大屈曲，差异应归在右前臂和 top。",
+    "边界：一侧腕不可见，不能输出双侧完整总分。",
+    "真实待采：单手晚到顶与单手幅度不足分开标注，验证事件时差扩展能区分二者。",
+    "真实待采：坐姿后仰、站姿借膝版必须由版本/侧面证据识别，不能靠当前高分证明无代偿。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 3,
+    "observation": "斜前看双手及肘，侧面查看躯干。\n推起时腰背明显后仰，两手高低或节奏明显不一。",
+    "reference": "坐姿，双哑铃，有靠背。双脚踏地，哑铃在肩侧，肘屈，手腕与前臂大致对齐。双手将哑铃向上推，再受控降回肩侧。顶端两臂在头部两侧接近伸直，随后回到肩侧起点。\n站姿肩推和借膝发力的推举各自建参考。"
+  },
+  "judging_notes": "动作版本严格为有靠背的坐姿双哑铃肩推。站姿肩推、借膝推举、单臂肩推不得复用本参考。双侧角度与高度分数只是几何相似度；实际负重、靠背接触和腰椎过伸尚不能由此确认。"
+}

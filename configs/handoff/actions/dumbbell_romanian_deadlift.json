@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dumbbell_romanian_deadlift",
+  "name_zh": "哑铃罗马尼亚硬拉",
+  "category": "下肢",
+  "excel_row": 19,
+  "variant_id": "dumbbell_romanian_deadlift_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，全身、髋膝与双哑铃完整入镜；从站直开始，记录个人/版本底部终点。",
+    "secondary": "斜前补双铃是否对称靠腿；侧面不能直接测双侧负重。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    15,
+    23,
+    25,
+    27
+  ],
+  "regions": [
+    "left_thigh",
+    "left_shin",
+    "left_forearm"
+  ],
+  "phases": [
+    {
+      "id": "stand",
+      "name_zh": "站直持铃",
+      "description": "双铃在大腿附近，膝微屈。"
+    },
+    {
+      "id": "hinge",
+      "name_zh": "髋后移前倾",
+      "description": "髋屈曲增加，膝角相对保持所选微屈范围。"
+    },
+    {
+      "id": "bottom",
+      "name_zh": "参考下放终点",
+      "description": "到能维持本版姿态的参考范围，不强制触地。"
+    },
+    {
+      "id": "extend",
+      "name_zh": "伸髋回站",
+      "description": "髋角增大，哑铃随手靠腿上移。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "站直结束",
+      "description": "回到原站姿，不靠后仰追加高度。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hip",
+      "label_zh": "髋铰链角度",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.4,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "髋角比参考小；下放更多，是否适合目标需由参考/老师判断。",
+        "higher": "髋角比参考大；底部可能前倾幅度不足。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "主要比较髋屈伸，不把哑铃接近地面作为统一目标。"
+    },
+    {
+      "id": "knee",
+      "label_zh": "膝微屈轨迹",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "膝屈曲多于参考；核对是否逐渐变成下蹲。",
+        "higher": "膝更伸；核对是否离开本版微屈姿态。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "膝角需要与同版轨迹比较，不能任意要求完全锁直。"
+    },
+    {
+      "id": "hand_shin_proxy",
+      "label_zh": "腕到小腿线代理",
+      "kind": "line_offset",
+      "points": [
+        25,
+        15,
+        27
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.03,
+      "bad_delta": 0.3,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "手更贴近小腿投影线；仅说明手部位置。",
+        "higher": "手偏离小腿线更多；查看哑铃是否离腿。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "判断手部轨迹相对腿的位置；哑铃实体仍需要检测。"
+    },
+    {
+      "id": "knee_ankle_shift",
+      "label_zh": "膝踝水平关系",
+      "kind": "horizontal_offset",
+      "points": [
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.025,
+      "bad_delta": 0.22,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左膝相对左踝的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左膝相对左踝的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "与同朝向参考比较，不能用此值单独定义膝前移危险。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "dumbbell_path",
+      "description": "比较两只哑铃与腿的实际距离、终点和不同步。",
+      "required_evidence": "双哑铃物体跟踪及双侧清晰机位。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_romanian_deadlift.py"
+    },
+    {
+      "id": "personal_range",
+      "description": "将个人可维持姿态的终点设成单独参考。",
+      "required_evidence": "老师审核的参考范围/动作版本，必要时多段示范；不是软件自行决定训练极限。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_romanian_deadlift.py"
+    },
+    {
+      "id": "lumbar_and_lockout",
+      "description": "判断腰背局部形态以及顶端后仰。",
+      "required_evidence": "侧面躯干轮廓、更多点和有符号身体角度；肩髋两点不足以测局部脊柱。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_romanian_deadlift.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：髋角相同但底部膝更屈，应由 knee 指标识别“更像下蹲”的几何差。",
+    "合成：膝轨迹相同而底部髋角更大，应报告幅度差。",
+    "边界：哑铃不可见仍可给骨架诊断，但必须保留器械路径未判断。",
+    "真实待采：同目标 RDL、明显屈膝下蹲、铃离腿、顶端后仰分别标注。",
+    "版本：不同底部终点分别审核，不能用另一人的最长幅度作为所有人的标准。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 19,
+    "observation": "侧面优先，露出髋膝和哑铃。\n屈膝幅度越来越大而变成下蹲，哑铃离腿明显，顶端后仰。",
+    "reference": "双脚站姿，双哑铃。站直，哑铃在大腿附近，膝微屈。髋向后移，躯干前倾，哑铃靠腿下降，再以伸髋站起。下降至能维持所选姿态和膝微屈的范围，再回到站立。\n底部随版本和个体范围确定，示范记录终点。"
+  },
+  "judging_notes": "RDL 的区别是从站姿起始、以髋后移为主、膝保持该版微屈，不以触地为完成条件。向更深下放并不自动更高分；与目标终点不同的两个人应使用相应参考或允许范围。"
+}

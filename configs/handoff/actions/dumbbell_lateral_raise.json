@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "action_id": "dumbbell_lateral_raise",
+  "name_zh": "哑铃侧平举",
+  "category": "上肢",
+  "excel_row": 4,
+  "variant_id": "dumbbell_lateral_raise_excel_v1",
+  "implementation_status": "prototype",
+  "camera": {
+    "primary": "front",
+    "allowed": [
+      "front"
+    ],
+    "instructions": "正面固定机位，双肩、肘、腕、髋同时可见；身体左右两侧留足空间，避免手臂抬到画外。",
+    "secondary": "另录左斜前片段辨别手臂前后方向；正面投影不能可靠区分侧举与前举。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    23,
+    24
+  ],
+  "regions": [
+    "left_upper_arm",
+    "right_upper_arm",
+    "torso",
+    "left_forearm",
+    "right_forearm"
+  ],
+  "phases": [
+    {
+      "id": "rest",
+      "name_zh": "手臂下垂",
+      "description": "站稳，双臂自然下垂，肘保持该版微屈。"
+    },
+    {
+      "id": "raise",
+      "name_zh": "向两侧抬臂",
+      "description": "左右肩部上臂外展投影角逐渐增加。"
+    },
+    {
+      "id": "top",
+      "name_zh": "目标高度",
+      "description": "达到此参考接近肩高的位置；由人工标出顶端窗口。"
+    },
+    {
+      "id": "lower",
+      "name_zh": "缓慢下放",
+      "description": "双侧上臂回落，避免把回程与抬升阶段配在一起。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "回到下垂",
+      "description": "两臂返回同一起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_arm_elevation",
+      "label_zh": "左上臂抬高角度",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 4,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左上臂在本阶段低于参考；顶端可提示左臂尚未达到参考高度。",
+        "higher": "左上臂抬起超过参考；按所选高度返回，不要求越高越好。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "角∠左髋—左肩—左肘：手臂下垂较小、横向举起接近直角；按同阶段参考比较。"
+    },
+    {
+      "id": "right_arm_elevation",
+      "label_zh": "右上臂抬高角度",
+      "kind": "angle",
+      "points": [
+        24,
+        12,
+        14
+      ],
+      "region": "right_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 4,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右上臂低于参考；顶端核对右臂幅度。",
+        "higher": "右上臂高于参考目标；不把越高自动计为更好。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右臂独立角度，可指出哪一侧低，不能只用双腕平均高度。"
+    },
+    {
+      "id": "elbow_height_balance",
+      "label_zh": "左右肘高度差",
+      "kind": "vertical_offset",
+      "points": [
+        13,
+        14
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.25,
+      "tolerance": 0.025,
+      "bad_delta": 0.22,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左肘相对右肘比参考更低；让两侧上臂按同版目标抬起。",
+        "higher": "左肘相对右肘比参考更高；核对右上臂是否较低。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "(右肘 y−左肘 y)/躯干尺度；正值表示左肘较高。上臂高度以肘而非手腕为主，避免屈肘改变造成误判。"
+    },
+    {
+      "id": "wrist_height_balance",
+      "label_zh": "左右腕高度差",
+      "kind": "vertical_offset",
+      "points": [
+        15,
+        16
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左腕相对右腕偏低；结合肘高度查看是否肘屈曲差异。",
+        "higher": "左腕相对右腕偏高；结合双肘高度判断前臂姿态。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "作为肘高之外的辅助，若双肘一样高但腕不同，高度差可能来自肘弯曲，不能直接说某肩没抬够。"
+    },
+    {
+      "id": "left_elbow_hold",
+      "label_zh": "左肘微屈投影",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.1,
+      "tolerance": 4,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘投影夹角比参考更小；核对本版微屈姿态，避免用大幅屈肘缩短力臂。",
+        "higher": "左肘投影夹角比参考更大；按同版参考保持，不需要为追分强行伸直。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "正面侧平举平面内，肩肘腕夹角用于近似比较肘微屈；若手臂明显转到前方，此投影不足以确认真实肘角，需额外机位。"
+    },
+    {
+      "id": "right_elbow_hold",
+      "label_zh": "右肘微屈投影",
+      "kind": "angle",
+      "points": [
+        12,
+        14,
+        16
+      ],
+      "region": "right_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.1,
+      "tolerance": 4,
+      "bad_delta": 30,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右肘投影夹角比参考更小；核对微屈参考，避免大幅弯肘代替本版长臂动作。",
+        "higher": "右肘投影夹角比参考更大；按参考匹配，不要求强行伸直。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右侧独立比较，双侧同时过度屈肘也必须显示差异，不能因为左右对称就通过。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "raise_direction",
+      "description": "区分侧平举与明显前举。",
+      "required_evidence": "斜前或侧面第二机位、经校准多视角，或经过验证的三维轨迹；单一正面 2D 不够。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_lateral_raise.py"
+    },
+    {
+      "id": "shrug",
+      "description": "检测双侧耸肩、避免把耳肩距离缩短直接等同斜方肌用力。",
+      "required_evidence": "清晰耳/颈部与肩部轨迹，头颈姿态控制和人工耸肩标注；肌肉受力需独立证据。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_lateral_raise.py"
+    },
+    {
+      "id": "swing_timing",
+      "description": "检测摆髋借力以及异常快的上抛/下坠。",
+      "required_evidence": "原始躯干角速度、手腕速度、配重及时间标注，不能用配准后的时间曲线计算速度。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/dumbbell_lateral_raise.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：左右都与参考一致应为 100；所有点整体平移/等比例缩放且画幅比例一致，几何结果应保持。",
+    "合成：顶端只降低左肘，left_arm_elevation 与 elbow_height_balance 降分，提示明确左侧/top。",
+    "合成：双肘同高但只弯左肘改变左腕，不能把腕高度差解释为左上臂没有抬到肩高。",
+    "边界：一只腕出画时保留可见上臂诊断，但完整演示分不可用。",
+    "真实待采：前举、对称耸肩、摆髋各单独标注，确认当前核心不能声称已覆盖这些错误。",
+    "合成与真实待采：双侧肘同时明显弯曲，保持上臂抬平且左右对称；左右肘角仍须下降，不能只因左右高度一致就得满分。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 4,
+    "observation": "正面看两侧高度，斜前看抬臂方向。\n摆动借力、耸肩代偿、手臂方向转成明显前举。",
+    "reference": "站姿，双哑铃。站稳，哑铃自然下垂，肘保持微屈。双上臂向两侧抬起至所选参考高度，再缓慢下放。到达这一版本的目标高度，再回到手臂自然下垂位。\n本版示范目标为接近肩高，软件角度容差留待标定。"
+  },
+  "judging_notes": "本版肩高是示范目标，角度容差仍由老师标定。高度比较同时报告左右上臂角、肘高差和腕高差，避免只看一个平均角。左右差应与参考左右差比较；若参考本来不对称，需要先审核参考，而不是把其不对称当优质标准。 已加入左右肘角比较，避免双侧同时明显弯肘时，双肘/双腕仍等高而漏判。肩部耸起和侧倾仍需额外证据。"
+}

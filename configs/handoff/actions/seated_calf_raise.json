@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "action_id": "seated_calf_raise",
+  "name_zh": "坐姿提踵",
+  "category": "下肢",
+  "excel_row": 24,
+  "variant_id": "seated_calf_raise_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "低机位正侧拍左膝、左踝、脚跟和前脚掌，同时保留左髋与肩用于身体尺度；座椅及平台边缘入镜。",
+    "secondary": "斜前补双脚同步，近景确认前脚掌持续支撑。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    23,
+    25,
+    27,
+    29,
+    31
+  ],
+  "regions": [
+    "left_foot",
+    "left_shin",
+    "left_thigh"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "坐稳且膝角固定，脚跟处于版本规定的低点。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "在膝角相对固定时抬起脚跟。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "脚跟达到参考高点，坐姿保持稳定。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "脚跟缓慢降低，不以大腿上提替代。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "脚跟回到对应平地/平台低点，身体仍坐稳。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "heel_lift",
+      "label_zh": "坐姿脚跟相对高度",
+      "kind": "vertical_offset",
+      "points": [
+        29,
+        31
+      ],
+      "region": "left_foot",
+      "phases": [
+        "*"
+      ],
+      "weight": 4,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左脚跟的上抬幅度小于参考，检查提踵终点。",
+        "higher": "左脚跟相对高度高于参考，检查平台/起始位是否相同。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "以脚跟与前脚掌的相对高度曲线比较，排除整体机位平移。"
+    },
+    {
+      "id": "knee_angle",
+      "label_zh": "坐姿膝角保持",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "去程膝比参考更屈，先固定坐姿与膝角。",
+        "higher": "去程膝比参考更伸，检查是否用抬腿替代脚踝运动。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "观察整个提踵周期的膝角，防止把明显膝伸动作混入提踵。"
+    },
+    {
+      "id": "ankle_angle",
+      "label_zh": "踝部投影活动",
+      "kind": "angle",
+      "points": [
+        25,
+        27,
+        31
+      ],
+      "region": "left_foot",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "踝投影角比参考小，核对脚踝活动路径。",
+        "higher": "踝投影角比参考大，核对脚踝活动路径。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同机位踝角辅助验证脚跟运动，并与原始脚部画面一起解释。"
+    },
+    {
+      "id": "thigh_height",
+      "label_zh": "膝相对髋的高度",
+      "kind": "vertical_offset",
+      "points": [
+        25,
+        23
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左膝相对髋更低，检查座椅设置和姿势。",
+        "higher": "左膝相对髋抬高更多，检查是否用抬大腿代替提踵。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "膝相对髋高度变化可发现明显抬大腿的投影迹象；不能据此认定臀部离座。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "seat_and_toe_contact",
+      "description": "确认臀部坐稳和前脚掌持续接触平台",
+      "required_evidence": "座面/平台标注与脚部近景；压力信息需传感器。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_calf_raise.py"
+    },
+    {
+      "id": "rebound",
+      "description": "识别落下后立即弹起及控制速度",
+      "required_evidence": "原始时间轴速度/加速度、接触事件和稳定帧率；阶段内 DTW 不能代替速度检验。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_calf_raise.py"
+    },
+    {
+      "id": "bilateral_sync",
+      "description": "比较双脚提踵的时间差",
+      "required_evidence": "低机位正面或两侧同步视频，补右脚轨迹与真实时间事件。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_calf_raise.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。本版没有把“屈膝角是多少”设为统一健身标准；与老师认可的座椅和平台版本比较。"
+  },
+  "validation_cases": [
+    {
+      "id": "reduce_heel",
+      "input_change": "降低顶点29相对31的高度",
+      "expected": "脚跟幅度指标变差，膝角不应误报。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "thigh_lift",
+      "input_change": "保持脚踝角近似但抬高膝25",
+      "expected": "thigh_height 与 knee_angle 提示坐姿变化。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "platform_change",
+      "input_change": "用户为台阶版而参考为平地版",
+      "expected": "应使用不同 variant_id，配对拒绝。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "bounce_time",
+      "input_change": "压缩回程时长而保留几何轨迹",
+      "expected": "阶段几何可能相近；速度失控不能被现有相似分确认，交给 rebound 扩展。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 24,
+    "observation": "低机位侧拍，膝、踝、脚跟同框。\n用抬大腿代替提踵，脚跟回落有弹跳。",
+    "reference": "坐姿屈膝，双脚前掌支撑。坐稳，保持屈膝，前脚掌贴地或置于固定平台。保持前脚掌接触，让脚跟上抬，再受控下放。脚跟回到起始高度，膝角及坐姿保持相对稳定。\n平地与平台版保留不同起点，记录是否负重。"
+  }
+}

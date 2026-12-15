@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "action_id": "goblet_squat",
+  "name_zh": "高脚杯深蹲",
+  "category": "下肢",
+  "excel_row": 15,
+  "variant_id": "goblet_squat_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "默认左侧朝镜头，近似正侧面固定机位，髋膝踝、脚跟/前足完整可见。双手持一只哑铃于胸前，画面保留负重与双手。",
+    "secondary": "正面或斜前另拍膝脚方向与双侧失衡；两种视角分别建立比较，不把侧面参考与正面用户强行配准。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    15,
+    23,
+    25,
+    27,
+    29,
+    31
+  ],
+  "regions": [
+    "left_shin",
+    "left_thigh",
+    "left_foot",
+    "left_forearm"
+  ],
+  "phases": [
+    {
+      "id": "stand",
+      "name_zh": "稳定站立",
+      "description": "在该版站距和脚尖朝向下站稳，记录参考起始姿势。"
+    },
+    {
+      "id": "descend",
+      "name_zh": "屈髋屈膝下降",
+      "description": "髋膝角逐渐变小，身体向下。"
+    },
+    {
+      "id": "bottom",
+      "name_zh": "目标深度",
+      "description": "到达该版参考低点；大腿接近水平只是示范口径，容许范围待老师确认。"
+    },
+    {
+      "id": "ascend",
+      "name_zh": "伸髋伸膝起身",
+      "description": "髋膝共同伸展返回。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "站稳结束",
+      "description": "回到起始站姿并稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "knee",
+      "label_zh": "近侧左膝角",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "膝角小于参考；本阶段屈膝更多，不能自动判更好。",
+        "higher": "膝角大于参考；底部时提示与该版深度有差异。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "关节角用于同阶段参考比较，不把固定角阈值当作所有人的深蹲深度。"
+    },
+    {
+      "id": "hip",
+      "label_zh": "近侧左髋角",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "髋角小于参考；核对躯干前倾与下蹲深度。",
+        "higher": "髋角大于参考；核对髋是否达到同版目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肩—髋—膝角显示髋/躯干整体几何，不能测腰椎曲率。"
+    },
+    {
+      "id": "thigh_height",
+      "label_zh": "髋膝高度差",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        25
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.025,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋相对膝更低；结合所选幅度判断，不奖励无限加深。",
+        "higher": "髋相对膝更高；底部可能未到本版目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "(膝 y−髋 y)/躯干尺度；近零只说明投影髋膝近同高，不证明足底接触或真实大腿水平。"
+    },
+    {
+      "id": "heel_forefoot",
+      "label_zh": "脚跟相对前足高度",
+      "kind": "vertical_offset",
+      "points": [
+        29,
+        31
+      ],
+      "region": "left_foot",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.02,
+      "bad_delta": 0.2,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "脚跟相对前足更低；查看鞋底/地面关系是否变化。",
+        "higher": "脚跟相对前足更高；核对是否有抬跟，需结合地面原帧。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "脚跟和前足点的相对竖直差仅是抬跟代理，需要可见地面才能确认离地。"
+    },
+    {
+      "id": "hand_shoulder_distance",
+      "label_zh": "近侧手与肩距离代理",
+      "kind": "distance",
+      "points": [
+        15,
+        11
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "手距肩比参考近；核对是否改变胸前持铃位置。",
+        "higher": "手距肩比参考远；查看负重是否远离胸前，但不能仅凭手点确认。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "本指标比较持铃手位置；哑铃的实际边界与重心仍须物体检测。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "front_knee_tracking",
+      "description": "检测正面膝部相对脚尖的内移及左右失衡。",
+      "required_evidence": "固定正面/斜前补拍，双膝/踝/前足方向、可信二维投影和人工标签；侧面无法判断内扣。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/goblet_squat.py"
+    },
+    {
+      "id": "ground_contact",
+      "description": "确认脚跟真正离地与足底支撑。",
+      "required_evidence": "地面线、鞋/足轮廓、脚跟点及必要的压力证据；抬跟代理不是接触测量。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/goblet_squat.py"
+    },
+    {
+      "id": "depth_target",
+      "description": "将本版深度与教师审核的可接受范围关联。",
+      "required_evidence": "教师审核参考视频、标注目标幅度/版本；不自行设医学安全深度。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/goblet_squat.py"
+    },
+    {
+      "id": "goblet_load",
+      "description": "检测哑铃是否始终靠近胸前及握持版本。",
+      "required_evidence": "哑铃/壶铃检测、胸部位置与手部近景。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/goblet_squat.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：参考复制为用户应为 100；只在 bottom 减少下降幅度，膝角与髋膝高度指标应降分并定位底部。",
+    "合成：在同深度增加脚跟相对前足高度，heel_forefoot 应变化；提示只能说核对抬跟。",
+    "边界：脚跟出画时不能以膝角正常代替脚部证据，整次演示分不可用。",
+    "真实待采：同目标正常/半程/抬跟，正面膝内移另录；用老师标注检验侧面哪些能判、哪些不能。",
+    "版本：哑铃与壶铃握法分别记录；当前手部位置指标只能作负重位置代理。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 15,
+    "observation": "侧面或斜前看负重位置、髋膝与脚。\n负重明显离胸、脚跟抬起或同一目标下幅度不足。",
+    "reference": "双手持一只哑铃于胸前。双脚站稳，负重贴近胸前，手肘自然向下。髋膝屈曲至大腿接近水平，负重保持在胸前，再站起。完成目标下蹲幅度并回到站立，负重保持在胸前。\n哑铃和壶铃的握持方式分别记录。"
+  },
+  "judging_notes": "动作版本为高脚杯持铃。哑铃与壶铃握法分别记录；当前手部位置指标只能作负重位置代理。 侧面核心判断近侧角度、髋膝高度和抬跟代理，膝内移、负重路径和局部腰椎形态各需要专门证据。归一化不能消除股骨长度/躯干比例差异，最终容差要按真人样本标定。"
+}

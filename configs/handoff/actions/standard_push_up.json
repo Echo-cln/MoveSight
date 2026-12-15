@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "action_id": "standard_push_up",
+  "name_zh": "标准俯卧撑",
+  "category": "上肢",
+  "excel_row": 2,
+  "variant_id": "standard_push_up_excel_v1",
+  "implementation_status": "prototype",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "镜头与身体侧面近似垂直，默认左侧朝镜头；全程看见左肩、肘、腕、髋、踝和地面。镜头固定，头与脚不出画。",
+    "secondary": "斜前机位另录双肘外展，不能把正侧面看不到的远侧肘记为对称。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23,
+    27
+  ],
+  "regions": [
+    "left_forearm",
+    "torso",
+    "left_upper_arm"
+  ],
+  "phases": [
+    {
+      "id": "support",
+      "name_zh": "伸臂支撑",
+      "description": "进入稳定伸臂位后记起始；肩髋踝排列稳定，不能从走入画面的帧开始。"
+    },
+    {
+      "id": "lower",
+      "name_zh": "整体下降",
+      "description": "肘角持续减小、肩与髋一起下移。"
+    },
+    {
+      "id": "bottom",
+      "name_zh": "参考低点",
+      "description": "肘角或肩高度到达该次最低附近；胸接近地面的事实需要地面和胸部证据。"
+    },
+    {
+      "id": "push",
+      "name_zh": "同步撑起",
+      "description": "肘角增大，肩和髋共同返回。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "回到支撑",
+      "description": "回到同一伸臂姿态并稳定，和下次重复分开。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "elbow_flexion",
+      "label_zh": "左肘屈伸轨迹",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.4,
+      "tolerance": 4,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "本阶段屈肘比参考更多；核对是否下放过深或结束时未回到参考伸臂位。",
+        "higher": "本阶段肘角比参考大；若出现在底部，请按所选参考完成下降幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "逐阶段比较肩—肘—腕夹角；底部与顶端分别解释，不能只凭同一方向的角差给统一提示。"
+    },
+    {
+      "id": "body_line",
+      "label_zh": "髋偏离肩踝连线",
+      "kind": "line_offset",
+      "points": [
+        11,
+        23,
+        27
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 0.02,
+      "bad_delta": 0.22,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "髋偏离连线比参考更少；只陈述更接近该连线，不称为必然更优。",
+        "higher": "髋偏离肩踝连线更明显；让肩和骨盆一起移动，并核对是抬臀还是下沉。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "计算髋到肩—踝直线的垂距/躯干长度，绝对值只能定位偏离，塌腰与抬臀需有符号方向扩展。"
+    },
+    {
+      "id": "shoulder_wrist_span",
+      "label_zh": "肩腕支撑关系",
+      "kind": "distance",
+      "points": [
+        11,
+        15
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.04,
+      "bad_delta": 0.4,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩腕距离小于参考；核对底部支撑姿态及手的位置。",
+        "higher": "肩腕距离大于参考；核对上肢支撑位置，保持与同版参考一致。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较肩腕距离轨迹；它受屈肘影响，作为支撑几何辅助，不等价于手部接地压力。"
+    },
+    {
+      "id": "shoulder_hip_height",
+      "label_zh": "肩髋相对高度",
+      "kind": "vertical_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩相对髋的高度比参考低；观察是否髋先抬起。",
+        "higher": "肩相对髋的高度比参考高；观察是否骨盆下沉或肩先撑起。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "按相同阶段比较肩与髋的有符号竖直差，帮助区分整体下降与先抬臀；不是跨帧严格同步检测。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "chest_ground_depth",
+      "description": "判断胸部接近地面的真实距离与最低点。",
+      "required_evidence": "胸廓轮廓或人工胸部点、可见地面/标尺；肩点不能替代胸底面。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/standard_push_up.py"
+    },
+    {
+      "id": "bilateral_elbow_flare",
+      "description": "检查双肘外展与左右差异。",
+      "required_evidence": "同版本斜前/正面视频和双侧可见点，必要时同步多机位。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/standard_push_up.py"
+    },
+    {
+      "id": "signed_sag_and_timing",
+      "description": "区别塌腰/抬臀，并对肩髋起升时差判定。",
+      "required_evidence": "有符号线距、镜头方向和原始时间上的起升事件；不要用 DTW 后时间判断同步。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/standard_push_up.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：参考复制为用户，各阶段相同，应得到完整演示相似度 100；这不证明真实动作识别准确率。",
+    "合成：只在 bottom 增大左肘角，底部肘指标降分，提示应定位到 bottom，而不是误报起始位。",
+    "合成：只在 push 提高髋点，body_line 与 shoulder_hip_height 变化，证据保留原帧号。",
+    "边界：左肘/左髋遮挡或缺少 bottom，整次演示分不可用；不能把 missing 当 0 差异。",
+    "真实待采：完整下降、半程下降、先抬臀、塌腰各多名受试者；老师标底部与误差类别后核验。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 2,
+    "observation": "侧面看肩髋踝及深度，斜前看双肘。\n塌腰、臀部先抬，或同一目标下下放明显不足。",
+    "reference": "地面，双手与脚尖支撑。双手支撑，双脚脚尖着地，肩—髋—踝大致成一直线。屈肘让胸与髋一同下降。此参考版拍到胸部接近地面，再推回。回到伸臂支撑位，躯干与骨盆同步回到起始姿态。\n底部以胸部接近地面为初始示范口径，实际容许范围请老师确认。"
+  },
+  "judging_notes": "此版是地面标准俯卧撑；高位手撑版另有 incline_push_up。胸接近地面是 Excel 的示范口径，不能把某个肘角直接当成教师深度标准。已有角度和线距提供投影证据，胸地距离、双肘外展和手掌受力仍未实现。"
+}

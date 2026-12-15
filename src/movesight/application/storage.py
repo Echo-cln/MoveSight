@@ -34,6 +34,10 @@ class Store:
             CREATE TABLE IF NOT EXISTS recording_index(session TEXT, frame_index INTEGER, video_pts_ms INTEGER,
                 source_frame_id INTEGER, source_t_ms INTEGER, PRIMARY KEY(session,frame_index));
             CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY, name TEXT, relative_path TEXT);
+            CREATE TABLE IF NOT EXISTS comparison_reports(
+                id TEXT PRIMARY KEY, session TEXT, info TEXT NOT NULL, report TEXT NOT NULL,
+                markdown TEXT NOT NULL, svg TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS comparison_session ON comparison_reports(session);
         """)
         # A killed application cannot silently leave a train session 'running'.
         with self.lock, self.db:
@@ -62,6 +66,41 @@ class Store:
         with self.lock:
             row = self.db.execute("SELECT t_ms,data FROM poses WHERE session=? AND t_ms<=? ORDER BY t_ms DESC LIMIT 1", (sid, at_ms)).fetchone()
         return json.loads(row[1]) if row and at_ms-row[0] <= 250 else None
+
+    def comparison_poses(self, sid, start_ms, end_ms):
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT data FROM poses WHERE session=? AND t_ms BETWEEN ? AND ? ORDER BY t_ms",
+                (sid, start_ms, end_ms)).fetchall()
+        return [json.loads(r[0]) for r in rows]
+
+    def save_comparison(self, info, report, markdown, svg):
+        # Serialize off the training thread. A concurrent deletion must not leave an orphan.
+        sid = info.get("session_id")
+        row = (info["report_id"], sid, dumps(info), dumps(report), markdown, svg)
+        with self.lock, self.db:
+            if sid and not self.db.execute("SELECT 1 FROM sessions WHERE id=?", (sid,)).fetchone():
+                raise ValueError("原训练已被删除，未保存复盘")
+            self.db.execute("INSERT INTO comparison_reports VALUES(?,?,?,?,?,?)", row)
+
+    def comparisons(self, sid=None):
+        with self.lock:
+            if sid is None:
+                rows = self.db.execute("SELECT info FROM comparison_reports ORDER BY rowid DESC LIMIT 100")
+            else:
+                rows = self.db.execute(
+                    "SELECT info FROM comparison_reports WHERE session=? ORDER BY rowid DESC", (sid,))
+            return [json.loads(row[0]) for row in rows]
+
+    def comparison(self, rid, fmt):
+        column = {"json": "report", "md": "markdown", "svg": "svg"}[fmt]
+        with self.lock:
+            row = self.db.execute("SELECT " + column + " FROM comparison_reports WHERE id=?", (rid,)).fetchone()
+        return row[0] if row else None
+
+    def delete_comparison(self, rid):
+        with self.lock, self.db:
+            return self.db.execute("DELETE FROM comparison_reports WHERE id=?", (rid,)).rowcount == 1
 
     def index(self, sid, frame_index, video_pts_ms, frame_id, source_ms):
         with self.lock, self.db:
@@ -129,6 +168,9 @@ class Store:
             open=len(unclosed),pending_quality=sum(e["status"]=="completed" and e["rep_id"] not in finals for e in closes),
             aborted=sum(e["status"]=="aborted" for e in closes), incomplete=sum(e["status"]=="incomplete" for e in closes),
             **{v:sum(r["quality"]==v for r in reps) for v in ("pass","fail","unknown")})
+        summaries = self.comparisons(sid)
+        if summaries:
+            data["reference_comparisons"] = summaries
         return data
 
     def records(self):
@@ -149,7 +191,7 @@ class Store:
                 raise ValueError("Invalid recording directory")
             path.unlink(missing_ok=True)
         with self.lock,self.db:
-            for table in ("events","poses","recording_index"):
+            for table in ("events","poses","recording_index","comparison_reports"):
                 self.db.execute(f"DELETE FROM {table} WHERE session=?",(sid,))
             self.db.execute("DELETE FROM sessions WHERE id=?",(sid,))
 

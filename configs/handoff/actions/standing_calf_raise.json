@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "action_id": "standing_calf_raise",
+  "name_zh": "双脚站姿提踵",
+  "category": "下肢",
+  "excel_row": 22,
+  "variant_id": "standing_calf_raise_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "低机位正侧面默认左侧朝镜头，但保持全身、近侧膝踝、脚跟和前足同时可见；平地双脚站姿，可轻扶。",
+    "secondary": "正面或后侧补拍两脚跟同步；单侧 2D 不足以验证双脚均匀承重。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    23,
+    25,
+    27,
+    29,
+    31
+  ],
+  "regions": [
+    "left_foot",
+    "left_shin",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "flat",
+      "name_zh": "双脚平放",
+      "description": "前足和脚跟着地、身体站稳。"
+    },
+    {
+      "id": "rise",
+      "name_zh": "双脚提踵",
+      "description": "脚跟相对前足上升，膝保持参考接近伸直状态。"
+    },
+    {
+      "id": "top",
+      "name_zh": "参考最高点",
+      "description": "达到该版幅度并停稳。"
+    },
+    {
+      "id": "lower",
+      "name_zh": "受控落跟",
+      "description": "脚跟下降，避免弹跳回弹。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "平地回到起点",
+      "description": "脚跟回到原起始高度。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "heel_lift",
+      "label_zh": "脚跟相对前足高度",
+      "kind": "vertical_offset",
+      "points": [
+        29,
+        31
+      ],
+      "region": "left_foot",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.45,
+      "tolerance": 0.015,
+      "bad_delta": 0.16,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "近侧脚跟比参考低；顶端核对提踵幅度。",
+        "higher": "近侧脚跟比参考高；与目标幅度比较，不要求越高越好。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "以脚跟—前足有符号高度差/躯干尺度表示提踵，必须鞋/脚跟清楚；地面接触仍要确认。"
+    },
+    {
+      "id": "knee",
+      "label_zh": "近侧膝角",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 3,
+      "bad_delta": 22,
+      "unit": "degree",
+      "feedback": {
+        "lower": "膝比参考更屈；核对是否屈膝借力。",
+        "higher": "膝比参考更伸；核对本版起始姿态，不鼓励强行锁膝。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "将膝屈伸代偿与脚跟抬高分开；下蹲再弹起不能只凭脚跟高度得高分。"
+    },
+    {
+      "id": "ankle_proxy",
+      "label_zh": "膝踝前足夹角",
+      "kind": "angle",
+      "points": [
+        25,
+        27,
+        31
+      ],
+      "region": "left_foot",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 4,
+      "bad_delta": 28,
+      "unit": "degree",
+      "feedback": {
+        "lower": "踝部投影夹角小于参考；核对足部摆位。",
+        "higher": "踝部投影夹角大于参考；核对提踵过程中足部方向。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "粗略足踝投影角，受鞋和前足点质量影响；不能测真实踝关节扭矩。"
+    },
+    {
+      "id": "trunk_sway",
+      "label_zh": "肩髋水平关系",
+      "kind": "horizontal_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.1,
+      "tolerance": 0.02,
+      "bad_delta": 0.18,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左肩相对左髋的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左肩相对左髋的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同一 facing 的躯干倾斜代理，整个人平移不会由此完全检测。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "bilateral_heel_timing",
+      "description": "识别左右脚跟高度与原始起落时差。",
+      "required_evidence": "同时看清双脚跟/前足的正面或后斜机位，独立时间事件；当前配置只核心比较近侧。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/standing_calf_raise.py"
+    },
+    {
+      "id": "foot_contact",
+      "description": "确认前足持续支撑与脚跟落地，区分弹跳。",
+      "required_evidence": "地面线、足部轮廓、原始脚部速度；压力大小需足底传感。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/standing_calf_raise.py"
+    },
+    {
+      "id": "support_and_load",
+      "description": "记录轻扶、负重与平地/台阶版本。",
+      "required_evidence": "参考元数据及扶物/负重证据；不能从骨架估计负重量。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/standing_calf_raise.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只减小 top 的脚跟高度，heel_lift 应降分。",
+    "合成：脚跟到同高度但同时显著屈膝，knee 指标必须下降。",
+    "边界：鞋跟/前足出画或躯干尺度不可用，完整分不可用。",
+    "真实待采：两脚不同步、屈膝弹跳、正常受控落跟分别标注，不用单侧结果证明双侧一致。",
+    "版本：台阶下沉起点不能和此平地回落起点直接比较。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 22,
+    "observation": "低机位侧面看膝踝脚跟，脚跟保持完整入镜。\n借屈膝弹起、身体前后摇摆，双脚跟明显不同步。",
+    "reference": "平地、双脚站姿，可轻扶。双脚前脚掌和脚跟都着地，身体站稳。通过前脚掌支撑抬起双脚跟，再受控回落。双脚跟在参考幅度内抬起并稳定落回起始位。\n平地、台阶版分别记录。"
+  },
+  "judging_notes": "此版是平地双脚站姿提踵，台阶版和单脚版另建参考。近侧脚跟抬高是已实现的代理，但“双脚是否同步”仍需让双脚完整可见并接入独立事件比较。低机位裁掉肩髋会使本版尺度/躯干指标不足；腕足局部尺度是后续扩展方向。"
+}

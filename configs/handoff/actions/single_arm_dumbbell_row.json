@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "action_id": "single_arm_dumbbell_row",
+  "name_zh": "单臂哑铃划船",
+  "category": "上肢",
+  "excel_row": 5,
+  "variant_id": "single_arm_dumbbell_row_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "rear_oblique",
+    "allowed": [
+      "rear_oblique"
+    ],
+    "instructions": "从训练侧左斜后拍：默认左手持铃、右手和右膝支撑凳；画面同时保留左肩肘腕、髋和支撑凳。",
+    "secondary": "换右手训练时必须建立右侧映射/参考；正侧面补充上臂路径，器械遮挡的关节不可猜测。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    13,
+    15,
+    23,
+    25
+  ],
+  "regions": [
+    "left_forearm",
+    "left_upper_arm",
+    "pelvis",
+    "torso"
+  ],
+  "phases": [
+    {
+      "id": "hang",
+      "name_zh": "持铃臂下垂",
+      "description": "支撑稳定，左臂自然下垂；不要把拿起哑铃算进一次。"
+    },
+    {
+      "id": "pull",
+      "name_zh": "屈肘后拉",
+      "description": "左肘屈曲并向躯干侧后方移动。"
+    },
+    {
+      "id": "top",
+      "name_zh": "肘靠躯干侧",
+      "description": "到达所选参考拉起终点，身体不靠明显旋转追加行程。"
+    },
+    {
+      "id": "lower",
+      "name_zh": "伸臂下放",
+      "description": "左肘逐渐伸展、腕受控下降。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "返回下垂",
+      "description": "左臂返回起点，支撑关系稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "working_elbow",
+      "label_zh": "训练侧左肘角",
+      "kind": "angle",
+      "points": [
+        11,
+        13,
+        15
+      ],
+      "region": "left_forearm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.4,
+      "tolerance": 5,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左肘比参考更屈；核对是否靠过度收肘改变参考路径。",
+        "higher": "左肘比参考更伸；拉起终点可能尚未达到参考。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "只比较明确训练侧肘角，支撑手的肘不能作为训练动作指标。"
+    },
+    {
+      "id": "working_upperarm",
+      "label_zh": "左上臂相对躯干",
+      "kind": "angle",
+      "points": [
+        23,
+        11,
+        13
+      ],
+      "region": "left_upper_arm",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.25,
+      "tolerance": 5,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "上臂相对躯干角度偏小；结合终点图核对拉肘路径。",
+        "higher": "上臂相对躯干角度偏大；可能路径偏离，需查看训练侧原帧。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "髋肩肘夹角仅表示该斜后视角投影，不直接等价于真实肩伸角。"
+    },
+    {
+      "id": "hip_posture",
+      "label_zh": "训练侧髋部姿态",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 4,
+      "bad_delta": 25,
+      "unit": "degree",
+      "feedback": {
+        "lower": "肩髋膝夹角小于参考；检查是否随着拉起明显折叠躯干。",
+        "higher": "肩髋膝夹角大于参考；检查是否抬起躯干借力。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "固定参考支撑布置后比较躯干与训练侧大腿关系。"
+    },
+    {
+      "id": "torso_vertical",
+      "label_zh": "肩髋相对高度",
+      "kind": "vertical_offset",
+      "points": [
+        11,
+        23
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.15,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "肩相对髋低于参考；核对前倾程度是否变化。",
+        "higher": "肩相对髋高于参考；核对是否在拉起时抬胸借力。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "以归一高度差观察躯干前倾变化，不把它当作躯干轴向旋转指标。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "trunk_rotation",
+      "description": "识别甩转躯干而不是正常训练侧上臂运动。",
+      "required_evidence": "双肩、双髋清楚可见的多帧轨迹与稳定机位；轴向旋转优先补第二机位/可信三维。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/single_arm_dumbbell_row.py"
+    },
+    {
+      "id": "dumbbell_path",
+      "description": "测量哑铃是否靠躯干侧以及快速掉落。",
+      "required_evidence": "哑铃检测/跟踪和原始时间，腕点只表示手臂末端，不是哑铃实体。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/single_arm_dumbbell_row.py"
+    },
+    {
+      "id": "support_contact",
+      "description": "确认同侧手膝支撑凳与训练侧相反，支撑未移动。",
+      "required_evidence": "凳面检测、接触点或人工标注；不能凭关节点距离推断实际承重。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/single_arm_dumbbell_row.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只改变训练侧左肘，working_elbow 应变化；支撑侧右肘不应作为相同训练指标。",
+    "合成：top 将左肩明显抬高，躯干相关指标变化，不能仅因哑铃手到高位就得高分。",
+    "边界：左腕被凳/躯干遮住，拉肘全量比较不可用。",
+    "真实待采：稳定划船、甩转划船、快速掉落分别标注，重点验证新增旋转和速度扩展。",
+    "版本：右手视频不可直接冒充本左手参考，需先实现并测试左右映射。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 5,
+    "observation": "由工作侧斜后拍，兼见肩髋与哑铃。\n用躯干旋转甩起哑铃，耸肩借力或快速掉落。",
+    "reference": "单手、同侧单膝撑凳，对侧持哑铃。支撑稳，躯干从髋前倾，持铃臂自然下垂。屈肘向后拉，肘贴近身体，哑铃靠近躯干侧，再受控下放。拉至肘靠近躯干侧，躯干保持稳定，最后回到臂自然下垂。\n左、右均可示范，记录支撑侧与训练侧。"
+  },
+  "judging_notes": "本配置以左手训练为示范，右手和右膝在凳上；不要混淆“支撑侧”与“训练侧”。反侧实施需要成套交换左右点和元数据，再建立同版本参考。2D 角度能显示拉肘与躯干变化，但不能证明没有肩胛耸起或躯干旋转。"
+}

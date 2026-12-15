@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "action_id": "reverse_lunge",
+  "name_zh": "反向弓步",
+  "category": "下肢",
+  "excel_row": 17,
+  "variant_id": "reverse_lunge_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "左斜前全身拍摄，双髋膝踝与脚尖完整可见，后撤空间充足；左右各一次组成一组。",
+    "secondary": "侧面补后撤步距和后膝离地距离；斜前角度必须与参考接近，避免膝投影变化被误判。"
+  },
+  "required_landmarks": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "regions": [
+    "left_shin",
+    "right_shin",
+    "pelvis"
+  ],
+  "phases": [
+    {
+      "id": "start",
+      "name_zh": "双脚站稳",
+      "description": "并立或髋宽站姿，与参考一致。"
+    },
+    {
+      "id": "left_back",
+      "name_zh": "左脚后撤并下降",
+      "description": "左脚向后，右腿成为前腿；记录后撤与下降过程。"
+    },
+    {
+      "id": "left_bottom",
+      "name_zh": "左后撤低点",
+      "description": "左腿在后、右腿在前的参考低点。"
+    },
+    {
+      "id": "left_return",
+      "name_zh": "左脚返回",
+      "description": "推回并站稳后再换侧。"
+    },
+    {
+      "id": "right_back",
+      "name_zh": "右脚后撤并下降",
+      "description": "右脚向后，左腿成为前腿。"
+    },
+    {
+      "id": "right_bottom",
+      "name_zh": "右后撤低点",
+      "description": "右腿在后、左腿在前的参考低点。"
+    },
+    {
+      "id": "right_return",
+      "name_zh": "右脚返回站稳",
+      "description": "右脚返回，完成左右各一次。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_knee",
+      "label_zh": "左膝屈伸角",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 5,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左膝屈曲多于参考；请按当前前/后腿角色查看。",
+        "higher": "左膝更伸；对应低点可能幅度不足。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左腿在 left_back 时是后腿、right_back 时是前腿，提示必须附阶段，不能固定称左腿为前腿。"
+    },
+    {
+      "id": "right_knee",
+      "label_zh": "右膝屈伸角",
+      "kind": "angle",
+      "points": [
+        24,
+        26,
+        28
+      ],
+      "region": "right_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.3,
+      "tolerance": 5,
+      "bad_delta": 35,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右膝屈曲多于参考，按阶段核对角色。",
+        "higher": "右膝更伸，核对该侧低点。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右腿角色与左腿相反，分别匹配同侧后撤阶段。"
+    },
+    {
+      "id": "stance_span",
+      "label_zh": "双踝投影间距",
+      "kind": "distance",
+      "points": [
+        27,
+        28
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.2,
+      "tolerance": 0.05,
+      "bad_delta": 0.45,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "双踝投影间距小于参考；核对后撤步距和步宽。",
+        "higher": "双踝投影间距大于参考；核对步幅是否改变。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "斜前 2D 距离混合步距与步宽，不能单独断言横向步宽。"
+    },
+    {
+      "id": "left_knee_ankle",
+      "label_zh": "左膝踝水平关系",
+      "kind": "horizontal_offset",
+      "points": [
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.1,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左膝相对左踝的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "左膝相对左踝的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "斜前投影代理，不直接使用正负定义膝内扣。"
+    },
+    {
+      "id": "right_knee_ankle",
+      "label_zh": "右膝踝水平关系",
+      "kind": "horizontal_offset",
+      "points": [
+        26,
+        28
+      ],
+      "region": "right_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 0.1,
+      "tolerance": 0.03,
+      "bad_delta": 0.25,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右膝相对右踝的位置比参考更偏图像左侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。",
+        "higher": "右膝相对右踝的位置比参考更偏图像右侧；结合画面朝向和本阶段，查看前后位置是否偏离目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "与同机位参考比较，真实膝脚方向需前足点和更合适机位。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "front_foot_contact",
+      "description": "判断前脚脚跟抬起及后膝距离地面。",
+      "required_evidence": "侧面可见地面、足轮廓/脚跟、前后腿角色标签。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/reverse_lunge.py"
+    },
+    {
+      "id": "knee_tracking",
+      "description": "区分膝内移、身体转动与相机透视。",
+      "required_evidence": "固定正面或标定斜前、前足方向、骨盆方向以及教师标签。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/reverse_lunge.py"
+    },
+    {
+      "id": "alternation_and_balance",
+      "description": "自动识别左右后撤顺序及失衡。",
+      "required_evidence": "已按脚踝投影位移和膝角检查后撤次序。仍需双脚接触、踝速度和人工真值判断失衡。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/reverse_lunge.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有 weight、tolerance、bad_delta 均是验证调用链的工程演示参数；不是教师标准、训练处方或动作正确率。完整核心证据才允许演示总分；扩展未实现不记满分、不扣分。"
+  },
+  "validation_cases": [
+    "合成：只降低 left_bottom 幅度，左后撤阶段应降分，right_bottom 保持。",
+    "合成：左右运动镜像但阶段标签交换，应在标注审核中查出，不能随意跨侧 DTW 匹配。",
+    "边界：缺少 right_back/right_bottom/right_return，整组演示分不可用。",
+    "真实待采：前脚抬跟、膝内移、失衡分别标事件；明确对应的是当次前腿。",
+    "真实待采：相同动作换斜前角度的敏感性测试，不以透视差当训练错误。"
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 17,
+    "observation": "斜前看前膝和步宽，侧面看后撤与下降。\n前脚脚跟明显抬起、前膝明显内移或失去平衡。",
+    "reference": "徒手，交替后撤。双脚并立或髋宽站稳。一脚向后撤，前后膝屈曲下降，再推回并脚，换侧。单侧完成后撤、下降和返回站稳。完整双侧示范左右各做一遍。\n后膝与地面的距离按该版目标，保持清楚可见。"
+  },
+  "judging_notes": "必须记左右各一次；单侧只有一次时，不能补齐另一侧后输出完整分。后撤侧与前腿不同：左脚后撤时看前膝应看右膝。双踝投影距离不能同时当成准确步长与步宽。"
+}

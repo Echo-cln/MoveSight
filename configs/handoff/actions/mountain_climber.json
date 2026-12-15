@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "action_id": "mountain_climber",
+  "name_zh": "登山跑",
+  "category": "全身协调",
+  "excel_row": 43,
+  "variant_id": "mountain_climber_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "oblique",
+    "allowed": [
+      "oblique"
+    ],
+    "instructions": "左前斜侧拍高位平板全身，使左右膝可区分，同时看到肩髋腕踝；画面固定，双脚后伸不出画。",
+    "secondary": "纯侧面补支撑肩髋关系；斜前补左右顺序和骨盆旋转。主视图按同角度参考比较。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "regions": [
+    "left_thigh",
+    "right_thigh",
+    "left_shin",
+    "right_shin",
+    "torso",
+    "pelvis"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "高位支撑",
+      "description": "双腿后伸、支撑稳定。"
+    },
+    {
+      "id": "left_drive",
+      "name_zh": "左膝前驱",
+      "description": "左膝带向左胸侧，右腿维持后伸。"
+    },
+    {
+      "id": "left_target",
+      "name_zh": "左侧目标",
+      "description": "左膝到本版前驱终点。"
+    },
+    {
+      "id": "switch",
+      "name_zh": "还原换侧",
+      "description": "左腿伸回并准备右腿前驱。"
+    },
+    {
+      "id": "right_drive",
+      "name_zh": "右膝前驱",
+      "description": "右膝带向右胸侧，左腿后伸。"
+    },
+    {
+      "id": "right_target",
+      "name_zh": "右侧目标",
+      "description": "右膝到本版终点。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "伸回完成",
+      "description": "右腿伸回高位支撑，完整一组交替结束。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "left_knee_chest",
+      "label_zh": "左膝距左肩代理",
+      "kind": "distance",
+      "points": [
+        25,
+        11
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左膝更接近左肩，核对本版前驱范围。",
+        "higher": "左膝距左肩更远，左侧前驱范围较少。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左膝到左肩/L代替“到同侧胸前”的粗尺度；胸部不在Pose33中，不是膝胸接触测量。"
+    },
+    {
+      "id": "right_knee_chest",
+      "label_zh": "右膝距右肩代理",
+      "kind": "distance",
+      "points": [
+        26,
+        12
+      ],
+      "region": "right_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右膝更接近右肩，核对终点。",
+        "higher": "右膝距右肩更远，右侧前驱范围较少。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右膝独立按 right_drive/right_target 对比，保留非工作腿保持的证据。"
+    },
+    {
+      "id": "left_knee_angle",
+      "label_zh": "左膝屈伸曲线",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左膝较参考更屈，核对动作阶段。",
+        "higher": "左膝更伸，查看是否前驱不足或已提前还原。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "核对左侧屈膝前驱和后伸还原，不能只评最近胸的一帧。"
+    },
+    {
+      "id": "right_knee_angle",
+      "label_zh": "右膝屈伸曲线",
+      "kind": "angle",
+      "points": [
+        24,
+        26,
+        28
+      ],
+      "region": "right_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 1,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "右膝比参考更屈，核对本阶段。",
+        "higher": "右膝比参考更伸，查看右侧驱膝范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "右腿单独比较。"
+    },
+    {
+      "id": "support_trunk",
+      "label_zh": "肩髋支撑线代理",
+      "kind": "line_offset",
+      "points": [
+        11,
+        23,
+        27
+      ],
+      "region": "torso",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左侧肩髋踝折线的偏离小于参考；先核对本阶段工作腿位置，不能单凭该值判断髋部更稳定。",
+        "higher": "左侧肩髋踝折线的偏离大于参考；先核对工作腿前驱位置，再看髋部原帧，不能仅据此认定抬臀或下沉。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左侧肩髋踝折线的偏离；工作腿前驱时本来会改变，因此只能与同名阶段参考比较，不能用站立直线阈值。"
+    },
+    {
+      "id": "pelvis_level",
+      "label_zh": "双髋高度差",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        24
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左髋相对右髋更低，查看左右驱膝时的骨盆偏移。",
+        "higher": "左髋相对右髋更高，注意保持参考支撑姿态。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同斜侧机位下的髋高差作为旋转/摇摆的有限代理，不是骨盆真实旋转角。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "alternation_state_machine",
+      "description": "自动判断左→还原→右顺序、重复同侧和一组计数",
+      "required_evidence": "已按膝角和膝肩距离检查交替顺序。仍需左右膝髋事件的人工真值，核验高速漏检与重复同侧。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/mountain_climber.py"
+    },
+    {
+      "id": "crossbody_detection",
+      "description": "区分同侧驱膝与交叉驱膝",
+      "required_evidence": "正面膝相对髋/胸中线轨迹或可靠3D，斜侧距离不足。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/mountain_climber.py"
+    },
+    {
+      "id": "support_and_rotation",
+      "description": "双手支撑、真实骨盆旋转和支撑肩前后位置",
+      "required_evidence": "同步侧面/斜前视频、地面/手接触证据及标定。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/mountain_climber.py"
+    },
+    {
+      "id": "cadence",
+      "description": "节奏、左右周期时长和高速漏帧控制",
+      "required_evidence": "原始毫秒时间、左右事件；DTW 相似度不会自动惩罚快慢。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/mountain_climber.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。当前是一组人工分段的左右交替对比；自动连续计组、顺序校验和节奏评价分别有独立 TODO。"
+  },
+  "validation_cases": [
+    {
+      "id": "same_leg_twice",
+      "input_change": "right_drive 仍驱左膝，阶段标签保持",
+      "expected": "左右膝与肩距离、膝角至少一组明显偏离；自动顺序识别仍待实现。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "short_right",
+      "input_change": "只减少右膝前驱幅度",
+      "expected": "right_knee_chest 在右阶段下降，定位右大腿。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "hips_up",
+      "input_change": "两侧前驱时均抬髋",
+      "expected": "support_trunk 与髋高差给出该阶段偏离，不泛化为全程错误。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "crossbody",
+      "input_change": "膝改向对侧胸但二维距离近似",
+      "expected": "crossbody_detection 需要正面或3D补证，不声称现有距离已经区分。",
+      "evidence_type": "real_required"
+    },
+    {
+      "id": "working_ankle_moves",
+      "input_change": "左膝前驱时仅改变左踝位置而髋位置保持相同",
+      "expected": "support_trunk 可改变，但提示必须指出工作腿移动的混杂因素，不得直接把差异说成抬臀/塌腰。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 43,
+    "observation": "侧面看支撑肩、髋和交替屈膝幅度，斜前看左右腿顺序及骨盆转动。",
+    "reference": "从高位平板支撑开始，交替把单膝带向同侧胸前再伸回。躯干保持相对稳定，左右各完成一次记一组交替。"
+  }
+}

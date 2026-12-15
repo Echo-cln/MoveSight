@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "action_id": "seated_leg_press",
+  "name_zh": "坐姿器械腿举",
+  "category": "下肢",
+  "excel_row": 25,
+  "variant_id": "seated_leg_press_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "side",
+    "allowed": [
+      "side"
+    ],
+    "instructions": "从器械斜侧尽量接近左侧正投影，完整看左肩髋膝踝与脚，器械不要挡住髋/膝；参考和用户保持同一机位角。",
+    "secondary": "补斜前检查双膝路径、双脚位置；保留靠垫及踏板画面作为扩展证据。",
+    "required_visible_side": "left"
+  },
+  "required_landmarks": [
+    11,
+    23,
+    25,
+    27,
+    31
+  ],
+  "regions": [
+    "left_shin",
+    "left_thigh",
+    "left_foot"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "背与骨盆有支撑，膝接近本版伸展起点。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "屈髋屈膝让踏板/身体相对靠近。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到老师认可且骨盆仍稳定的本版深度。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "伸髋伸膝推回，足部维持同一位置。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到参考伸膝终点并稳定。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "knee_flexion",
+      "label_zh": "左膝屈伸幅度",
+      "kind": "angle",
+      "points": [
+        23,
+        25,
+        27
+      ],
+      "region": "left_shin",
+      "phases": [
+        "*"
+      ],
+      "weight": 5,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左膝比本版参考屈得更多，核对目标深度与支撑情况。",
+        "higher": "底部左膝角更大，下降幅度可能未到本版目标。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较底部膝角及往返曲线；更小只表示更屈，不自动更好。"
+    },
+    {
+      "id": "hip_flexion",
+      "label_zh": "躯干与大腿夹角",
+      "kind": "angle",
+      "points": [
+        11,
+        23,
+        25
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 3,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "髋部投影夹角更小，检查是否比目标下降更深。",
+        "higher": "髋部投影夹角更大，核对下降范围。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "肩–髋–膝夹角给出整体髋屈投影，不能量出腰椎弯曲或骨盆离垫。"
+    },
+    {
+      "id": "ankle_position",
+      "label_zh": "小腿与足部投影角",
+      "kind": "angle",
+      "points": [
+        25,
+        27,
+        31
+      ],
+      "region": "left_foot",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 5.0,
+      "bad_delta": 30.0,
+      "unit": "degree",
+      "feedback": {
+        "lower": "左踝投影角小于参考，查看踏板上的脚部位置。",
+        "higher": "左踝投影角大于参考，查看足部位置；需画面确认脚跟接触。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "同踏板设置下比较踝角，偏离只能提示足部姿态变化。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "pelvis_pad_contact",
+      "description": "判断骨盆/臀部是否离开靠垫",
+      "required_evidence": "靠垫边缘、骨盆外形分割或人工标注；髋点位置本身不能证明接触。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_press.py"
+    },
+    {
+      "id": "heel_plate_contact",
+      "description": "确认脚跟是否离踏板",
+      "required_evidence": "踏板平面与脚跟近景、物体关键点/分割。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_press.py"
+    },
+    {
+      "id": "machine_setup",
+      "description": "强制验证器械型号、座椅和脚位相同",
+      "required_evidence": "器械元数据和参考版本审核；当前 variant_id 由输入者填写。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_press.py"
+    },
+    {
+      "id": "knee_tracking",
+      "description": "判断双膝相对脚尖的正面偏移",
+      "required_evidence": "正面/斜前视角、左右膝踝前足点，不用侧面膝角推断膝内扣。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_leg_press.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。最终输出不能写成“骨盆稳定已通过”；靠垫接触是尚缺证据的核心项目。"
+  },
+  "validation_cases": [
+    {
+      "id": "shallow",
+      "input_change": "底部膝角增大15度，其余相同",
+      "expected": "knee_flexion 相似度下降，定位 target。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "hip_shift",
+      "input_change": "底部肩髋膝夹角改变但膝角近似",
+      "expected": "hip_flexion 单独提示，不能报告腰椎姿态。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "occluded_hip",
+      "input_change": "机器遮挡髋23",
+      "expected": "髋/膝相关指标未知，完整分数不应发出。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "pad_contact",
+      "input_change": "同样骨架下臀部离垫",
+      "expected": "现有骨架代理不能可靠区分；pelvis_pad_contact 明确待实现。",
+      "evidence_type": "real_required"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 25,
+    "observation": "斜侧看脚跟是否离踏板、骨盆是否离靠垫及膝部路径。",
+    "reference": "双脚踩踏板，骨盆和背部靠稳。屈髋屈膝至骨盆仍稳定的参考深度，再推至膝接近伸直。记录器械类型和座椅设定。"
+  }
+}

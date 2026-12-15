@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from .runtime import TrainingController
 from .storage import Store, dumps
+from .comparison import Busy, ComparisonService, catalog
 from .voice import cue_audio
 
 MAX_UPLOAD = 1024 * 1024 * 1024
@@ -26,6 +27,7 @@ class LocalServer(ThreadingHTTPServer):
             raise ValueError("MoveSight must bind only to 127.0.0.1")
         self.store=store
         self.controller=TrainingController(store,model,**runtime_options)
+        self.comparison=ComparisonService(store,self.controller)
         self.web_root=Path(web_root).resolve()
         self.token=secrets.token_urlsafe(32)
         super().__init__(address,Handler)
@@ -100,11 +102,30 @@ class Handler(BaseHTTPRequestHandler):
             path=unquote(url.path)
             if path=="/api/bootstrap":
                 self._json(dict(service="MoveSightLocal",version="1.0",token=self.server.token,
+                    comparison={"mode":"post_training_only","catalog":"/api/comparisons/actions",
+                                "endpoint":"/api/comparisons","affects_live_counts":False},
                     active=self.server.controller.snapshot(),uploads=self.server.store.uploads(),
                     synthetic_fixture=self.server.controller.run_options.get("synthetic",False),
                     supported_exercises=["squat","pushup"],recording_available=True))
             elif path=="/api/state":
                 self._json(self.server.controller.snapshot())
+            elif path=="/api/comparisons/actions":
+                self._json(catalog())
+            elif match:=re.fullmatch(r"/api/comparisons/actions/([a-z][a-z0-9_]*)",path):
+                self._json(catalog(match[1]))
+            elif path=="/api/comparisons":
+                self._json({"reports":self.server.store.comparisons()})
+            elif match:=re.fullmatch(r"/api/comparisons/([a-f0-9]{32})(?:\.(json|md|svg))?",path):
+                fmt=match[2] or "json"
+                payload=self.server.store.comparison(match[1],fmt)
+                if payload is None:
+                    self._json({"error":"复盘报告不存在"},404)
+                    return
+                data=payload.encode("utf-8")
+                kind={"json":"application/json","md":"text/markdown","svg":"image/svg+xml"}[fmt]
+                self._headers(200,kind+"; charset=utf-8",len(data))
+                self.end_headers()
+                self.wfile.write(data)
             elif path=="/api/v1/capabilities":
                 self._json(dict(service="movesight-d",schema_version="2.0.0",live=True,recording=True,persistence=True,
                     voice_delivery=True,diagnostics=["bc_synthetic"],exercise_ids=["squat","pushup"],candidate_experimental=True))
@@ -126,6 +147,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._json({"error":"训练记录不存在"},404)
                 elif len(parts)==4:
                     self._json(record)
+                elif len(parts)==5 and parts[4]=="comparisons":
+                    self._json({"reports":record.get("reference_comparisons",[])})
                 elif len(parts)==5 and parts[4]=="pose":
                     time=int(parse_qs(url.query).get("t",["0"])[0])
                     self._json({"pose":self.server.store.nearest_pose(sid,max(0,time))})
@@ -195,11 +218,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length","0")
         self.end_headers()
 
-    def _body(self):
+    def _body(self,limit=65536):
         if self.headers.get("Content-Type","").split(";")[0]!="application/json":
             raise ValueError("Expected JSON")
         length=int(self.headers.get("Content-Length","0"))
-        if not 0<length<=65536:
+        if not 0<length<=limit:
             raise ValueError("Invalid request size")
         return json.loads(self.rfile.read(length))
 
@@ -210,6 +233,13 @@ class Handler(BaseHTTPRequestHandler):
             path=urlsplit(self.path).path
             if path=="/api/uploads":
                 self._upload()
+            elif path=="/api/comparisons":
+                try:
+                    self._json(self.server.comparison.run(self._body(16*1024*1024)),201)
+                except Busy as exc:
+                    self._json({"error":str(exc)},409)
+                except (RuntimeError,ImportError,OSError):
+                    self._json({"error":"视频处理不可用，请检查本机模型、视觉依赖和原片。"},503)
             elif path=="/api/sessions/start":
                 self._json(self.server.controller.start(self._body()),201)
             elif path=="/api/v1/diagnostics/bc":
@@ -235,7 +265,11 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts)!=4 or parts[1]!="api":
                 self._json({"error":"Not found"},404)
                 return
-            if parts[2]=="sessions":
+            if parts[2]=="comparisons":
+                if not self.server.store.delete_comparison(parts[3]):
+                    self._json({"error":"复盘报告不存在"},404)
+                    return
+            elif parts[2]=="sessions":
                 if active and active.sid==parts[3] and active.thread.is_alive():
                     raise ValueError("请先结束当前训练")
                 self.server.store.delete_session(parts[3])

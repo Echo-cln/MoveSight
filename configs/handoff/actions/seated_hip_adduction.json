@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "action_id": "seated_hip_adduction",
+  "name_zh": "坐姿器械髋内收",
+  "category": "下肢",
+  "excel_row": 28,
+  "variant_id": "seated_hip_adduction_excel_v1",
+  "implementation_status": "configured",
+  "camera": {
+    "primary": "front",
+    "allowed": [
+      "front"
+    ],
+    "instructions": "正面拍双髋与双膝，全程不让内侧衬垫完全遮住膝点；上下画面保留双肩和双踝。 两路元数据均使用 facing=front、visible_side=both，保持相同镜像约定。",
+    "secondary": "斜侧补座面接触、骨盆和躯干摇摆证据。"
+  },
+  "required_landmarks": [
+    11,
+    12,
+    23,
+    24,
+    25,
+    26
+  ],
+  "regions": [
+    "pelvis",
+    "left_thigh",
+    "right_thigh"
+  ],
+  "phases": [
+    {
+      "id": "ready",
+      "name_zh": "起始",
+      "description": "双腿位于机器设定的分开起点。"
+    },
+    {
+      "id": "outbound",
+      "name_zh": "去程",
+      "description": "双膝向中间收拢。"
+    },
+    {
+      "id": "target",
+      "name_zh": "目标端",
+      "description": "达到本版最小膝距/收拢终点。"
+    },
+    {
+      "id": "return",
+      "name_zh": "回程",
+      "description": "受控再次打开，避免突然弹开。"
+    },
+    {
+      "id": "finish",
+      "name_zh": "完成",
+      "description": "回到同一分腿起点。"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "knee_gap",
+      "label_zh": "收拢时双膝间距",
+      "kind": "distance",
+      "points": [
+        25,
+        26
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 4,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "双膝距离小于参考；在目标端检查是否超过所选收拢范围。",
+        "higher": "目标端双膝仍较分开，收拢幅度少于参考。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "比较 gap 曲线；target 的距离较大表示未收至本版目标，ready/finish 则需恢复初始开度。"
+    },
+    {
+      "id": "left_adduction",
+      "label_zh": "左膝相对同侧髋的横向位移",
+      "kind": "horizontal_offset",
+      "points": [
+        25,
+        23
+      ],
+      "region": "left_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左膝相对同侧髋的位置比参考更靠图像左侧；结合本阶段开/合方向核对该侧幅度。",
+        "higher": "左膝相对同侧髋的位置比参考更靠图像右侧；结合本阶段开/合方向核对该侧幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "(x_25−x_23)/L，独立比较左侧膝相对髋的有符号横向位移。正面坐姿下大腿与骨盆横线的夹角容易接近0/180度并失去分辨力，因此不使用该投影夹角判断单侧开合。当前量只是投影开度，不是真实髋外展/内收角。"
+    },
+    {
+      "id": "right_adduction",
+      "label_zh": "右膝相对同侧髋的横向位移",
+      "kind": "horizontal_offset",
+      "points": [
+        26,
+        24
+      ],
+      "region": "right_thigh",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "右膝相对同侧髋的位置比参考更靠图像左侧；结合本阶段开/合方向核对该侧幅度。",
+        "higher": "右膝相对同侧髋的位置比参考更靠图像右侧；结合本阶段开/合方向核对该侧幅度。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "(x_26−x_24)/L，独立比较右侧膝相对髋的有符号横向位移。正面坐姿下大腿与骨盆横线的夹角容易接近0/180度并失去分辨力，因此不使用该投影夹角判断单侧开合。当前量只是投影开度，不是真实髋外展/内收角。"
+    },
+    {
+      "id": "pelvis_level",
+      "label_zh": "坐姿骨盆高度差",
+      "kind": "vertical_offset",
+      "points": [
+        23,
+        24
+      ],
+      "region": "pelvis",
+      "phases": [
+        "*"
+      ],
+      "weight": 2,
+      "tolerance": 0.04,
+      "bad_delta": 0.35,
+      "unit": "torso_length",
+      "feedback": {
+        "lower": "左髋相对更低，重新稳定坐姿。",
+        "higher": "左髋相对更高，检查收拢时是否抬髋。"
+      },
+      "status": "implemented_generic",
+      "calibration_status": "pending_teacher_confirmation",
+      "rationale": "左右髋高度差是坐姿偏移代理，不是骨盆旋转三维角。"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "return_rebound",
+      "description": "回程突然弹开和速度失控",
+      "required_evidence": "按原始秒计的双膝间距速度、机器端点或配重接触事件。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_hip_adduction.py"
+    },
+    {
+      "id": "seat_pad_contact",
+      "description": "臀部离座与内侧衬垫接触",
+      "required_evidence": "物体区域标注和侧面视频。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_hip_adduction.py"
+    },
+    {
+      "id": "onset_symmetry",
+      "description": "两侧收拢启动和结束是否同步",
+      "required_evidence": "DTW 前独立提取左右事件时间，按周期时长归一并保留毫秒差。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_hip_adduction.py"
+    },
+    {
+      "id": "true_hip_abduction_angle",
+      "description": "测量真实髋外展/内收角并区分透视缩短",
+      "required_evidence": "可靠俯视/多视角或可验证3D数据、骨盆坐标系；正面同侧膝髋水平位移只是投影开度。",
+      "status": "not_implemented",
+      "implementation_file": "src/movesight/handoff/actions/seated_hip_adduction.py"
+    }
+  ],
+  "scoring": {
+    "calibration_status": "pending_teacher_confirmation",
+    "policy": "observable_reference_similarity_only",
+    "notes": "所有weight/tolerance/bad_delta均为使流程可运行的工程演示参数，未经老师或真人数据标定。只评价配置中可见投影指标；不代表动作整体正确率、力量或健康结论。髋外展与髋内收的起点、去程方向和终点不同，配置与参考必须保持独立。 正面坐姿的大腿与髋横线可能几乎共线；本配置已用左右同侧膝髋横向位移代替退化角度。两段视频必须同为正面且保持一致的镜像约定。"
+  },
+  "validation_cases": [
+    {
+      "id": "no_close",
+      "input_change": "target 双膝间距维持很大",
+      "expected": "knee_gap 明显下降并提示未收拢到参考范围。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "one_side",
+      "input_change": "总膝距正常但只有一条腿移动",
+      "expected": "左右同侧膝髋横向位移分别产生差异，不被总膝距相同掩盖。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "wrong_direction",
+      "input_change": "把外展视频标作内收、相同阶段名",
+      "expected": "起始和终点特征与参考相反；不能靠重排阶段取得高分。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "snap_return",
+      "input_change": "回程极快、几何相同",
+      "expected": "现有相似度不等于控制质量，return_rebound 未实现须保留。",
+      "evidence_type": "synthetic_then_real"
+    },
+    {
+      "id": "same_total_gap_asymmetric",
+      "input_change": "固定骨盆，左膝比参考多向外0.1L，右膝比参考少向外0.1L，使总膝距保持相同",
+      "expected": "双膝间距指标可相同，但左/右膝相对髋横向位移都应产生非零差异，不能被总膝距或退化的180度投影角掩盖。",
+      "evidence_type": "synthetic_then_real"
+    }
+  ],
+  "source": {
+    "workbook": "MoveSight_动作分类与肌群(1).xlsx",
+    "sheet": "动作分类",
+    "row": 28,
+    "observation": "正面看双侧收拢幅度，斜侧看臀部是否离座及回程是否突然弹开。",
+    "reference": "坐稳，将大腿内侧贴住衬垫。从器械设定的分腿位收拢双腿，再受控打开至同一起点。"
+  }
+}
