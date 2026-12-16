@@ -1,0 +1,8 @@
+MoveNet SinglePose Lightning (TF.js v4), by Google.
+Source: https://www.kaggle.com/models/google/movenet/tfJs/singlepose-lightning/4
+The model JSON and its two binary weight shards are supplied by Google.
+
+TensorFlow.js core, converter, and WASM backend 4.22.0, licensed Apache-2.0.
+The runtime.mjs bundle exports browser, ready, setBackend and tidy from core,
+loadGraphModel from converter, and setThreadsCount and setWasmPaths from WASM.
+The WASM binaries are copied from the TensorFlow.js distribution.
