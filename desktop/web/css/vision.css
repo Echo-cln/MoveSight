@@ -17,3 +17,6 @@
 .vision-goal{font-size:13px;padding:7px 0}.vision-goal input{width:66px;padding:6px 8px}
 .result-number .vision-total{font-size:clamp(26px,4vw,52px);font-weight:850;color:inherit}
 @media(max-width:750px){.vision-grid{grid-template-columns:1fr;gap:0}.vision-map{max-height:175px}.vision-report .panel-title{flex-wrap:wrap}}
+
+.vision-model{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline;padding:14px 16px;margin:16px 0;border:1px solid currentColor;border-radius:14px;line-height:1.6}
+.vision-model span{flex:1 1 270px;font-size:14px}

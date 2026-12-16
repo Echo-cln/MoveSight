@@ -1,8 +1,11 @@
+import {depthSample} from './depth-features.mjs';
+import {DepthWindow} from './depth.mjs';
+import {ActivityWindow} from './temporal.mjs';
 import {thresholds} from './thresholds.mjs';
 import {extra,variants,ratio,extraMeasure,extraIssue,extraTravel} from './profiles.mjs';
 import {SparseFlow} from './flow.mjs';
 import {compare} from './trend.mjs';
-/* MoveSight desktop 0.15.0: exercise-specific 2-D pose cycles.
+/* MoveSight desktop 0.16.0: exercise-specific 2-D pose cycles.
  * Thresholds are provisional engineering presets, not medical or validated form standards.
  * The selected exercise is the context; this is not open-set exercise classification.
  */
@@ -286,6 +289,9 @@ export class PoseCoach {
     this.reset();
   }
   reset() {
+    this.reviewWindow=new ActivityWindow();
+    this.depthWindow=new DepthWindow();
+    this.readySamples=[];
     this.side = null;
     this.projection=null;this.readyEnd=null;
     this.lastHold=null;
@@ -307,6 +313,7 @@ export class PoseCoach {
     };
     if (this.lastInput !== null && (at <= this.lastInput || at - this.lastInput > 500)) this.reset();
     this.lastInput=at;
+    this.reviewWindow.push(frame);
     // Pick one coordinate space for the entire cycle, including the ready baseline.
     if(!this.projection&&points?.length){
       this.projection=f==='squat'&&frame.world?.length>=29?'front':this.view;
@@ -373,12 +380,18 @@ export class PoseCoach {
       this.done=true;
       return {phase:'支撑完成',cue:'complete',rep:{start:this.holdStart,end:at,amplitude:'pass',quality:'pass',seconds:this.target,frames:this.holdFrames,evidence:{metric:'hold_seconds',duration:this.target}}};
     }
+    if(f==='squat'){
+      v.depth=depthSample(points);
+      this.readySamples=this.readySamples.filter(r=>at-r.at<=500);
+    }
     const [ready, start, minRange, defaultGoal, margin] = rule;
     const metric=ratio.has(f)?'torso_ratio':f==='squat'&&this.projection==='front'?'world_flexion':'projected_angle';
     const calibrated=thresholds[[this.exercise,metric,this.view].join('/')];
     const goal=Number.isFinite(calibrated)&&calibrated>start?calibrated:defaultGoal;
     const x = this.filtered === null ? v.value : .72 * v.value + .28 * this.filtered;
     this.filtered=x;
+    if(f==='squat'&&!this.cycle&&x<=ready&&!v.provisional)
+      this.readySamples.push({at,v});
     if (!this.base) {
       if (x > ready) this.readyAt = null;
       else this.readyAt ??= at;
@@ -401,6 +414,10 @@ export class PoseCoach {
       this.cycle = {
         start: this.readyEnd??at,
         flowFrames:0,missing:0,confirmed:0,
+        // A stale standing pose (e.g. after walking toward the camera) is not a descent.
+        top:this.readySamples[0]?.v||this.base,
+        depth:this.readySamples.map(r=>r.v.depth),
+        jointTravel:0,
         series:[[this.base.value,this.base.aux,f==='squat'&&this.projection==='front'?0:this.base.tilt]],
         worst:0,
         peak: v.provisional?this.base.value:x,
@@ -429,6 +446,12 @@ export class PoseCoach {
     c.series.push([x,v.aux,f==='squat'&&this.projection==='front'?0:v.tilt]);
     if(f==='pushup')c.worst=Math.max(c.worst,v.aux);
     c.observed++;
+    if(f==='squat'){
+      c.depth.push(v.provisional?null:v.depth);
+      const top=c.top;
+      if((v.hipY-top.hipY)>.12*top.L &&
+        (v.shoulderY-top.shoulderY)>.14*top.L && x>start)c.jointTravel++;
+    }
     if (excursionEvidence(f, this.base, v)){
       c.good++;if(!v.provisional)c.confirmed++;
     }
@@ -438,7 +461,9 @@ export class PoseCoach {
       (c.locations[error]??=[]).push(Math.round(at));
     }
     if (c.frames.length < 150 && (!c.frames.length || at - c.frames.at(-1)[0] >= 100)) c.frames.push(sample(points, at, aspect, this.confidence));
-    const returned = !v.provisional && x <= Math.min(ready, this.base.value + (ratio.has(f) ? minRange*.75 : Math.min(13,minRange*.75)));
+    const upright=f==='squat'&&c.peak>=goal&&x<=ready&&
+      v.hipY<=c.top.hipY+.12*c.top.L&&v.shoulderY<=c.top.shoulderY+.12*c.top.L;
+    const returned = !v.provisional && (upright||x <= Math.min(ready, this.base.value + (ratio.has(f) ? minRange*.75 : Math.min(13,minRange*.75))));
     if (!returned) {
       c.returned = null;
       return {
@@ -460,6 +485,7 @@ export class PoseCoach {
     };
     this.side = null;
     this.filtered = null;
+    if(f==='squat'&&c.jointTravel<2)return {phase:'等待肩髋同步下移',cue:'ready'};
     if(at-c.start>=400 && range>=minRange && (c.good<2||!c.confirmed))return {phase:'检查机位与动作配合',cue:'framing',incomplete:true};
     if (at - c.start < 400 || range < minRange) return {
       phase: '等待下一次',
@@ -488,6 +514,8 @@ export class PoseCoach {
         quality: depth === 'fail' || qualityError ? 'fail' : depth === 'unknown' ? 'unknown' : 'pass',
         frames,
         evidence: {
+          review:this.exercise==='squat'&&c.missing<=.25*c.observed?this.depthWindow.update(c.depth):null,
+          activity:this.reviewWindow.review(this.exercise,{start:c.start,turn:c.peakAt,end:at}),
           metric,calibrated:goal!==defaultGoal,
           issueMs:depth==='fail'?Math.round(c.peakAt):qualityError?c.locations[qualityError][Math.floor(c.bad[qualityError]/2)]:warning?Math.round(c.peakAt):null,
           trend,turnMs:Math.round(c.peakAt),outMs:Math.round(c.peakAt-c.start),backMs:Math.round(at-c.peakAt),

@@ -267,8 +267,13 @@ async function tick() {
 }
 
 async function schedule() {
+  const started=performance.now();
   try { await tick(); }
   catch (error) { console.warn('MoveSight pose preview:', error); }
-  finally { window.setTimeout(schedule, document.hidden ? 200 : 65); }
+  finally {
+    // Budget for inference within the frame period. Never overlap two detections.
+    const wait=Math.max(8,60-(performance.now()-started));
+    window.setTimeout(schedule,document.hidden?200:wait);
+  }
 }
 schedule();

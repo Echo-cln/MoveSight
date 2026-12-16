@@ -40,6 +40,15 @@ export function evidenceText(e){
  if(e.validFrames)items.push('偏差帧数 '+n+' / '+Number(e.validFrames)+' 帧 · 光流辅助 '+Number(e.flowFrames||0)+' 帧');
  if(e.maxOffset)items.push('髋部最大偏移占肩踝距离 '+(e.maxOffset*100).toFixed(1)+'%');
  if(e.warning)items.push(e.warning==='coordination'?'关节协同需复看 · 趋势相关低于 0.55':'节奏提醒 · 放慢下降，控制回程');
+ const check=e.activity;
+ if(check){
+  const tags=(check.labels||[]).filter(x=>REGIONS.includes(x));
+  items.push(check.aligned?'时序复核与所选动作一致'+(tags.length?' · 参考肌群 '+tags.join('、'):''):'时序复核未确认所选动作，保留原计数');
+ }
+ const review=e.review;
+ if(review?.verdict==='review')items.push('本次下蹲比近期动作浅，建议回放比较。此提示不扣次数。');
+ if(review?.verdict==='clear')items.push('与此前 '+Number(review.previous)+' 次相比，未检出明显幅度下降');
+ if(review?.verdict==='calibrating')items.push('正在建立本组幅度基线 · 已收集 '+(Number(review.previous)+1)+' / 3 次');
  const periods=Object.values(e.intervals||{}).flat();
  if(periods.length)items.push('偏差时段 '+periods.slice(0,3).map(([a,b])=>(a/1000).toFixed(1)+'–'+(b/1000).toFixed(1)+' 秒').join('、'));
  return '<div class="vision-evidence">'+items.map(x=>'<div>'+x+'</div>').join('')+'</div>';
@@ -65,7 +74,15 @@ export function mountReport(root,rec,rows,saved,selected){
  const key='movesight-weekly-goals-v1';
  let goals={};try{goals=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
  const issues=rows.filter(x=>x.warning||x.quality==='fail');
- const c=issues[0]||rows.find(r=>r.evidence);
+ const reviews=rows.filter(r=>r.evidence?.review?.verdict==='review');
+ const assessed=rows.filter(r=>r.evidence?.activity);
+ const matched=assessed.filter(r=>r.evidence.activity.aligned);
+ const c=issues[0]||reviews[0]||rows.find(r=>r.evidence);
+ const modelDetails=!simulated&&(assessed.length||reviews.length)?
+   '<div class="vision-model"><b>动作复核</b><span>'+
+    (assessed.length?'时序模型复核 '+assessed.length+' 次，其中 '+matched.length+' 次与所选动作一致。':'')+
+    (reviews.length?'有 '+reviews.length+' 次下蹲幅度相对近期减小。':'')+
+    '复核仅供回看，不改变计数。</span></div>':'';
  const week=monday(rec.date);
  const title=simulated?'示例报告 · 不计入周目标':'训练周 · '+week+' 起';
  const target=(k)=>{
@@ -81,6 +98,7 @@ export function mountReport(root,rec,rows,saved,selected){
  <p class="small-print">按动作库的 20 类区域标签标示预期参与部位，无法测量个人肌肉发力。${rows.length?'':'本次暂无动作记录，显示计划部位。'}</p>
  ${predicted.size?'<p>双分支估计的可能参与部位 · '+[...predicted].join('、')+'</p>'+regions(predicted,new Set()):''}
  <div class="vision-targets"></div></div></div>
+ ${modelDetails}
  <p class="small-print">${simulated?'此处展示示例动作，开始真实训练后可设定每周主练组数。':'每周一重置统计，主练和协同分别累计。只统计本机已完成组，包含手动记录，不含模拟、跳过或未完成组。'}</p>
  ${c?`<div class="vision-focus"><div><b>${issues.length?'建议复盘':'本次动作'} · 第 ${Number(c.completed_index)} 次　${EX[c.exercise||rec.exercise].name}</b>${c.guidance?'<p>'+safe(c.warning==='coordination'?'协同复看':c.warning?'节奏偏快':c.reason)+' · '+safe(c.guidance)+'</p>':''}${c.evidence?evidenceText(c.evidence):''}</div><button class="btn outline" data-replay="${c.globalIndex}">逐次回放 ↗</button></div>`:''}`;
  const update=()=>{

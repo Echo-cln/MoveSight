@@ -1,6 +1,12 @@
-# 动见 MoveSight Vision 0.15.0
+# 动见 MoveSight Vision 0.16.0
 
-本地答辩测试版，适用于 Windows x64。解压整个文件夹后双击 **MoveSight.exe**。程序使用内置本地资源，无需启动 Python 服务或连接云端。程序与旧参赛版分目录存放，旧版训练数据不会自动迁移。
+非商业研究与答辩测试版，适用于 Windows x64。解压整个文件夹后双击 **MoveSight.exe**。程序使用内置本地资源，无需启动 Python 服务或连接云端。程序与旧参赛版分目录存放，旧版训练数据不会自动迁移。
+
+## 0.16.0 新增
+
+在「训练分析」和「逐次回放」查看动作复核。选择徒手深蹲时，每组先积累至少 3 次可用动作，再比较后续动作幅度。若数据不足或动作类别未确认，计数沿用原有规则。实时语音和时序复核各有用途，复核结果不会再次扣分或重复播报。
+
+详细测试、训练数据来源、研究用途限制与引用见[训练与回放实测](训练与回放实测.md)。使用前请确认符合 REHAB26-ViewAngles 的非商业研究使用条件。
 
 ## 第一次使用
 
@@ -24,7 +30,7 @@
 
 ## 代码与评测
 
-源码目录为 desktop。用 Node.js 运行 `node tests/pose-cycle-regression.mjs` 和 `node tests/vision.mjs`。源码包已含姿态模型、语音和本地运行资源。开发时可在 desktop 目录运行 `npm install` 和 `npm start`，初次下载 Electron 需要联网。运行测试仅需 Node.js，执行 `npm test` 即可。若要生成便携版，可复用原 Windows 桌面运行包，或使用本次完整运行包作为基础。示例命令在 desktop 目录执行，目标选择一个独立的新目录。
+源码目录为 desktop。用 Node.js 运行 `node tests/pose-cycle-regression.mjs` 、`node tests/vision.mjs` 和 `node tests/temporal.mjs`。源码包已含姿态模型、语音和本地运行资源。开发时可在 desktop 目录运行 `npm install` 和 `npm start`，初次下载 Electron 需要联网。运行测试仅需 Node.js，执行 `npm test` 即可。若要生成便携版，可复用原 Windows 桌面运行包，或使用本次完整运行包作为基础。示例命令在 desktop 目录执行，目标选择一个独立的新目录。
 
 ```powershell
 python build.py --base "D:\路径\MoveSight" --out "D:\路径\MoveSight-Vision-New" --zip
