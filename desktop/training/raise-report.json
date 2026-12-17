@@ -6,7 +6,7 @@
   "Terka",
   "Vasil"
  ],
- "rows": 1532,
+ "rows": 1534,
  "reference": "causal",
  "warmup": 3,
  "falseAlarmCeiling": 0.03,
@@ -224,92 +224,92 @@
      "person": "Honza",
      "rows": 224,
      "positives": 23,
-     "auc": 0.9952411853774605,
+     "auc": 0.9978369024443002,
      "balanced": {
-      "recall": 0.957,
-      "falseAlarm": 0.04,
-      "cut": 0.538
+      "recall": 1.0,
+      "falseAlarm": 0.159,
+      "cut": 0.367
      },
      "cautious": {
-      "recall": 0.783,
-      "falseAlarm": 0.005,
-      "cut": 0.709
+      "recall": 1.0,
+      "falseAlarm": 0.02,
+      "cut": 0.764
      }
     },
     {
      "person": "Mima",
      "rows": 227,
      "positives": 37,
-     "auc": 0.8842105263157894,
+     "auc": 0.9496443812233286,
      "balanced": {
-      "recall": 0.703,
-      "falseAlarm": 0.042,
-      "cut": 0.545
+      "recall": 0.838,
+      "falseAlarm": 0.126,
+      "cut": 0.415
      },
      "cautious": {
-      "recall": 0.459,
-      "falseAlarm": 0.016,
-      "cut": 0.6
+      "recall": 0.784,
+      "falseAlarm": 0.021,
+      "cut": 0.72
      }
     },
     {
      "person": "Petra",
      "rows": 226,
      "positives": 23,
-     "auc": 0.7387020775326623,
+     "auc": 0.949239665881345,
      "balanced": {
-      "recall": 0.652,
-      "falseAlarm": 0.03,
-      "cut": 0.551
+      "recall": 0.957,
+      "falseAlarm": 0.192,
+      "cut": 0.341
      },
      "cautious": {
-      "recall": 0.652,
-      "falseAlarm": 0.005,
-      "cut": 0.668
+      "recall": 0.87,
+      "falseAlarm": 0.02,
+      "cut": 0.773
      }
     },
     {
      "person": "Terka",
      "rows": 222,
      "positives": 23,
-     "auc": 0.6849464714878741,
+     "auc": 0.9615468647585755,
      "balanced": {
-      "recall": 0.522,
-      "falseAlarm": 0.101,
-      "cut": 0.502
+      "recall": 0.652,
+      "falseAlarm": 0.035,
+      "cut": 0.636
      },
      "cautious": {
-      "recall": 0.478,
-      "falseAlarm": 0.05,
-      "cut": 0.581
+      "recall": 0.652,
+      "falseAlarm": 0.04,
+      "cut": 0.619
      }
     },
     {
      "person": "Vasil",
      "rows": 229,
      "positives": 23,
-     "auc": 0.5403123680878008,
+     "auc": 0.8710426340227945,
      "balanced": {
-      "recall": 0.13,
-      "falseAlarm": 0.087,
-      "cut": 0.54
+      "recall": 0.522,
+      "falseAlarm": 0.107,
+      "cut": 0.492
      },
      "cautious": {
-      "recall": 0.13,
-      "falseAlarm": 0.083,
-      "cut": 0.608
+      "recall": 0.435,
+      "falseAlarm": 0.058,
+      "cut": 0.604
      }
     }
    ],
    "balanced": {
-    "recall": 0.593,
-    "falseAlarm": 0.06
+    "recall": 0.794,
+    "falseAlarm": 0.124
    },
    "cautious": {
-    "recall": 0.5,
+    "recall": 0.748,
     "falseAlarm": 0.032
    },
-   "auc": 0.769
+   "auc": 0.946
   },
   "ERR_ARM_FORWARD": {
    "band": [
@@ -417,7 +417,7 @@
     91
    ],
    "relative": "all",
-   "rows": 1487,
+   "rows": 1489,
    "positives": 151,
    "folds": [
     {
@@ -444,7 +444,7 @@
      "balanced": {
       "recall": 0.7,
       "falseAlarm": 0.193,
-      "cut": 0.422
+      "cut": 0.421
      },
      "cautious": {
       "recall": 0.433,
@@ -470,12 +470,12 @@
     },
     {
      "person": "Terka",
-     "rows": 290,
+     "rows": 291,
      "positives": 31,
-     "auc": 0.9855523726491469,
+     "auc": 0.9854838709677419,
      "balanced": {
       "recall": 0.968,
-      "falseAlarm": 0.05,
+      "falseAlarm": 0.054,
       "cut": 0.366
      },
      "cautious": {
@@ -486,28 +486,28 @@
     },
     {
      "person": "Vasil",
-     "rows": 292,
+     "rows": 293,
      "positives": 30,
-     "auc": 0.9669211195928753,
+     "auc": 0.9670468948035488,
      "balanced": {
       "recall": 0.967,
-      "falseAlarm": 0.111,
+      "falseAlarm": 0.11,
       "cut": 0.373
      },
      "cautious": {
       "recall": 0.567,
-      "falseAlarm": 0.031,
-      "cut": 0.774
+      "falseAlarm": 0.03,
+      "cut": 0.775
      }
     }
    ],
    "balanced": {
     "recall": 0.927,
-    "falseAlarm": 0.114
+    "falseAlarm": 0.115
    },
    "cautious": {
     "recall": 0.658,
-    "falseAlarm": 0.06
+    "falseAlarm": 0.059
    },
    "auc": 0.954
   }

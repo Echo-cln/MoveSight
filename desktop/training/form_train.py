@@ -49,26 +49,30 @@ SQUAT = collections.OrderedDict([
 # recordings) while catching seven bent arms in ten. From further round the arm points at the
 # camera. A raised shoulder, a tilted head and an arm swung forward are read only from the
 # frontal half, where the ear line and the wrist's depth still show, each against the person's
-# own earlier repetitions; the swing of the arm from everywhere. Each model may set its own
+# own earlier repetitions; the swing of the arm from everywhere. The head adds how far the ears
+# stand off the shoulders along the hips, read from the world landmarks, which does not change
+# with the camera's place: with it the model tells a tilted head from a level one on a person it
+# never saw (AUC .95) where the image's ear line and nose alone do not (.77). World landmarks
+# did not help the other deviations. Each model may set its own
 # ceiling of false accusations (ceiling): the shoulder and the swing models hardly ever accuse
 # a correct raise and may speak up more.
 RAISE = collections.OrderedDict([
     ("ERR_BENT_ARM", dict(cue="lateralRaise_bent", name="手臂弯曲", features=["straight"], band=(0, 40), relative=[], ceiling=.05)),
     ("ERR_ELEVATED_SHOULDER", dict(cue="lateralRaise_shoulder", name="耸肩", features=["earNear", "swing"], band=(0, 46), relative="all", ceiling=.05)),
-    ("ERR_HEAD_TO_SIDE", dict(cue="lateralRaise_head", name="头向一侧偏", features=["earTilt", "noseShift"], band=(0, 46), relative="all")),
+    ("ERR_HEAD_TO_SIDE", dict(cue="lateralRaise_head", name="头向一侧偏", features=["headSide", "earTilt", "noseShift"], band=(0, 46), relative="all")),
     ("ERR_ARM_FORWARD", dict(cue="lateralRaise_forward", name="手臂前摆", features=["armForward", "earNear"], band=(0, 46), relative="all", flag=False)),
     ("ERR_LOW_ABDUCTION", dict(cue="lateralRaise_depth", name="幅度不足", features=["swing"], band=(0, 91), relative="all", ceiling=.05)),
 ])
 EXERCISES = {"squat": SQUAT, "lateralRaise": RAISE}
 FEATURES = {
     "squat": ("valgus", "kneeMedial", "kneeSpan", "sideLean", "shoulderTilt", "hipTilt", "lateralShift", "heelRaise", "kneeAhead", "drop"),
-    "lateralRaise": ("straight", "elbowOut", "shoulderUp", "earNear", "lineUp", "armForward", "earTilt", "noseShift", "swing"),
+    "lateralRaise": ("straight", "elbowOut", "shoulderUp", "earNear", "lineUp", "armForward", "earTilt", "noseShift", "headSide", "swing"),
 }
 FILES = {"squat": ("form-weights.mjs", "form-report.json"), "lateralRaise": ("raise-weights.mjs", "raise-report.json")}
 TITLES = {"squat": "Squat deviation models, fitted by training/form_train.py on the professionally labelled squats of",
           "lateralRaise": "Lateral raise deviation models, fitted by training/form_train.py on the professionally labelled arm abductions of"}
 IDS = {"squat": "squat-form-rehab26-v1", "lateralRaise": "raise-form-rehab26-v1"}
-TRAINED = {"squat": "2026-12-16", "lateralRaise": "2026-12-17"}
+TRAINED = {"squat": "2026-12-16", "lateralRaise": "2026-12-18"}
 # The viewing ranges are annotated degrees from frontal. A knee seen from up to 60 degrees and a
 # torso from up to 70 still show their sideways movement in the image; beyond that the sweep of
 # tests (training/form_band_sweep.py) finds almost nothing, and the application says the camera

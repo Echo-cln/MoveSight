@@ -15,7 +15,7 @@ for(let i=0;i<args.length;i++)if(args[i].startsWith('--'))flags[args[i].slice(2)
 const exercise=flags.exercise||'squat';
 if(!paths.length)throw Error('用法：node training/form_features.mjs <replay dir> [--exercise squat|lateralRaise] [--out features.json]');
 // The features of each exercise's summary, and the camera position its counter is given.
-const FEATURES={squat:['valgus','kneeMedial','kneeSpan','sideLean','shoulderTilt','hipTilt','lateralShift','heelRaise','kneeAhead'],lateralRaise:['straight','elbowOut','shoulderUp','earNear','lineUp','armForward','earTilt','noseShift']};
+const FEATURES={squat:['valgus','kneeMedial','kneeSpan','sideLean','shoulderTilt','hipTilt','lateralShift','heelRaise','kneeAhead'],lateralRaise:['straight','elbowOut','shoulderUp','earNear','lineUp','armForward','earTilt','noseShift','headSide']};
 const VIEW={squat:'side',lateralRaise:'front'};
 // The depth reading of the counter: the squat's hip drop, the raise's swing of the arm.
 const DEPTH={squat:e=>e.hipDrop??null,lateralRaise:e=>e.form?.swing??null};
