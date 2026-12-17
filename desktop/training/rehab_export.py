@@ -1,8 +1,9 @@
-"""Convert REHAB26-ViewAngles squat recordings into frames the desktop counter can replay.
+"""Convert REHAB26-ViewAngles recordings into frames the desktop counter can replay.
 
-Usage: python rehab_export.py ROOT OUT [--fps 30|15] [--exercise 6]
+Usage: python rehab_export.py ROOT OUT [--fps 30|15] [--exercise 6|1|7]
 
-ROOT holds Segmentation.csv and rehab/ex6_<person>_cam<1|2|3>_{2d|3d}.npy (see training/README.md).
+ROOT holds Segmentation.csv and rehab/ex<exercise>_<person>_cam<1|2|3>_{2d|3d}.npy (see
+training/README.md). Exercise 6 is the squat, 1 the arm abduction, 7 the shoulder extension.
 OUT receives one .ndjson per recording. The first line is a header with the recording's
 annotated repetitions; every following line is one frame:
 
@@ -31,7 +32,7 @@ DEFAULT_SIZE = (1080, 1920)
 
 def find_sources(root, exercise):
     """The files may sit in ROOT/rehab (training/README.md) or one level deeper per exercise."""
-    for folder in (root / "rehab", root, root / "ex6"):
+    for folder in (root / "rehab", root, root / ("ex%s" % exercise)):
         found = sorted(folder.glob("ex%s_*_2d.npy" % exercise))
         if found:
             return folder, found
@@ -103,6 +104,49 @@ def motion_marks(height, first, last):
     return low, (low + int(reached[0]) if len(reached) else None)
 
 
+# The arm exercises move the right wrist (indices 16, 14, 12: wrist, elbow, shoulder).
+ARMS = ((11, 15), (12, 16))
+
+
+def arm_side(image):
+    """The exercising arm: the one whose wrist travels furthest from where it usually is."""
+    best = None
+    for side, (shoulder, wrist) in enumerate(ARMS):
+        seen = (image[:, wrist, 3] > 0) & (image[:, shoulder, 3] > 0)
+        offset = image[:, wrist, :2] - image[:, shoulder, :2]
+        middle = np.nanmedian(np.where(seen[:, None], offset, np.nan), axis=0)
+        travel = np.where(seen, np.hypot(*(offset - middle).T), np.nan)
+        if np.isfinite(travel).sum() < 30:
+            continue
+        reach = float(np.nanpercentile(travel, 97))
+        if best is None or reach > best[0]:
+            best = (reach, side)
+    return best[1] if best else 1
+
+
+def arm_marks(image, first, last, exercise, side):
+    """Arm abduction: how far the wrist hangs below the shoulder, which returns to its level.
+    Shoulder extension: the distance of the wrist from where it rested before the repetition,
+    which has to fall back to a tenth of its largest value."""
+    shoulder, wrist = ARMS[side]
+    seen = (image[:, wrist, 3] > 0) & (image[:, shoulder, 3] > 0)
+    if exercise == "1":
+        return motion_marks(np.where(seen, image[:, wrist, 1] - image[:, shoulder, 1], np.nan), first, last)
+    offset = image[:, wrist, :2] - image[:, shoulder, :2]
+    before = offset[max(0, first - 30):max(1, first)]
+    before = before[np.isfinite(before).all(axis=1)]
+    if not len(before):
+        return None, None
+    distance = np.where(seen, np.hypot(*(offset - before.mean(axis=0)).T), np.nan)
+    inside = distance[first:last + 1]
+    if np.isfinite(inside).sum() < 3:
+        return None, None
+    low = first + int(np.nanargmax(inside))
+    after = distance[low:min(len(distance), last + SURROUND_FRAMES)]
+    reached = np.where(np.isfinite(after) & (after <= .1 * inside.max()))[0]
+    return low, (low + int(reached[0]) if len(reached) else None)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root")
@@ -131,12 +175,14 @@ def main():
         # Normalised landmarks need the frame's aspect for isotropic geometry.
         width, height = (options.width, options.height) if pixels else (float(options.width) / options.height, 1.0)
         aspect = width / height
-        height = hip_height(image)
+        squat = options.exercise == "6"
+        height = hip_height(image) if squat else None
+        side = None if squat else arm_side(image)
         truth = []
         for index, row in enumerate(rows(segments, person)):
             errors = [e for e in [row["error_description"]] + row["additional_errors"].split(",") if e]
             first, last = int(row["first_frame"]), int(row["last_frame"])
-            low, returned = motion_marks(height, first, last)
+            low, returned = motion_marks(height, first, last) if squat else arm_marks(image, first, last, options.exercise, side)
             truth.append({
                 "rep": index,
                 "first_ms": round(first * 1000 / SOURCE_FPS),
@@ -155,7 +201,7 @@ def main():
         frames = 0
         with target.open("w", encoding="utf-8") as sink:
             sink.write(json.dumps({
-                "person": person, "camera": camera, "fps": options.fps,
+                "person": person, "camera": camera, "fps": options.fps, "exercise": options.exercise, "arm": side,
                 "aspect": round(aspect, 6), "coordinates": "pixels" if pixels else "normalized",
                 "world": "world_landmarks" if world is not None else "landmark_z",
                 "source_frames": int(image.shape[0]), "truth": truth,

@@ -5,7 +5,7 @@
 ## 数据和权限
 
 - [MM-Fit 项目及原始数据](https://mmfit.github.io/) · David Strömbäck, Sangxia Huang, Valentin Radu, MM-Fit: Multimodal Deep Learning for Automatic Exercise Logging across Sensing Devices. 本次只处理 21 场的二维骨架与动作区间，按[论文](https://vradu.uk/publications/UbiComp2020.pdf)中的场次划分。数据、论文、模型的使用请分别遵循来源条款。
-- [REHAB26-ViewAngles](https://zenodo.org/records/23018128) · 数据许可 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。数据说明限学术或非营利机构开展非商业研究。0.16 用 Ex6 徒手深蹲相机 1、3 的 10 份录像训练相对幅度模型；0.17 用全部 5 人 × 3 机位的 15 份录像（1662 次标注）训练深蹲偏差模型。商用前请联系数据提供方并另获授权。发表成果须引用 Jánosová, M., Lang, A., Budikova, P., & Sedmidubsky, J. (2026). [Impact of Patient Orientation in Single- and Multi-View Camera Environments for AI-based Rehabilitation Monitoring](https://doi.org/10.48550/arXiv.2609.35726)。
+- [REHAB26-ViewAngles](https://zenodo.org/records/23018128) · 数据许可 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。数据说明限学术或非营利机构开展非商业研究。0.16 用 Ex6 徒手深蹲相机 1、3 的 10 份录像训练相对幅度模型；0.17 用全部 5 人 × 3 机位的 15 份录像（1662 次标注）训练深蹲偏差模型，并用 Ex1 哑铃侧平举（右臂外展）同样 5 人 × 3 机位的 15 份录像（1668 次标注）训练抬臂偏差模型。商用前请联系数据提供方并另获授权。发表成果须引用 Jánosová, M., Lang, A., Budikova, P., & Sedmidubsky, J. (2026). [Impact of Patient Orientation in Single- and Multi-View Camera Environments for AI-based Rehabilitation Monitoring](https://doi.org/10.48550/arXiv.2609.35726)。
 - 本地自有录像 A、B 的动作起止为 AI 目视标注。C、D 不参与权重拟合。私人图像、原始姿态、个人标注不随源码分发。录像有可能来源于同一人，不能据此声称跨人泛化。
 - 原始数据不进仓库。`data/`、`work/` 下的 npy、ndjson 和导出的标定文件都应在 `.gitignore` 里；仓库只保存训练脚本、模型权重和汇总报告。
 
@@ -14,7 +14,7 @@
 在 desktop 目录执行。使用 Node.js 22 以上、Python 3.12、NumPy，运行已打包软件无需上述开发环境。将 ROOT 改为授权素材目录，WORK 改为新建输出目录。训练会写入所选的模型输出目录，如需保留交付结果请在工程副本运行。
 
 - ROOT/mm/ 下依次放 w00_pose_2d.npy、w00_labels.csv 至 w20 对应文件。保留原始帧号列。
-- ROOT/Segmentation.csv 保留原始分号格式。ROOT/rehab/ex6/ 放 ex6_{person}_cam{1,2,3}_{2d,3d}.npy 共 30 份。不要把同一动作的三路视角拆到训练和测试中。
+- ROOT/Segmentation.csv 保留原始分号格式。ROOT/rehab/ex6/ 放 ex6_{person}_cam{1,2,3}_{2d,3d}.npy，ROOT/rehab/ex1/ 放 ex1_{person}_cam{1,2,3}_{2d,3d}.npy，各共 30 份。不要把同一动作的三路视角拆到训练和测试中。
 - 可选的 ROOT/events.csv 使用 clip,start_ms,turn_ms,end_ms,label 字段，A、B 对应同目录 A.ndjson、B.ndjson，每行一帧，字段 at 为毫秒，aspect 为宽高比，points 为 MediaPipe 标准顺序的 33 个 x、y、visibility 坐标对象。只有 label=cycle 进入训练。不提供私有素材时仍可跑公开数据版，数值会变化。
 
 ### 0.16 已有：动作类别与相对幅度
@@ -29,7 +29,7 @@ node training/verify.mjs WORK
 node tests/temporal.mjs
 ```
 
-### 0.17 新增：深蹲偏差模型与计数回放
+### 0.17 新增：深蹲与抬臂的偏差模型、计数回放
 
 ```powershell
 python training/rehab_export.py ROOT/rehab WORK/replay15 --fps 15     # 也导出 30、10
@@ -39,7 +39,12 @@ node tests/form_evaluate.mjs WORK/replay15 WORK/features15.json WORK/lopo --ceil
 node training/calibration_export.mjs WORK/replay15 --calibrate Honza,Mima,Vasil --review Petra,Terka --set cut=50
 node tests/replay.mjs WORK/replay15 --variants base,release
 node tests/six_metrics.mjs WORK/replay15 --form WORK/lopo/form-evaluate.json
-node training/profile.mjs --form training/form-report.json           # 生成 standard-profiles.md / .json
+python training/rehab_export.py ROOT/rehab WORK/replay_ex1 --exercise 1 --fps 15
+node training/form_features.mjs WORK/replay_ex1 --exercise lateralRaise --out WORK/features_ex1.json
+python training/form_train.py WORK/features_ex1.json --exercise lateralRaise    # 写 raise-weights.mjs 与 raise-report.json
+node tests/form_evaluate.mjs WORK/replay_ex1 WORK/features_ex1.json WORK/lopo_raise --exercise lateralRaise [--view truth]
+node tests/six_metrics.mjs WORK/replay_ex1 --exercise lateralRaise --form WORK/lopo_raise/raise-evaluate.json
+node training/profile.mjs --form training/form-report.json --raise-form training/raise-report.json   # 生成 standard-profiles.md / .json
 ```
 
 ## 代码和评估
@@ -57,15 +62,28 @@ node training/profile.mjs --form training/form-report.json           # 生成 st
 
 1. **rehab_export.py** 读取 2D/3D 关节坐标，按固定帧率写成逐帧 ndjson（33 个归一化关键点、33 个世界坐标关键点、时间戳）。标注的结束帧比人真正回正晚中位 533 毫秒，所以导出时用髋高回到站立高度 95% 的时刻作为 `return_ms`，回放延迟从这里起算。
 2. **form_features.mjs** 用应用的默认发布配置回放每段录像，把每次检出与标注一对一匹配（1654 / 1662），为每次匹配的动作算 9 个几何特征：膝内扣（膝向内偏移 / 腿长、膝相对自身脚踝内移、膝距相对站姿缩窄）、躯干（侧倾角、肩线倾角、骨盆倾角、骨盆相对脚踝中点侧移）、脚跟抬高、膝盖超过脚尖、髋部下降比例。每个特征同时给出原值和“相对本人此前动作”的标准化值。
-3. **form_train.py** 为每种偏差拟合一个 L2 正则逻辑回归（牛顿法），轮流留出一人（LOPO）选正则强度与阈值。阈值取“谨慎”档：在留出的人身上，把合格动作误判为偏差的比例不超过 3%。特征是否相对本人、在哪个角度范围内评分，都写在权重文件里。
-4. **运行时**（web/js/form-review.mjs、form-calibration.mjs、pose-coach.mjs）：每个训练会话保留一个 `SessionReference`，前 8 次动作只收集、不评分；之后每个特征按 (x − 中位数) / max(1.4826·MAD, 5%·|中位数|, 1e-3) 标准化后送入模型。模型判“可能”且该模型允许纠错、机位落在其角度范围内时，这一次动作计为纠错；其余只出现在复核里。机位角由世界坐标的骨盆朝向估计，比真实角度约小 5–7 度，所以角度范围按估计值导出（分界 38 度）。没有世界坐标时没有确认机位，只有各角度都可见的偏差（脚跟抬起、幅度不足）会纠错。
-5. **评估**：form_evaluate.mjs 对每个人用“其余四人”拟合的模型回放该人的录像。以标注机位计，合格动作误报 4.7%，偏差漏报 44.7%，平均 24.7%；以应用估计的机位计，误报 4.2%，漏报 46.8%，平均 25.5%。按偏差分的“检出且纠错名称正确”比例：幅度不足 75.8%、脚跟抬起 74.4%、膝内扣 39.9%、躯干侧偏 33.3%、膝盖过脚尖 0%（该模型不参与纠错）。这是答辩口径的“规范性误判率”，目标 6%，目前未达标，主要缺口在躯干侧偏与膝内扣。
+3. **form_train.py** 为每种偏差拟合一个 L2 正则逻辑回归（牛顿法），轮流留出一人（LOPO）选正则强度与阈值。阈值取“谨慎”档：在留出的人身上，把合格动作误判为偏差的比例不超过 3%（每个模型可以给自己的上限）。阈值在“其余人轮流留出”的得分上选；只有一种特征的模型直接在这种特征上选阈值，因为它的得分对每次拟合都是单调的，而不同拟合的得分在 0 和 1 附近的刻度并不一致。标准化时每个特征截断在均值上下 4 个标准差内，与应用（form-review.mjs）一致。特征是否相对本人、在哪个角度范围内评分，都写在权重文件里。
+4. **运行时**（web/js/form-review.mjs、form-calibration.mjs、pose-coach.mjs）：每个训练会话保留一个 `SessionReference`，前 3 次动作只收集、不评分；之后每个特征按 (x − 中位数) / max(1.4826·MAD, 5%·|中位数|, 1e-3) 标准化后送入模型。模型判“可能”且该模型允许纠错、机位落在其角度范围内时，这一次动作计为纠错；其余只出现在复核里。机位角由世界坐标的骨盆朝向估计，比真实角度约小 5–7 度，所以角度范围按估计值导出（45 度按 38 度计）。没有世界坐标时没有确认机位，只有各角度都可见的偏差（脚跟抬起、幅度不足）会纠错。
+5. **评估**：form_evaluate.mjs 对每个人用“其余四人”拟合的模型回放该人的录像。以标注机位计，合格动作误报 3.3%，偏差漏报 40.9%，平均 22.1%；以应用估计的机位计，误报 3.1%，漏报 41.7%，平均 22.4%。按偏差分的“检出且纠错名称正确”比例：幅度不足 72.7%、脚跟抬起 75.6%、膝内扣 47.0%、躯干侧偏 33.9%、膝盖过脚尖 0%（该模型不参与纠错）。这是答辩口径的“规范性误判率”，目标 6%，目前未达标，主要缺口在躯干侧偏与膝内扣。
 
 生成的文件：`web/js/learned/form-weights.mjs`（权重）、`training/form-report.json`（留出验证）、`standard-profiles.md`（42 项动作的标准档案，由 profile.mjs 生成；同目录的 .json 是同一份内容的机器可读版，不进仓库）。
 
+### 0.17 抬臂偏差模型（哑铃侧平举）
+
+数据是 REHAB26-ViewAngles 的 Ex1：右臂向体侧抬起并停留，与深蹲同一批 5 人 × 3 机位，每段 11 个朝向组（人与正面的夹角 0–90 度），每组约 11 次。标注的错误有手臂弯曲、耸肩、头向一侧偏、手臂前摆、幅度不足，合格与偏差各约一半（1668 次里匹配上 1534 次）。
+
+1. **计数信号**：0.16 用肩–肘的投影角，正面机位下手臂在图像里横向伸出、角度几乎不变，规则又跟着看得更清楚的那条手臂走，而那往往是还垂着的手臂，所以召回只有 40.6%。0.17 改读腕部相对肩的抬起量（`pose-coach.mjs` 的 `armSignal:'rise'`）：垂臂约为 −1 个躯干长、与肩齐平为 0，换算成行程（0 垂臂、250 与肩齐平）。垂臂水平取两次动作之间最近 3 秒的 10 分位数，停留再久也不会被当成垂臂。起步 18%、最小行程 30%，目标是与肩齐平（94% ± 6%）。
+2. **form_features.mjs --exercise lateralRaise** 为每次匹配的动作算 8 个量（`web/js/arm-form.mjs`）：折臂量（腕到肩的距离比上臂加前臂短了多少，取动作中最大值）、肘向体侧伸出、耳朵到抬臂侧肩的距离（停留段的均值）、肩线相对另一只耳朵的抬升、腕比肩更靠近镜头的深度、两耳连线的转角、鼻子偏离两耳中点的距离、腕部行程。都按垂臂姿势归一，单位是躯干长，与离镜头的远近无关。
+3. **form_train.py --exercise lateralRaise** 拟合 5 个模型。幅度不足、耸肩、头向一侧偏、手臂前摆都相对本人此前动作评分；手臂弯曲在 40 度以内直接读折臂量，因为伸直的手臂对谁都是伸直的。手臂前摆会让腕在图像里同样显短，关节点分不开“弯臂”和“前摆”，所以折臂模型的误报上限放宽到 5%（它误点的多数是本身就偏差的前摆动作，留出验证里合格抬臂被点名约 0.8%），提示里也一并说到“不要向前甩”。手臂前摆模型留出误报过高，只作复核。
+4. **运行时**：与深蹲同一套 `SessionReference` 和 `formReview`。另外，抬臂的通用“姿势需要调整”规则（肘角小于 118 庘）要由折臂量确认：从侧面看，肘角的投影随拍摄方向变化，斜侧与侧面的合格抬臂有 5% 被它点名；要求同一动作里折臂量不低于 0.2 后降到 2%，69 次弯臂里少检出 4 次。模型能点名的偏差优先于这条通用规则。
+5. **评估**（按人留出，机位由应用用世界坐标自己估计）：合格动作误报 5.4%，偏差漏报 42.9%，平均 24.2%；把标注的真实角度告诉模型时是 5.4%、41.2%、23.3%。检出且名称正确：幅度不足 62.9%、手臂弯曲 35.7%、耸肩 27.3%、头向一侧偏 27.9%、手臂前摆 0%（不纠错）。Vasil 一个人的误报 12.2%：他的头向一侧偏在耳朵连线上看不出来，模型在他身上 AUC 只有 0.54。回放文件没有世界坐标时没有确认机位，只有幅度不足模型参与纠错：误报 2.0%、漏报 69.8%。
+6. **计数与遮挡**：15 段录像 1668 次标注检出 1534 次，另有 71 次检出落在两次标注之间，是标注没有记录的手臂动作（三路机位同一时刻都出现），多数被判为幅度不足、不计入有效次数。相机 2、3 的 1112 次全部检出（F1 98.1%）；相机 1 在抬臂的对侧，朝向 50 度以内 354 次里只漏 5 次，60 度检出 69%，70 度 54%，80 度 16%，90 度 6%，因为手腕被身体挡住。全部 15 段合计 F1 93.7%。这是单目 2D 关节点的固有限制，应用在机位不可见时提示换机位。
+
+生成的文件：`web/js/learned/raise-weights.mjs`、`training/raise-report.json`。
+
 ### 标准动作档案与阈值
 
-`web/js/thresholds.mjs` 只放经过独立复核组检验的阈值。深蹲幅度：标定组（Honza、Mima、Vasil）单独拟合得 102.28，但在复核组（Petra、Terka）上把 85.5% 的合格动作判为幅度不足；规则默认值 70 仍误报 34.5%。固定阈值不能跨人。写入 50：标定组三人误报均为 0.0%，复核组 4.4%，即只判“对谁都太浅”的动作（约三分之一的标注浅蹲）。前 8 次之后改由本人基准判断。`node training/profile.mjs` 会检查每个阈值键能否被应用读到、每个模型的纠错是否有对应规则，并生成档案。
+`web/js/thresholds.mjs` 只放经过独立复核组检验的阈值。深蹲幅度：标定组（Honza、Mima、Vasil）单独拟合得 102.28，但在复核组（Petra、Terka）上把 85.5% 的合格动作判为幅度不足；规则默认值 70 仍误报 34.5%。固定阈值不能跨人。写入 50：标定组三人误报均为 0.0%，复核组 4.4%，即只判“对谁都太浅”的动作（约三分之一的标注浅蹲）。前 3 次之后改由本人基准判断。抬臂不写入阈值：在标定组三人上拟合出的行程阈值 385，到三人自己身上就分别误报 0.7%、39.9%、10.2%，复核组 11.2%（幅度不足检出 28/28），固定阈值同样不能跨人；目标保持“与肩齐平”，低多少由本人基准判断。`node training/profile.mjs` 会检查每个阈值键能否被应用读到、每个模型的纠错是否有对应规则，并生成档案。
 
 ### 肌群识别（方向 04）
 

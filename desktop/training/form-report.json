@@ -8,208 +8,208 @@
  ],
  "rows": 1654,
  "reference": "causal",
- "warmup": 8,
+ "warmup": 3,
  "falseAlarmCeiling": 0.03,
  "models": {
   "ERR_KNEES_INSIDE": {
    "band": [
     0,
-    45
+    60
    ],
    "relative": "all",
-   "rows": 1073,
-   "positives": 105,
+   "rows": 1322,
+   "positives": 137,
    "folds": [
     {
      "person": "Honza",
-     "rows": 214,
-     "positives": 21,
-     "auc": 0.996299037749815,
+     "rows": 264,
+     "positives": 27,
+     "auc": 0.9881231442412877,
      "balanced": {
-      "recall": 1.0,
-      "falseAlarm": 0.088,
-      "cut": 0.517
+      "recall": 0.926,
+      "falseAlarm": 0.051,
+      "cut": 0.637
      },
      "cautious": {
-      "recall": 1.0,
-      "falseAlarm": 0.041,
-      "cut": 0.674
+      "recall": 0.926,
+      "falseAlarm": 0.03,
+      "cut": 0.748
      }
     },
     {
      "person": "Mima",
-     "rows": 216,
-     "positives": 21,
-     "auc": 0.9025641025641026,
+     "rows": 267,
+     "positives": 27,
+     "auc": 0.9137345679012345,
      "balanced": {
-      "recall": 0.619,
-      "falseAlarm": 0.021,
-      "cut": 0.614
+      "recall": 0.667,
+      "falseAlarm": 0.05,
+      "cut": 0.56
      },
      "cautious": {
-      "recall": 0.619,
-      "falseAlarm": 0.021,
-      "cut": 0.605
+      "recall": 0.556,
+      "falseAlarm": 0.033,
+      "cut": 0.676
      }
     },
     {
      "person": "Petra",
-     "rows": 211,
-     "positives": 21,
-     "auc": 0.9897243107769423,
+     "rows": 261,
+     "positives": 27,
+     "auc": 0.9791073124406457,
      "balanced": {
-      "recall": 1.0,
-      "falseAlarm": 0.2,
-      "cut": 0.429
+      "recall": 0.963,
+      "falseAlarm": 0.214,
+      "cut": 0.4
      },
      "cautious": {
-      "recall": 0.952,
-      "falseAlarm": 0.063,
-      "cut": 0.642
+      "recall": 0.852,
+      "falseAlarm": 0.047,
+      "cut": 0.691
      }
     },
     {
      "person": "Terka",
-     "rows": 212,
-     "positives": 21,
-     "auc": 0.9546247818499127,
+     "rows": 261,
+     "positives": 27,
+     "auc": 0.9047166824944602,
      "balanced": {
       "recall": 0.667,
-      "falseAlarm": 0.031,
-      "cut": 0.533
+      "falseAlarm": 0.103,
+      "cut": 0.459
      },
      "cautious": {
-      "recall": 0.571,
-      "falseAlarm": 0.0,
-      "cut": 0.677
+      "recall": 0.556,
+      "falseAlarm": 0.034,
+      "cut": 0.765
      }
     },
     {
      "person": "Vasil",
-     "rows": 220,
-     "positives": 21,
-     "auc": 0.7552045944005743,
+     "rows": 269,
+     "positives": 29,
+     "auc": 0.8152298850574713,
      "balanced": {
-      "recall": 0.333,
-      "falseAlarm": 0.136,
-      "cut": 0.426
+      "recall": 0.517,
+      "falseAlarm": 0.158,
+      "cut": 0.35
      },
      "cautious": {
-      "recall": 0.286,
-      "falseAlarm": 0.035,
-      "cut": 0.641
+      "recall": 0.31,
+      "falseAlarm": 0.013,
+      "cut": 0.708
      }
     }
    ],
    "balanced": {
-    "recall": 0.724,
-    "falseAlarm": 0.095
+    "recall": 0.748,
+    "falseAlarm": 0.115
    },
    "cautious": {
-    "recall": 0.686,
-    "falseAlarm": 0.032
+    "recall": 0.64,
+    "falseAlarm": 0.031
    },
    "auc": 0.92
   },
   "ERR_TORSO_TO_SIDE": {
    "band": [
     0,
-    45
+    70
    ],
    "relative": "all",
-   "rows": 1073,
-   "positives": 105,
+   "rows": 1416,
+   "positives": 145,
    "folds": [
     {
      "person": "Honza",
-     "rows": 214,
-     "positives": 21,
-     "auc": 0.9553417221811005,
+     "rows": 284,
+     "positives": 29,
+     "auc": 0.9346855983772819,
      "balanced": {
-      "recall": 0.905,
-      "falseAlarm": 0.218,
-      "cut": 0.515
+      "recall": 0.862,
+      "falseAlarm": 0.247,
+      "cut": 0.529
      },
      "cautious": {
-      "recall": 0.81,
-      "falseAlarm": 0.078,
-      "cut": 0.686
+      "recall": 0.793,
+      "falseAlarm": 0.063,
+      "cut": 0.676
      }
     },
     {
      "person": "Mima",
-     "rows": 216,
-     "positives": 21,
-     "auc": 0.9318681318681319,
+     "rows": 287,
+     "positives": 29,
+     "auc": 0.8918738305265972,
      "balanced": {
-      "recall": 0.619,
-      "falseAlarm": 0.01,
-      "cut": 0.511
+      "recall": 0.724,
+      "falseAlarm": 0.07,
+      "cut": 0.501
      },
      "cautious": {
-      "recall": 0.19,
-      "falseAlarm": 0.0,
-      "cut": 0.668
+      "recall": 0.276,
+      "falseAlarm": 0.012,
+      "cut": 0.658
      }
     },
     {
      "person": "Petra",
-     "rows": 211,
-     "positives": 21,
-     "auc": 0.987218045112782,
+     "rows": 274,
+     "positives": 29,
+     "auc": 0.9209007741027445,
      "balanced": {
-      "recall": 1.0,
-      "falseAlarm": 0.137,
-      "cut": 0.507
+      "recall": 0.897,
+      "falseAlarm": 0.216,
+      "cut": 0.465
      },
      "cautious": {
-      "recall": 0.81,
-      "falseAlarm": 0.011,
-      "cut": 0.69
+      "recall": 0.379,
+      "falseAlarm": 0.024,
+      "cut": 0.702
      }
     },
     {
      "person": "Terka",
-     "rows": 212,
-     "positives": 21,
-     "auc": 0.4230865120917477,
+     "rows": 281,
+     "positives": 29,
+     "auc": 0.49917898193760263,
      "balanced": {
-      "recall": 0.381,
-      "falseAlarm": 0.12,
-      "cut": 0.519
+      "recall": 0.448,
+      "falseAlarm": 0.135,
+      "cut": 0.493
      },
      "cautious": {
-      "recall": 0.238,
-      "falseAlarm": 0.01,
-      "cut": 0.853
+      "recall": 0.172,
+      "falseAlarm": 0.0,
+      "cut": 0.82
      }
     },
     {
      "person": "Vasil",
-     "rows": 220,
-     "positives": 21,
-     "auc": 0.9937784158889686,
+     "rows": 290,
+     "positives": 29,
+     "auc": 0.9852028008984014,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.05,
-      "cut": 0.493
+      "falseAlarm": 0.061,
+      "cut": 0.514
      },
      "cautious": {
-      "recall": 0.857,
-      "falseAlarm": 0.015,
-      "cut": 0.686
+      "recall": 0.759,
+      "falseAlarm": 0.023,
+      "cut": 0.66
      }
     }
    ],
    "balanced": {
-    "recall": 0.781,
-    "falseAlarm": 0.107
+    "recall": 0.786,
+    "falseAlarm": 0.146
    },
    "cautious": {
-    "recall": 0.581,
-    "falseAlarm": 0.023
+    "recall": 0.476,
+    "falseAlarm": 0.024
    },
-   "auc": 0.858
+   "auc": 0.846
   },
   "ERR_LIFTED_HEELS": {
    "band": [
@@ -217,99 +217,99 @@
     91
    ],
    "relative": "all",
-   "rows": 1534,
-   "positives": 156,
+   "rows": 1609,
+   "positives": 168,
    "folds": [
     {
      "person": "Honza",
-     "rows": 306,
-     "positives": 30,
-     "auc": 0.9777777777777777,
+     "rows": 321,
+     "positives": 33,
+     "auc": 0.9772727272727273,
      "balanced": {
-      "recall": 0.867,
-      "falseAlarm": 0.047,
-      "cut": 0.388
+      "recall": 0.909,
+      "falseAlarm": 0.066,
+      "cut": 0.3
      },
      "cautious": {
-      "recall": 0.567,
-      "falseAlarm": 0.014,
-      "cut": 0.749
+      "recall": 0.606,
+      "falseAlarm": 0.01,
+      "cut": 0.817
      }
     },
     {
      "person": "Mima",
-     "rows": 309,
-     "positives": 30,
-     "auc": 0.9942652329749104,
+     "rows": 324,
+     "positives": 33,
+     "auc": 0.9927106112673123,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.082,
-      "cut": 0.395
+      "falseAlarm": 0.131,
+      "cut": 0.271
      },
      "cautious": {
-      "recall": 1.0,
-      "falseAlarm": 0.018,
-      "cut": 0.778
+      "recall": 0.939,
+      "falseAlarm": 0.014,
+      "cut": 0.842
      }
     },
     {
      "person": "Petra",
-     "rows": 302,
-     "positives": 30,
-     "auc": 0.9903186274509804,
+     "rows": 317,
+     "positives": 33,
+     "auc": 0.9887964148527529,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.151,
-      "cut": 0.347
+      "falseAlarm": 0.13,
+      "cut": 0.376
      },
      "cautious": {
-      "recall": 0.967,
-      "falseAlarm": 0.059,
-      "cut": 0.792
+      "recall": 0.97,
+      "falseAlarm": 0.053,
+      "cut": 0.816
      }
     },
     {
      "person": "Terka",
-     "rows": 303,
-     "positives": 30,
-     "auc": 0.9778998778998779,
+     "rows": 318,
+     "positives": 33,
+     "auc": 0.9745879851143009,
      "balanced": {
-      "recall": 0.9,
-      "falseAlarm": 0.103,
-      "cut": 0.473
+      "recall": 0.909,
+      "falseAlarm": 0.102,
+      "cut": 0.598
      },
      "cautious": {
-      "recall": 0.867,
-      "falseAlarm": 0.07,
-      "cut": 0.748
+      "recall": 0.879,
+      "falseAlarm": 0.077,
+      "cut": 0.738
      }
     },
     {
      "person": "Vasil",
-     "rows": 314,
+     "rows": 329,
      "positives": 36,
-     "auc": 0.982414068745004,
+     "auc": 0.9782897231702693,
      "balanced": {
       "recall": 0.889,
-      "falseAlarm": 0.047,
-      "cut": 0.321
+      "falseAlarm": 0.041,
+      "cut": 0.325
      },
      "cautious": {
-      "recall": 0.583,
-      "falseAlarm": 0.0,
-      "cut": 0.746
+      "recall": 0.472,
+      "falseAlarm": 0.007,
+      "cut": 0.735
      }
     }
    ],
    "balanced": {
-    "recall": 0.931,
-    "falseAlarm": 0.086
+    "recall": 0.941,
+    "falseAlarm": 0.094
    },
    "cautious": {
-    "recall": 0.797,
+    "recall": 0.773,
     "falseAlarm": 0.032
    },
-   "auc": 0.985
+   "auc": 0.982
   },
   "ERR_KNEES_FORWARD": {
    "band": [
@@ -328,12 +328,12 @@
      "balanced": {
       "recall": 1.0,
       "falseAlarm": 0.341,
-      "cut": 0.389
+      "cut": 0.387
      },
      "cautious": {
       "recall": 0.214,
       "falseAlarm": 0.04,
-      "cut": 0.975
+      "cut": 0.977
      }
     },
     {
@@ -349,7 +349,7 @@
      "cautious": {
       "recall": 0.0,
       "falseAlarm": 0.0,
-      "cut": 0.932
+      "cut": 0.94
      }
     },
     {
@@ -381,29 +381,29 @@
      "cautious": {
       "recall": 0.0,
       "falseAlarm": 0.008,
-      "cut": 0.919
+      "cut": 0.921
      }
     },
     {
      "person": "Vasil",
      "rows": 143,
      "positives": 14,
-     "auc": 0.8433001107419712,
+     "auc": 0.8438538205980066,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.31,
-      "cut": 0.399
+      "falseAlarm": 0.302,
+      "cut": 0.404
      },
      "cautious": {
       "recall": 0.071,
       "falseAlarm": 0.023,
-      "cut": 0.971
+      "cut": 0.972
      }
     }
    ],
    "balanced": {
     "recall": 0.986,
-    "falseAlarm": 0.332
+    "falseAlarm": 0.33
    },
    "cautious": {
     "recall": 0.057,
@@ -417,99 +417,99 @@
     91
    ],
    "relative": "all",
-   "rows": 1534,
-   "positives": 147,
+   "rows": 1609,
+   "positives": 161,
    "folds": [
     {
      "person": "Honza",
-     "rows": 306,
-     "positives": 30,
-     "auc": 0.998792270531401,
+     "rows": 321,
+     "positives": 33,
+     "auc": 0.991266835016835,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.105,
-      "cut": 0.428
+      "falseAlarm": 0.118,
+      "cut": 0.412
      },
      "cautious": {
-      "recall": 1.0,
-      "falseAlarm": 0.014,
-      "cut": 0.819
+      "recall": 0.97,
+      "falseAlarm": 0.021,
+      "cut": 0.831
      }
     },
     {
      "person": "Mima",
-     "rows": 309,
-     "positives": 33,
-     "auc": 0.9867149758454107,
+     "rows": 324,
+     "positives": 36,
+     "auc": 0.9785879629629629,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.134,
-      "cut": 0.431
+      "falseAlarm": 0.135,
+      "cut": 0.416
      },
      "cautious": {
-      "recall": 1.0,
-      "falseAlarm": 0.076,
-      "cut": 0.721
+      "recall": 0.917,
+      "falseAlarm": 0.056,
+      "cut": 0.763
      }
     },
     {
      "person": "Petra",
-     "rows": 302,
-     "positives": 27,
-     "auc": 0.9577104377104377,
+     "rows": 317,
+     "positives": 29,
+     "auc": 0.9469588122605364,
      "balanced": {
-      "recall": 0.667,
-      "falseAlarm": 0.055,
-      "cut": 0.286
+      "recall": 0.517,
+      "falseAlarm": 0.038,
+      "cut": 0.397
      },
      "cautious": {
-      "recall": 0.148,
-      "falseAlarm": 0.004,
-      "cut": 0.745
+      "recall": 0.138,
+      "falseAlarm": 0.014,
+      "cut": 0.78
      }
     },
     {
      "person": "Terka",
-     "rows": 303,
-     "positives": 27,
-     "auc": 0.9918142780461621,
+     "rows": 318,
+     "positives": 30,
+     "auc": 0.9909722222222223,
      "balanced": {
-      "recall": 0.963,
-      "falseAlarm": 0.062,
-      "cut": 0.331
+      "recall": 0.967,
+      "falseAlarm": 0.052,
+      "cut": 0.366
      },
      "cautious": {
-      "recall": 0.704,
-      "falseAlarm": 0.011,
-      "cut": 0.701
+      "recall": 0.533,
+      "falseAlarm": 0.0,
+      "cut": 0.761
      }
     },
     {
      "person": "Vasil",
-     "rows": 314,
-     "positives": 30,
-     "auc": 0.9998826291079812,
+     "rows": 329,
+     "positives": 33,
+     "auc": 0.9994881244881245,
      "balanced": {
       "recall": 1.0,
-      "falseAlarm": 0.106,
-      "cut": 0.434
+      "falseAlarm": 0.122,
+      "cut": 0.442
      },
      "cautious": {
       "recall": 1.0,
-      "falseAlarm": 0.056,
-      "cut": 0.808
+      "falseAlarm": 0.064,
+      "cut": 0.8
      }
     }
    ],
    "balanced": {
-    "recall": 0.926,
-    "falseAlarm": 0.092
+    "recall": 0.897,
+    "falseAlarm": 0.093
    },
    "cautious": {
-    "recall": 0.77,
-    "falseAlarm": 0.032
+    "recall": 0.712,
+    "falseAlarm": 0.031
    },
-   "auc": 0.987
+   "auc": 0.981
   }
  }
 }
