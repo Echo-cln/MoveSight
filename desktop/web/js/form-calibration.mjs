@@ -13,7 +13,7 @@ const spread = (middle, values) => Math.max(1.4826 * median(values.map(v => Math
 // The features of each reviewed exercise that its models read against the reference.
 export const REFERENCE_FEATURES = {
   squat: ['valgus', 'kneeMedial', 'kneeSpan', 'sideLean', 'shoulderTilt', 'hipTilt', 'lateralShift', 'heelRaise', 'kneeAhead', 'drop'],
-  lateralRaise: ['straight', 'shoulderUp', 'earNear', 'lineUp', 'armForward', 'earTilt', 'noseShift', 'swing']
+  lateralRaise: ['straight', 'shoulderUp', 'earNear', 'lineUp', 'armForward', 'earTilt', 'noseShift', 'headSide', 'swing']
 };
 
 export class SessionReference {

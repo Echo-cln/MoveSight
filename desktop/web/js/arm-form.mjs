@@ -9,9 +9,31 @@ const NOSE = 0;
 // Below this projected length the arm is too foreshortened for its bend to be read.
 const READABLE = .12;
 
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+const mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+
+// How far the head leans off its shoulders: the middle of the ears beyond the middle of the
+// shoulders, along the line from the left hip to the right one, as a share of the shoulder
+// width. Positive towards the raising arm. It comes from the world landmarks, read whatever their
+// visibility, and does not change with the camera's place, where the ear line and the nose in the
+// image do. Null where the engine gives no world landmarks.
+export function headOffset(world, side) {
+  const at = i => {
+    const p = world?.[i];
+    return p && [p.x, p.y, p.z].every(Number.isFinite) ? [p.x, p.y, p.z] : null;
+  };
+  const hipL = at(23), hipR = at(24), shoulderL = at(11), shoulderR = at(12), earL = at(7), earR = at(8);
+  if (!hipL || !hipR || !shoulderL || !shoulderR || !earL || !earR) return null;
+  const lateral = sub(hipR, hipL), hipSpan = Math.hypot(...lateral), width = Math.hypot(...sub(shoulderR, shoulderL));
+  if (!(hipSpan > 1e-6) || !(width > 1e-6)) return null;
+  return (side === 1 ? 1 : -1) * dot(sub(mid(earL, earR), mid(shoulderL, shoulderR)), lateral) / hipSpan / width;
+}
+
 // points: 33 landmarks in normalised image coordinates, z as deep as x is wide.
 // aspect: width / height. base: the same output for the hanging posture, or null before one exists.
-export function raiseFrame(points, aspect = 1, base = null, side = 1) {
+// world: the 33 world landmarks of the frame, or null where the engine gives none.
+export function raiseFrame(points, aspect = 1, base = null, side = 1, world = null) {
   if (!points?.length || !(aspect > 0)) return null;
   const P = i => ok(points[i]) ? [points[i].x * aspect, points[i].y] : null;
   const Z = i => ok(points[i]) && Number.isFinite(points[i].z) ? points[i].z * aspect : null;
@@ -22,7 +44,7 @@ export function raiseFrame(points, aspect = 1, base = null, side = 1) {
   if (!s || !w || !h) return null;
   const L = d(s, h);
   if (!(L > 1e-6)) return null;
-  const out = {straight: null, elbowOut: null, shoulderUp: null, earNear: null, lineUp: null, armForward: null, earTilt: null, noseShift: null, rise: null};
+  const out = {straight: null, elbowOut: null, shoulderUp: null, earNear: null, lineUp: null, armForward: null, earTilt: null, noseShift: null, headSide: null, rise: null};
   // Lengths are shares of the torso as it hangs, so that a shrug shortening it moves one feature.
   const span = base?.standSpan ?? L;
   out.standSpan = span;
@@ -54,6 +76,7 @@ export function raiseFrame(points, aspect = 1, base = null, side = 1) {
   const shift = nose && ear && other ? (nose[0] - (ear[0] + other[0]) / 2) / span : null;
   out.standShift = base ? base.standShift : shift;
   out.noseShift = shift !== null && Number.isFinite(base?.standShift) ? Math.abs(shift - base.standShift) : null;
+  out.headSide = headOffset(world, side);
   out.rise = (s[1] - w[1]) / span;
   return out;
 }
@@ -63,7 +86,7 @@ export function raiseFrame(points, aspect = 1, base = null, side = 1) {
 // swing: how far the arm swung up, as the counter read it.
 export function raiseSummary(rows, base = null, swing = null) {
   const valid = (rows || []).filter(Boolean);
-  const empty = {frames: valid.length, topFrames: 0, straight: null, elbowOut: null, shoulderUp: null, earNear: null, lineUp: null, armForward: null, earTilt: null, noseShift: null, swing: Number.isFinite(swing) ? swing : null};
+  const empty = {frames: valid.length, topFrames: 0, straight: null, elbowOut: null, shoulderUp: null, earNear: null, lineUp: null, armForward: null, earTilt: null, noseShift: null, headSide: null, swing: Number.isFinite(swing) ? swing : null};
   const rises = valid.map(r => r.rise).filter(Number.isFinite);
   if (!rises.length) return empty;
   // The frames near the highest wrist, where the arm is held: a fifth of the way down counts.
@@ -89,6 +112,7 @@ export function raiseSummary(rows, base = null, swing = null) {
     armForward: mean(held, 'armForward'),
     earTilt: mean(held, 'earTilt'),
     noseShift: mean(held, 'noseShift'),
+    headSide: mean(held, 'headSide'),
     swing: Number.isFinite(swing) ? swing : null
   };
 }

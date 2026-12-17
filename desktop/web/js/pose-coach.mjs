@@ -73,12 +73,12 @@ function sample(points, at, aspect, c) {
     length: 33
   }, (_, i) => isVisible(points?.[i], c) ? String.fromCharCode(256 + Math.round(127 * points[i].x), 256 + Math.round(127 * points[i].y)) : '  ').join('')];
 }
-export function measure(frame, exercise, side, c = .55, view = "side", elbowOptional = false) {
+export function measure(frame, exercise, side, c = .55, view = "side", elbowOptional = false, wristMin = .35) {
   const f = family(exercise),
     p = frame.points,
     aspect = frame.aspect;
   if (!Number.isFinite(aspect) || aspect <= 0) return null;
-  if(extra[f])return extraMeasure(f,frame,side,c,isVisible,angle,len,tilt,lineOffset,elbowOptional);
+  if(extra[f])return extraMeasure(f,frame,side,c,isVisible,angle,len,tilt,lineOffset,elbowOptional,wristMin);
   const j = S[side],
     o = S[1 - side],
     required = {
@@ -308,7 +308,10 @@ function formIssue(f, b, v) {
 //                    far the wrist has risen above its hanging level. The angle follows the arm
 //                    seen best, which from the front is the one still hanging, and needs the elbow.
 //                    The rise follows the rising wrist from anywhere and gets on without the elbow.
-export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', returnMode:'fixed', incompleteReturn:false, autoView:false, rebase:false, worldBelow:90, formReview:false, squatSignal:'knee', armSignal:'angle'};
+//   wristVisibility   the visibility from which the wrist is read for that rise (.35). Lower, a
+//                    wrist hidden behind the body still counts where the pose model keeps
+//                    tracking it; see docs/优化记录_V0.17.md for what that costs and gains.
+export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', returnMode:'fixed', incompleteReturn:false, autoView:false, rebase:false, worldBelow:90, formReview:false, squatSignal:'knee', armSignal:'angle', wristVisibility:.35};
 // What the 0.17 application ships with, chosen by replaying the annotated recordings of the
 // training data (15 squat recordings, 5 people, 3 cameras, 1662 squats; 15 arm abduction
 // recordings, 1668 raises) with each technique on and off (tests/replay.mjs); see
@@ -445,9 +448,10 @@ export class PoseCoach {
       review: formReview(summary, angle, relative, this.formModels, FORM_ERRORS[this.f] || [])};
   }
   // One row of deviation geometry for a frame: the squat's, or one per arm for the lateral raise,
-  // each measured against that arm's hanging posture.
-  formRow(points, aspect) {
-    return this.f==='lateralRaise' ? [0,1].map(side=>raiseFrame(points,aspect,this.standForm?.[side],side)) : squatFrame(points,aspect,this.standForm);
+  // each measured against that arm's hanging posture. The world landmarks serve the raise's head
+  // offset, which the image does not show the same way from every camera.
+  formRow(points, aspect, world) {
+    return this.f==='lateralRaise' ? [0,1].map(side=>raiseFrame(points,aspect,this.standForm?.[side],side,world)) : squatFrame(points,aspect,this.standForm);
   }
   // Whether the raise's general control cue stands for a cycle: the elbow's angle in the image
   // is confirmed by a fold of the raising arm, or the trunk turned from the starting pose.
@@ -493,7 +497,7 @@ export class PoseCoach {
     const source=this.smoother?this.smoother.smooth(frame):frame;
     // The lateral raise read by the wrist's rise gets on without the elbow.
     const riseMode=f==='lateralRaise'&&this.options.armSignal==='rise';
-    const obs=S.map((_,i)=>measure(source,this.exercise,i,this.confidence,this.projection||this.view,riseMode));
+    const obs=S.map((_,i)=>measure(source,this.exercise,i,this.confidence,this.projection||this.view,riseMode,this.options.wristVisibility));
     let predicted=false;
     let selected = this.side ?? (obs[1]?.confidence > (obs[0]?.confidence ?? -1) ? 1 : 0),
       v = obs[selected];
@@ -534,7 +538,7 @@ export class PoseCoach {
     // It is provisional like a lowered-ankle reading: no peak, no return, no confirmed evidence.
     if(!v&&this.tracks&&this.cycle&&this.last!==null&&at-this.last<=280){
       const bridge=this.tracks.fill(source,this.confidence);
-      const candidate=bridge&&measure(bridge,this.exercise,selected,this.confidence,this.projection,riseMode);
+      const candidate=bridge&&measure(bridge,this.exercise,selected,this.confidence,this.projection,riseMode,this.options.wristVisibility);
       if(candidate){v=candidate;v.provisional=true;predicted=true}
     }
     const down=['squat','lunge','pushup','deadlift'].includes(f), up=['bridge','press','curl','calf','row','lateralRaise'].includes(f);
@@ -668,7 +672,7 @@ export class PoseCoach {
     // Deviation geometry for the review: one row per observed frame. Kept rows of the ready pose
     // are its posture; a cycle keeps every row of its own.
     if(this.formReviewed&&this.options.formReview&&!v.provisional&&points?.length){
-      const row=this.formRow(points,aspect);
+      const row=this.formRow(points,aspect,frame.world);
       if(row&&(f!=='lateralRaise'||row.some(Boolean))){
         this.formRows.push(row);
         if(!this.cycle){

@@ -83,7 +83,7 @@ export function exportMetrics(rec){
       // deviation review with the geometry it was scored on (the squat's and the raise's).
       confirm_ms:evidence?.confirmMs,bridged_frames:evidence?.bridgedFrames,view_angle:evidence?.viewAngle,hip_drop:evidence?.hipDrop,
       form:evidence?.form?Object.fromEntries(['valgus','kneeMedial','kneeSpan','sideLean','shoulderTilt','hipTilt','lateralShift','heelRaise','kneeAhead','drop',
-        'straight','elbowOut','shoulderUp','earNear','lineUp','armForward','earTilt','noseShift','swing','reference','viewAngle','review']
+        'straight','elbowOut','shoulderUp','earNear','lineUp','armForward','earTilt','noseShift','headSide','swing','reference','viewAngle','review']
         .filter(k=>evidence.form[k]!==undefined).map(k=>[k,evidence.form[k]])):undefined,
       correction})),
   lowConfidence:rec.lowConfidence||[]};

@@ -20,15 +20,15 @@ const keys = {lateralRaise:'sew',wristCurl:'ewi',overheadTricepsExtension:'ew',c
  legCurl:'ka',seatedCalf:'katf',legExtend:'ka',hipOut:'kK',hipIn:'kK',bench:'ew',machineChestFly:'ewW',
  supineCrunch:'k',reverseCrunch:'ka',forearmPlank:'ewa',machineCrunch:'k',seatedCableRow:'ew',
  latPulldown:'ew',cableFacePull:'ew',jumpingJack:'wWaA',mountainClimber:'kaw'};
-export function extraMeasure(f,frame,side,conf,visible,angle,len,tilt,offset,rise=false){
+export function extraMeasure(f,frame,side,conf,visible,angle,len,tilt,offset,rise=false,wristMin=.35){
   const idx = {s:11,h:23,e:13,w:15,i:19,k:25,a:27,t:31,f:29,K:26,W:16,A:28};
   const p={}, scores=[];
   for(const key of new Set('sh'+keys[f])){
     const i = idx[key]+(key===key.toUpperCase()?-side:side), a=frame.points?.[i];
     // An arm raised behind the body mostly hides its elbow, and the wrist's rise needs only the
     // shoulder, the hip and the wrist: for the lateral raise read by that rise the elbow may be
-    // out, and the wrist counts from a visibility of .35, where it already sits where it is.
-    if(!visible(a,conf)&&!(rise&&f==='lateralRaise'&&(key==='e'||key==='w'&&visible(a,.35))))return null;
+    // out, and the wrist counts from a visibility of wristMin, where it already sits where it is.
+    if(!visible(a,conf)&&!(rise&&f==='lateralRaise'&&(key==='e'||key==='w'&&visible(a,wristMin))))return null;
     p[key]=a?[a.x*frame.aspect,a.y]:null;
     if(a)scores.push(a.visibility);
   }
