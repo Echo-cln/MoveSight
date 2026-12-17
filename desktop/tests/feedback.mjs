@@ -21,9 +21,13 @@ for(const [id] of Object.entries(repeatTips))assert(ids[id.slice(0,id.indexOf('_
 check('every repeat tip is a rule',true);
 for(const ex of ['lunge','pushup','bridge','deadbug','calf','curl','press','row','deadlift','hammerCurl','inclinePushUp','romanian','singleCalf','lowCableCurl','machineShoulderPress'])assert(ids[ex].has(ex.replace(/^(hammerCurl|lowCableCurl)$/,'curl').replace(/^(inclinePushUp)$/,'pushup').replace(/^(romanian)$/,'deadlift').replace(/^(singleCalf)$/,'calf').replace(/^(machineShoulderPress)$/,'press')+'_return'),ex);
 check('cyclic exercises and their variants carry the return reminder',true);
+for(const cue of ['lateralRaise_depth','lateralRaise_control','lateralRaise_return','lateralRaise_bent','lateralRaise_shoulder','lateralRaise_head','lateralRaise_forward'])assert(ids.lateralRaise.has(cue),cue);
+check('the lateral raise carries its counting cues, its return reminder and its taxonomy rules',true);
 const all=Object.values(checks).flat();
 check('every rule has a name, a cue and a basis',all.every(r=>r.id&&r.name&&r.cue&&r.basis));
 const views=id=>checks.squat.find(r=>r.id===id).views.join();
 check('the heel rule names every view and the knee-forward rule the side half',views('squat_heel')==='front,side,oblique'&&views('squat_knees_forward')==='side,oblique');
 check('the side-lean rule names the frontal half',views('squat_side')==='front,oblique');
+const raiseViews=id=>checks.lateralRaise.find(r=>r.id===id).views.join();
+check('the trained raise rules name the frontal half, its control, depth and return rules every view',['lateralRaise_bent','lateralRaise_shoulder','lateralRaise_head','lateralRaise_forward'].every(id=>raiseViews(id)==='front,oblique')&&['lateralRaise_control','lateralRaise_depth','lateralRaise_return'].every(id=>raiseViews(id)==='front,side,oblique'));
 console.log('PASS',passed,'feedback rule checks');

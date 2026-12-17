@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {squatFrame,squatSummary} from '../web/js/squat-form.mjs';
-import {formReview} from '../web/js/form-review.mjs';
+import {formReview,FORM_ERRORS} from '../web/js/form-review.mjs';
 import {SessionReference} from '../web/js/form-calibration.mjs';
 import weights from '../web/js/learned/form-weights.mjs';
+import raiseWeights from '../web/js/learned/raise-weights.mjs';
 import {expandRules} from '../web/js/feedback.mjs';
 import {readFileSync} from 'node:fs';
 // Synthetic landmarks only: the geometry is checked, not any human-video accuracy.
@@ -109,10 +110,16 @@ const appViews=id=>appSource.match(new RegExp("id: '"+id+"'[\\s\\S]*?views: \\[(
 const table={squat:['squat_depth','squat_knee'].map(id=>({id,views:['front','side','oblique'].filter(v=>appViews(id).includes(v))})),pushup:[],goblet:[],barbellSquat:[]};
 expandRules(table);
 const POSITION={front:[0,30],oblique:[30,60],side:[60,90]};
-for(const [error,rule] of Object.entries({ERR_KNEES_INSIDE:'squat_knee',ERR_TORSO_TO_SIDE:'squat_side',ERR_LIFTED_HEELS:'squat_heel',ERR_KNEES_FORWARD:'squat_knees_forward',ERR_SHALLOW_SQUAT:'squat_depth'})){
-  const [low,high]=weights.errors[error].band;
-  const visible=Object.keys(POSITION).filter(v=>{const [a,b]=POSITION[v];return Math.min(b,high)>Math.max(a,low)}).sort().join();
-  const named=table.squat.find(r=>r.id===rule).views.sort().join();
-  check('the '+rule+' rule names the camera positions its model covers',named===visible,rule+' '+named+' / '+low+'–'+high);
-}
-console.log('PASS',passed,'squat form checks');
+for(const [exercise,models] of [['squat',weights],['lateralRaise',raiseWeights]])
+  for(const [error,cue] of FORM_ERRORS[exercise]){
+    const [low,high]=models.errors[error].band;
+    const visible=Object.keys(POSITION).filter(v=>{const [a,b]=POSITION[v];return Math.min(b,high)>Math.max(a,low)}).sort().join();
+    const named=table[exercise].find(r=>r.id===cue).views.sort().join();
+    check('the '+cue+' rule names the camera positions its model covers',named===visible,cue+' '+named+' / '+low+'–'+high);
+  }
+// The raise's models were fitted on every recorded person and judge nobody they were not
+// checked on: a model that could not keep its accusations low stays a note.
+check('the raise models share the warm-up of the squat models',raiseWeights.warmup===weights.warmup,raiseWeights.warmup);
+check('a model that accuses too many correct raises stays a note',raiseWeights.errors.ERR_ARM_FORWARD.flag===false&&Object.entries(raiseWeights.errors).filter(([e])=>e!=='ERR_ARM_FORWARD').every(([,m])=>m.flag!==false));
+check('every shipped raise model records what it achieved on a person it was not fitted on',Object.values(raiseWeights.errors).every(m=>Number.isFinite(m.leftOut?.auc)&&Number.isFinite(m.threshold)&&m.features.length===m.coef.length&&m.features.length===m.mean.length));
+console.log('PASS',passed,'form checks');

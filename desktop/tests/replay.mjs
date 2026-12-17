@@ -32,8 +32,13 @@ export const VARIANTS={
   dropRemind:{squatSignal:'drop',incompleteReturn:true},
   dropDynamic:{squatSignal:'drop',returnMode:'dynamic'},
   dropDynamicFull:{squatSignal:'drop',returnMode:'dynamic',incompleteReturn:true,rebase:true},
-  dropFull:{squatSignal:'drop',smooth:true,kalman:true,metricFilter:'oneEuro',returnMode:'dynamic',incompleteReturn:true,rebase:true}
+  dropFull:{squatSignal:'drop',smooth:true,kalman:true,metricFilter:'oneEuro',returnMode:'dynamic',incompleteReturn:true,rebase:true},
+  // The lateral raise by the rise of the wrist, where the projected arm angle is the default.
+  rise:{armSignal:'rise'},
+  riseDynamic:{armSignal:'rise',returnMode:'dynamic'}
 };
+// The deviation of each exercise that its depth rule judges.
+export const DEPTH_ERROR={squat:'ERR_SHALLOW_SQUAT',lateralRaise:'ERR_LOW_ABDUCTION'};
 // "worldBelow=40,kalman=false": a number, a boolean or a word, applied to every variant.
 export function overrides(text){
   const out={};
@@ -150,7 +155,7 @@ async function main(){
       const {found,incomplete,low,states}=replay(frames,options,{exercise,view}),{pairs}=match(header.truth,found,tolerance);
       tally.truth+=header.truth.length;tally.found+=found.length;tally.matched+=pairs.length;tally.incomplete+=incomplete.length;tally.low+=low;
       if(flags.dump)dump.push({variant:name,header,found:found.map(r=>({start:r.start,end:r.end,amplitude:r.amplitude,quality:r.quality,error:r.error||null,warning:r.warning||null,peak:r.evidence.peak,range:r.evidence.range,validFrames:r.evidence.validFrames,missing:r.evidence.missingFrames,bridged:r.evidence.bridgedFrames,confirmMs:r.evidence.confirmMs,viewAngle:r.evidence.viewAngle,hipDrop:r.evidence.hipDrop,issues:r.evidence.issues,form:r.evidence.form})),pairs:pairs.map(p=>[header.truth.indexOf(p.truth),found.indexOf(p.rep)]),incomplete,discarded:states.filter(s=>s.discarded).map(s=>s.discarded)});
-      add(depth,confusion(pairs,t=>t.errors.includes('ERR_SHALLOW_SQUAT'),r=>r.error===exercise+'_depth'));
+      add(depth,confusion(pairs,t=>t.errors.includes(DEPTH_ERROR[exercise]||''),r=>r.error===exercise+'_depth'));
       add(any,confusion(pairs,t=>!t.correct,r=>r.quality!=='pass'));
       for(const t of header.truth)bandOf(bands,t.view_angle).n++;
       for(const {truth,delay} of pairs){delays.push(delay);const b=bandOf(bands,truth.view_angle);b.matched++;b.delays.push(delay)}
