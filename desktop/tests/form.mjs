@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {squatFrame,squatSummary} from '../web/js/squat-form.mjs';
+import {raiseSummary} from '../web/js/arm-form.mjs';
 import {formReview,FORM_ERRORS} from '../web/js/form-review.mjs';
-import {SessionReference} from '../web/js/form-calibration.mjs';
+import {SessionReference,REFERENCE_FEATURES} from '../web/js/form-calibration.mjs';
 import weights from '../web/js/learned/form-weights.mjs';
 import raiseWeights from '../web/js/learned/raise-weights.mjs';
 import {expandRules} from '../web/js/feedback.mjs';
@@ -122,4 +123,10 @@ for(const [exercise,models] of [['squat',weights],['lateralRaise',raiseWeights]]
 check('the raise models share the warm-up of the squat models',raiseWeights.warmup===weights.warmup,raiseWeights.warmup);
 check('a model that accuses too many correct raises stays a note',raiseWeights.errors.ERR_ARM_FORWARD.flag===false&&Object.entries(raiseWeights.errors).filter(([e])=>e!=='ERR_ARM_FORWARD').every(([,m])=>m.flag!==false));
 check('every shipped raise model records what it achieved on a person it was not fitted on',Object.values(raiseWeights.errors).every(m=>Number.isFinite(m.leftOut?.auc)&&Number.isFinite(m.threshold)&&m.features.length===m.coef.length&&m.features.length===m.mean.length));
+// A model scores only what the session keeps: a feature it reads against the person that the
+// reference does not list is never standardised, and the model silently never scores.
+const summaries={squat:squatSummary([]),lateralRaise:raiseSummary([])};
+check('every feature a shipped model reads against the person is kept by the reference',[['squat',weights],['lateralRaise',raiseWeights]].every(([exercise,models])=>Object.values(models.errors).every(m=>m.relative.every(f=>REFERENCE_FEATURES[exercise].includes(f)))),'');
+check('and every other feature is measured by its exercise',[['squat',weights],['lateralRaise',raiseWeights]].every(([exercise,models])=>Object.values(models.errors).every(m=>m.features.every(f=>REFERENCE_FEATURES[exercise].includes(f)||f in summaries[exercise]))),'');
+check('the shipped head model reads the head\'s offset from the world landmarks',raiseWeights.errors.ERR_HEAD_TO_SIDE.features.includes('headSide')&&raiseWeights.errors.ERR_HEAD_TO_SIDE.relative.includes('headSide'),raiseWeights.errors.ERR_HEAD_TO_SIDE.features.join(','));
 console.log('PASS',passed,'form checks');

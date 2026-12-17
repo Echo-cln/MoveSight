@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {raiseFrame,raiseSummary} from '../web/js/arm-form.mjs';
+import {raiseFrame,raiseSummary,headOffset} from '../web/js/arm-form.mjs';
 import {formReview,FORM_ERRORS,FORM_WEIGHTS} from '../web/js/form-review.mjs';
 import {SessionReference,REFERENCE_FEATURES} from '../web/js/form-calibration.mjs';
 import {PoseCoach,releaseOptions,RAISE_FOLD_CONFIRM} from '../web/js/pose-coach.mjs';
@@ -120,6 +120,36 @@ const squeeze=points=>points.map(p=>p?{...p,x:.5+(p.x-.5)/.75,z:p.z/.75}:null);
 const narrow=raiseFrame(squeeze(pose({lift:90,forward:.5})),.75,raiseFrame(squeeze(pose()),.75,null,1),1);
 check('a portrait image is read in units of its height',same(narrow,halfWay,1e-6),JSON.stringify([narrow.straight,narrow.earTilt,narrow.rise,narrow.armForward].map(v=>+v.toFixed(4))));
 
+// The head's offset comes from the world landmarks. They are built here from the image pose, x to
+// the right, y down, z towards the camera, and may be turned about the vertical through the hips
+// by `face` degrees: the same body seen from another place.
+const worldOf=(points,{face=0}={})=>{
+  const a=face*Math.PI/180,cx=.5,cz=0;
+  return points.map(p=>p?{x:cx+(p.x-cx)*Math.cos(a)+(p.z-cz)*Math.sin(a),y:p.y,z:cz-(p.x-cx)*Math.sin(a)+(p.z-cz)*Math.cos(a),visibility:p.visibility}:undefined);
+};
+// The image the camera takes of a body given by world landmarks.
+const imageOf=world=>world.map(p=>p?{x:p.x,y:p.y,z:p.z,visibility:p.visibility}:null);
+const headAt=(options,face=0)=>raiseFrame(pose(options),1,hang,1,worldOf(pose(options),{face})).headSide;
+check('without world landmarks the head\'s offset is not read',level.headSide===null&&headOffset(null,1)===null);
+check('a level head stands on its shoulders',near(headAt({lift:90}),0,1e-9),headAt({lift:90})?.toFixed(6));
+check('a head leaning towards the raising arm is offset towards it',near(headAt({lift:90,tilt:10}),EAR*Math.sin(10*Math.PI/180)/.2,1e-6),headAt({lift:90,tilt:10})?.toFixed(4));
+check('and away from it is negative',near(headAt({lift:90,tilt:-10}),-EAR*Math.sin(10*Math.PI/180)/.2,1e-6),headAt({lift:90,tilt:-10})?.toFixed(4));
+const leftOff=raiseFrame(pose({side:0,lift:90,tilt:10}),1,row({side:0}),0,worldOf(pose({side:0,lift:90,tilt:10}))).headSide;
+check('for the other arm the offset is read towards that arm',near(leftOff,EAR*Math.sin(10*Math.PI/180)/.2,1e-6),leftOff?.toFixed(4));
+const front=worldOf(pose({lift:90,tilt:10,forward:.5})),side=worldOf(pose({lift:90,tilt:10,forward:.5}),{face:35});
+const fromFront=raiseFrame(imageOf(front),1,hang,1,front);
+const turnedHang=raiseFrame(imageOf(worldOf(pose(),{face:35})),1,null,1);
+const fromSide=raiseFrame(imageOf(side),1,turnedHang,1,side);
+check('the offset does not change with the camera\'s place, where the image does',near(fromSide.headSide,fromFront.headSide,1e-9)&&Math.abs(fromSide.noseShift)>0&&Math.abs(fromSide.noseShift-fromFront.noseShift)>.002,[fromFront.headSide,fromSide.headSide,fromFront.noseShift,fromSide.noseShift].map(v=>+v.toFixed(4)).join(' '));
+check('a joint missing from the world landmarks leaves no offset',headOffset(worldOf(pose({})).map((p,i)=>i===7?undefined:p),1)===null&&headOffset(worldOf(pose({})).map((p,i)=>i===24?null:p),1)===null);
+check('a head offset is left out where the ears are missing',raiseFrame(pose({lift:90,hidden:[7,8]}),1,hang,1,worldOf(pose({lift:90,hidden:[7,8]}))).headSide===null);
+check('an empty repetition has no head offset',raiseSummary([]).headSide===null);
+// The summary reads the offset where the arm is held, like the head in the image.
+const leanRow=options=>raiseFrame(pose(options),1,hang,1,worldOf(pose(options)));
+const leanLow=leanRow({lift:40}),leanTop=leanRow({lift:90,tilt:15}),leanOver=leanRow({lift:95,tilt:15});
+const lean=raiseSummary([hang,leanLow,leanTop,leanOver,hang],hang,90);
+check('the head\'s offset of a repetition is the one where the arm was held',near(lean.headSide,EAR*Math.sin(15*Math.PI/180)/.2,1e-6),[leanTop.headSide,leanOver.headSide,leanLow.headSide,lean.headSide,lean.topFrames].map(v=>typeof v==='number'?+v.toFixed(4):v).join(' '));
+
 // The deviation of one repetition: the largest fold of the arm, the rest where the arm was held.
 const low=row({lift:40,shrug:.1},hang),top=row({lift:90,bend:1,forward:.4},hang),over=row({lift:95,bend:.3},hang);
 const summary=raiseSummary([hang,null,low,top,null,over,hang],hang,88);
@@ -195,6 +225,11 @@ check('the arm\'s swing is kept with its geometry',clean.every(r=>near(r.evidenc
 check('a straight raise measures as straight',clean.every(r=>near(r.evidence.form.straight,0,.03)),clean.map(r=>r.evidence.form.straight?.toFixed(3)).join(' '));
 const depthOf=r=>of(r.evidence.form.review.checks,'ERR_LOW_ABDUCTION').status;
 check('before the reference exists the depth is not scored, then it is',clean.slice(0,3).every(r=>depthOf(r)==='warming')&&clean.slice(3).every(r=>depthOf(r)==='scored'),clean.map(depthOf).join(','));
+// The head's offset needs the world landmarks that come with the frames.
+const withWorld=frames=>frames.map(f=>({...f,world:worldOf(f.points)}));
+const tiltedRun=run(withWorld(script(5,{tilt:12}))).records;
+check('with world landmarks the head\'s offset is kept with the repetition',tiltedRun.length===5&&tiltedRun.every(r=>near(r.evidence.form.headSide,EAR*Math.sin(12*Math.PI/180)/.2,.002)),tiltedRun.map(r=>r.evidence.form.headSide?.toFixed(3)).join(' '));
+check('without world landmarks it is left out',clean.every(r=>r.evidence.form.headSide===null));
 // A folded forearm: the rule of the image and the model both see it, and the model names it.
 const folded=run(script(5,{bend:1}),{formWeights:models});
 check('a folded forearm is corrected by the model\'s name',folded.records.length===5&&folded.records.every(r=>r.error==='lateralRaise_bent'&&r.quality==='fail'),folded.records.map(r=>r.error).join(','));
