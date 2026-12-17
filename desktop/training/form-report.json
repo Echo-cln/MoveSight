@@ -1,0 +1,515 @@
+{
+ "people": [
+  "Honza",
+  "Mima",
+  "Petra",
+  "Terka",
+  "Vasil"
+ ],
+ "rows": 1654,
+ "reference": "causal",
+ "warmup": 8,
+ "falseAlarmCeiling": 0.03,
+ "models": {
+  "ERR_KNEES_INSIDE": {
+   "band": [
+    0,
+    45
+   ],
+   "relative": "all",
+   "rows": 1073,
+   "positives": 105,
+   "folds": [
+    {
+     "person": "Honza",
+     "rows": 214,
+     "positives": 21,
+     "auc": 0.996299037749815,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.088,
+      "cut": 0.517
+     },
+     "cautious": {
+      "recall": 1.0,
+      "falseAlarm": 0.041,
+      "cut": 0.674
+     }
+    },
+    {
+     "person": "Mima",
+     "rows": 216,
+     "positives": 21,
+     "auc": 0.9025641025641026,
+     "balanced": {
+      "recall": 0.619,
+      "falseAlarm": 0.021,
+      "cut": 0.614
+     },
+     "cautious": {
+      "recall": 0.619,
+      "falseAlarm": 0.021,
+      "cut": 0.605
+     }
+    },
+    {
+     "person": "Petra",
+     "rows": 211,
+     "positives": 21,
+     "auc": 0.9897243107769423,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.2,
+      "cut": 0.429
+     },
+     "cautious": {
+      "recall": 0.952,
+      "falseAlarm": 0.063,
+      "cut": 0.642
+     }
+    },
+    {
+     "person": "Terka",
+     "rows": 212,
+     "positives": 21,
+     "auc": 0.9546247818499127,
+     "balanced": {
+      "recall": 0.667,
+      "falseAlarm": 0.031,
+      "cut": 0.533
+     },
+     "cautious": {
+      "recall": 0.571,
+      "falseAlarm": 0.0,
+      "cut": 0.677
+     }
+    },
+    {
+     "person": "Vasil",
+     "rows": 220,
+     "positives": 21,
+     "auc": 0.7552045944005743,
+     "balanced": {
+      "recall": 0.333,
+      "falseAlarm": 0.136,
+      "cut": 0.426
+     },
+     "cautious": {
+      "recall": 0.286,
+      "falseAlarm": 0.035,
+      "cut": 0.641
+     }
+    }
+   ],
+   "balanced": {
+    "recall": 0.724,
+    "falseAlarm": 0.095
+   },
+   "cautious": {
+    "recall": 0.686,
+    "falseAlarm": 0.032
+   },
+   "auc": 0.92
+  },
+  "ERR_TORSO_TO_SIDE": {
+   "band": [
+    0,
+    45
+   ],
+   "relative": "all",
+   "rows": 1073,
+   "positives": 105,
+   "folds": [
+    {
+     "person": "Honza",
+     "rows": 214,
+     "positives": 21,
+     "auc": 0.9553417221811005,
+     "balanced": {
+      "recall": 0.905,
+      "falseAlarm": 0.218,
+      "cut": 0.515
+     },
+     "cautious": {
+      "recall": 0.81,
+      "falseAlarm": 0.078,
+      "cut": 0.686
+     }
+    },
+    {
+     "person": "Mima",
+     "rows": 216,
+     "positives": 21,
+     "auc": 0.9318681318681319,
+     "balanced": {
+      "recall": 0.619,
+      "falseAlarm": 0.01,
+      "cut": 0.511
+     },
+     "cautious": {
+      "recall": 0.19,
+      "falseAlarm": 0.0,
+      "cut": 0.668
+     }
+    },
+    {
+     "person": "Petra",
+     "rows": 211,
+     "positives": 21,
+     "auc": 0.987218045112782,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.137,
+      "cut": 0.507
+     },
+     "cautious": {
+      "recall": 0.81,
+      "falseAlarm": 0.011,
+      "cut": 0.69
+     }
+    },
+    {
+     "person": "Terka",
+     "rows": 212,
+     "positives": 21,
+     "auc": 0.4230865120917477,
+     "balanced": {
+      "recall": 0.381,
+      "falseAlarm": 0.12,
+      "cut": 0.519
+     },
+     "cautious": {
+      "recall": 0.238,
+      "falseAlarm": 0.01,
+      "cut": 0.853
+     }
+    },
+    {
+     "person": "Vasil",
+     "rows": 220,
+     "positives": 21,
+     "auc": 0.9937784158889686,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.05,
+      "cut": 0.493
+     },
+     "cautious": {
+      "recall": 0.857,
+      "falseAlarm": 0.015,
+      "cut": 0.686
+     }
+    }
+   ],
+   "balanced": {
+    "recall": 0.781,
+    "falseAlarm": 0.107
+   },
+   "cautious": {
+    "recall": 0.581,
+    "falseAlarm": 0.023
+   },
+   "auc": 0.858
+  },
+  "ERR_LIFTED_HEELS": {
+   "band": [
+    0,
+    91
+   ],
+   "relative": "all",
+   "rows": 1534,
+   "positives": 156,
+   "folds": [
+    {
+     "person": "Honza",
+     "rows": 306,
+     "positives": 30,
+     "auc": 0.9777777777777777,
+     "balanced": {
+      "recall": 0.867,
+      "falseAlarm": 0.047,
+      "cut": 0.388
+     },
+     "cautious": {
+      "recall": 0.567,
+      "falseAlarm": 0.014,
+      "cut": 0.749
+     }
+    },
+    {
+     "person": "Mima",
+     "rows": 309,
+     "positives": 30,
+     "auc": 0.9942652329749104,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.082,
+      "cut": 0.395
+     },
+     "cautious": {
+      "recall": 1.0,
+      "falseAlarm": 0.018,
+      "cut": 0.778
+     }
+    },
+    {
+     "person": "Petra",
+     "rows": 302,
+     "positives": 30,
+     "auc": 0.9903186274509804,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.151,
+      "cut": 0.347
+     },
+     "cautious": {
+      "recall": 0.967,
+      "falseAlarm": 0.059,
+      "cut": 0.792
+     }
+    },
+    {
+     "person": "Terka",
+     "rows": 303,
+     "positives": 30,
+     "auc": 0.9778998778998779,
+     "balanced": {
+      "recall": 0.9,
+      "falseAlarm": 0.103,
+      "cut": 0.473
+     },
+     "cautious": {
+      "recall": 0.867,
+      "falseAlarm": 0.07,
+      "cut": 0.748
+     }
+    },
+    {
+     "person": "Vasil",
+     "rows": 314,
+     "positives": 36,
+     "auc": 0.982414068745004,
+     "balanced": {
+      "recall": 0.889,
+      "falseAlarm": 0.047,
+      "cut": 0.321
+     },
+     "cautious": {
+      "recall": 0.583,
+      "falseAlarm": 0.0,
+      "cut": 0.746
+     }
+    }
+   ],
+   "balanced": {
+    "recall": 0.931,
+    "falseAlarm": 0.086
+   },
+   "cautious": {
+    "recall": 0.797,
+    "falseAlarm": 0.032
+   },
+   "auc": 0.985
+  },
+  "ERR_KNEES_FORWARD": {
+   "band": [
+    45,
+    91
+   ],
+   "relative": [],
+   "rows": 701,
+   "positives": 70,
+   "folds": [
+    {
+     "person": "Honza",
+     "rows": 140,
+     "positives": 14,
+     "auc": 0.8990929705215419,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.341,
+      "cut": 0.389
+     },
+     "cautious": {
+      "recall": 0.214,
+      "falseAlarm": 0.04,
+      "cut": 0.975
+     }
+    },
+    {
+     "person": "Mima",
+     "rows": 141,
+     "positives": 14,
+     "auc": 0.8391451068616423,
+     "balanced": {
+      "recall": 0.929,
+      "falseAlarm": 0.276,
+      "cut": 0.325
+     },
+     "cautious": {
+      "recall": 0.0,
+      "falseAlarm": 0.0,
+      "cut": 0.932
+     }
+    },
+    {
+     "person": "Petra",
+     "rows": 138,
+     "positives": 14,
+     "auc": 0.8611751152073732,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.363,
+      "cut": 0.387
+     },
+     "cautious": {
+      "recall": 0.0,
+      "falseAlarm": 0.016,
+      "cut": 0.957
+     }
+    },
+    {
+     "person": "Terka",
+     "rows": 139,
+     "positives": 14,
+     "auc": 0.8325714285714285,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.368,
+      "cut": 0.348
+     },
+     "cautious": {
+      "recall": 0.0,
+      "falseAlarm": 0.008,
+      "cut": 0.919
+     }
+    },
+    {
+     "person": "Vasil",
+     "rows": 143,
+     "positives": 14,
+     "auc": 0.8433001107419712,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.31,
+      "cut": 0.399
+     },
+     "cautious": {
+      "recall": 0.071,
+      "falseAlarm": 0.023,
+      "cut": 0.971
+     }
+    }
+   ],
+   "balanced": {
+    "recall": 0.986,
+    "falseAlarm": 0.332
+   },
+   "cautious": {
+    "recall": 0.057,
+    "falseAlarm": 0.017
+   },
+   "auc": 0.855
+  },
+  "ERR_SHALLOW_SQUAT": {
+   "band": [
+    0,
+    91
+   ],
+   "relative": "all",
+   "rows": 1534,
+   "positives": 147,
+   "folds": [
+    {
+     "person": "Honza",
+     "rows": 306,
+     "positives": 30,
+     "auc": 0.998792270531401,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.105,
+      "cut": 0.428
+     },
+     "cautious": {
+      "recall": 1.0,
+      "falseAlarm": 0.014,
+      "cut": 0.819
+     }
+    },
+    {
+     "person": "Mima",
+     "rows": 309,
+     "positives": 33,
+     "auc": 0.9867149758454107,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.134,
+      "cut": 0.431
+     },
+     "cautious": {
+      "recall": 1.0,
+      "falseAlarm": 0.076,
+      "cut": 0.721
+     }
+    },
+    {
+     "person": "Petra",
+     "rows": 302,
+     "positives": 27,
+     "auc": 0.9577104377104377,
+     "balanced": {
+      "recall": 0.667,
+      "falseAlarm": 0.055,
+      "cut": 0.286
+     },
+     "cautious": {
+      "recall": 0.148,
+      "falseAlarm": 0.004,
+      "cut": 0.745
+     }
+    },
+    {
+     "person": "Terka",
+     "rows": 303,
+     "positives": 27,
+     "auc": 0.9918142780461621,
+     "balanced": {
+      "recall": 0.963,
+      "falseAlarm": 0.062,
+      "cut": 0.331
+     },
+     "cautious": {
+      "recall": 0.704,
+      "falseAlarm": 0.011,
+      "cut": 0.701
+     }
+    },
+    {
+     "person": "Vasil",
+     "rows": 314,
+     "positives": 30,
+     "auc": 0.9998826291079812,
+     "balanced": {
+      "recall": 1.0,
+      "falseAlarm": 0.106,
+      "cut": 0.434
+     },
+     "cautious": {
+      "recall": 1.0,
+      "falseAlarm": 0.056,
+      "cut": 0.808
+     }
+    }
+   ],
+   "balanced": {
+    "recall": 0.926,
+    "falseAlarm": 0.092
+   },
+   "cautious": {
+    "recall": 0.77,
+    "falseAlarm": 0.032
+   },
+   "auc": 0.987
+  }
+ }
+}
