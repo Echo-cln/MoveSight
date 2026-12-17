@@ -44,8 +44,21 @@ export function expandRules(checks){
       checks[id]=[rule(id+'_depth','动作幅度不足',depth,EX[id].phases.join(' → ')),rule(k+'_control','姿势需要调整',control,'关键关节相对位置与偏差帧占比')];
     }
   }
+  // The lateral raise's deviations of the same taxonomy, trained on labelled arm abductions
+  // (training/form_train.py --exercise lateralRaise). They are corrections only where their
+  // model is confident. A folded arm is read from up to 40 degrees, without a reference: the
+  // wrist comes closer to the shoulder than the arm is long, for everyone. The shoulder, the
+  // head and the swing are read only from the frontal half, where the ear's distance from the
+  // shoulder and the tilt of the head still show, each against the person's own earlier raises.
+  const raiseForm=[
+    rule('lateralRaise_bent','手臂弯曲','手肘微屈即可，向体侧抬臂，小臂不要向耳朵收或向前甩。','40° 内可见：腕到肩的距离短于上臂加前臂之和，不随体型改变；手臂前摆时同样显短，一并提示。手臂指向镜头时不读。',['front','oblique']),
+    rule('lateralRaise_shoulder','耸肩','肩膀下沉，让脖子离开耳朵后再抬臂。','正面半圈可见：抬起时耳朵离抬臂侧肩膀比平时近，对照本人此前的动作。',['front','oblique']),
+    rule('lateralRaise_head','头向一侧偏','目视前方，头保持正直，不要倒向抬臂的一侧。','正面半圈可见：两耳连线的转角与鼻子偏离两耳中点的距离，对照本人垂臂时的姿势。',['front','oblique']),
+    rule('lateralRaise_forward','手臂前摆','向体侧抬臂，不要向前甩。','正面半圈可见：腕部比肩膀更靠近镜头；模型尚不足以纠错，仅作复核。',['front','oblique'])
+  ];
+  (checks.lateralRaise??=[]).push(...raiseForm);
   // The same reminder for every other cyclic exercise, before the variants copy their rules.
-  for(const k of ['lunge','pushup','bridge','deadbug','calf','curl','press','row','deadlift'])
+  for(const k of ['lunge','pushup','bridge','deadbug','calf','curl','press','row','deadlift','lateralRaise'])
     (checks[k]??=[]).push(rule(k+'_return','复位不完整','请回到起始姿势并停稳后再做下一次。','转向后长时间停在复位线以上且近乎静止。'));
   for(const [id,k] of Object.entries(variants)){
     if(!checks[id])checks[id]=checks[k].map(r=>({...r,id:r.id===k+'_depth'?id+'_depth':r.id}));

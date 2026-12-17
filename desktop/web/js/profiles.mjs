@@ -15,25 +15,32 @@ export const extra = {
   jumpingJack:[26,39,31,124,8],mountainClimber:[31,44,23,74,6]
 };
 export const ratio = new Set(['calf','seatedCalf','hipOut','hipIn','machineChestFly']);
+export const TILT_LIMIT = 19;
 const keys = {lateralRaise:'sew',wristCurl:'ewi',overheadTricepsExtension:'ew',cableTricepsPushdown:'ew',
  legCurl:'ka',seatedCalf:'katf',legExtend:'ka',hipOut:'kK',hipIn:'kK',bench:'ew',machineChestFly:'ewW',
  supineCrunch:'k',reverseCrunch:'ka',forearmPlank:'ewa',machineCrunch:'k',seatedCableRow:'ew',
  latPulldown:'ew',cableFacePull:'ew',jumpingJack:'wWaA',mountainClimber:'kaw'};
-export function extraMeasure(f,frame,side,conf,visible,angle,len,tilt,offset){
+export function extraMeasure(f,frame,side,conf,visible,angle,len,tilt,offset,rise=false){
   const idx = {s:11,h:23,e:13,w:15,i:19,k:25,a:27,t:31,f:29,K:26,W:16,A:28};
   const p={}, scores=[];
   for(const key of new Set('sh'+keys[f])){
     const i = idx[key]+(key===key.toUpperCase()?-side:side), a=frame.points?.[i];
-    if(!visible(a,conf))return null;
-    p[key]=[a.x*frame.aspect,a.y]; scores.push(a.visibility);
+    // An arm raised behind the body mostly hides its elbow, and the wrist's rise needs only the
+    // shoulder, the hip and the wrist: for the lateral raise read by that rise the elbow may be
+    // out, and the wrist counts from a visibility of .35, where it already sits where it is.
+    if(!visible(a,conf)&&!(rise&&f==='lateralRaise'&&(key==='e'||key==='w'&&visible(a,.35))))return null;
+    p[key]=a?[a.x*frame.aspect,a.y]:null;
+    if(a)scores.push(a.visibility);
   }
   const {s,h,k,a,e,w}=p, L=len(s,h), slope=tilt(s,h);
   if(L<.055)return null;
-  const elbow=e&&w?angle(s,e,w):0, knee=k&&a?angle(h,k,a):0;
+  const elbow=e&&w?angle(s,e,w):NaN, knee=k&&a?angle(h,k,a):0;
   const v={L,confidence:scores.reduce((a,b)=>a+b)/scores.length,hipY:h[1],shoulderY:s[1],hipX:h[0],shoulderX:s[0],tilt:slope,aux:0};
   if(!['supineCrunch','reverseCrunch','forearmPlank','mountainClimber','bench','legExtend','wristCurl'].includes(f) && s[1]>=h[1])return null;
   switch(f){
-    case 'lateralRaise': v.value=angle(h,s,e);v.aux=elbow;v.issue=elbow<118;break;
+    case 'lateralRaise': v.value=e?angle(h,s,e):NaN;v.aux=elbow;v.issue=e?elbow<118:false;
+      // How high the wrist is above the shoulder, in torso lengths: about -1.1 hanging, 0 level with it.
+      v.rise=(s[1]-w[1])/L;break;
     case 'wristCurl': if(len(w,p.i)<.01)return null;v.value=180-angle(e,w,p.i);v.aux=elbow;break;
     case 'overheadTricepsExtension': if(e[1]>s[1]+.12*L)return null;v.value=elbow;v.aux=angle(h,s,e);break;
     case 'cableTricepsPushdown': if(e[1]<s[1])return null;v.value=elbow;v.aux=angle(h,s,e);break;
@@ -55,10 +62,13 @@ export function extraMeasure(f,frame,side,conf,visible,angle,len,tilt,offset){
     case 'mountainClimber':if(slope<40||w[1]<s[1])return null;v.value=180-angle(s,h,k);v.aux=knee;break;
     default: return null;
   }
-  return Number.isFinite(v.value) && Number.isFinite(v.aux)?v:null;
+  // Without its elbow a lateral raise carries its rise only; the caller that reads the arm's angle
+  // finds no value in it.
+  return Number.isFinite(v.value) && Number.isFinite(v.aux) || rise && f==='lateralRaise' && Number.isFinite(v.rise)?v:null;
 }
 export function extraIssue(f,b,v){
-  if(v.issue || (!['machineCrunch','supineCrunch','reverseCrunch'].includes(f) && Math.abs(v.tilt-b.tilt)>19)
+  // A trunk that turns this far from the starting pose is a control problem of every exercise here.
+  if(v.issue || (!['machineCrunch','supineCrunch','reverseCrunch'].includes(f) && Math.abs(v.tilt-b.tilt)>TILT_LIMIT)
      || (['wristCurl','cableTricepsPushdown','overheadTricepsExtension'].includes(f)&&Math.abs(v.aux-b.aux)>25)
      || (f==='jumpingJack'&&v.value>105&&v.aux<.75)
      || (f==='seatedCalf'&&Math.abs(v.aux-b.aux)>22))return f+'_control';

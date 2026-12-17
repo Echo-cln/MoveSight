@@ -10,9 +10,12 @@
 //   50 is the highest cut whose false accusations stay under 5% on the calibration group and
 //   on the review group (0.0%, 0.0%, 0.0% and 4.4%): it only catches what is too shallow for
 //   anyone, about a third of the annotated shallow squats.
-// After eight repetitions the depth verdict is read against the person's own earlier
-// repetitions instead (web/js/form-calibration.mjs, learned/form-weights.mjs), which on a
-// person the models never saw catches 76% of too-shallow squats at 4.7% false accusations.
+// After three repetitions the depth verdict is read against the person's own earlier
+// repetitions instead (web/js/form-calibration.mjs, learned/form-weights.mjs), which on the
+// recordings catches 74% of too-shallow squats at 0.8% false accusations.
+// The lateral raise keeps its rule's goal (the wrist level with the shoulder): a cut fitted on
+// one group of people misjudges the next as badly as the squat's, since what is a low raise for
+// one person is another's usual height (training/calibration_export.mjs --exercise lateralRaise).
 const squatDepth = { 'squat/hip_drop/side': 50, 'squat/hip_drop/front': 50, 'squat/hip_drop/oblique': 50 };
 export const thresholds = {
   ...squatDepth,

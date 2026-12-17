@@ -75,10 +75,15 @@ export function exportMetrics(rec){
   events:rec.reps.filter(r=>!r.manual).map(({exercise,set_id,start_ms,end_ms,quality,error_id,warning,display_ms,prompt:p,engine,view,evidence,correction})=>
     ({exercise,set_id,start_ms,end_ms,quality,error_id,warning,display_ms,prompt:prompt(p),engine,view,
       peak:evidence?.peak,metric:evidence?.metric,ncc:evidence?.trend?.ncc,turn_ms:evidence?.turnMs,
+      // The raise by the wrist's rise: how far the wrist rose on the way from hanging to level
+      // with the shoulder, and whether the return was seen or closed on the last reading.
+      wrist_rise:evidence?.wristRise,wrist_angle:evidence?.wristAngle,
+      wrist_travel:evidence?.wristTravel,travel_goal:evidence?.travelGoal,return_seen:evidence?.returnSeen,
       // Added in 0.17: return confirmation, predicted frames, viewing angle, hip drop and the
-      // squat deviation review with the geometry it was scored on.
+      // deviation review with the geometry it was scored on (the squat's and the raise's).
       confirm_ms:evidence?.confirmMs,bridged_frames:evidence?.bridgedFrames,view_angle:evidence?.viewAngle,hip_drop:evidence?.hipDrop,
-      form:evidence?.form?Object.fromEntries(['valgus','kneeMedial','kneeSpan','sideLean','shoulderTilt','hipTilt','lateralShift','heelRaise','kneeAhead','drop','reference','viewAngle','review']
+      form:evidence?.form?Object.fromEntries(['valgus','kneeMedial','kneeSpan','sideLean','shoulderTilt','hipTilt','lateralShift','heelRaise','kneeAhead','drop',
+        'straight','elbowOut','shoulderUp','earNear','lineUp','armForward','earTilt','noseShift','swing','reference','viewAngle','review']
         .filter(k=>evidence.form[k]!==undefined).map(k=>[k,evidence.form[k]])):undefined,
       correction})),
   lowConfidence:rec.lowConfidence||[]};

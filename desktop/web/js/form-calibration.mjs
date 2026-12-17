@@ -10,16 +10,22 @@ const median = values => {
 };
 const spread = (middle, values) => Math.max(1.4826 * median(values.map(v => Math.abs(v - middle))), .05 * Math.abs(middle), 1e-3);
 
-export const REFERENCE_FEATURES = ['valgus', 'kneeMedial', 'kneeSpan', 'sideLean', 'shoulderTilt', 'hipTilt', 'lateralShift', 'heelRaise', 'kneeAhead', 'drop'];
+// The features of each reviewed exercise that its models read against the reference.
+export const REFERENCE_FEATURES = {
+  squat: ['valgus', 'kneeMedial', 'kneeSpan', 'sideLean', 'shoulderTilt', 'hipTilt', 'lateralShift', 'heelRaise', 'kneeAhead', 'drop'],
+  lateralRaise: ['straight', 'shoulderUp', 'earNear', 'lineUp', 'armForward', 'earTilt', 'noseShift', 'swing']
+};
 
 export class SessionReference {
-  constructor(warmup = 8) {
+  constructor(warmup = 3, features = REFERENCE_FEATURES.squat) {
     this.warmup = warmup;
+    this.features = features;
     this.history = new Map();
   }
-  // summary: output of squatSummary plus its hip drop. Called once per finished repetition.
+  // summary: output of the exercise's summary function (squatSummary plus its hip drop).
+  // Called once per finished repetition.
   observe(summary) {
-    for (const key of REFERENCE_FEATURES) {
+    for (const key of this.features) {
       if (Number.isFinite(summary?.[key])) {
         const list = this.history.get(key);
         if (list) list.push(summary[key]);
@@ -31,7 +37,7 @@ export class SessionReference {
   relative(summary) {
     const out = {};
     let n = 0;
-    for (const key of REFERENCE_FEATURES) {
+    for (const key of this.features) {
       const past = this.history.get(key);
       if (!Number.isFinite(summary?.[key]) || !past || past.length < this.warmup) continue;
       const middle = median(past);

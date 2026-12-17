@@ -109,6 +109,9 @@ export const EX = {
       "回到下垂"
     ],
     "landmarks": [
+      0,
+      7,
+      8,
       11,
       12,
       13,

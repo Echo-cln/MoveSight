@@ -21,7 +21,11 @@ export const repeatTips={
   row_swing:'连续三次躯干借力。减轻重量，保持躯干不动，只用手臂把哑铃拉回。',
   lunge_balance:'连续三次失去稳定。缩小步幅，放慢速度，必要时扶稳。',
   deadbug_stability:'连续三次躯干失稳。减小手脚伸展幅度，腰部始终贴住垫面。',
-  bridge_stability:'连续三次肩部移动。让肩胛骨稳住，只抬髋，不要用颈部借力。'
+  bridge_stability:'连续三次肩部移动。让肩胛骨稳住，只抬髋，不要用颈部借力。',
+  lateralRaise_depth:'连续三次抬臂不足。减轻重量，放慢速度，抬到与肩齐平再放下。',
+  lateralRaise_shoulder:'连续三次耸肩。减轻重量，肩膀先向下沉，让脖子离开耳朵后再抬臂。',
+  lateralRaise_head:'连续三次头向一侧偏。目视前方，下巴微收，头保持正直。',
+  lateralRaise_bent:'连续三次手臂弯曲。减轻重量，手肘只微屈，把小臂伸直一些。'
 };
 const generic={
   depth:'连续三次幅度不足。减轻负重或放慢速度，先把幅度做完整。',

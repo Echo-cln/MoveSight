@@ -36,6 +36,8 @@ export function evidenceText(e){
  const n=Math.max(0,...Object.values(e.issues||{}));
  const items=[e.metric==='hip_drop'
    ?'髋部下降 '+(100*(Number.isFinite(e.hipDrop)?e.hipDrop:e.peak/350)).toFixed(1)+'% · 峰值 '+Number(e.peak).toFixed(0)+' / 目标 '+Number(e.target)
+   :e.metric==='wrist_rise'
+   ?'腕部抬起约 '+Math.round(Number(e.wristAngle))+'°（垂臂 0°、与肩齐平 90°）· 行程 '+Number(e.wristTravel).toFixed(0)+'% / 目标 '+Number(e.travelGoal)+'%'
    :(e.metric==='world_flexion'?'膝屈曲峰值':deg?'角度特征峰值':'归一化特征峰值')+' '+fmt(e.peak)+' / 目标 '+fmt(e.target)];
  if(e.trend)items.push(safe(e.trend.template)+' · '+Number(e.trend.channels)+' 通道 · DTW 距离 '+Number(e.trend.distance).toFixed(3)+' · NCC '+Number(e.trend.ncc).toFixed(2));
  if(e.outMs!=null)items.push('去程 '+(e.outMs/1000).toFixed(2)+' 秒 · 回程 '+(e.backMs/1000).toFixed(2)+' 秒');
@@ -51,13 +53,17 @@ export function evidenceText(e){
  if(review?.verdict==='review')items.push('本次下蹲比近期动作浅，建议回放比较。此提示不扣次数。');
  if(review?.verdict==='clear')items.push('与此前 '+Number(review.previous)+' 次相比，未检出明显幅度下降');
  if(review?.verdict==='calibrating')items.push('正在建立本组幅度基线 · 已收集 '+(Number(review.previous)+1)+' / 3 次');
- const names={ERR_KNEES_INSIDE:'膝内扣',ERR_TORSO_TO_SIDE:'躯干侧偏',ERR_LIFTED_HEELS:'脚跟抬起',ERR_KNEES_FORWARD:'膝盖过脚尖',ERR_SHALLOW_SQUAT:'幅度不足'};
+ const names={ERR_KNEES_INSIDE:'膝内扣',ERR_TORSO_TO_SIDE:'躯干侧偏',ERR_LIFTED_HEELS:'脚跟抬起',ERR_KNEES_FORWARD:'膝盖过脚尖',ERR_SHALLOW_SQUAT:'幅度不足',ERR_BENT_ARM:'手臂弯曲',ERR_ELEVATED_SHOULDER:'耸肩',ERR_HEAD_TO_SIDE:'头向一侧偏',ERR_ARM_FORWARD:'手臂前摆',ERR_LOW_ABDUCTION:'幅度不足'};
  const verdicts={likely:'可能',possible:'存疑',clear:'未见'};
  const form=e.form?.review?.checks||[];
  const state=c=>c.status==='scored'?names[c.error]+verdicts[c.verdict]+'（'+c.score+'）':c.status==='warming'?'本人基准建立中':c.status==='view'
    ?names[c.error]+'该机位不可见':c.status==='uncheckedView'?names[c.error]+'机位未确认':c.status==='unseen'?'关节不可见':names[c.error]+'暂无已训练模型';
- if(form.length)items.push('深蹲偏差复核 · '+[...new Set(form.map(state))].join('，')+(e.form.reference?' · 对照本人此前 '+Number(e.form.reference)+' 次':'')
-   +(e.form.viewAngle!=null?' · 机位约 '+Math.abs(e.form.viewAngle).toFixed(0)+'°':'')+'。标"可能"的膝内扣、躯干侧偏、脚跟抬起与幅度不足计为本次纠错。');
+ // The deviations of each reviewed exercise that become a correction when their model says "可能".
+ const REVIEWED={squat:{errors:['ERR_KNEES_INSIDE','ERR_TORSO_TO_SIDE','ERR_LIFTED_HEELS','ERR_KNEES_FORWARD','ERR_SHALLOW_SQUAT'],title:'深蹲偏差复核',corrections:'膝内扣、躯干侧偏、脚跟抬起与幅度不足'},
+   lateralRaise:{errors:['ERR_BENT_ARM','ERR_ELEVATED_SHOULDER','ERR_HEAD_TO_SIDE','ERR_ARM_FORWARD','ERR_LOW_ABDUCTION'],title:'抬臂偏差复核',corrections:'手臂弯曲、耸肩、头向一侧偏与幅度不足'}};
+ const reviewed=Object.values(REVIEWED).find(t=>t.errors.includes(form[0]?.error));
+ if(form.length)items.push((reviewed?.title||'偏差复核')+' · '+[...new Set(form.map(state))].join('，')+(e.form.reference?' · 对照本人此前 '+Number(e.form.reference)+' 次':'')
+   +(e.form.viewAngle!=null?' · 机位约 '+Math.abs(e.form.viewAngle).toFixed(0)+'°':'')+'。标"可能"的'+reviewed?.corrections+'计为本次纠错。');
  if(Number.isFinite(e.confirmMs))items.push('复位确认用时 '+e.confirmMs+' ms'+(e.bridgedFrames?' · 短时丢点由预测桥接 '+e.bridgedFrames+' 帧':''));
  const periods=Object.values(e.intervals||{}).flat();
  if(periods.length)items.push('偏差时段 '+periods.slice(0,3).map(([a,b])=>(a/1000).toFixed(1)+'–'+(b/1000).toFixed(1)+' 秒').join('、'));
