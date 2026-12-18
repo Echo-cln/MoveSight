@@ -55,7 +55,7 @@ const FIXED={shoulderExtension:[['shoulderExtension_bent','手臂弯曲'],['shou
 const FIXED_TITLE={shoulderExtension:'哑铃肩后伸'};
 // How each fixed rule reads, in a word (feedback.mjs carries the full basis).
 const FIXED_READS={shoulderExtension_bent:'手臂在画面内：腕到肩的距离短于臂长的 96%',shoulderExtension_torso:'手臂一侧：肩比髋向体前移出超过躯干长的 10%',
-  shoulderExtension_turn:'各角度：两肩比垂臂时分开超出躯干长的 20%',shoulderExtension_shoulder:'耳或鼻到抬起侧肩膀比垂臂时靠近超过大腿长的 15%，躯干前倾时不读',
+  shoulderExtension_turn:'各角度：两肩比垂臂时分开超出躯干长的 20%；正面半圈（两肩垂臂时显示 ≥ 0.7 躯干宽）另读世界坐标：肩线相对髋线转动 ≥ 15 度',shoulderExtension_shoulder:'耳或鼻到抬起侧肩膀比垂臂时靠近超过大腿长的 15%，躯干前倾时不读',
   shoulderExtension_side:'正面半圈：腕向体侧移出超过躯干长的一半'};
 
 const rows=[],failures=[];

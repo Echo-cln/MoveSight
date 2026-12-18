@@ -133,7 +133,7 @@
 |---|---|---|
 | 手臂弯曲 | shoulderExtension_bent | 手臂在画面内：腕到肩的距离短于臂长的 96% |
 | 躯干前倾 | shoulderExtension_torso | 手臂一侧：肩比髋向体前移出超过躯干长的 10% |
-| 躯干转动 | shoulderExtension_turn | 各角度：两肩比垂臂时分开超出躯干长的 20% |
+| 躯干转动 | shoulderExtension_turn | 各角度：两肩比垂臂时分开超出躯干长的 20%；正面半圈（两肩垂臂时显示 ≥ 0.7 躯干宽）另读世界坐标：肩线相对髋线转动 ≥ 15 度 |
 | 耸肩 | shoulderExtension_shoulder | 耳或鼻到抬起侧肩膀比垂臂时靠近超过大腿长的 15%，躯干前倾时不读 |
 | 手臂向体侧甩开 | shoulderExtension_side | 正面半圈：腕向体侧移出超过躯干长的一半 |
 
