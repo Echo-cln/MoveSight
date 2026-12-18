@@ -46,7 +46,8 @@ export function evidenceText(e){
  if(g){
    const read=(label,value,unit)=>Number.isFinite(value)?label+' '+Number(value).toFixed(2)+unit:null;
    items.push([read('手臂伸直度',g.straight,'（1 为伸直）'),read('肩前移',g.lean,' 躯干长'),read('两肩分开',g.width,' 躯干长'),
-     read('头肩靠近',g.near,' 大腿长'),read('腕部侧移',g.travel===null?null:Math.abs(g.travel),' 躯干长')].filter(Boolean).join(' · '));
+     read('头肩靠近',g.near,' 大腿长'),read('腕部侧移',g.travel===null?null:Math.abs(g.travel),' 躯干长'),
+     read('肩线相对髋线转动',g.turn===null?null:Math.abs(g.turn),' 度')].filter(Boolean).join(' · '));
  }
  if(e.trend)items.push(safe(e.trend.template)+' · '+Number(e.trend.channels)+' 通道 · DTW 距离 '+Number(e.trend.distance).toFixed(3)+' · NCC '+Number(e.trend.ncc).toFixed(2));
  if(e.outMs!=null)items.push('去程 '+(e.outMs/1000).toFixed(2)+' 秒 · 回程 '+(e.backMs/1000).toFixed(2)+' 秒');

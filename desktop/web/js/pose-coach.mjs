@@ -398,7 +398,15 @@ const EXTENSION_GAP_MS = 250;
 //              in the picture (SPAN of the thigh): 46 of 55 labelled bent arms, none of 267 correct.
 //   LEAN       the shoulders ahead of the hips by a tenth of the trunk, towards the side the arm
 //              does not go: 43 of 54, none correct.
-//   TURN       the shoulders showing a fifth of the trunk wider than when hanging: 17 of 50.
+//   TURN       the shoulders showing a fifth of the trunk wider than when hanging: 17 of 50. From
+//              the front half, where the shoulders show .7 of the trunk wide when hanging
+//              (TURN_FRONT), also the shoulders turned 15 degrees (TURNED) against the hips in the
+//              world landmarks (profiles.mjs shoulderTurn): with it 20 of 46 rotations are caught
+//              on the 45-degree camera (3 by the widening alone) and 34 of 51 on the arm's side
+//              (23), none correct; left out one person at a time, the threshold comes out at
+//              10-15 degrees and at most 3 of 227 correct ones are accused. From further round
+//              the side the hips' axis is read from depth alone and one person's correct
+//              repetitions turn by 15-22 degrees, so there it is not read.
 //   SHRUG      the ear or the nose .15 of the thigh closer to the working shoulder than when
 //              hanging, unless the trunk leans (LEAN), which brings the head down as well: 35 of
 //              55 labelled, 1 of 267 correct; at .10 it would be 42, but 54 correct ones too.
@@ -407,8 +415,10 @@ const EXTENSION_GAP_MS = 250;
 //              arm leaves the picture plane there and shows no such travel. 11 of the 18 labelled
 //              ones that showed the shoulders that wide, none correct.
 const EXTENSION_FOLD = .96, EXTENSION_SPAN = .4, EXTENSION_LEAN = .1, EXTENSION_TURN = .2, EXTENSION_SHRUG = .15, EXTENSION_OUT = .5, EXTENSION_WIDE = .6;
-// The keys of the hanging posture that the rules compare with (profiles.mjs trunkGeometry).
-const EXTENSION_REST = ['lean','width','ear','nose'];
+const EXTENSION_TURNED = 15, EXTENSION_TURN_FRONT = .7;
+// The keys of the hanging posture that the rules compare with (profiles.mjs trunkGeometry,
+// shoulderTurn).
+const EXTENSION_REST = ['lean','width','ear','nose','turn'];
 // How long a wrist that was about to hang must stay out of sight before its repetition is closed
 // on the last reading.
 const UNSEEN_RETURN_MS = 300;
@@ -538,7 +548,8 @@ export class PoseCoach {
       width:gap(g.width,r.width),
       near:near.length?Math.max(...near):NaN,
       travel:Number.isFinite(v.side)?v.side-(this.restSide[side]??v.side):NaN,
-      wide:r.width
+      wide:r.width,
+      turn:gap(g.turn,r.turn)
     };
   }
   // The extension's deviations judged on the repetition as a whole: the middle reading of the
@@ -550,10 +561,10 @@ export class PoseCoach {
     const top=c.readings.filter(r=>r.x>=.5*c.peak);
     if(top.length<2)return;
     const mid=k=>quantile(top.map(r=>r[k]).filter(Number.isFinite),.5);
-    const read={straight:mid('straight'),lean:mid('lean'),width:mid('width'),near:mid('near'),travel:mid('travel'),wide:mid('wide')};
+    const read={straight:mid('straight'),lean:mid('lean'),width:mid('width'),near:mid('near'),travel:mid('travel'),wide:mid('wide'),turn:mid('turn')};
     const rules=[
       ['shoulderExtension_bent',r=>r.straight<EXTENSION_FOLD],
-      ['shoulderExtension_turn',r=>r.width>=EXTENSION_TURN],
+      ['shoulderExtension_turn',r=>r.width>=EXTENSION_TURN||r.wide>=EXTENSION_TURN_FRONT&&Math.abs(r.turn)>=EXTENSION_TURNED],
       ['shoulderExtension_torso',r=>r.lean>=EXTENSION_LEAN],
       ['shoulderExtension_side',r=>r.wide>=EXTENSION_WIDE&&Math.abs(r.travel)>=EXTENSION_OUT],
       ['shoulderExtension_shoulder',r=>!(r.lean>=EXTENSION_LEAN)&&r.near>=EXTENSION_SHRUG]
