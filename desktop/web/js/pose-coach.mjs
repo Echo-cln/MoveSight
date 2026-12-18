@@ -318,7 +318,11 @@ function formIssue(f, b, v) {
 //   wristVisibility   the visibility from which the wrist is read for that rise (.35). Lower, a
 //                    wrist hidden behind the body still counts where the pose model keeps
 //                    tracking it; see docs/优化记录_V0.17.md for what that costs and gains.
-export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', returnMode:'fixed', incompleteReturn:false, autoView:false, rebase:false, worldBelow:90, formReview:false, squatSignal:'knee', armSignal:'angle', wristVisibility:.35};
+//   extensionFace    a cycle of the shoulder extension that carries the wrist away from where the
+//                    face points is a repetition seen after the person turned, and not the swing
+//                    forward, whatever its size (pose-coach.mjs EXTENSION_FACE). Off in the
+//                    release: see the note with releaseOptions.
+export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', returnMode:'fixed', incompleteReturn:false, autoView:false, rebase:false, worldBelow:90, formReview:false, squatSignal:'knee', armSignal:'angle', wristVisibility:.35, extensionFace:false};
 // What the 0.17 application ships with, chosen by replaying the annotated recordings of the
 // training data (15 squat recordings, 5 people, 3 cameras, 1662 squats; 15 arm abduction
 // recordings, 1668 raises) with each technique on and off (tests/replay.mjs); see
@@ -332,6 +336,12 @@ export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', re
 //   kalman                 only acts when a joint is briefly hidden
 //   Off: landmark smoothing (adds about 130 ms and loses repetitions), the One Euro metric
 //       filter, rebase (loses repetitions)
+//   extensionFace is left off as well. On the recordings it counts 13 more of the 1665 annotated
+//       shoulder extensions (9 on the 45-degree camera, 4 on the arm's side) at one more counted
+//       outside the annotations, but a repetition it saves waits for the next like it, which
+//       moves the latency P95 from 34 to 66 ms on the arm's side and from 100 to 134 ms on the
+//       45-degree camera, the misjudgment rate of that camera from 18.3 to 19.1%, and all of it
+//       on two of the five people.
 export const releaseOptions = {...coachDefaults, kalman:true, returnMode:'dynamic', incompleteReturn:true, formReview:true, squatSignal:'drop', armSignal:'rise'};
 // A hip drop of 20% reads as the rule's 70 degrees: the drop of a leg flexed 70 degrees with
 // the thigh at 45 and the shin at 25 degrees to vertical. Near the top the scale stays coarse
@@ -375,6 +385,12 @@ export const EXTENSION_SCALE = 1000;
 // which of the two ways is backwards. From straight ahead both look the same; there the minimum
 // rise of the rule (profiles.mjs) keeps the smaller swings out.
 const EXTENSION_REACH = 100, EXTENSION_SHARE = .6, EXTENSION_SHARE_PEAK = .5;
+// Seen from the side, a repetition carries the wrist away from where the face points and the swing
+// forward towards it. Where the nose sits this far (in trunk lengths) from the middle of the
+// shoulders, that says which way is backwards in the picture without asking the repetitions seen
+// before, which may have been made with the person standing another way round. From in front the
+// nose sits over the middle of the shoulders and nothing is said.
+const EXTENSION_FACE = .08;
 // How soon after a held cycle a second one on the same arm must end for both to count.
 const EXTENSION_SWITCH_MS = 10000;
 // How far above the shoulder line (in torso lengths) a wrist of another arm may get before its
@@ -910,7 +926,8 @@ export class PoseCoach {
         side: selected,
         lastSeen: null,
         reappeared: null,
-        readings: []
+        readings: [],
+        faces: []
       };
     }
     let c = this.cycle;
@@ -960,6 +977,7 @@ export class PoseCoach {
       (c.locations[error]??=[]).push(Math.round(at));
     }
     if(extension&&!v.provisional&&v.trunk)c.readings.push({x,at,...this.extensionReading(v,selected)});
+    if(extension&&!v.provisional&&Number.isFinite(v.trunk?.face))c.faces.push(v.trunk.face);
     if (c.frames.length < 150 && (!c.frames.length || at - c.frames.at(-1)[0] >= 100)) c.frames.push(sample(points, at, aspect, this.confidence));
     const upright=f==='squat'&&c.peak>=goal&&x<=ready&&
       v.hipY<=c.top.hipY+.12*c.top.L&&v.shoulderY<=c.top.shoulderY+.12*c.top.L;
@@ -1054,6 +1072,15 @@ export class PoseCoach {
       if(size>=EXTENSION_REACH&&size>=EXTENSION_SHARE*c.peak){
         way=Math.sign(c.reach??0);
         if(way!==this.back.way&&this.back.way!==0&&c.peak<EXTENSION_SHARE_PEAK*this.back.peak)forward=true;
+      }
+      // A cycle that carries the wrist away from where the face points is an extension, so it is one
+      // made after the person turned, and the next like it confirms it (confirmChange); it is not
+      // the swing forward. One closed on the last reading before the wrist left the picture does
+      // not say which way it went.
+      const faces=this.options.extensionFace&&!unseen?c.faces.filter(Number.isFinite):[];
+      if(forward&&faces.length){
+        const nose=quantile(faces,.5);
+        if(Math.abs(nose)>=EXTENSION_FACE&&Math.sign(nose)===-way)forward=false;
       }
     }
     if(!brief && range>=minRange && (c.good<2||!c.confirmed))return {phase:'检查机位与动作配合',cue:'framing',incomplete:true,discarded:{...discarded,why:'unconfirmed'}};

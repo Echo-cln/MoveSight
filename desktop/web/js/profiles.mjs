@@ -102,6 +102,9 @@ export function trunkGeometry(frame,side,trunk){
     out.lean=dx({x:(s.x+so.x)/2,y:0},{x:(h.x+ho.x)/2,y:0})/trunk;
     out.width=d(s,so)/trunk;
   }
+  // Which way the face points in the picture: the nose's offset from the middle of the shoulders,
+  // positive towards the right, in trunk lengths; nothing where the nose is not seen.
+  {const n=see(0);if(n&&so)out.face=dx({x:n.x,y:0},{x:(s.x+so.x)/2,y:0})/trunk;}
   for(const [key,i] of [['ear',7+side],['nose',0]]){
     const a=see(i);
     if(a)out[key]=dy(a,s)/T;
