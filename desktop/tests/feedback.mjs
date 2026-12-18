@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {expandRules} from '../web/js/feedback.mjs';
 import {EX} from '../web/js/library.mjs';
 import {repeatTips} from '../web/js/coach-tracker.mjs';
@@ -30,4 +31,23 @@ check('the heel rule names every view and the knee-forward rule the side half',v
 check('the side-lean rule names the frontal half',views('squat_side')==='front,oblique');
 const raiseViews=id=>checks.lateralRaise.find(r=>r.id===id).views.join();
 check('the trained raise rules name the frontal half, its control, depth and return rules every view',['lateralRaise_bent','lateralRaise_shoulder','lateralRaise_head','lateralRaise_forward'].every(id=>raiseViews(id)==='front,oblique')&&['lateralRaise_control','lateralRaise_depth','lateralRaise_return'].every(id=>raiseViews(id)==='front,side,oblique'));
+// The page says how many exercises the library holds: on the library's filter tabs, in the
+// automatic-detection choice of the input and in the recording hint. Its own text is right, and
+// the application counts them again from the library when it starts, so that an exercise added
+// to the library does not leave them behind.
+const page=readFileSync(new URL('../web/index.html',import.meta.url),'utf8'),app=readFileSync(new URL('../web/js/app.js',import.meta.url),'utf8');
+const counts={all:Object.keys(EX).length};
+Object.values(EX).forEach(x=>counts[x.category]=(counts[x.category]||0)+1);
+const tabs=[...page.matchAll(/data-libfilter="([^"]+)">([^<]*)<\/button>/g)].map(([,key,text])=>[key,text.trim()]);
+check('every category of the library has a filter tab, and each says how many exercises it holds',tabs.length===Object.keys(counts).length&&tabs.every(([key,text])=>text===(key==='all'?'全部':key)+' '+counts[key]),tabs.map(([key,text])=>key+': '+text).join(', '));
+check('the input and the recording hint say how many exercises there are',page.includes('自动检测（'+counts.all+' 项动作）')&&page.includes('>'+counts.all+' 项动作已配置检测规则。'));
+// The function is run as the page would run it, on a library of another size.
+const counting=app.match(/\n  function libraryCounts\(\) \{[\s\S]*?\n  \}/)?.[0];
+check('the application counts the library on the page when it starts',!!counting&&/^\s*libraryCounts\(\);$/m.test(app));
+if(counting){
+  const shown=[['all','全部'],['上肢','上肢'],['下肢','下肢']].map(([libfilter])=>({dataset:{libfilter},textContent:''})),hint={},choice={};
+  new Function('EX','$','document',counting+'\n  libraryCounts();')({a:{category:'上肢'},b:{category:'上肢'},c:{category:'躯干'},d:{category:'下肢'},e:{category:'下肢'},f:{category:'下肢'}},
+    id=>id==='recordingSupportHint'?hint:{querySelector:()=>choice},{querySelectorAll:()=>shown});
+  check('the page counts follow the library',shown.map(b=>b.textContent).join()==='全部 6,上肢 2,下肢 3'&&hint.textContent.startsWith('6 项动作已配置检测规则。')&&choice.textContent==='自动检测（6 项动作）',[...shown.map(b=>b.textContent),hint.textContent,choice.textContent].join(' | '));
+}
 console.log('PASS',passed,'feedback rule checks');
