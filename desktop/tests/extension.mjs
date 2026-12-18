@@ -45,6 +45,19 @@ function pose({back=0,front=0,side=1,sign=-1,tilt=0,low=0,seen=.98,other=0,bend=
   put(8,sx+.05,sy-.14);
   return points;
 }
+// World landmarks for the same person (metres, y down, z away from the camera), standing square
+// to the camera with the shoulders as wide as in the picture, their axis turned `turn` degrees
+// against the hips' in the horizontal plane. Trunk, head and the working arm are placed; the rest
+// is not seen.
+function worldPose({turn=0,wide=.09}={}){
+  const w=Array.from({length:33},()=>undefined),put=(i,x,y,z)=>{w[i]={x,y,z,visibility:.98}};
+  const a=turn*Math.PI/180,place=(x,y)=>[x*Math.cos(a),y,x*Math.sin(a)];
+  put(23,.09,0,0);put(24,-.09,0,0);
+  const [lx,ly,lz]=place(wide,-TORSO),[rx,ry,rz]=place(-wide,-TORSO);
+  put(11,lx,ly,lz);put(12,rx,ry,rz);put(14,rx,ry+ARM/2,rz);put(16,rx,ry+ARM,rz);
+  put(0,rx+wide,-TORSO-.13,.06);put(7,rx+wide-.02,-TORSO-.09,.02);put(8,rx+wide+.02,-TORSO-.09,.02);
+  return w;
+}
 const ease=t=>t*t*(3-2*t);
 
 // Repetitions at a frame rate: rest, swing back, hold, lower; then a pause so that the return is
@@ -52,12 +65,14 @@ const ease=t=>t*t*(3-2*t);
 // keeps the working wrist out of sight for the first milliseconds of the hold, `dip` hangs it
 // lower than usual for two frames before every repetition but the first, `others` raises the
 // other arm that many times after the repetitions, `turns` makes the repetitions from that one
-// on go the other way across the picture.
-function script(reps,{back=70,front=0,side=1,sign=-1,fps=15,rest=700,up=800,hold=200,down=800,seen=.98,hide=0,swing=0,tilt=0,dip=0,others=0,other=60,turns=null,bend=0,shrug=0,turn=0,wide=.09,narrow=.03,edit}={}){
+// on go the other way across the picture. `world` gives every frame world landmarks, in which the
+// shoulders are turned `worldTurn` degrees against the hips once the arm is more than 20 degrees up.
+function script(reps,{back=70,front=0,side=1,sign=-1,fps=15,rest=700,up=800,hold=200,down=800,seen=.98,hide=0,swing=0,tilt=0,dip=0,others=0,other=60,turns=null,bend=0,shrug=0,turn=0,wide=.09,narrow=.03,world=false,worldTurn=0,edit}={}){
   const frames=[],period=1000/fps;
   let at=0;
   const add=(ms,options)=>{for(let m=0;m<ms;m+=period){
     const f={at,aspect:1,points:pose({side,sign,tilt,bend,shrug,turn,wide,narrow,...options})};
+    if(world)f.world=worldPose({wide,turn:(options.back??0)>20?worldTurn:0});
     edit?.(f,options);
     frames.push(f);at+=period;
   }};
@@ -126,6 +141,16 @@ const fold=run(script(2,{bend:40}));
 check('an arm folded at the elbow is named',fold.records.length===2&&fold.records.every(r=>r.error===ID+'_bent'),named(fold.records));
 const twisted=run(script(2,{edit:(f,o)=>{if(o.back>20)f.points=pose({back:o.back,turn:.07})}}));
 check('shoulders carried round during the repetition are named a turn',twisted.records.every(r=>r.error===ID+'_turn'),named(twisted.records));
+// The same turn from straight ahead, where the shoulders keep their width in the picture: read in
+// the world landmarks as the turn of the shoulders' axis against the hips', only where the
+// shoulders show wide enough when hanging for the hips' axis to lie in the picture.
+const swivelled=(degrees,width=.1)=>run(script(2,{side:0,back:50,world:true,worldTurn:degrees,wide:width,narrow:width}));
+const square=run(script(2,{side:0,back:50}));
+check('from straight ahead a square trunk is not named',square.records.length===2&&square.records.every(r=>!r.error),named(square.records));
+check('shoulders turned 20 degrees against the hips in the world landmarks are named a turn',swivelled(20).records.length===2&&swivelled(20).records.every(r=>r.error===ID+'_turn'),named(swivelled(20).records));
+check('a turn of 5 degrees is not named',swivelled(5).records.every(r=>!r.error),named(swivelled(5).records));
+check('where the shoulders show narrow when hanging the world landmarks are not read',swivelled(20,.09).records.every(r=>!r.error),named(swivelled(20,.09).records));
+check('the turn read travels with the repetition and is named in the report',Math.abs(swivelled(20).records[0]?.evidence.extension?.turn)>=15&&evidenceText({metric:'wrist_back',peak:500,target:120,wristBack:.5,backGoal:.12,validFrames:30,extension:{straight:1,turn:-17.2}}).includes('肩线相对髋线转动 17.20 度'),JSON.stringify(swivelled(20).records[0]?.evidence.extension));
 const shrugged=run(script(2,{edit:(f,o)=>{if(o.back>20)f.points=pose({back:o.back,shrug:.04})}}));
 check('a shoulder lifted towards the head is named a shrug',shrugged.records.every(r=>r.error===ID+'_shoulder'),named(shrugged.records));
 const carried=run(script(2,{wide:.14,narrow:.14}));
