@@ -3,6 +3,7 @@ import {variants} from './profiles.mjs';
 import {repeatTips} from './coach-tracker.mjs';
 const prompts = {
   lateralRaise:['平稳向两侧抬臂，缓慢放回。','轻微屈肘，减少躯干摆动。'],
+  shoulderExtension:['手臂伸直向后抬到位，再控制放回体侧。','保持躯干稳定，手臂不要向体侧甩。'],
   wristCurl:['前臂保持固定，小幅活动手腕后还原。','请保持前臂稳定，让手腕带动动作。'],
   overheadTricepsExtension:['控制伸肘幅度，缓慢回到起点。','上臂保持稳定，避免来回晃动。'],
   cableTricepsPushdown:['平稳下压，再控制手臂回位。','上臂靠近身体，避免前后摆动。'],
@@ -57,8 +58,19 @@ export function expandRules(checks){
     rule('lateralRaise_forward','手臂前摆','向体侧抬臂，不要向前甩。','正面半圈可见：腕部比肩膀更靠近镜头；模型尚不足以纠错，仅作复核。',['front','oblique'])
   ];
   (checks.lateralRaise??=[]).push(...raiseForm);
+  // The shoulder extension's deviations, fixed rules read from the picture against the person's
+  // own hanging posture (pose-coach.mjs EXTENSION_*). No model was fitted for them: each says
+  // where in the viewing range it can be read.
+  const extensionForm=[
+    rule('shoulderExtension_bent','手臂弯曲','手肘微屈即可，把手臂伸直向后伸展，不要靠屈肘把哑铃提起来。','手臂在画面内时可见：腕到肩的距离短于上臂加前臂之和的 96%，对照本人垂臂时。'),
+    rule('shoulderExtension_torso','躯干前倾','保持躯干直立、收紧核心，不要随着手臂前倾借力。','手臂向后的那一侧可见：肩膀向体前移出超过躯干长的 10%，对照本人垂臂时的姿势。'),
+    rule('shoulderExtension_turn','躯干转动','髋和肩朝正前方，不要靠转身把手臂带上去。','各角度可见：两肩在画面里比垂臂时分开超出躯干长的 20%；正面半圈（两肩垂臂时显示不窄于 0.7 躯干宽）另读三维坐标：肩线相对髋线转过 15 度，对照本人垂臂时。'),
+    rule('shoulderExtension_shoulder','耸肩','肩膀先下沉，让脖子离开耳朵，再用肩带动手臂向后。','耳或鼻到抬起侧肩膀的垂直距离比垂臂时缩短超过大腿长的 15%；躯干前倾时不读。'),
+    rule('shoulderExtension_side','手臂向体侧甩开','手臂向正后方伸展，不要向体侧甩开。','正面半圈可见：腕部向体侧移出超过躯干长的一半，对照本人垂臂时的位置。')
+  ];
+  checks.shoulderExtension.splice(2,0,...extensionForm);
   // The same reminder for every other cyclic exercise, before the variants copy their rules.
-  for(const k of ['lunge','pushup','bridge','deadbug','calf','curl','press','row','deadlift','lateralRaise'])
+  for(const k of ['lunge','pushup','bridge','deadbug','calf','curl','press','row','deadlift','lateralRaise','shoulderExtension'])
     (checks[k]??=[]).push(rule(k+'_return','复位不完整','请回到起始姿势并停稳后再做下一次。','转向后长时间停在复位线以上且近乎静止。'));
   for(const [id,k] of Object.entries(variants)){
     if(!checks[id])checks[id]=checks[k].map(r=>({...r,id:r.id===k+'_depth'?id+'_depth':r.id}));

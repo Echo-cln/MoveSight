@@ -35,8 +35,8 @@ for(const id of Object.keys(EX)){
  if(records.length===1&&records[0].quality==='pass'&&(id==='forearmPlank'||(still.length===0&&drop.length===0)))ok++;
  else console.log('BAD',id,records.map(r=>r.error||r.quality||r.seconds),still.length,drop.length);
 }
-assert.equal(ok,42);
-check('all 42 exercises cycle with every technique on',true);
+assert.equal(ok,43);
+check('all 43 exercises cycle with every technique on',true);
 
 // Dynamic return: the same cycle is confirmed earlier, without changing the verdict.
 const slow=seq('squat',cases.squat).records[0],fast=seq('squat',cases.squat,'normal',{returnMode:'dynamic'}).records[0];

@@ -24,8 +24,10 @@ const jack=(x,t)=>u({s:[.5+x*.06,.24],h:[.5+x*.05,.48],a:[.5+x*(.07+t*.16),.87],
 const plank={...mid,e:[.28,.67],w:[.15,.67]};
 const calfSit={...sit,heel:[.64,.68],toe:[.74,.68]};
 const pull=u({e:[.6,.22],w:[.56,.12]});
+// The straight arm swung 60 degrees back and up behind the standing figure.
+const extensionHigh=u({e:[.341,.30],w:[.211,.375]});
 Object.assign(cases,{
- lateralRaise:[A,seatedHigh],hammerCurl:[A,C],wristCurl:[hand,wlow],wristExtension:[hand,wlow],
+ lateralRaise:[A,seatedHigh],shoulderExtension:[A,extensionHigh],hammerCurl:[A,C],wristCurl:[hand,wlow],wristExtension:[hand,wlow],
  overheadTricepsExtension:[high,overhead],machineShoulderPress:[pressLow,pressHigh],cableTricepsPushdown:[C,A],lowCableCurl:[A,C],
  romanian:cases.deadlift,legCurl:[extended,sit],singleCalf:[A,calfHigh],seatedCalf:[calfSit,{...calfSit,heel:[.64,.63]}],
  legPress:[sit,extended],legExtend:[sit,extended],hipOut:[close[0],open[0],close[1],open[1]],hipIn:[open[0],close[0],open[1],close[1]],
@@ -58,7 +60,7 @@ for(const id of Object.keys(EX)){
  }
  passed++;
 }
-console.log('Exercise cycles',passed,'/42');
+console.log('Exercise cycles',passed,'/43');
 const sag=seq('pushup',[pushTop,{...pushLow,h:[.51,.86]}]).records;
 console.log('alignment test',sag.map(r=>r.error));
 assert.equal(sag[0]?.error,'pushup_alignment');
@@ -81,7 +83,7 @@ const m=evaluate([test]);
 assert.equal(m.f1,2/3);assert.equal(m.balancedError,0);assert.equal(m.correctionRate,1);assert.equal(m.flowGainPP,100);
 assert.throws(()=>evaluate([test,{...test,id:2,split:'calibration'}]));
 assert.equal(evaluate([]).f1,null);
-assert.equal(passed,42);
+assert.equal(passed,43);
 console.log('PASS catalog, FSM, form, DTW/NCC, LK, weekly goals, evaluation');
 
 

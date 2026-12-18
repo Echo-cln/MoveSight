@@ -1,11 +1,11 @@
-# MoveSight 0.17.0 本地训练说明
+# MoveSight 0.18.0 本地训练说明
 
 本目录为非商业研究版。预训练的 Pose Landmarker Lite 和 MoveNet 保持原权重。新生成的模型在 web/js/learned/ 下，运行时只使用本地 JavaScript。程序不上传录像，也不在使用期间更新权重。每组的本人基准只保留在内存。
 
 ## 数据和权限
 
 - [MM-Fit 项目及原始数据](https://mmfit.github.io/) · David Strömbäck, Sangxia Huang, Valentin Radu, MM-Fit: Multimodal Deep Learning for Automatic Exercise Logging across Sensing Devices. 本次只处理 21 场的二维骨架与动作区间，按[论文](https://vradu.uk/publications/UbiComp2020.pdf)中的场次划分。数据、论文、模型的使用请分别遵循来源条款。
-- [REHAB26-ViewAngles](https://zenodo.org/records/23018128) · 数据许可 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。数据说明限学术或非营利机构开展非商业研究。0.16 用 Ex6 徒手深蹲相机 1、3 的 10 份录像训练相对幅度模型；0.17 用全部 5 人 × 3 机位的 15 份录像（1662 次标注）训练深蹲偏差模型，并用 Ex1 哑铃侧平举（右臂外展）同样 5 人 × 3 机位的 15 份录像（1668 次标注）训练抬臂偏差模型。商用前请联系数据提供方并另获授权。发表成果须引用 Jánosová, M., Lang, A., Budikova, P., & Sedmidubsky, J. (2026). [Impact of Patient Orientation in Single- and Multi-View Camera Environments for AI-based Rehabilitation Monitoring](https://doi.org/10.48550/arXiv.2609.35726)。
+- [REHAB26-ViewAngles](https://zenodo.org/records/23018128) · 数据许可 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。数据说明限学术或非营利机构开展非商业研究。0.16 用 Ex6 徒手深蹲相机 1、3 的 10 份录像训练相对幅度模型；0.17 用全部 5 人 × 3 机位的 15 份录像（1662 次标注）训练深蹲偏差模型，并用 Ex1 哑铃侧平举（右臂外展）同样 5 人 × 3 机位的 15 份录像（1668 次标注）训练抬臂偏差模型；0.18 用 Ex7 哑铃肩后伸（右臂后伸）同样 15 份录像（555 次标注，二维与三维关键点）回放校正肩后伸的计数与五种偏差的固定规则，其中三维（世界坐标）只用于躯干转动的一项读数，不训练模型。商用前请联系数据提供方并另获授权。发表成果须引用 Jánosová, M., Lang, A., Budikova, P., & Sedmidubsky, J. (2026). [Impact of Patient Orientation in Single- and Multi-View Camera Environments for AI-based Rehabilitation Monitoring](https://doi.org/10.48550/arXiv.2609.35726)。
 - 本地自有录像 A、B 的动作起止为 AI 目视标注。C、D 不参与权重拟合。私人图像、原始姿态、个人标注不随源码分发。录像有可能来源于同一人，不能据此声称跨人泛化。
 - 原始数据不进仓库。`data/`、`work/` 下的 npy、ndjson 和导出的标定文件都应在 `.gitignore` 里；仓库只保存训练脚本、模型权重和汇总报告。
 
@@ -14,7 +14,7 @@
 在 desktop 目录执行。使用 Node.js 22 以上、Python 3.12、NumPy，运行已打包软件无需上述开发环境。将 ROOT 改为授权素材目录，WORK 改为新建输出目录。训练会写入所选的模型输出目录，如需保留交付结果请在工程副本运行。
 
 - ROOT/mm/ 下依次放 w00_pose_2d.npy、w00_labels.csv 至 w20 对应文件。保留原始帧号列。
-- ROOT/Segmentation.csv 保留原始分号格式。ROOT/rehab/ex6/ 放 ex6_{person}_cam{1,2,3}_{2d,3d}.npy，ROOT/rehab/ex1/ 放 ex1_{person}_cam{1,2,3}_{2d,3d}.npy，各共 30 份。不要把同一动作的三路视角拆到训练和测试中。
+- ROOT/Segmentation.csv 保留原始分号格式。ROOT/rehab/ex6/ 放 ex6_{person}_cam{1,2,3}_{2d,3d}.npy，ROOT/rehab/ex1/ 放 ex1_{person}_cam{1,2,3}_{2d,3d}.npy，ROOT/rehab/ex7/ 放 ex7_{person}_cam{1,2,3}_{2d,3d}.npy，各共 30 份。不要把同一动作的三路视角拆到训练和测试中。
 - 可选的 ROOT/events.csv 使用 clip,start_ms,turn_ms,end_ms,label 字段，A、B 对应同目录 A.ndjson、B.ndjson，每行一帧，字段 at 为毫秒，aspect 为宽高比，points 为 MediaPipe 标准顺序的 33 个 x、y、visibility 坐标对象。只有 label=cycle 进入训练。不提供私有素材时仍可跑公开数据版，数值会变化。
 
 ### 0.16 已有：动作类别与相对幅度
@@ -47,6 +47,25 @@ node tests/six_metrics.mjs WORK/replay_ex1 --exercise lateralRaise --form WORK/l
 node training/profile.mjs --form training/form-report.json --raise-form training/raise-report.json   # 生成 standard-profiles.md / .json
 ```
 
+### 0.18 新增：肩后伸的计数与固定纠错规则（只回放，不训练）
+
+```powershell
+python training/rehab_export.py ROOT/rehab WORK/replay_ex7 --exercise 7 --fps 15 [--no-world]
+node tests/replay.mjs WORK/replay_ex7 --variants release --exercise shoulderExtension --view side
+node tests/replay.mjs WORK/replay_ex7 --variants release --exercise shoulderExtension --view side --set extensionFace=true   # 未启用的开关：读面部朝向判“后方”
+node tests/six_metrics.mjs WORK/replay_ex7 --exercise shoulderExtension --cam 3          # 手臂一侧的机位；--cam 2 为 45° 机位，不加为全部
+node training/profile.mjs --form training/form-report.json --raise-form training/raise-report.json
+```
+
+数据是 Ex7：右臂持哑铃向后伸直抬起并停留，5 人 × 3 机位，每段 11 个朝向组，每组先 2 次合格，再屈肘、躯干前倾、躯干转动、耸肩、手臂向体侧甩开各 2 次。相机 3 始终在抬起手臂的一侧。`--no-world` 不写入世界坐标。文档里的数字带世界坐标（有三维文件时脚本默认写入）；不带时只有躯干转动一项读法不同，计数与延迟不变。
+
+1. **计数信号**：读手腕相对同侧肩膀的高度，再减去垂臂水平（两次动作之间最近 3 秒、落在下半段的中位数），以躯干长计。规则是抬升 .06 开始一次、.12 起算一次、回到垂臂停稳后确认，最小时长 800 毫秒。没用“行程”：一次动作之后手臂向前回摆最多 .35 躯干长，会把行程读乱。手臂在身体另一侧的机位被躯干挡住，周期等 2 秒后放下并提示换机位。
+2. **不回摆、不换错手**：从手臂一侧看，一次动作把手腕带向后方，紧随其后的回摆带向前方。与已确认方向相反、且不到平时幅度一半的周期是回摆，不计；方向相反但幅度相当、或在另一只手臂上的周期先暂存，10 秒内紧接的同类周期确认后一并计入。另一只手手腕高过肩线视为手势。“哪边是后方”只从此前的动作学，人换了站法之后它在画面里的方向会反过来；开关 `extensionFace`（发布配置未启用）另读鼻尖相对两肩中点的横向偏移，手腕远离面部朝向的周期不按回摆丢弃，代价与数字见 `docs/优化记录_V0.18.md`“试过的做法”之三。
+3. **固定规则**：每周期记录上半程的读数（腕到肩距离 / 臂长、肩相对髋的前移、两肩在画面里的分开量、耳或鼻到抬起侧肩膀的垂直距离、手腕相对垂臂处的侧移，以及世界坐标里肩线相对髋线的转角），取上半程的中位数，对照本人垂臂时的姿势。顺序是屈肘（< 0.96）、躯干转动（分开 > 0.20 躯干长；或两肩垂臂时显示 ≥ 0.7 躯干宽而转角变化 > 15 度）、躯干前倾（前移 > 0.10 躯干长，要知道哪边是前方）、手臂向体侧甩开（两肩显示 ≥ 0.6 躯干宽时侧移 > 0.50）、耸肩（靠近 > 0.15 大腿长，前倾时不读），第一条成立的就是本次纠错。阈值在 `pose-coach.mjs` 的 `EXTENSION_*`，按这批标注回放的读数分布定（每次动作的读数随记录导出，`evaluate.mjs` 的 `ext` 字段），没有拟合模型，也不对照本人基准。
+4. **评估**：`tests/replay.mjs` 的配对对肩后伸缩短起始容差到 1500 毫秒（`START_TOLERANCE`），因为手腕常在动作开始前约 1 秒先离开垂臂位置（调整握法），计次时刻不受影响。结果见 `docs/优化记录_V0.18.md`。
+5. **导出时的手臂**：回放文件头记做动作的是哪只手臂，延迟从它回到起始位置起算。`arm_side` 按“手腕离开常在位置的距离”在两只手臂里挑，现在取 90 分位数；原来取 97 分位数，Petra 相机 3 的两段录像（Ex1、Ex7）里被躯干挡住的左腕偶尔跳得很远，被错当成做动作的手臂，回正时刻和延迟跟着错。改正后 30 段录像都认对；肩后伸相机 3 的延迟 P95 由 134 毫秒更正为 34 毫秒，计数和误判率不变。
+6. **世界坐标与学习模型**：Ex7 的 15 个三维文件放齐后，`rehab_export.py` 默认把世界坐标写进回放。躯干转动在正面半圈（两肩垂臂时显示 ≥ 0.7 躯干宽）另读世界坐标里肩线相对髋线的转角（`profiles.mjs` 的 `shoulderTurn`，阈值 `EXTENSION_TURNED` 15 度），相机 3 的误判率由 13.6% 降到 12.8%，相机 2 由 20.4% 降到 18.3%，误报不变；`--no-world` 导出的回放里规则退回只读两肩分开。每种偏差一个学习模型、世界坐标的其余读数都按留一人验证过，没有采用，数字和原因见 `docs/优化记录_V0.18.md` 的“试过的做法”。
+
 ## 代码和评估
 
 ### 0.16 模型
@@ -66,7 +85,7 @@ node training/profile.mjs --form training/form-report.json --raise-form training
 4. **运行时**（web/js/form-review.mjs、form-calibration.mjs、pose-coach.mjs）：每个训练会话保留一个 `SessionReference`，前 3 次动作只收集、不评分；之后每个特征按 (x − 中位数) / max(1.4826·MAD, 5%·|中位数|, 1e-3) 标准化后送入模型。模型判“可能”且该模型允许纠错、机位落在其角度范围内时，这一次动作计为纠错；其余只出现在复核里。机位角由世界坐标的骨盆朝向估计，比真实角度约小 5–7 度，所以角度范围按估计值导出（45 度按 38 度计）。没有世界坐标时没有确认机位，只有各角度都可见的偏差（脚跟抬起、幅度不足）会纠错。
 5. **评估**：form_evaluate.mjs 对每个人用“其余四人”拟合的模型回放该人的录像。以标注机位计，合格动作误报 3.3%，偏差漏报 40.9%，平均 22.1%；以应用估计的机位计，误报 3.1%，漏报 41.7%，平均 22.4%。按偏差分的“检出且纠错名称正确”比例：幅度不足 72.7%、脚跟抬起 75.6%、膝内扣 47.0%、躯干侧偏 33.9%、膝盖过脚尖 0%（该模型不参与纠错）。这是答辩口径的“规范性误判率”，目标 6%，目前未达标，主要缺口在躯干侧偏与膝内扣。
 
-生成的文件：`web/js/learned/form-weights.mjs`（权重）、`training/form-report.json`（留出验证）、`standard-profiles.md`（42 项动作的标准档案，由 profile.mjs 生成；同目录的 .json 是同一份内容的机器可读版，不进仓库）。
+生成的文件：`web/js/learned/form-weights.mjs`（权重）、`training/form-report.json`（留出验证）、`standard-profiles.md`（43 项动作的标准档案，由 profile.mjs 生成；同目录的 .json 是同一份内容的机器可读版，不进仓库）。
 
 ### 0.17 抬臂偏差模型（哑铃侧平举）
 

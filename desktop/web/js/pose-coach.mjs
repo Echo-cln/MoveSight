@@ -11,7 +11,7 @@ import {squatFrame,squatSummary} from './squat-form.mjs';
 import {raiseFrame,raiseSummary} from './arm-form.mjs';
 import {formReview,formWarmup,FORM_ERRORS,FORM_WEIGHTS} from './form-review.mjs';
 import {SessionReference,REFERENCE_FEATURES} from './form-calibration.mjs';
-/* MoveSight desktop 0.17.0: exercise-specific 2-D pose cycles.
+/* MoveSight desktop 0.18.0: exercise-specific 2-D pose cycles.
  * Thresholds are provisional engineering presets, not medical or validated form standards.
  * The selected exercise is the context; this is not open-set exercise classification.
  */
@@ -58,6 +58,13 @@ const quantile = (a, q) => {
   const s = [...a].sort((m, n) => m - n);
   return s.length ? s[Math.min(s.length - 1, Math.ceil(q * s.length) - 1)] : null;
 };
+// The level a wrist hangs at between repetitions of a shoulder extension: the middle of the
+// lower half of the readings. A tenth of them, the raise's hanging level, is here a single low
+// outlier or a trunk that leaned for a moment, and every reading after it would sit above it.
+function hangLevel(values) {
+  const middle = quantile(values, .5), low = values.filter(v => v <= middle + .05);
+  return low.length ? quantile(low, .5) : null;
+}
 
 function angle(a, b, c) {
   let u = [a[0] - b[0], a[1] - b[1]],
@@ -311,7 +318,11 @@ function formIssue(f, b, v) {
 //   wristVisibility   the visibility from which the wrist is read for that rise (.35). Lower, a
 //                    wrist hidden behind the body still counts where the pose model keeps
 //                    tracking it; see docs/优化记录_V0.17.md for what that costs and gains.
-export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', returnMode:'fixed', incompleteReturn:false, autoView:false, rebase:false, worldBelow:90, formReview:false, squatSignal:'knee', armSignal:'angle', wristVisibility:.35};
+//   extensionFace    a cycle of the shoulder extension that carries the wrist away from where the
+//                    face points is a repetition seen after the person turned, and not the swing
+//                    forward, whatever its size (pose-coach.mjs EXTENSION_FACE). Off in the
+//                    release: see the note with releaseOptions.
+export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', returnMode:'fixed', incompleteReturn:false, autoView:false, rebase:false, worldBelow:90, formReview:false, squatSignal:'knee', armSignal:'angle', wristVisibility:.35, extensionFace:false};
 // What the 0.17 application ships with, chosen by replaying the annotated recordings of the
 // training data (15 squat recordings, 5 people, 3 cameras, 1662 squats; 15 arm abduction
 // recordings, 1668 raises) with each technique on and off (tests/replay.mjs); see
@@ -325,6 +336,12 @@ export const coachDefaults = {smooth:false, kalman:false, metricFilter:'ema', re
 //   kalman                 only acts when a joint is briefly hidden
 //   Off: landmark smoothing (adds about 130 ms and loses repetitions), the One Euro metric
 //       filter, rebase (loses repetitions)
+//   extensionFace is left off as well. On the recordings it counts 13 more of the 1665 annotated
+//       shoulder extensions (9 on the 45-degree camera, 4 on the arm's side) at one more counted
+//       outside the annotations, but a repetition it saves waits for the next like it, which
+//       moves the latency P95 from 34 to 66 ms on the arm's side and from 100 to 134 ms on the
+//       45-degree camera, the misjudgment rate of that camera from 18.3 to 19.1%, and all of it
+//       on two of the five people.
 export const releaseOptions = {...coachDefaults, kalman:true, returnMode:'dynamic', incompleteReturn:true, formReview:true, squatSignal:'drop', armSignal:'rise'};
 // A hip drop of 20% reads as the rule's 70 degrees: the drop of a leg flexed 70 degrees with
 // the thigh at 45 and the shin at 25 degrees to vertical. Near the top the scale stays coarse
@@ -355,6 +372,69 @@ export const armSwing = (rise, rest) => rest<=-.4 ? RAISE_SCALE*Math.max(0,1-ris
 // low for a person is left to their own reference. An arm that is back within 800 ms has been
 // swung or jerked, not raised: a repetition takes well over a second up and down.
 export const RAISE_RISE_RULE = [26, 45, 75, 235, 12, 800];
+// A shoulder extension by how far the wrist has risen above where it hangs, in thousandths of a
+// torso length (profiles.mjs keeps the rule). The hanging level is kept like the raise's. The
+// wrist's height is read against the shoulder, so it shows alike from the side of the arm, from
+// straight ahead, where the arm swings into the depth, and at any angle between; from the other
+// side of the body the arm is behind the trunk and out of sight.
+export const EXTENSION_SCALE = 1000;
+// An extension goes backwards. Seen from the side of the arm, the lift carries the wrist to one
+// side of where it hangs and the swing forward that may follow a repetition to the other; a
+// cycle that goes sideways by a tenth of the torso (EXTENSION_REACH) and by a share of its own
+// rise (EXTENSION_SHARE) is seen from far enough to the side to tell, and the repetitions say
+// which of the two ways is backwards. From straight ahead both look the same; there the minimum
+// rise of the rule (profiles.mjs) keeps the smaller swings out.
+const EXTENSION_REACH = 100, EXTENSION_SHARE = .6, EXTENSION_SHARE_PEAK = .5;
+// Seen from the side, a repetition carries the wrist away from where the face points and the swing
+// forward towards it. Where the nose sits this far (in trunk lengths) from the middle of the
+// shoulders, that says which way is backwards in the picture without asking the repetitions seen
+// before, which may have been made with the person standing another way round. From in front the
+// nose sits over the middle of the shoulders and nothing is said.
+const EXTENSION_FACE = .08;
+// How soon after a held cycle a second one on the same arm must end for both to count.
+const EXTENSION_SWITCH_MS = 10000;
+// How far above the shoulder line (in torso lengths) a wrist of another arm may get before its
+// cycle is a gesture: on the recordings no correct extension took the wrist above the line at all.
+const EXTENSION_SHOULDER = .05;
+// How long a cycle of the shoulder extension waits for a wrist that went out of sight while its
+// arm was still up: seen from in front, the wrist passes behind the trunk for up to a second at
+// the top of a repetition and is seen again on the way down; from the other side of the body it
+// is not seen again until the arm hangs, if at all, and the cycle is let go. Up to
+// EXTENSION_QUIET_MS that is a moment of the repetition and nothing is said.
+const EXTENSION_HIDDEN_MS = 2000, EXTENSION_QUIET_MS = 700;
+// What the person is told when the arm stays out of sight.
+const EXTENSION_BEHIND = '手臂被身体挡住 · 请移到抬起手臂的一侧拍摄';
+// A wrist seen again after longer than this may be guessed at for a frame or two: its return
+// holds for as long again before it counts.
+const EXTENSION_GAP_MS = 250;
+// The deviations of the shoulder extension, each read on a repetition as the middle of its upper
+// half and against the trunk and the arm as they hang between repetitions
+// (docs/优化记录_V0.18.md), from the camera on the side of the arm unless said otherwise:
+//   FOLD       the wrist closer to the shoulder than 96% of the arm's length, where the arm lies
+//              in the picture (SPAN of the thigh): 46 of 55 labelled bent arms, none of 267 correct.
+//   LEAN       the shoulders ahead of the hips by a tenth of the trunk, towards the side the arm
+//              does not go: 43 of 54, none correct.
+//   TURN       the shoulders showing a fifth of the trunk wider than when hanging: 17 of 50. From
+//              the front half, where the shoulders show .7 of the trunk wide when hanging
+//              (TURN_FRONT), also the shoulders turned 15 degrees (TURNED) against the hips in the
+//              world landmarks (profiles.mjs shoulderTurn): with it 20 of 46 rotations are caught
+//              on the 45-degree camera (3 by the widening alone) and 34 of 51 on the arm's side
+//              (23), none correct; left out one person at a time, the threshold comes out at
+//              10-15 degrees and at most 3 of 227 correct ones are accused. From further round
+//              the side the hips' axis is read from depth alone and one person's correct
+//              repetitions turn by 15-22 degrees, so there it is not read.
+//   SHRUG      the ear or the nose .15 of the thigh closer to the working shoulder than when
+//              hanging, unless the trunk leans (LEAN), which brings the head down as well: 35 of
+//              55 labelled, 1 of 267 correct; at .10 it would be 42, but 54 correct ones too.
+//   OUT        the wrist carried half the trunk sideways of where it hangs, seen where the
+//              shoulders show .6 of the trunk wide (WIDE), i.e. from the front: straight back the
+//              arm leaves the picture plane there and shows no such travel. 11 of the 18 labelled
+//              ones that showed the shoulders that wide, none correct.
+const EXTENSION_FOLD = .96, EXTENSION_SPAN = .4, EXTENSION_LEAN = .1, EXTENSION_TURN = .2, EXTENSION_SHRUG = .15, EXTENSION_OUT = .5, EXTENSION_WIDE = .6;
+const EXTENSION_TURNED = 15, EXTENSION_TURN_FRONT = .7;
+// The keys of the hanging posture that the rules compare with (profiles.mjs trunkGeometry,
+// shoulderTurn).
+const EXTENSION_REST = ['lean','width','ear','nose','turn'];
 // How long a wrist that was about to hang must stay out of sight before its repetition is closed
 // on the last reading.
 const UNSEEN_RETURN_MS = 300;
@@ -391,8 +471,14 @@ export class PoseCoach {
     this.velocity = 0;
     this.period = null;
     this.viewEstimate = null;
-    // The hanging level of each wrist, for the whole session.
+    // The hanging level of each wrist, for the whole session; for the shoulder extension also
+    // where each wrist hangs sideways, and which way the repetitions go.
     this.restRise=[null,null];this.riseWindow=[[],[]];
+    this.restSide=[null,null];this.back={way:0,peak:0};
+    // How the trunk and each arm hang between repetitions, for the extension's deviation rules.
+    this.trunkRest=[null,null];this.trunkWindow=[[],[]];
+    // A repetition held until the next one like it, and held ones to give out.
+    this.pending=null;this.queue=[];
     this.reset();
   }
   clearSignal() {
@@ -406,6 +492,8 @@ export class PoseCoach {
     this.projection=projection;
     this.base=null;this.readySamples=[];this.readyAt=null;this.cycle=null;this.readyEnd=null;this.side=null;this.standHip=null;this.standLevels=[null,null];this.hipWindow=[[],[]];this.flat=null;
     this.restRise=[null,null];this.riseWindow=[[],[]];this.riseFlat=null;
+    this.restSide=[null,null];
+    this.pending=null;this.trunkWindow=[[],[]];
     this.clearSignal();
   }
   reset() {
@@ -459,6 +547,55 @@ export class PoseCoach {
     const folds=this.formRows.slice(c.formFrom).map(r=>r?.[c.side]?.straight).filter(Number.isFinite);
     return !folds.length||Math.max(...folds)>=RAISE_FOLD_CONFIRM||c.series.some(([, , t])=>Math.abs(t-c.series[0][2])>TILT_LIMIT);
   }
+  // How far a wrist has risen from where it hangs, in thousandths of a torso length: nothing
+  // before its hanging level is known. The rise is negative hanging and 0 level with the shoulder.
+  wristBack(rise,side){
+    const rest=this.restRise[side];
+    return rest!==null&&Number.isFinite(rise)?EXTENSION_SCALE*Math.max(0,rise-rest):null;
+  }
+  // One frame's readings for the extension's deviation rules, against the hanging posture of the
+  // same arm (trunkGeometry in profiles.mjs): what cannot be read is NaN.
+  extensionReading(v,side){
+    const g=v.trunk,r=this.trunkRest[side]||{},gap=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?a-b:NaN;
+    const near=[gap(g.ear,r.ear),gap(g.nose,r.nose)].filter(Number.isFinite);
+    return {
+      straight:g.span>=EXTENSION_SPAN?g.straight:NaN,
+      lean:this.back.way?gap(g.lean,r.lean)*-this.back.way:NaN,
+      width:gap(g.width,r.width),
+      near:near.length?Math.max(...near):NaN,
+      travel:Number.isFinite(v.side)?v.side-(this.restSide[side]??v.side):NaN,
+      wide:r.width,
+      turn:gap(g.turn,r.turn)
+    };
+  }
+  // The extension's deviations judged on the repetition as a whole: the middle reading of the
+  // frames of its upper half, since single frames move too much to tell a shoulder that rose
+  // from one that was read a little high. The rules stand in the order in which one deviation
+  // explains another (a bent arm, a turning or leaning trunk bring the shoulder up to the head
+  // as well): the first that holds is the correction, the others that hold stay among the issues.
+  extensionVerdict(c){
+    const top=c.readings.filter(r=>r.x>=.5*c.peak);
+    if(top.length<2)return;
+    const mid=k=>quantile(top.map(r=>r[k]).filter(Number.isFinite),.5);
+    const read={straight:mid('straight'),lean:mid('lean'),width:mid('width'),near:mid('near'),travel:mid('travel'),wide:mid('wide'),turn:mid('turn')};
+    const rules=[
+      ['shoulderExtension_bent',r=>r.straight<EXTENSION_FOLD],
+      ['shoulderExtension_turn',r=>r.width>=EXTENSION_TURN||r.wide>=EXTENSION_TURN_FRONT&&Math.abs(r.turn)>=EXTENSION_TURNED],
+      ['shoulderExtension_torso',r=>r.lean>=EXTENSION_LEAN],
+      ['shoulderExtension_side',r=>r.wide>=EXTENSION_WIDE&&Math.abs(r.travel)>=EXTENSION_OUT],
+      ['shoulderExtension_shoulder',r=>!(r.lean>=EXTENSION_LEAN)&&r.near>=EXTENSION_SHRUG]
+    ];
+    // The first rule that holds on the middle reading is the correction; every rule that holds
+    // is among the issues, counted on the frames of its own that show it.
+    for(const [id,holds] of rules){
+      if(!holds(read))continue;
+      const hits=top.filter(holds);
+      c.verdict??=id;
+      c.bad[id]=Math.max(c.bad[id]||0,hits.length);
+      (c.locations[id]??=[]).push(...hits.map(r=>Math.round(r.at)));
+    }
+    c.extension=Object.fromEntries(Object.entries(read).map(([k,value])=>[k,Number.isFinite(value)?+value.toFixed(3):null]));
+  }
   update(frame) {
     const {
       at,
@@ -469,6 +606,8 @@ export class PoseCoach {
       phase: '动作不支持',
       cue: 'framing'
     };
+    // A repetition held until the next one like it (confirmChange) is given out before this frame.
+    if(this.queue.length)return this.queue.shift();
     if (this.lastInput !== null && (at <= this.lastInput || at - this.lastInput > 500)) this.reset();
     this.lastInput=at;
     this.reviewWindow.push(frame);
@@ -495,12 +634,14 @@ export class PoseCoach {
       if(this.projection&&wanted!==this.projection)this.startOver(wanted);
     }
     const source=this.smoother?this.smoother.smooth(frame):frame;
-    // The lateral raise read by the wrist's rise gets on without the elbow.
-    const riseMode=f==='lateralRaise'&&this.options.armSignal==='rise';
+    // A lateral raise read by the wrist's rise, and a shoulder extension, get on without the elbow.
+    const extension=f==='shoulderExtension',riseMode=extension||f==='lateralRaise'&&this.options.armSignal==='rise';
     const obs=S.map((_,i)=>measure(source,this.exercise,i,this.confidence,this.projection||this.view,riseMode,this.options.wristVisibility));
     let predicted=false;
-    let selected = this.side ?? (obs[1]?.confidence > (obs[0]?.confidence ?? -1) ? 1 : 0),
-      v = obs[selected];
+    // Between repetitions the arm that has done them so far is read if it is seen, else whichever
+    // is seen better.
+    const preferred=this.side??(extension&&this.arm!==undefined&&obs[this.arm]?this.arm:undefined)??((obs[1]?.confidence>(obs[0]?.confidence??-1))?1:0);
+    let selected = preferred, v = obs[selected];
     // Before departure, alternating lunge/deadbug may select the side actively moving, but never switch mid-rep.
     if (!this.cycle && this.base && ['lunge', 'deadbug','mountainClimber'].includes(f)) {
       let alternate = obs[1 - selected];
@@ -510,13 +651,23 @@ export class PoseCoach {
         this.clearSignal();
       }
     }
-    // One arm raised while the other hangs: follow the rising wrist, whichever is seen better.
-    if(!this.cycle&&this.base&&f==='lateralRaise'&&this.options.armSignal==='rise'){
+    // One arm lifted while the other hangs: follow the rising wrist, whichever is seen better. An
+    // arm swung back may be the one behind the trunk, whose wrist is guessed at where it is not
+    // seen: for the extension the other arm has to be seen well and to have risen from its own
+    // hanging level, and higher than the one read.
+    if(!this.cycle&&this.base&&riseMode){
       const alternate=obs[1-selected];
-      if(alternate&&Number.isFinite(alternate.rise)&&alternate.rise>(Number.isFinite(v?.rise)?v.rise:-Infinity)+.08){
-        selected=1-selected;
-        v=alternate;
-        this.clearSignal();
+      if(alternate&&Number.isFinite(alternate.rise)){
+        // The raise compares the two wrists' heights; the extension their rises from their own
+        // hanging levels, and asks for the other wrist to be seen well.
+        const other=extension?this.wristBack(alternate.rise,1-selected):alternate.rise,
+          here=extension?(this.wristBack(v?.rise,selected)??0):(Number.isFinite(v?.rise)?v.rise:-Infinity),
+          higher=extension?other!==null&&other>=80&&other>here+60&&source.points?.[15+(1-selected)]?.visibility>=.6:other>here+.08;
+        if(higher){
+          selected=1-selected;
+          v=alternate;
+          this.clearSignal();
+        }
       }
     }
     // A lowered ankle confidence is usable only with an in-frame ankle and strong proximal evidence.
@@ -541,8 +692,8 @@ export class PoseCoach {
       const candidate=bridge&&measure(bridge,this.exercise,selected,this.confidence,this.projection,riseMode,this.options.wristVisibility);
       if(candidate){v=candidate;v.provisional=true;predicted=true}
     }
-    const down=['squat','lunge','pushup','deadlift'].includes(f), up=['bridge','press','curl','calf','row','lateralRaise'].includes(f);
-    const roi=f==='pushup'?[11,12]:['press','curl','row','lateralRaise'].includes(f)?[15,16]:[23,24];
+    const down=['squat','lunge','pushup','deadlift'].includes(f), up=['bridge','press','curl','calf','row','lateralRaise','shoulderExtension'].includes(f);
+    const roi=f==='pushup'?[11,12]:['press','curl','row','lateralRaise','shoulderExtension'].includes(f)?[15,16]:[23,24];
     const hint=this.flow.update(frame.video,points,roi,!!v,at,down?1:up?-1:0);
     if (!v) {
       this.lastHold=null;
@@ -561,9 +712,18 @@ export class PoseCoach {
       if(trunkVisible&&at-this.last<=650){
         return {phase:'脚踝暂不可见 · 保留进度',cue:'framing',low};
       }
+      // An arm swung back goes behind the trunk in the picture from in front of the person and
+      // from the camera on its other side. Seen in front, the wrist is out of sight while the arm
+      // is up and is seen again as it comes down: the cycle waits for it. From the other side it
+      // is not seen again until the arm hangs, if at all: after a while the cycle is let go and
+      // the person is told to move the camera.
+      const hidden=extension&&points?.length&&[j.s,j.h].every(i=>isVisible(points[i],this.confidence))&&!isVisible(points[j.w],this.options.wristVisibility);
+      const unseen=extension&&this.cycle?at-(this.cycle.lastSeen??this.cycle.start):at-this.last;
+      if(extension&&this.cycle&&hidden&&unseen<=EXTENSION_HIDDEN_MS)
+        return unseen<EXTENSION_QUIET_MS?{phase:'手腕暂被遮挡 · 继续完成动作',cue:'moving',low}:{phase:EXTENSION_BEHIND,cue:'framing',low};
       if (this.last === null || at - this.last > 350) this.reset();
       return {
-        phase: '等待关键点',low,
+        phase: hidden?EXTENSION_BEHIND:'等待关键点',low,
         cue: points?.length ? 'framing' : 'person'
       };
     }
@@ -587,10 +747,11 @@ export class PoseCoach {
       v.depth=depthSample(points);
       this.readySamples=this.readySamples.filter(r=>at-r.at<=500);
     }
-    // A lateral raise read by the rise of the wrist above its hanging level.
+    // A lateral raise read by the rise of the wrist above its hanging level; a shoulder extension
+    // by the same rise, in torso lengths.
     const useRise=riseMode&&Number.isFinite(v.rise);
-    const [ready, start, minRange, defaultGoal, margin, minMs=400] = this.projection==='drop'?SQUAT_DROP_RULE:useRise?RAISE_RISE_RULE:RULE[f];
-    const metric=ratio.has(f)?'torso_ratio':this.projection==='drop'?'hip_drop':useRise?'wrist_rise':f==='squat'&&this.projection==='front'?'world_flexion':'projected_angle';
+    const [ready, start, minRange, defaultGoal, margin, minMs=400] = this.projection==='drop'?SQUAT_DROP_RULE:useRise&&!extension?RAISE_RISE_RULE:RULE[f];
+    const metric=ratio.has(f)?'torso_ratio':this.projection==='drop'?'hip_drop':extension?'wrist_back':useRise?'wrist_rise':f==='squat'&&this.projection==='front'?'world_flexion':'projected_angle';
     const calibrated=thresholds[[this.exercise,metric,this.view].join('/')];
     const goal=Number.isFinite(calibrated)&&calibrated>start?calibrated:defaultGoal;
     // The drop signal measures each leg against its own standing level: the hip height that was
@@ -634,7 +795,7 @@ export class PoseCoach {
     if(useRise){
       const windows=[0,1].map(side=>{
         const o=side===selected?v:obs[side],w=this.riseWindow[side]=this.riseWindow[side].filter(s=>at-s.at<=3000);
-        if(o&&Number.isFinite(o.rise)&&!(side===selected&&v.provisional)&&!this.cycle)w.push({at,rise:o.rise});
+        if(o&&Number.isFinite(o.rise)&&!(side===selected&&v.provisional)&&!this.cycle)w.push({at,rise:o.rise,sideways:o.side});
         return w;
       });
       if(!v.provisional){
@@ -647,11 +808,21 @@ export class PoseCoach {
         }
       } else this.riseFlat=null;
       this.restRise=[0,1].map(side=>{
-        const w=windows[side],rest=w.length>=3&&at-w[0].at>=400?quantile(w.map(s=>s.rise),.1):null;
+        const w=windows[side],values=w.map(s=>s.rise);
+        const rest=w.length>=3&&at-w[0].at>=400?(extension?hangLevel(values):quantile(values,.1)):null;
         return rest??this.restRise[side]??null;
       });
+      // Where each wrist hangs sideways: the middle of where it sat between repetitions while it
+      // hung, that is within .05 of the hanging level. An arm at rest sways forward and back, and
+      // a swing forward held for a moment is above the level and left out.
+      if(extension)this.restSide=[0,1].map(side=>{
+        const hang=this.restRise[side];
+        if(hang===null)return this.restSide[side]??null;
+        const w=windows[side].filter(s=>Number.isFinite(s.sideways)&&Math.abs(s.rise-hang)<=.05);
+        return w.length>=3&&at-w[0].at>=400?quantile(w.map(s=>s.sideways),.5):this.restSide[side]??null;
+      });
     }
-    const raw=useDrop?DROP_SCALE*Math.max(-.2,(this.standHip-v.hip)/this.standHip):useRise?armSwing(v.rise,this.restRise[selected]??v.rise):v.value;
+    const raw=useDrop?DROP_SCALE*Math.max(-.2,(this.standHip-v.hip)/this.standHip):extension?this.wristBack(v.rise,selected)??0:useRise?armSwing(v.rise,this.restRise[selected]??v.rise):v.value;
     let x;
     if(this.options.metricFilter==='none')x=raw;
     else if(this.options.metricFilter==='oneEuro'){
@@ -667,6 +838,21 @@ export class PoseCoach {
       this.period=this.period===null?dt*1000:.8*this.period+.2*dt*1000;
     }
     this.previous={x,at,speed:this.velocity};
+    // How the trunk and each arm hang, for the extension's deviation rules: the middle of the last
+    // three seconds' readings of an arm that hangs below the ready line. Both arms are read, as
+    // the one that will do the next repetition is not known before it moves. The readings outlive
+    // a gap in tracking like the hanging level of the wrist.
+    if(extension&&!this.cycle&&!v.provisional)for(const arm of [0,1]){
+      const o=obs[arm];
+      if(!o?.trunk||!Number.isFinite(o.rise)||(this.wristBack(o.rise,arm)??0)>ready)continue;
+      const w=this.trunkWindow[arm]=this.trunkWindow[arm].filter(s=>at-s.at<=3000);
+      w.push({at,...o.trunk});
+      if(w.length>=3&&at-w[0].at>=400){
+        const rest={};
+        for(const k of EXTENSION_REST){const values=w.map(s=>s[k]).filter(Number.isFinite);if(values.length)rest[k]=quantile(values,.5);}
+        this.trunkRest[arm]={...this.trunkRest[arm],...rest};
+      }
+    }
     if(f==='squat'&&!this.cycle&&x<=ready&&!v.provisional)
       this.readySamples.push({at,v});
     // Deviation geometry for the review: one row per observed frame. Kept rows of the ready pose
@@ -687,7 +873,7 @@ export class PoseCoach {
       else this.readyAt ??= at;
       if (this.readyAt !== null && at - this.readyAt >= 180) this.base = {
         ...v,
-        value: x
+        value: extension?0:x
       };
       return {
         phase: this.base ? '起始姿势就绪' : '等待起始姿势',
@@ -701,11 +887,11 @@ export class PoseCoach {
       const moved=Math.abs(Math.log(v.L/this.base.L))>.14||Math.abs(v.tilt-this.base.tilt)>15||Math.abs(v.hipX-this.base.hipX)>.3*v.L;
       this.driftAt=moved&&x<depart?this.driftAt??at:null;
       if(this.options.rebase&&this.driftAt!==null&&at-this.driftAt>=400){
-        this.base={...v,value:useDrop?0:x};this.readySamples=[];this.driftAt=null;this.clearSignal();
+        this.base={...v,value:useDrop||extension?0:x};this.readySamples=[];this.driftAt=null;this.clearSignal();
         // Another distance to the camera rescales every hip height seen so far.
         if(useDrop){this.standHip=v.hip;this.standLevels=[null,null];this.hipWindow=[[],[]];this.flat=null;}
         // A new place or pose gives the wrist another hanging level.
-        if(useRise){this.restRise=[null,null];this.riseWindow=[[],[]];this.riseFlat=null;}
+        if(useRise){this.restRise=[null,null];this.riseWindow=[[],[]];this.riseFlat=null;this.restSide=[null,null];this.trunkWindow=[[],[]];this.trunkRest=[null,null];}
       }
       if(x<depart)this.readyEnd=at;
       if (x < depart) return {
@@ -737,11 +923,24 @@ export class PoseCoach {
         pausedReturn: false,
         bridged: 0,
         formFrom: Math.max(0,this.formRows.length-2),
-        side: selected
+        side: selected,
+        lastSeen: null,
+        reappeared: null,
+        readings: [],
+        faces: []
       };
     }
     let c = this.cycle;
     if(predicted)c.bridged++;
+    // A cycle of the shoulder extension whose wrist has not been seen well for a while is let go.
+    if(extension&&at-(c.lastSeen??c.start)>EXTENSION_HIDDEN_MS){
+      this.reset();
+      return {phase:EXTENSION_BEHIND,cue:'framing',low:true};
+    }
+    if(extension&&!v.provisional){
+      if(c.lastSeen!==null&&at-c.lastSeen>EXTENSION_GAP_MS)c.reappeared=at;
+      c.lastSeen=at;
+    }
     if (at - c.start > 18000) {
       this.reset();
       return {
@@ -752,7 +951,11 @@ export class PoseCoach {
     if (x > c.peak && !v.provisional) {
       c.peak = x;
       c.peakAt = at;
+      // How far sideways of its hanging place the wrist is at the top, in thousandths of a torso length.
+      if(extension)c.reach=EXTENSION_SCALE*((v.side??0)-(this.restSide[selected]??v.side??0));
     }
+    // How high the wrist gets above the shoulder line in the cycle (0 level with it).
+    if(extension&&!v.provisional)c.top=Math.max(c.top??-Infinity,v.rise);
     if(useRise&&!v.provisional)c.rise=Math.max(c.rise??-Infinity,v.rise-(this.restRise[selected]??v.rise));
     c.series.push([x,v.aux,f==='squat'&&this.projection==='front'?0:v.tilt]);
     if(f==='pushup')c.worst=Math.max(c.worst,v.aux);
@@ -773,10 +976,14 @@ export class PoseCoach {
       c.bad[error]=(c.bad[error]||0)+1;
       (c.locations[error]??=[]).push(Math.round(at));
     }
+    if(extension&&!v.provisional&&v.trunk)c.readings.push({x,at,...this.extensionReading(v,selected)});
+    if(extension&&!v.provisional&&Number.isFinite(v.trunk?.face))c.faces.push(v.trunk.face);
     if (c.frames.length < 150 && (!c.frames.length || at - c.frames.at(-1)[0] >= 100)) c.frames.push(sample(points, at, aspect, this.confidence));
     const upright=f==='squat'&&c.peak>=goal&&x<=ready&&
       v.hipY<=c.top.hipY+.12*c.top.L&&v.shoulderY<=c.top.shoulderY+.12*c.top.L;
-    const roomMax=ratio.has(f) ? minRange*.75 : Math.min(13,minRange*.75);
+    // The room of a return is a share of the minimum except where the rule is in degrees, or in
+    // torso lengths for the shoulder extension: a hanging wrist sways by a few hundredths.
+    const roomMax=ratio.has(f) ? minRange*.75 : extension ? 40 : Math.min(13,minRange*.75);
     const band=Math.min(Math.max(ready-this.base.value,roomMax*.5),roomMax);
     // The last degrees of a return are the slowest, so a deep cycle earns a little more room before the top.
     const room=this.options.returnMode==='dynamic'&&!ratio.has(f)?Math.min(band*.5,Math.max(0,c.peak-goal)*.2):0;
@@ -802,7 +1009,7 @@ export class PoseCoach {
       this.arrival=arrival;
       const issue=error&&c.bad[error]>=4&&c.bad[error]/c.observed>=.3?error:null;
       return {
-        phase: x < c.peak - (ratio.has(f) ? minRange*.6 : Math.min(9,minRange*.65)) ? '返回起始姿势' : '动作进行中',
+        phase: x < c.peak - (ratio.has(f)||extension ? minRange*.6 : Math.min(9,minRange*.65)) ? '返回起始姿势' : '动作进行中',
         cue: issue&&!(issue==='lateralRaise_control'&&!this.controlStands(c)) ? issue : 'moving'
       };
     }
@@ -811,6 +1018,11 @@ export class PoseCoach {
     // predicted arrival. The hold follows the frame period instead of a fixed 110 ms.
     const dwell=this.options.returnMode==='dynamic'?Math.min(110,Math.max(45,.9*(this.period||110))):110;
     const expected=this.options.returnMode==='dynamic'&&c.returned===at&&this.arrival<=1.6*(this.period||110);
+    // The wrist of a shoulder extension seen again after a moment out of sight (EXTENSION_GAP_MS).
+    if(extension&&c.reappeared!==null&&at-c.reappeared<EXTENSION_GAP_MS) return {
+      phase: '返回起始姿势',
+      cue: 'moving'
+    };
     if(at-c.returned<dwell&&!expected) return {
       phase: '返回起始姿势',
       cue: 'moving'
@@ -821,32 +1033,61 @@ export class PoseCoach {
   // the return with the rule it was judged by, or, with `unseen`, the last reading before the
   // wrist went out of sight on its way down.
   settle(c,at,{x,v,frame,points,aspect,goal,margin,minRange,defaultGoal,metric,useRise,minMs=400,unseen=false}){
-    const f=this.f,useDrop=this.projection==='drop';
+    const f=this.f,useDrop=this.projection==='drop',extension=f==='shoulderExtension';
     this.arrival=Infinity;
     this.cycle = null;
     this.readyEnd=at;
     const range = c.peak - this.base.value;
     // A confirmation is not a standing pose: by the drop signal the baseline stays the standing
-    // reference itself, so the return level of the next repetition is the same as of this one.
+    // reference itself, and by the wrist's rise in a shoulder extension the hanging level, so the
+    // return level of the next repetition is the same as of this one.
     this.base = {
       ...v,
-      value: useDrop?0:x
+      value: useDrop||extension?0:x
     };
     this.side = null;
     this.clearSignal();
     // A finished cycle that is not counted says why, for the replay evaluation.
-    const discarded={start:c.start,end:at,peak:c.peak,range,good:c.good,confirmed:c.confirmed,jointTravel:c.jointTravel,missing:c.missing,observed:c.observed,returnSeen:!unseen};
+    const discarded={start:c.start,end:at,peak:c.peak,range,good:c.good,confirmed:c.confirmed,jointTravel:c.jointTravel,missing:c.missing,observed:c.observed,returnSeen:!unseen,reach:c.reach,side:c.side};
     if(f==='squat'&&c.jointTravel<2)return {phase:'等待肩髋同步下移',cue:'ready',discarded:{...discarded,why:'travel'}};
     // An arm back within the minimum was swung, not raised. A repetition closed on the last
     // reading before the wrist left the image began when the wrist appeared, not when the arm
     // moved, so the part of it that was seen is shorter than the raise was: there the common
     // minimum of 400 ms holds.
     const brief=at-c.start<(unseen?RAISE_UNSEEN_MIN_MS:minMs);
+    // An extension keeps the wrist at or below the shoulder (EXTENSION_SHOULDER). Another arm
+    // than the one that did the repetitions, lifted above it, is a gesture and not a repetition;
+    // lifted below it, it is the person changing arms.
+    const gesture=extension&&this.arm!==undefined&&c.side!==this.arm&&(c.top??-Infinity)>EXTENSION_SHOULDER;
+    // The extension goes backwards. Seen from far enough to the side, a cycle carries the wrist
+    // sideways by a share of its rise (EXTENSION_SHARE): that says which way is backwards in the
+    // picture, and the first such cycle settles it. A later cycle seen that way, carrying the
+    // wrist the other way, is the swing forward after a repetition when it is smaller than the
+    // repetitions usual by then (EXTENSION_SHARE_PEAK); one as large is either a change of side
+    // or a big swing, and is held for the next cycle to confirm (confirmChange). From in front
+    // the wrist only rises, and nothing is decided.
+    let forward=false,way=null;
+    if(extension&&!gesture){
+      const size=Math.abs(c.reach??0);
+      if(size>=EXTENSION_REACH&&size>=EXTENSION_SHARE*c.peak){
+        way=Math.sign(c.reach??0);
+        if(way!==this.back.way&&this.back.way!==0&&c.peak<EXTENSION_SHARE_PEAK*this.back.peak)forward=true;
+      }
+      // A cycle that carries the wrist away from where the face points is an extension, so it is one
+      // made after the person turned, and the next like it confirms it (confirmChange); it is not
+      // the swing forward. One closed on the last reading before the wrist left the picture does
+      // not say which way it went.
+      const faces=this.options.extensionFace&&!unseen?c.faces.filter(Number.isFinite):[];
+      if(forward&&faces.length){
+        const nose=quantile(faces,.5);
+        if(Math.abs(nose)>=EXTENSION_FACE&&Math.sign(nose)===-way)forward=false;
+      }
+    }
     if(!brief && range>=minRange && (c.good<2||!c.confirmed))return {phase:'检查机位与动作配合',cue:'framing',incomplete:true,discarded:{...discarded,why:'unconfirmed'}};
-    if (brief || range < minRange) return {
+    if (brief || range < minRange || forward || gesture) return {
       phase: '等待下一次',
       cue: 'ready',
-      discarded:{...discarded,why:brief?'short':'range'}
+      discarded:{...discarded,why:gesture?'gesture':forward?'forward':brief?'short':'range'}
     };
     const near=Math.abs(c.peak-goal)<margin;
     // The geometry of the movement, read against the person's own earlier repetitions. The models
@@ -864,7 +1105,9 @@ export class PoseCoach {
     const planar=this.projection==='drop'||useRise;
     const depth = shallow ? (shallow.verdict==='likely'?'fail':'pass')
       : near && (c.observed<6 || (!planar&&!frame.world?.length)) ? 'unknown' : c.peak>=goal ? 'pass':'fail';
-    let ruleError = Object.entries(c.bad).sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 2 && n / c.observed >= .18)?.[0] || null;
+    // The extension's own rules name the deviation; otherwise the rule seen on most frames.
+    if(extension)this.extensionVerdict(c);
+    let ruleError = c.verdict || Object.entries(c.bad).sort((a, b) => b[1] - a[1]).find(([, n]) => n >= 2 && n / c.observed >= .18)?.[0] || null;
     if(ruleError==='lateralRaise_control'&&!this.controlStands(c))ruleError=null;
     // A trained deviation is a correction only when its model says "likely" and transfers well
     // enough to accuse; the rest stay in the review. The rules of the image win over it, except
@@ -880,7 +1123,8 @@ export class PoseCoach {
     const cue = depth === 'fail' ? this.exercise + '_depth' : qualityError || (depth === 'unknown' ? 'borderline' : 'complete');
     const frames = c.frames.filter((_, i, all) => i === 0 || i === all.length - 1 || i % Math.max(1, Math.ceil(all.length / 20)) === 0);
     frames.push(sample(points, at, aspect, this.confidence));
-    return {
+    const raise=useRise&&!extension;
+    const out={
       phase: qualityError?'姿势需调整':depth === 'pass' ? '完成一次' : depth === 'unknown' ? '幅度临界' : '幅度不足',
       cue,
       rep: {
@@ -898,8 +1142,16 @@ export class PoseCoach {
           activity:this.reviewWindow.review(this.exercise,{start:c.start,turn:c.peakAt,end:at}),
           metric,calibrated:goal!==defaultGoal,hipDrop:this.projection==='drop'?+(c.peak/DROP_SCALE).toFixed(4):undefined,
           // wristTravel: how far the wrist rose on the way from hanging to level with the shoulder, in percent.
-          wristRise:useRise?+(c.rise||0).toFixed(4):undefined,wristAngle:useRise?+(90*c.peak/RAISE_SCALE).toFixed(1):undefined,
-          wristTravel:useRise?+(100*c.peak/RAISE_SCALE).toFixed(1):undefined,travelGoal:useRise?+(100*goal/RAISE_SCALE).toFixed(0):undefined,
+          wristRise:raise?+(c.rise||0).toFixed(4):undefined,wristAngle:raise?+(90*c.peak/RAISE_SCALE).toFixed(1):undefined,
+          wristTravel:raise?+(100*c.peak/RAISE_SCALE).toFixed(1):undefined,travelGoal:raise?+(100*goal/RAISE_SCALE).toFixed(0):undefined,
+          // wristBack: how far the wrist rose from where it hangs, in torso lengths; reach: how
+          // far sideways of its hanging place it was at the top, towards the back.
+          wristBack:extension?+(c.peak/EXTENSION_SCALE).toFixed(3):undefined,backGoal:extension?+(goal/EXTENSION_SCALE).toFixed(3):undefined,
+          reach:extension?+((c.reach??0)/EXTENSION_SCALE).toFixed(3):undefined,
+          // What the extension's deviation rules read on the repetition: the arm's straightness,
+          // the trunk's forward lean and widening, the head's distance from the shoulder, the
+          // wrist's sideways travel.
+          extension:c.extension||undefined,
           issueMs:depth==='fail'?Math.round(c.peakAt):qualityError?(c.locations[qualityError]?.[Math.floor(c.bad[qualityError]/2)]??Math.round(c.peakAt)):warning?Math.round(c.peakAt):null,
           trend,turnMs:Math.round(c.peakAt),outMs:Math.round(c.peakAt-c.start),backMs:Math.round(at-c.peakAt),
           intervals:Object.fromEntries(Object.entries(c.locations).map(([key,list])=>[key,list.reduce((segments,t)=>{
@@ -919,5 +1171,29 @@ export class PoseCoach {
         }
       }
     };
+    return extension?this.confirmChange(out,c,at,discarded,way):out;
+  }
+  // A cycle of the shoulder extension that contradicts what the session has seen so far — on
+  // another arm than the one that did the repetitions, or (seen from the side) going the other
+  // way across the picture — is held until a second one like it ends within EXTENSION_SWITCH_MS.
+  // The other arm raised once is a gesture, a single large swing forwards is not a change of
+  // side, and a real change is credited with its second repetition, the held one given out
+  // first. The first arm and the first way count at once.
+  confirmChange(out,c,at,discarded,way){
+    const otherArm=this.arm!==undefined&&this.arm!==c.side,otherWay=way!==null&&this.back.way!==0&&way!==this.back.way;
+    if(!otherArm&&!otherWay)this.pending=null;
+    else{
+      const held=this.pending;
+      if(!held||held.side!==c.side||held.way!==(otherWay?way:null)||at-held.at>EXTENSION_SWITCH_MS){
+        this.pending={side:c.side,way:otherWay?way:null,at,result:out};
+        return {phase:'等待下一次',cue:'ready',discarded:{...discarded,why:'held'}};
+      }
+      this.pending=null;
+      (this.queue??=[]).push(held.result);
+    }
+    this.arm=c.side;
+    if(way!==null)this.back.way=way;
+    this.back.peak=this.back.peak?.5*this.back.peak+.5*c.peak:c.peak;
+    return out;
   }
 }

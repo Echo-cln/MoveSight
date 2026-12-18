@@ -1,6 +1,6 @@
 """Convert REHAB26-ViewAngles recordings into frames the desktop counter can replay.
 
-Usage: python rehab_export.py ROOT OUT [--fps 30|15] [--exercise 6|1|7]
+Usage: python rehab_export.py ROOT OUT [--fps 30|15] [--exercise 6|1|7] [--no-world]
 
 ROOT holds Segmentation.csv and rehab/ex<exercise>_<person>_cam<1|2|3>_{2d|3d}.npy (see
 training/README.md). Exercise 6 is the squat, 1 the arm abduction, 7 the shoulder extension.
@@ -109,7 +109,12 @@ ARMS = ((11, 15), (12, 16))
 
 
 def arm_side(image):
-    """The exercising arm: the one whose wrist travels furthest from where it usually is."""
+    """The exercising arm: the one whose wrist travels furthest from where it usually is.
+
+    The reach is the 90th percentile of the travel and not its highest values: a wrist hidden
+    behind the trunk is guessed at where it is not seen, and on one recording of the arm's own
+    camera those guesses travelled further than the moving arm did, which named the other arm.
+    """
     best = None
     for side, (shoulder, wrist) in enumerate(ARMS):
         seen = (image[:, wrist, 3] > 0) & (image[:, shoulder, 3] > 0)
@@ -118,7 +123,7 @@ def arm_side(image):
         travel = np.where(seen, np.hypot(*(offset - middle).T), np.nan)
         if np.isfinite(travel).sum() < 30:
             continue
-        reach = float(np.nanpercentile(travel, 97))
+        reach = float(np.nanpercentile(travel, 90))
         if best is None or reach > best[0]:
             best = (reach, side)
     return best[1] if best else 1
@@ -155,6 +160,8 @@ def main():
     parser.add_argument("--exercise", default="6")
     parser.add_argument("--width", type=int, default=DEFAULT_SIZE[0])
     parser.add_argument("--height", type=int, default=DEFAULT_SIZE[1])
+    parser.add_argument("--no-world", action="store_true",
+                        help="leave the world landmarks out even where the 3-D file is there")
     options = parser.parse_args()
     root, out = Path(options.root), Path(options.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -170,7 +177,7 @@ def main():
         person, camera = parts[1], int(parts[2].replace("cam", ""))
         image = np.load(source, allow_pickle=False)
         world_file = source.with_name(source.stem.replace("_2d", "_3d") + ".npy")
-        world = np.load(world_file, allow_pickle=False) if world_file.exists() else None
+        world = np.load(world_file, allow_pickle=False) if world_file.exists() and not options.no_world else None
         pixels = float(np.nanmax(image[:, :, 0])) > 1.5
         # Normalised landmarks need the frame's aspect for isotropic geometry.
         width, height = (options.width, options.height) if pixels else (float(options.width) / options.height, 1.0)

@@ -12,7 +12,7 @@ import {EX,REGIONS} from '../web/js/library.mjs';
 import {variants,ratio} from '../web/js/profiles.mjs';
 import {templates} from '../web/js/traces.mjs';
 import {thresholds} from '../web/js/thresholds.mjs';
-import {PoseCoach,RULE,SQUAT_DROP_RULE,RAISE_RISE_RULE,DROP_SCALE,RAISE_SCALE,releaseOptions} from '../web/js/pose-coach.mjs';
+import {PoseCoach,RULE,SQUAT_DROP_RULE,RAISE_RISE_RULE,DROP_SCALE,RAISE_SCALE,EXTENSION_SCALE,releaseOptions} from '../web/js/pose-coach.mjs';
 import squatWeights from '../web/js/learned/form-weights.mjs';
 import raiseWeights from '../web/js/learned/raise-weights.mjs';
 import {FORM_ERRORS} from '../web/js/form-review.mjs';
@@ -34,10 +34,11 @@ const REVIEWED={
 const CUE=Object.fromEntries(Object.values(FORM_ERRORS).flat().map(([error,cue])=>[error,cue]));
 const NAMES=Object.fromEntries(Object.values(FORM_ERRORS).flat().map(([error,,name])=>[error,name]));
 // The metric the shipped configuration reads for an exercise: the squat family by the hip's fall,
-// the lateral raise by the wrist's rise, the ratio families by their torso-normalised ratio,
-// everything else by a projected angle.
-const metricOf=e=>family(e)==='squat'?'hip_drop':family(e)==='lateralRaise'?'wrist_rise':ratio.has(e)?'torso_ratio':'projected_angle';
-const METRIC_NAMES={projected_angle:'投影角度',torso_ratio:'躯干归一化比值',hip_drop:'髋部下降量',wrist_rise:'腕部抬起量'};
+// the lateral raise by the wrist's rise, the shoulder extension by the wrist's rise from its
+// hanging level, the ratio families by their torso-normalised ratio, everything else by a
+// projected angle.
+const metricOf=e=>family(e)==='squat'?'hip_drop':family(e)==='lateralRaise'?'wrist_rise':family(e)==='shoulderExtension'?'wrist_back':ratio.has(e)?'torso_ratio':'projected_angle';
+const METRIC_NAMES={projected_angle:'投影角度',torso_ratio:'躯干归一化比值',hip_drop:'髋部下降量',wrist_rise:'腕部抬起量',wrist_back:'腕部相对垂臂的抬升量'};
 const pct=v=>v===null||v===undefined?'—':(100*v).toFixed(1)+'%';
 const mark=(ok,text)=>ok?'✔ '+text:'— '+text;
 
@@ -47,6 +48,15 @@ const appViews=id=>appSource.match(new RegExp("id: '"+id+"'[\\s\\S]*?views: \\[(
 const table={squat:['squat_depth','squat_knee'].map(id=>({id,views:['front','side','oblique'].filter(v=>appViews(id).includes(v))})),pushup:[],goblet:[],barbellSquat:[]};
 expandRules(table);
 const rulesOf=id=>table[id].map(r=>r.id);
+// The deviations that fixed rules name, their thresholds set on labelled repetitions of the
+// viewing-angle set without fitting a model (pose-coach.mjs EXTENSION_*).
+const FIXED={shoulderExtension:[['shoulderExtension_bent','手臂弯曲'],['shoulderExtension_torso','躯干前倾'],['shoulderExtension_turn','躯干转动'],
+  ['shoulderExtension_shoulder','耸肩'],['shoulderExtension_side','手臂向体侧甩开']]};
+const FIXED_TITLE={shoulderExtension:'哑铃肩后伸'};
+// How each fixed rule reads, in a word (feedback.mjs carries the full basis).
+const FIXED_READS={shoulderExtension_bent:'手臂在画面内：腕到肩的距离短于臂长的 96%',shoulderExtension_torso:'手臂一侧：肩比髋向体前移出超过躯干长的 10%',
+  shoulderExtension_turn:'各角度：两肩比垂臂时分开超出躯干长的 20%；正面半圈（两肩垂臂时显示 ≥ 0.7 躯干宽）另读世界坐标：肩线相对髋线转动 ≥ 15 度',shoulderExtension_shoulder:'耳或鼻到抬起侧肩膀比垂臂时靠近超过大腿长的 15%，躯干前倾时不读',
+  shoulderExtension_side:'正面半圈：腕向体侧移出超过躯干长的一半'};
 
 const rows=[],failures=[];
 for(const [id,ex] of Object.entries(EX)){
@@ -70,6 +80,8 @@ for(const [id,ex] of Object.entries(EX)){
     deviations:reviewed?Object.entries(reviewed.weights.errors).map(([error,m])=>({error,name:NAMES[error],flag:m.flag,relative:(m.relative||[]).length>0,band:m.band,
       leftOut:m.leftOut?{auc:m.leftOut.auc,recall:m.leftOut.cautious.recall,falseAlarm:m.leftOut.cautious.falseAlarm}:null,
       samples:reviewed.report?.models[error]?{rows:reviewed.report.models[error].rows,positives:reviewed.report.models[error].positives}:null})):null,
+    // 偏差样本： the deviations that fixed rules name, where no model was fitted.
+    fixed:FIXED[id]?FIXED[id].map(([rule,name])=>({rule,name,reads:FIXED_READS[rule]})):null,
     // 拍摄条件： the camera the catalogue recommends and, for a reviewed exercise, where each rule applies
     cameraConditions:{recommended:ex.camera,note:ex.view.split('\n')[0],rules:reviewed?table[id].map(r=>({id:r.id,views:r.views})):null},
     // 个体适配： read against the person's own earlier repetitions
@@ -91,14 +103,17 @@ for(const [id,{weights}] of Object.entries(REVIEWED))
 for(const row of rows){
   for(const region of [...row.primary,...row.secondary])if(!REGIONS.includes(region))failures.push(row.id+' names a region outside the catalogue: '+region);
   if(row.temporal.trajectory&&templates[row.family].some(point=>point.length!==3))failures.push(row.id+' has a reference trajectory that is not three channels');
+  for(const m of row.fixed||[])if(!rulesOf(row.id).includes(m.rule))failures.push('fixed rule '+m.rule+' is not a rule '+row.id+' has');
 }
 
 const withCalibration=rows.filter(r=>r.spatial.calibrated).map(r=>r.id);
 const withTrajectory=rows.filter(r=>r.temporal.trajectory).map(r=>r.id);
 const withModels=rows.filter(r=>r.deviations?.length).map(r=>r.id);
+const withFixed=rows.filter(r=>r.fixed?.length).map(r=>r.id);
 const withAdaptation=rows.filter(r=>r.adaptation).map(r=>r.id);
 const goalText=r=>r.spatial.metric==='hip_drop'?'目标 '+r.spatial.goal+'（髋部下降 '+(100*r.spatial.goal/DROP_SCALE).toFixed(0)+'%）'
   :r.spatial.metric==='wrist_rise'?'目标 '+r.spatial.goal+'（腕部行程 '+(100*r.spatial.goal/RAISE_SCALE).toFixed(0)+'%）'
+  :r.spatial.metric==='wrist_back'?'目标 '+r.spatial.goal+'（腕部抬升 '+(r.spatial.goal/EXTENSION_SCALE).toFixed(2)+' 躯干长；只计次，不判幅度）'
   :r.spatial.metric==='torso_ratio'?'目标 '+Number(r.spatial.goal).toFixed(3):'目标 '+Math.round(r.spatial.goal)+'°';
 const lines=[];
 lines.push('# 标准动作档案','');
@@ -107,6 +122,7 @@ lines.push('## 总览','');
 lines.push('- 空间（幅度规则）：'+rows.length+' 项都有度量与目标；其中 '+withCalibration.length+' 项的目标值来自真人标定（'+(withCalibration.join('、')||'无')+'），其余 '+(rows.length-withCalibration.length)+' 项是 web/js/profiles.mjs 与 pose-coach.mjs 的工程预设。');
 lines.push('- 时序（阶段与参考轨迹）：'+rows.length+' 项都有目录阶段；'+withTrajectory.length+' 项有所属家族的参考轨迹（web/js/traces.mjs，'+[...new Set(withTrajectory.map(id=>family(id)))].join('、')+'），为合成序列，不是真人标定。');
 lines.push('- 偏差样本（按专业标注训练的偏差模型）：'+(withModels.length?withModels.map(id=>REVIEWED[id].title).join('、'):'无')+'。负重深蹲变式沿用深蹲的标定幅度阈值，不使用这些模型。');
+lines.push('- 固定规则纠错（阈值按标注回放定，未训练模型）：'+(withFixed.length?withFixed.map(id=>FIXED_TITLE[id]+'（'+rows.find(r=>r.id===id).fixed.map(m=>m.name).join('、')+'）').join('；'):'无')+'。');
 lines.push('- 个体适配（对照本人此前动作）：'+(withAdaptation.length?withAdaptation.map(id=>REVIEWED[id].title).join('、'):'无')+'。');
 lines.push('- 拍摄条件：每项有推荐机位与所需关键点，见逐项登记。','');
 lines.push('## 逐项登记','');
@@ -116,7 +132,7 @@ for(const r of rows){
   lines.push('| '+r.name+' '+r.en+' | '+r.category+' | '+r.primary.join('、')+' | '+({side:'侧面',front:'正面',oblique:'斜侧'}[r.camera])+' | '
     +mark(!!r.spatial.rule,METRIC_NAMES[r.spatial.metric]+'，'+goalText(r)+(r.spatial.calibrated?'，真人标定':'，预设'))
     +' | ✔ '+r.temporal.phases.length+' 步 / '+(r.temporal.trajectory?'✔ 参考轨迹 '+r.temporal.trajectoryPoints+' 点':'—')
-    +' | '+(r.deviations?r.deviations.map(m=>m.name+(m.flag?'':'（仅复核）')).join('、'):'—')
+    +' | '+(r.deviations?r.deviations.map(m=>m.name+(m.flag?'':'（仅复核）')).join('、'):r.fixed?r.fixed.map(m=>m.name).join('、')+'（固定规则）':'—')
     +' | '+(r.adaptation?'✔ '+r.adaptation.warmup+' 次后对照本人基准':'—')+' |');
 }
 lines.push('');
@@ -135,6 +151,17 @@ for(const [id,{report,title,word,landmarks}] of Object.entries(REVIEWED)){
   lines.push('');
   lines.push('“留出”指轮流用其余四人拟合、在本人身上验证。标“仅复核”的模型留出误报过高，只出现在复核里，不进入纠错提示。角度是世界坐标估计值，比真实机位角小：45 度读作约 38–40 度，90 度读作约 77 度。');
   if(id==='lateralRaise')lines.push('“特征相对本人”为“否”的手臂弯曲模型在 40° 内直接读折臂量（腕到肩的距离短于上臂加前臂之和）：手臂前摆时同样显短，关节点分不开两者，因此会按弯臂一并提示；它的误报上限因此放宽到 5%，留出验证里合格抬臂被点名约 0.8%。抬臂被身体挡住的机位（约 60° 以外）不读。');
+  lines.push('');
+}
+for(const id of withFixed){
+  const row=rows.find(r=>r.id===id);
+  lines.push('## '+FIXED_TITLE[id]+'的拍摄条件与纠错规则','');
+  lines.push('推荐机位：'+({side:'侧面',front:'正面',oblique:'斜侧'}[EX[id].camera])+'；'+EX[id].view.split('\n')[0].replace(/。$/,'')+'；所需关键点：'+EX[id].landmarks.join('、')+'（MediaPipe 编号）。','');
+  lines.push('| 偏差 | 规则 | 读什么 |');
+  lines.push('|---|---|---|');
+  for(const m of row.fixed)lines.push('| '+m.name+' | '+m.rule+' | '+m.reads+' |');
+  lines.push('');
+  lines.push('阈值按 REHAB26-ViewAngles 的标注回放定（CC BY-NC 4.0，仅非商业研究），没有训练模型，也不对照本人基准。每次读的是动作上半程的中位读数，对照本人垂臂时的姿势。');
   lines.push('');
 }
 writeFileSync(out+'.json',JSON.stringify({generated:new Date().toISOString(),exercises:rows.length,withCalibration,withTrajectory,withModels,withAdaptation,checks:failures,rows},null,1));

@@ -79,12 +79,17 @@ export function exportMetrics(rec){
       // with the shoulder, and whether the return was seen or closed on the last reading.
       wrist_rise:evidence?.wristRise,wrist_angle:evidence?.wristAngle,
       wrist_travel:evidence?.wristTravel,travel_goal:evidence?.travelGoal,return_seen:evidence?.returnSeen,
+      // The shoulder extension by the wrist's rise from its hanging level, in torso lengths, and
+      // how far sideways of that level the wrist was at the top.
+      wrist_back:evidence?.wristBack,back_goal:evidence?.backGoal,reach:evidence?.reach,
       // Added in 0.17: return confirmation, predicted frames, viewing angle, hip drop and the
       // deviation review with the geometry it was scored on (the squat's and the raise's).
       confirm_ms:evidence?.confirmMs,bridged_frames:evidence?.bridgedFrames,view_angle:evidence?.viewAngle,hip_drop:evidence?.hipDrop,
       form:evidence?.form?Object.fromEntries(['valgus','kneeMedial','kneeSpan','sideLean','shoulderTilt','hipTilt','lateralShift','heelRaise','kneeAhead','drop',
         'straight','elbowOut','shoulderUp','earNear','lineUp','armForward','earTilt','noseShift','headSide','swing','reference','viewAngle','review']
         .filter(k=>evidence.form[k]!==undefined).map(k=>[k,evidence.form[k]])):undefined,
+      // Added in 0.18: what the shoulder extension's deviation rules read on the repetition.
+      ext:evidence?.extension,
       correction})),
   lowConfidence:rec.lowConfidence||[]};
 }

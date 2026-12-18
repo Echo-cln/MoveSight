@@ -25,7 +25,13 @@ export const repeatTips={
   lateralRaise_depth:'连续三次抬臂不足。减轻重量，放慢速度，抬到与肩齐平再放下。',
   lateralRaise_shoulder:'连续三次耸肩。减轻重量，肩膀先向下沉，让脖子离开耳朵后再抬臂。',
   lateralRaise_head:'连续三次头向一侧偏。目视前方，下巴微收，头保持正直。',
-  lateralRaise_bent:'连续三次手臂弯曲。减轻重量，手肘只微屈，把小臂伸直一些。'
+  lateralRaise_bent:'连续三次手臂弯曲。减轻重量，手肘只微屈，把小臂伸直一些。',
+  shoulderExtension_control:'连续三次躯干不稳。减轻重量，站稳后用肩带动手臂向后伸展，不要向体侧甩。',
+  shoulderExtension_bent:'连续三次手臂弯曲。减轻重量，手肘只微屈，想象用手腕把哑铃送到身后。',
+  shoulderExtension_torso:'连续三次躯干前倾。收紧核心、胸口挺直，幅度小一点，不要靠前倾借力。',
+  shoulderExtension_turn:'连续三次躯干转动。髋部朝正前方站稳，只用肩关节把手臂向后送。',
+  shoulderExtension_shoulder:'连续三次耸肩。减轻重量，肩膀先向下沉，让脖子离开耳朵再抬臂。',
+  shoulderExtension_side:'连续三次手臂向体侧甩开。减轻重量，想象身后有一面墙，把手臂贴着它向后伸。'
 };
 const generic={
   depth:'连续三次幅度不足。减轻负重或放慢速度，先把幅度做完整。',

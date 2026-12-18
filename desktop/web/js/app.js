@@ -468,6 +468,21 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
     $('libraryExercises').innerHTML = Object.entries(EX).filter(([k, x]) => (libFilter === 'all' || x.category === libFilter) && (!q || (x.name + ' ' + x.desc + ' ' + x.en + ' ' + typeLabel(x.type)).toLowerCase().includes(q))).map(([id, x]) => `<button class="library-tile ${id===libExercise?'selected':''}" data-lib="${id}"><div><div class="lib-type">${x.category} · ${typeLabel(x.type)}</div><h3>${x.name}</h3><p>${x.desc}</p></div>${poseSVG(id,.75,true)}</button>`).join('') || '<p class="muted">没有符合条件的动作。</p>'
   }
 
+  // How many exercises the library holds, counted where the page says so: the filter tabs, the
+  // recording hint and the automatic-detection choice of the input. They are counted from the
+  // library, so an exercise added to it is counted without the page being edited.
+  function libraryCounts() {
+    let n = 0,
+      by = {};
+    Object.values(EX).forEach(x => { n++; by[x.category] = (by[x.category] || 0) + 1; });
+    document.querySelectorAll('[data-libfilter]').forEach(b => {
+      let k = b.dataset.libfilter;
+      b.textContent = (k === 'all' ? '全部' : k) + ' ' + (k === 'all' ? n : by[k] || 0);
+    });
+    $('recordingSupportHint').textContent = n + ' 项动作已配置检测规则。按动作推荐机位入镜，平板支撑按秒记录。';
+    $('sessionInput').querySelector('option[value="browser"]').textContent = '自动检测（' + n + ' 项动作）';
+  }
+
   function toast(t) {
     $('toast').textContent = t;
     $('toast').classList.add('show');
@@ -2134,6 +2149,7 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
   applyTheme();
   setSettingsTab('prefs');
   exerciseCards('homeExercises');
+  libraryCounts();
   exerciseCards('libraryExercises', true); // Integration surface: keep D's prototype flow, bind only real sessions to Python.
   const browserExercises = new Set(Object.keys(EX));
   const browserIssues = {
