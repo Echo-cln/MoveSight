@@ -24,7 +24,10 @@ const TORSO=.27,ARM=.27,HIP=.52;
 // head, `turn` carries the other shoulder backwards (the trunk turning), `wide` is how far the
 // working shoulder sits from the middle of the trunk, the other as far again on its other side
 // (.09: as wide as the hips, the trunk exactly TORSO long; a side view shows them closer).
-function pose({back=0,front=0,side=1,sign=-1,tilt=0,low=0,seen=.98,other=0,bend=0,shrug=0,turn=0,wide=.09,narrow=.03}={}){
+// `face` is how far the nose sits from the middle of the shoulders in the picture, in torso
+// lengths: by default a tenth of it ahead of them, opposite to where backwards goes, as of a
+// person seen from the side; 0 sets it over the middle, as from straight ahead.
+function pose({back=0,front=0,side=1,sign=-1,tilt=0,low=0,seen=.98,other=0,bend=0,shrug=0,turn=0,wide=.09,narrow=.03,face}={}){
   const points=Array.from({length:33},()=>null);
   const put=(i,x,y,visibility=.98)=>{points[i]={x,y,visibility}};
   const lean=tilt*Math.PI/180,dx=Math.sin(lean)*TORSO;
@@ -41,7 +44,8 @@ function pose({back=0,front=0,side=1,sign=-1,tilt=0,low=0,seen=.98,other=0,bend=
   put(14,sx+wide+across*.5,sy-shrug+up*.5);put(16,sx+wide+across*.5+fold*.5,sy-shrug+up*.5+Math.cos(b)*ARM*.5+low,seen);
   const b2=other*Math.PI/180;
   put(13,ox+Math.sin(b2)*ARM*.5,sy+Math.cos(b2)*ARM*.5);put(15,ox+Math.sin(b2)*ARM,sy+Math.cos(b2)*ARM);
-  for(const i of [0,2,5,7])put(i,sx+(i%2?1:-1)*.02,sy-.12);
+  for(const i of [2,5,7])put(i,sx+(i%2?1:-1)*.02,sy-.12);
+  put(0,(ox+sx+wide)/2+(face??-sign*.1),sy-.12);
   put(8,sx+.05,sy-.14);
   return points;
 }
@@ -170,6 +174,22 @@ check('a single swing forwards as large as a repetition is not taken for a chang
   flung.records.length===3&&letGo(flung.states)>=3&&flung.states.some(s=>s.discarded?.why==='held'),flung.records.length+' counted, '+letGo(flung.states)+' swings let go');
 const turned=run(script(4,{turns:2}));
 check('when the person turns round, the repetitions going the other way count from the first one',turned.records.length===4&&turned.states.filter(s=>s.discarded?.why==='held').length===1,turned.records.map(r=>r.evidence.reach).join(','));
+
+// The face says which way is backwards (extensionFace, off in the release). Two tall repetitions
+// one way, then three about half as tall the other way across the picture: seen from the side
+// these carry the wrist away from where the nose points, so with the option on they are
+// repetitions made after the person turned and not the swing forward, and like a turn they are
+// held for the next like it. As released they are the swing forward; from in front, the nose
+// over the middle of the shoulders, the option reads nothing.
+const shifted=(frames,by)=>frames.map(f=>({...f,at:f.at+by}));
+const large=script(2,{sign:1,back:100}),turnedWay=script(3,{sign:-1,back:60});
+const followed=[...large,...shifted(turnedWay,large.at(-1).at+1000/15)];
+const fromInFront=followed.map(f=>({...f,points:f.points.map((p,i)=>i===0?{...p,x:(f.points[11].x+f.points[12].x)/2}:p)}));
+const tally=states=>({counted:states.records.length,held:states.states.filter(s=>s.discarded?.why==='held').length,forward:states.states.filter(s=>s.discarded?.why==='forward').length});
+const withFace=run(followed,{extensionFace:true}),asReleased=run(followed),noseMiddle=run(fromInFront,{extensionFace:true});
+check('with extensionFace a smaller repetition the other way across the picture, away from where the face points, counts from the second one',withFace.records.length===5&&tally(withFace).held===1&&tally(withFace).forward===0,JSON.stringify(tally(withFace)));
+check('as released, without reading the face, it is the swing forward',asReleased.records.length===2&&tally(asReleased).forward===3,JSON.stringify(tally(asReleased)));
+check('from in front, the nose over the middle of the shoulders, nothing is read from the face',noseMiddle.records.length===2&&tally(noseMiddle).forward===3,JSON.stringify(tally(noseMiddle)));
 
 // The wrist out of sight at the top.
 const brief=run(script(2,{side:0,hold:1100,hide:800}));
