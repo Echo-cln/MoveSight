@@ -97,14 +97,18 @@ export function replay(frames,options,{exercise='squat',view='side',engine='medi
 // most once. The delay counts from the return to standing that the export located from the hip
 // height (return_ms), because the annotated end follows the return by about half a second; it
 // counts from the annotated end when no return was located.
-export function match(truth,found,tolerance=2200){
+// The cycle of the shoulder extension opens when the wrist leaves its hanging level, and the
+// wrist often moves first (the grip adjusted, the dumbbell shifted) a second before the
+// repetition itself begins: there a counted cycle may begin earlier (START_TOLERANCE).
+export const START_TOLERANCE={shoulderExtension:1500};
+export function match(truth,found,tolerance=2200,start=600){
   const used=new Set(),pairs=[];
   for(const rep of found){
     let best=null;
     truth.forEach((t,i)=>{
       if(used.has(i))return;
       const delay=rep.end-(t.return_ms??t.last_ms);
-      if(rep.end<t.first_ms-350||rep.end>t.last_ms+tolerance||rep.start<t.first_ms-600)return;
+      if(rep.end<t.first_ms-350||rep.end>t.last_ms+tolerance||rep.start<t.first_ms-start)return;
       if(!best||Math.abs(delay)<Math.abs(best.delay))best={i,delay};
     });
     if(best){used.add(best.i);pairs.push({truth:truth[best.i],rep,delay:best.delay})}
@@ -152,7 +156,7 @@ async function main(){
     const bands=new Map();
     const add=(target,c)=>{for(const k in target)target[k]+=c[k]};
     for(const {header,frames} of loaded){
-      const {found,incomplete,low,states}=replay(frames,options,{exercise,view}),{pairs}=match(header.truth,found,tolerance);
+      const {found,incomplete,low,states}=replay(frames,options,{exercise,view}),{pairs}=match(header.truth,found,tolerance,START_TOLERANCE[exercise]);
       tally.truth+=header.truth.length;tally.found+=found.length;tally.matched+=pairs.length;tally.incomplete+=incomplete.length;tally.low+=low;
       if(flags.dump)dump.push({variant:name,header,found:found.map(r=>({start:r.start,end:r.end,amplitude:r.amplitude,quality:r.quality,error:r.error||null,warning:r.warning||null,peak:r.evidence.peak,range:r.evidence.range,validFrames:r.evidence.validFrames,missing:r.evidence.missingFrames,bridged:r.evidence.bridgedFrames,confirmMs:r.evidence.confirmMs,viewAngle:r.evidence.viewAngle,hipDrop:r.evidence.hipDrop,issues:r.evidence.issues,form:r.evidence.form})),pairs:pairs.map(p=>[header.truth.indexOf(p.truth),found.indexOf(p.rep)]),incomplete,discarded:states.filter(s=>s.discarded).map(s=>s.discarded)});
       add(depth,confusion(pairs,t=>t.errors.includes(DEPTH_ERROR[exercise]||''),r=>r.error===exercise+'_depth'));

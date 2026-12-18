@@ -154,5 +154,5 @@ for(const id of Object.keys(EX)){
   if(records.length===1&&records[0].quality==='pass')ok++;
   else console.log('BAD',id,records.map(r=>r.error||r.quality||r.seconds));
 }
-check('all 42 exercises cycle once with the release options',ok===42,ok+'/42');
+check('all 43 exercises cycle once with the release options',ok===43,ok+'/43');
 console.log('PASS',passed,'squat drop checks');
