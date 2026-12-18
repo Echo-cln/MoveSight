@@ -1,5 +1,6 @@
 import {EX} from './library.mjs';
 import {variants} from './profiles.mjs';
+import {repeatTips} from './coach-tracker.mjs';
 const prompts = {
   lateralRaise:['平稳向两侧抬臂，缓慢放回。','轻微屈肘，减少躯干摆动。'],
   wristCurl:['前臂保持固定，小幅活动手腕后还原。','请保持前臂稳定，让手腕带动动作。'],
@@ -23,18 +24,50 @@ const prompts = {
   mountainClimber:['保持支撑，交替向前提膝再还原。','肩部稳定，控制髋部起伏。']
 };
 export function expandRules(checks){
-  const rule=(id,name,cue,basis)=>({id,name,cue,basis,views:['front','side','oblique']});
+  const rule=(id,name,cue,basis,views=['front','side','oblique'])=>({id,name,cue,basis,views});
   checks.pushup.push(rule('pushup_high','髋部抬高','略微降低髋部，让肩髋脚踝保持一线。','髋点在肩踝连线上方，偏移占比持续超过阈值。'));
   checks.squat.push(rule('squat_torso','躯干前倾较多','放慢下降，保持躯干稳定。','躯干相对起始姿势的倾角变化。'));
-  for(const [id,x] of Object.entries(EX)){
+  // Squat deviations of the professional taxonomy, each trained on labelled squats
+  // (training/form_train.py). Each is visible from part of the viewing range only, and is
+  // corrected only when its model is confident; otherwise it stays a review.
+  const squatForm=[
+    rule('squat_side','躯干侧偏','保持躯干居中，重心落在两脚之间。','正面半圈可见：躯干中线、肩线与骨盆相对本人此前动作的偏移。',['front','oblique']),
+    rule('squat_heel','脚跟抬起','重心放在全脚掌，必要时减小下蹲深度。','各角度可见：脚跟相对前脚掌抬高，对照本人此前动作。'),
+    rule('squat_knees_forward','膝盖超过脚尖','下蹲时髋部再向后坐，保持脚掌踩实。','侧面半圈可见：膝位于脚尖前方；模型尚不足以纠错，仅作复核。',['side','oblique']),
+    rule('squat_return','复位不完整','请完全站直、伸展髋膝后再开始下一次。','转向后长时间停在复位线以上且近乎静止。')
+  ];
+  checks.squat.push(...squatForm);
+  for(const id of Object.keys(EX)){
     const k=variants[id]||id;
     if(!checks[id]&&prompts[k]){
       const [depth,control]=prompts[k];
-      checks[id]=[rule(id+'_depth','动作幅度不足',depth,x.phases.join(' → ')),rule(k+'_control','姿势需要调整',control,'关键关节相对位置与偏差帧占比')];
+      checks[id]=[rule(id+'_depth','动作幅度不足',depth,EX[id].phases.join(' → ')),rule(k+'_control','姿势需要调整',control,'关键关节相对位置与偏差帧占比')];
     }
   }
+  // The lateral raise's deviations of the same taxonomy, trained on labelled arm abductions
+  // (training/form_train.py --exercise lateralRaise). They are corrections only where their
+  // model is confident. A folded arm is read from up to 40 degrees, without a reference: the
+  // wrist comes closer to the shoulder than the arm is long, for everyone. The shoulder, the
+  // head and the swing are read only from the frontal half, where the ear's distance from the
+  // shoulder and the tilt of the head still show, each against the person's own earlier raises.
+  const raiseForm=[
+    rule('lateralRaise_bent','手臂弯曲','手肘微屈即可，向体侧抬臂，小臂不要向耳朵收或向前甩。','40° 内可见：腕到肩的距离短于上臂加前臂之和，不随体型改变；手臂前摆时同样显短，一并提示。手臂指向镜头时不读。',['front','oblique']),
+    rule('lateralRaise_shoulder','耸肩','肩膀下沉，让脖子离开耳朵后再抬臂。','正面半圈可见：抬起时耳朵离抬臂侧肩膀比平时近，对照本人此前的动作。',['front','oblique']),
+    rule('lateralRaise_head','头向一侧偏','目视前方，头保持正直，不要倒向抬臂的一侧。','正面半圈可见：两耳连线的转角与鼻子偏离两耳中点的距离，对照本人垂臂时的姿势。',['front','oblique']),
+    rule('lateralRaise_forward','手臂前摆','向体侧抬臂，不要向前甩。','正面半圈可见：腕部比肩膀更靠近镜头；模型尚不足以纠错，仅作复核。',['front','oblique'])
+  ];
+  (checks.lateralRaise??=[]).push(...raiseForm);
+  // The same reminder for every other cyclic exercise, before the variants copy their rules.
+  for(const k of ['lunge','pushup','bridge','deadbug','calf','curl','press','row','deadlift','lateralRaise'])
+    (checks[k]??=[]).push(rule(k+'_return','复位不完整','请回到起始姿势并停稳后再做下一次。','转向后长时间停在复位线以上且近乎静止。'));
   for(const [id,k] of Object.entries(variants)){
     if(!checks[id])checks[id]=checks[k].map(r=>({...r,id:r.id===k+'_depth'?id+'_depth':r.id}));
   }
-  for(const k of ['goblet','barbellSquat'])checks[k].push(...checks.squat.filter(r=>['squat_tempo','squat_torso'].includes(r.id)));
+  // The loaded squat variants share every squat rule; their own depth rule stays first.
+  for(const k of ['goblet','barbellSquat'])checks[k].push(...checks.squat.filter(r=>['squat_tempo','squat_torso','squat_knee',...squatForm.map(r=>r.id)].includes(r.id)));
+  // The specific tip for an issue that keeps coming back is a rule too, so it has a name and a voice line.
+  for(const [id,text] of Object.entries(repeatTips)){
+    const exercise=id.slice(0,id.indexOf('_'));
+    (checks[exercise]??=[]).push(rule(id+'_repeat','连续出现同一偏差',text,'同一偏差连续三次出现后的具体指导。'));
+  }
 }

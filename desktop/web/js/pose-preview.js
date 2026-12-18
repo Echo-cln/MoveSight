@@ -1,6 +1,7 @@
-import {PoseCoach, isVisible} from './pose-coach.mjs?v=0142';
+import {PoseCoach, releaseOptions, isVisible} from './pose-coach.mjs?v=0170';
 
 window.MoveSightPoseCoach = PoseCoach;
+window.MoveSightPoseOptions = releaseOptions;
 
 const appRoot = new URL('.', document.baseURI);
 const wasmRoot = new URL('vendor/mediapipe/wasm/', appRoot).href.replace(/\/$/, '');

@@ -1,7 +1,7 @@
 {
   "name": "movesight-defense",
   "productName": "MoveSight Vision",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "MoveSight camera-based fitness training",
   "private": true,
   "main": "main.cjs",
@@ -10,6 +10,6 @@
   },
   "scripts": {
     "start": "electron .",
-    "test": "node tests/pose-cycle-regression.mjs && node tests/vision.mjs && node tests/temporal.mjs"
+    "test": "node tests/pose-cycle-regression.mjs && node tests/vision.mjs && node tests/temporal.mjs && node tests/smoothing.mjs && node tests/stability.mjs && node tests/squat-drop.mjs && node tests/arm-rise.mjs && node tests/form.mjs && node tests/arm-form.mjs && node tests/feedback.mjs && node tests/tracker.mjs && node tests/report.mjs"
   }
 }

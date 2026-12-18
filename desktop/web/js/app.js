@@ -2,6 +2,7 @@ import {localEstimator,estimateParticipation} from './muscle.mjs';
 import {EX} from './library.mjs';
 import {diagram} from './illustrations.mjs';
 import {expandRules} from './feedback.mjs';
+import {CorrectionTracker} from './coach-tracker.mjs';
 import {mountReport,evidenceText,credited,quantity} from './report.mjs';
 (() => {
   'use strict';
@@ -478,14 +479,14 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
       id: 'squat_depth',
       name: '下蹲幅度不足',
       cue: '在舒适可控范围内增加下蹲幅度；不要强行追求深度。',
-      basis: '髋、膝、踝关节的屈曲幅度与髋部下降量。',
-      views: ['side', 'oblique']
+      basis: '髋部相对踝部的下降量，各角度可见；完成 8 次后对照本人已完成的动作判断。',
+      views: ['side', 'front', 'oblique']
     }, {
       id: 'squat_knee',
-      name: '膝部轨迹偏离',
+      name: '膝内扣（膝部轨迹偏离）',
       cue: '保持足底稳定，让膝盖沿脚尖方向移动。',
-      basis: '正面膝部与足部相对轨迹；仅正面且双腿可见时判断。',
-      views: ['front']
+      basis: '正面半圈可见：膝盖相对髋踝连线和自身脚踝的内移，对照本人已完成的动作。',
+      views: ['front', 'oblique']
     }, {
       id: 'squat_tempo',
       name: '下降节奏过快',
@@ -654,6 +655,14 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
       basis: '旧版模拟记录未保存具体检查项。',
       views: []
     }
+  }
+  // The tip for a repeated issue is stored under the plain exercise, whatever variant was trained.
+  function ruleForTip(id) {
+    for (const list of Object.values(CHECKS)) {
+      const rule = list.find(x => x.id === id);
+      if (rule) return rule;
+    }
+    return ruleFor('squat', id);
   }
 
   function attachRule(rep, rule) {
@@ -2187,6 +2196,8 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
     pushup_tempo: '请放慢下降，控制节奏。',
     pushup_alignment: '请收紧核心，让肩、髋和脚踝保持相对直线。',
     complete: '已记录一次。',
+    improved_depth: '这次动作幅度已经改善，请保持当前节奏。',
+    improved_form: '这个问题已经改善，继续保持。',
     group_complete: '本组完成。',
     session_complete: '训练完成。现在可以查看训练报告。',
   };
@@ -2240,6 +2251,8 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
     if (context !== browserContext) {
       if(browserCoach&&c.exercise==='forearmPlank')c.holdCheckpoint={ms:browserCoach.holdMs,start:browserCoach.holdStart,frames:browserCoach.holdFrames};
       browserCoach = null;
+      // A new set or exercise starts the cross-repetition tracking over.
+      c.tracker = null;
       browserContext = context;
     }
     let state;
@@ -2253,8 +2266,8 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
     };
     else if (!window.MoveSightPoseCoach) return;
     else {
-      if(!browserCoach){
-        browserCoach=new window.MoveSightPoseCoach(c.exercise,c.view,engine,c.target);
+      if (!browserCoach){
+        browserCoach=new window.MoveSightPoseCoach(c.exercise,c.view,engine,c.target,window.MoveSightPoseOptions||{});
         if(c.exercise==='forearmPlank'&&c.holdCheckpoint){
           browserCoach.holdMs=c.holdCheckpoint.ms;
           browserCoach.holdFrames=c.holdCheckpoint.frames;
@@ -2304,6 +2317,9 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
       };
       c.lastManualEnd = record.end_ms;
       c.reps.push(record);
+      // Follow one issue across repetitions: a fixed one is acknowledged, a repeated one gets a specific tip.
+      const followUp=(c.tracker??=new CorrectionTracker()).review(result);
+      if(followUp)record.correction={kind:followUp.kind,issue:followUp.issue??followUp.cue,run:followUp.run};
       if(record.credited)c.setCount+=result.seconds?c.target-c.setCount:1;
       const tick=frameStart??performance.now();
       requestAnimationFrame(()=>requestAnimationFrame(()=>record.display_ms=Math.max(0,Math.round(performance.now()-tick))));
@@ -2326,8 +2342,18 @@ import {mountReport,evidenceText,credited,quantity} from './report.mjs';
       const groupDone = c.setCount >= c.target;
       const sessionDone = groupDone && c.set === c.sets && c.planIndex === c.plan.length - 1;
       if (groupDone) setComplete();
+      const repeated=followUp?.kind==='repeat'?ruleForTip(followUp.cue):null;
+      if(repeated){
+        record.reason=repeated.name;record.guidance=repeated.cue;
+        showCorrection(c.exercise,repeated);
+      } else if(followUp?.kind==='improved'&&!result.error&&!result.warning){
+        correctionUntil=0;$('correctionAlert').hidden=true;
+      }
       if (settings.voice) {
-        const cue = result.error || result.warning || (result.amplitude==='unknown'?'borderline':null);
+        // A repeated issue is spoken as its specific tip, not as the single-repetition cue again.
+        const cue = repeated?followUp.cue:followUp?.kind==='improved'&&!result.error&&!result.warning?
+          (/_depth$/.test(followUp.issue)?'improved_depth':'improved_form'):
+          result.error || result.warning || (result.amplitude==='unknown'?'borderline':null);
         if(cue && (c.lastCue!==cue||at-c.lastCueAt>=3000)){
           c.lastCue=cue;c.lastCueAt=at;
           browserSpeak(cue,true,null,record);
