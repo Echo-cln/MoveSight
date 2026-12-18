@@ -38,7 +38,16 @@ export function evidenceText(e){
    ?'髋部下降 '+(100*(Number.isFinite(e.hipDrop)?e.hipDrop:e.peak/350)).toFixed(1)+'% · 峰值 '+Number(e.peak).toFixed(0)+' / 目标 '+Number(e.target)
    :e.metric==='wrist_rise'
    ?'腕部抬起约 '+Math.round(Number(e.wristAngle))+'°（垂臂 0°、与肩齐平 90°）· 行程 '+Number(e.wristTravel).toFixed(0)+'% / 目标 '+Number(e.travelGoal)+'%'
+   :e.metric==='wrist_back'
+   ?'腕部抬升约 '+Number(e.wristBack).toFixed(2)+' 躯干长（垂臂 0、与肩齐平约 1）· 计次门槛 '+Number(e.backGoal).toFixed(2)+' 躯干长'
    :(e.metric==='world_flexion'?'膝屈曲峰值':deg?'角度特征峰值':'归一化特征峰值')+' '+fmt(e.peak)+' / 目标 '+fmt(e.target)];
+ // What the deviation rules of the shoulder extension read on the repetition.
+ const g=e.extension;
+ if(g){
+   const read=(label,value,unit)=>Number.isFinite(value)?label+' '+Number(value).toFixed(2)+unit:null;
+   items.push([read('手臂伸直度',g.straight,'（1 为伸直）'),read('肩前移',g.lean,' 躯干长'),read('两肩分开',g.width,' 躯干长'),
+     read('头肩靠近',g.near,' 大腿长'),read('腕部侧移',g.travel===null?null:Math.abs(g.travel),' 躯干长')].filter(Boolean).join(' · '));
+ }
  if(e.trend)items.push(safe(e.trend.template)+' · '+Number(e.trend.channels)+' 通道 · DTW 距离 '+Number(e.trend.distance).toFixed(3)+' · NCC '+Number(e.trend.ncc).toFixed(2));
  if(e.outMs!=null)items.push('去程 '+(e.outMs/1000).toFixed(2)+' 秒 · 回程 '+(e.backMs/1000).toFixed(2)+' 秒');
  if(e.validFrames)items.push('偏差帧数 '+n+' / '+Number(e.validFrames)+' 帧 · 光流辅助 '+Number(e.flowFrames||0)+' 帧');
@@ -53,7 +62,7 @@ export function evidenceText(e){
  if(review?.verdict==='review')items.push('本次下蹲比近期动作浅，建议回放比较。此提示不扣次数。');
  if(review?.verdict==='clear')items.push('与此前 '+Number(review.previous)+' 次相比，未检出明显幅度下降');
  if(review?.verdict==='calibrating')items.push('正在建立本组幅度基线 · 已收集 '+(Number(review.previous)+1)+' / 3 次');
- const names={ERR_KNEES_INSIDE:'膝内扣',ERR_TORSO_TO_SIDE:'躯干侧偏',ERR_LIFTED_HEELS:'脚跟抬起',ERR_KNEES_FORWARD:'膝盖过脚尖',ERR_SHALLOW_SQUAT:'幅度不足',ERR_BENT_ARM:'手臂弯曲',ERR_ELEVATED_SHOULDER:'耸肩',ERR_HEAD_TO_SIDE:'头向一侧偏',ERR_ARM_FORWARD:'手臂前摆',ERR_LOW_ABDUCTION:'幅度不足'};
+ const names={ERR_KNEES_INSIDE:'膝内扣',ERR_TORSO_TO_SIDE:'躯干侧偏',ERR_LIFTED_HEELS:'脚跟抬起',ERR_KNEES_FORWARD:'膝盖过脚尖',ERR_SHALLOW_SQUAT:'幅度不足',ERR_BENT_ARM:'手臂弯曲',ERR_ELEVATED_SHOULDER:'耸肩',ERR_HEAD_TO_SIDE:'头向一侧偏',ERR_ARM_FORWARD:'手臂前摆',ERR_LOW_ABDUCTION:'幅度不足',ERR_TORSO_FORWARD:'躯干前倾',ERR_TORSO_ROTATION:'躯干转动',ERR_ARM_TO_SIDE:'手臂向体侧甩开'};
  const verdicts={likely:'可能',possible:'存疑',clear:'未见'};
  const form=e.form?.review?.checks||[];
  const state=c=>c.status==='scored'?names[c.error]+verdicts[c.verdict]+'（'+c.score+'）':c.status==='warming'?'本人基准建立中':c.status==='view'
@@ -80,7 +89,7 @@ function regions(primary,secondary){
 }
 // Cross-repetition and cross-day figures, computed only from what the application stored.
 // A missing week or a small sample is reported as such; nothing is extrapolated or predicted.
-const UNILATERAL=new Set(['lunge','deadbug','mountainClimber','singleCalf','curl','hammerCurl','lowCableCurl','row','lateralRaise','wristCurl','wristExtension']);
+const UNILATERAL=new Set(['lunge','deadbug','mountainClimber','singleCalf','curl','hammerCurl','lowCableCurl','row','lateralRaise','shoulderExtension','wristCurl','wristExtension']);
 const judged=r=>!r.manual&&['pass','fail'].includes(r.quality);
 const share=(list,keep)=>list.length?list.filter(keep).length/list.length:null;
 const shift=(day,days)=>{const [y,m,d]=day.split(/[/-]/).map(Number),t=new Date(y,m-1,d+days,12);return [t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')};

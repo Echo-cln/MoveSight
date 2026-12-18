@@ -1,6 +1,6 @@
 import {EX} from './library.mjs';
 export const exampleIds = new Set([
-  'pushup', 'press', 'lateralRaise', 'row', 'curl', 'hammerCurl', 'wristCurl',
+  'pushup', 'press', 'lateralRaise', 'shoulderExtension', 'row', 'curl', 'hammerCurl', 'wristCurl',
   'wristExtension', 'overheadTricepsExtension', 'machineShoulderPress',
   'cableTricepsPushdown', 'lowCableCurl', 'squat', 'goblet',
   'deadlift', 'barbellSquat', 'lunge', 'calf',
@@ -187,6 +187,11 @@ function exerciseExamplePose(exercise, phase) {
       ...standing, station:'highPulley', load:'rope',
       arms:[armAt(shoulder,85,85,-15,80,{...forearmStrength,hand:6})],
     };
+  }
+
+  // The straight arm swings back and up behind the standing figure.
+  if (exercise === 'shoulderExtension') {
+    return {...standing, load:'sideDumbbell', arms:[armAt(shoulder,84,196,84,196,{upper:32,lower:29,hand:6})]};
   }
 
   const cable = exercise === 'lowCableCurl';
